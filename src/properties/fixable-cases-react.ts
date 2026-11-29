@@ -1,6 +1,8 @@
 import nodePath from "node:path";
 import { fc } from "@fast-check/vitest";
 
+import { STANDARD } from "$oxc-utilities/react-utilities";
+
 import { defineFixableCase } from "./fixable-case";
 import {
 	blockArbitrary,
@@ -14,7 +16,6 @@ import {
 } from "./syntax";
 
 import type { FixableCase } from "./fixable-case";
-import { STANDARD } from "$oxc-utilities/react-utilities";
 
 /**
  * Rules that look for a local component resolve it from the project on disk,
