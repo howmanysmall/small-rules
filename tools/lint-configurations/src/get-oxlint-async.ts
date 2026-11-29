@@ -925,7 +925,7 @@ export async function getOxlintAsync({
 				"landmines/no-clipboard-read-text": "error",
 				"landmines/no-cold-import-in-test": "error",
 				"landmines/no-cold-start-in-test": "error",
-				"landmines/no-comments": "error",
+				"landmines/no-comments": ["error", { allow: ["WARNING", "SAFETY"] }],
 				"landmines/no-conditional-expect": "error",
 				"landmines/no-elapsed-time-bound": "error",
 				"landmines/no-fixed-sleep": "error",
