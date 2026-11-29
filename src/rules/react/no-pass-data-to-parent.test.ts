@@ -241,8 +241,6 @@ export function Child({ onChanged }: { onChanged: (data: string, count: number) 
 				],
 			},
 			{
-				// A memo-wrapped component still reports the declared component
-				// name.
 				code: `
 import React, { memo, useEffect } from "@rbxts/react";
 
@@ -267,7 +265,6 @@ export const Child = memo(({ onFetched }: { onFetched: (data: string) => void })
 				],
 			},
 			{
-				// A renamed import of another hook is still data.
 				code: `
 import React, { useEffect, useReducer as useLocal } from "@rbxts/react";
 
@@ -289,7 +286,6 @@ export function Child({ onChanged }: { onChanged: (value: number) => void }): Re
 				],
 			},
 			{
-				// A member call of another hook is still data.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -311,8 +307,6 @@ export function Child({ onChanged }: { onChanged: (value: number) => void }): Re
 				],
 			},
 			{
-				// A `useState` renamed from a package that is not React is still
-				// data.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 import { useState as useLocal } from "some-other-package";
@@ -337,8 +331,6 @@ export function Child({ onChanged }: { onChanged: (value: number) => void }): Re
 		],
 		valid: [
 			{
-				// A literal callback argument is not data, so there is nothing
-				// to report.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -370,7 +362,6 @@ export function Parent(): React.Element {
 				documentation: { id: "pass", title: "Parent owns the data" },
 			},
 			{
-				// Passing the `useState` callee itself as data is not flagged.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -384,7 +375,6 @@ export function Child({ onChanged }: { onChanged: (value: unknown) => void }): R
 `,
 			},
 			{
-				// Passing the `useRef` callee itself as data is not flagged.
 				code: `
 import React, { useEffect, useRef } from "@rbxts/react";
 
@@ -479,7 +469,6 @@ export function Form({ onClose }: { onClose: () => void }): React.Element {
 `,
 			},
 			{
-				// This might be an anti-pattern in the first place...
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -555,9 +544,6 @@ export function Child({ onRef }: { onRef: (value: unknown) => void }): React.Ele
 `,
 			},
 			{
-				// https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect/issues/37
-				// Alternate solutions exist, but this is arguably the most
-				// readable.
 				code: `
 import React from "react";
 import { dropTargetForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
@@ -583,7 +569,6 @@ export function DeleteDropTarget({ onDelete }: { onDelete: (data: unknown) => vo
 				options: [{ environment: "standard" }],
 			},
 			{
-				// https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect/issues/43
 				code: `
 import { useEffect } from "@rbxts/react";
 
@@ -688,8 +673,6 @@ export function Child({
 `,
 			},
 			{
-				// A member expression that is not a React hook is treated as
-				// data.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -705,8 +688,6 @@ export function Child({ onChanged }: { onChanged: (value: unknown) => void }): R
 `,
 			},
 			{
-				// A member expression that is not a React hook is treated as
-				// data.
 				code: `
 import React, { useEffect, useRef } from "@rbxts/react";
 
@@ -722,8 +703,6 @@ export function Child({ onChanged }: { onChanged: (value: unknown) => void }): R
 `,
 			},
 			{
-				// An alias of a prop callback that is itself passed as an
-				// argument has a prop-call chain but no call expression.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -743,8 +722,6 @@ export function Child({ onChanged }: { onChanged: () => void }): React.Element {
 `,
 			},
 			{
-				// A prop callback passed as an argument (not called) has no call
-				// expression.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -760,8 +737,6 @@ export function Child({ onChanged }: { onChanged: () => void }): React.Element {
 `,
 			},
 			{
-				// A callback used asynchronously is not considered a synchronous
-				// call.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -783,8 +758,6 @@ export function Child({ onChanged }: { onChanged: (data: string) => void }): Rea
 `,
 			},
 			{
-				// A ref object received from props has its `current` access
-				// skipped as data.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -804,7 +777,6 @@ export function Child({
 `,
 			},
 			{
-				// State from `React.useState` is state, not fetched data.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -826,8 +798,6 @@ export function Child({ onChanged }: { onChanged: (text: string) => void }): Rea
 `,
 			},
 			{
-				// State from a renamed `useState` import is state, not fetched
-				// data.
 				code: `
 import React, { useEffect, useState as useLocal } from "@rbxts/react";
 
@@ -849,8 +819,6 @@ export function Child({ onChanged }: { onChanged: (text: string) => void }): Rea
 `,
 			},
 			{
-				// State from a namespace import's `useState` is state, not
-				// fetched data.
 				code: `
 import * as ReactNamespace from "@rbxts/react";
 
@@ -872,7 +840,6 @@ export function Child({ onChanged }: { onChanged: (text: string) => void }): Rea
 `,
 			},
 			{
-				// State from `React.useState` in the standard environment.
 				code: `
 import React from "react";
 

@@ -23,7 +23,7 @@ import { getPairKey, judgmentDimensions } from "$script-utilities/rule-relations
 
 import { createJudgments } from "./fixtures";
 
-import type { RuleName } from "$documentation/data/rule-manifest";
+import type { RuleName } from "$documentation/data/rule/rule-manifest";
 import type { ReasonCache } from "$script-utilities/rule-relations/cache";
 import type { RegenerationResult } from "$script-utilities/rule-relations/run";
 import type {
@@ -87,10 +87,13 @@ function createFakeTransport(desired: ReadonlyMap<string, PairJudgments>, calls:
 	return {
 		decide: async (options): Promise<Readonly<Record<string, DecisionAnswer>>> => {
 			calls.push(options.state.name);
+
 			const answers: Record<string, DecisionAnswer> = {};
+
 			for (const [questionId, question] of Object.entries(options.questions)) {
 				const dimension = judgmentDimensions.find((entry) => questionId.startsWith(`${entry}__`));
 				const judgments = desired.get(getPairKey(options.state.name, question.instructions.candidate.name));
+
 				if (judgments === undefined) {
 					throw new Error(`Unexpected question "${questionId}".`);
 				}
@@ -124,10 +127,12 @@ function createConcurrencyProbe(): ConcurrencyProbe {
 		getPeak: () => peak,
 		trackAsync: async <TValue>(workAsync: () => Promise<TValue>): Promise<TValue> => {
 			inFlight += 1;
+
 			peak = Math.max(peak, inFlight);
 
 			try {
 				await delay(5);
+
 				return await workAsync();
 			} finally {
 				inFlight -= 1;
@@ -151,6 +156,7 @@ function createFailingTransport(options: FailingTransportOptions): DecisionTrans
 	return {
 		decide: async (request): Promise<Readonly<Record<string, DecisionAnswer>>> => {
 			const candidateName = getOnlyCandidateName(request.questions);
+
 			options.started.push(`${request.state.name}/${candidateName}`);
 
 			if (candidateName === options.failingCandidate) {
@@ -158,6 +164,7 @@ function createFailingTransport(options: FailingTransportOptions): DecisionTrans
 			}
 
 			await delay(20);
+
 			return options.transport.decide(request);
 		},
 	};
@@ -171,6 +178,7 @@ function createFailingReasonWriter(failure: Error, failingFrom: RuleName, failin
 			}
 
 			await delay(20);
+
 			return `Both ${relation.from} and ${relation.to} matter.`;
 		},
 	};
@@ -196,11 +204,14 @@ describe("judgeRulePairs", () => {
 		const progress = new Array<RelationProgress>();
 		const desired = new Map([[getPairKey("no-print", "no-warn"), createJudgments()]]);
 		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-run-"));
+
 		onTestFinished(() => {
 			rmSync(directory, { force: true, recursive: true });
 		});
+
 		const cache = createJudgmentCache(directory);
 		const transport = createFakeTransport(desired, calls);
+
 		const options: Parameters<typeof judgeRulePairsAsync>[0] = {
 			batchSize: 10,
 			cache,
@@ -219,6 +230,7 @@ describe("judgeRulePairs", () => {
 		};
 
 		const first = await judgeRulePairsAsync(options);
+
 		const second = await judgeRulePairsAsync({
 			...options,
 			transport: {
@@ -240,6 +252,7 @@ describe("judgeRulePairs", () => {
 
 		const probe = createConcurrencyProbe();
 		const transport = createFakeTransport(everyPairRelated, new Array<string>());
+
 		const judgments = await judgeRulePairsAsync({
 			batchSize: 1,
 			cache: undefined,
@@ -262,6 +275,7 @@ describe("judgeRulePairs", () => {
 		const started = new Array<string>();
 		const saved = new Array<PairJudgments>();
 		const transport = createFakeTransport(everyPairRelated, new Array<string>());
+
 		const run = judgeRulePairsAsync({
 			batchSize: 1,
 			cache: {
@@ -284,6 +298,7 @@ describe("judgeRulePairs", () => {
 		});
 
 		await expect(run).rejects.toBe(failure);
+
 		expect(saved).toStrictEqual([createJudgments()]);
 		expect(started).toStrictEqual(["no-error/no-print", "no-error/no-warn"]);
 	});
@@ -295,6 +310,7 @@ describe("regenerateRelations", () => {
 
 		const calls = new Array<string>();
 		const progress = new Array<RelationProgress>();
+
 		const desired = new Map([
 			[getPairKey("no-error", "no-print"), createJudgments({ backwardReplaces: 0.9 })],
 			[
@@ -305,6 +321,7 @@ describe("regenerateRelations", () => {
 			],
 			[getPairKey("no-print", "no-warn"), createJudgments()],
 		]);
+
 		const result = await regenerateRelationsAsync({
 			allNames: ["no-error", "no-print", "no-warn"],
 			batchSize: 10,
@@ -346,6 +363,7 @@ describe("regenerateRelations", () => {
 		expect.assertions(1);
 
 		const calls = new Array<string>();
+
 		const desired = new Map([
 			[
 				getPairKey("no-error", "no-print"),
@@ -354,6 +372,7 @@ describe("regenerateRelations", () => {
 				}),
 			],
 		]);
+
 		const result = await regenerateRelationsAsync({
 			allNames: ["no-error", "no-print", "no-warn"],
 			batchSize: 10,
@@ -382,8 +401,8 @@ describe("regenerateRelations", () => {
 	it("surfaces near-threshold reviews and rejects ungrounded reasons", async ({ expect }) => {
 		expect.assertions(4);
 
-		// Fixed so the 0.6 fixture stays below the relatedness gate.
-		const thresholds = { accept: 0.8, relatedness: 0.8, review: 0.55 };
+		const thresholdsThatSurfacePointSixAsReview = { accept: 0.8, relatedness: 0.8, review: 0.55 };
+
 		const nearThresholdJudgments = new Map([
 			[
 				getPairKey("no-print", "no-warn"),
@@ -392,7 +411,9 @@ describe("regenerateRelations", () => {
 				}),
 			],
 		]);
+
 		const rejectedJudgments = new Map([[getPairKey("no-print", "no-warn"), createJudgments()]]);
+
 		const nearThreshold = await regenerateRelationsAsync({
 			allNames: ["no-error", "no-print", "no-warn"],
 			batchSize: 10,
@@ -408,9 +429,10 @@ describe("regenerateRelations", () => {
 			reasonModel: "test-reason-model",
 			reasonPromptVersion: 1,
 			reasonWriter: createFakeReasonWriter((from, to) => `Both ${from} and ${to} matter.`),
-			thresholds,
+			thresholds: thresholdsThatSurfacePointSixAsReview,
 			transport: createFakeTransport(nearThresholdJudgments, new Array<string>()),
 		});
+
 		const rejected = await regenerateRelationsAsync({
 			allNames: ["no-error", "no-print", "no-warn"],
 			batchSize: 10,
@@ -426,7 +448,7 @@ describe("regenerateRelations", () => {
 			reasonModel: "test-reason-model",
 			reasonPromptVersion: 1,
 			reasonWriter: createFakeReasonWriter(() => "See no-error for details."),
-			thresholds,
+			thresholds: thresholdsThatSurfacePointSixAsReview,
 			transport: createFakeTransport(rejectedJudgments, new Array<string>()),
 		});
 
@@ -440,6 +462,7 @@ describe("regenerateRelations", () => {
 		expect.assertions(2);
 
 		const probe = createConcurrencyProbe();
+
 		const result = await regenerateRelationsAsync({
 			allNames: ["no-error", "no-print", "no-warn"],
 			batchSize: 10,
@@ -471,6 +494,7 @@ describe("regenerateRelations", () => {
 
 		const failure = new Error("HTTP 503: provider overloaded");
 		const saved = new Array<string>();
+
 		const run = regenerateRelationsAsync({
 			allNames: ["no-error", "no-print", "no-warn"],
 			batchSize: 10,
@@ -496,6 +520,7 @@ describe("regenerateRelations", () => {
 		});
 
 		await expect(run).rejects.toBe(failure);
+
 		expect(saved).toContain("Both no-error and no-print matter.");
 	});
 });
@@ -507,12 +532,15 @@ interface ScriptedReasonWriter {
 
 function createScriptedReasonWriter(reasons: ReadonlyArray<string>): ScriptedReasonWriter {
 	const received = new Array<ReasonAttempt | undefined>();
+
 	return {
 		received,
 		writer: {
 			writeReason: async ({ previous }): Promise<string> => {
 				const reason = reasons[Math.min(received.length, reasons.length - 1)] ?? "";
+
 				received.push(previous);
+
 				return reason;
 			},
 		},
@@ -524,6 +552,7 @@ async function regenerateOnePairAsync(
 	reasonCache?: ReasonCache,
 ): Promise<RegenerationResult> {
 	const judgments = new Map([[getPairKey("no-print", "no-warn"), createJudgments()]]);
+
 	return regenerateRelationsAsync({
 		allNames: ["no-error", "no-print", "no-warn"],
 		batchSize: 10,
@@ -553,6 +582,7 @@ describe("reason retries", () => {
 		expect.assertions(3);
 
 		const scripted = createScriptedReasonWriter([tooLong, valid]);
+
 		const result = await regenerateOnePairAsync(scripted.writer, undefined);
 
 		expect(result.edges.map((edge) => edge.reason)).toStrictEqual([valid]);
@@ -564,6 +594,7 @@ describe("reason retries", () => {
 		expect.assertions(3);
 
 		const scripted = createScriptedReasonWriter(["See no-error for details."]);
+
 		const result = await regenerateOnePairAsync(scripted.writer, undefined);
 
 		expect(scripted.received).toHaveLength(maxReasonAttempts);
@@ -575,6 +606,7 @@ describe("reason retries", () => {
 		expect.assertions(1);
 
 		const scripted = createScriptedReasonWriter([valid]);
+
 		await regenerateOnePairAsync(scripted.writer, undefined);
 
 		expect(scripted.received).toStrictEqual([undefined]);
@@ -584,13 +616,16 @@ describe("reason retries", () => {
 		expect.assertions(2);
 
 		const rejectedSaves = new Array<string>();
+
 		await regenerateOnePairAsync(createScriptedReasonWriter([tooLong]).writer, {
 			get: () => undefined,
 			set: (_key, value) => {
 				rejectedSaves.push(value);
 			},
 		});
+
 		const retriedSaves = new Array<string>();
+
 		await regenerateOnePairAsync(createScriptedReasonWriter([tooLong, valid]).writer, {
 			get: () => undefined,
 			set: (_key, value) => {
@@ -606,6 +641,7 @@ describe("reason retries", () => {
 		expect.assertions(2);
 
 		const scripted = createScriptedReasonWriter([valid]);
+
 		const result = await regenerateOnePairAsync(scripted.writer, {
 			get: () => tooLong,
 			set: () => undefined,
@@ -633,10 +669,13 @@ describe("readGeneratedEdges", () => {
 		expect.assertions(1);
 
 		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-edges-"));
+
 		onTestFinished(() => {
 			rmSync(directory, { force: true, recursive: true });
 		});
+
 		const filePath = nodePath.join(directory, "relations.json");
+
 		writeFileSync(
 			filePath,
 			'{"edges":[{"from":"no-print","kind":"related","reason":"Structured logging.","to":"no-warn"}]}',
@@ -652,10 +691,13 @@ describe("readGeneratedEdges", () => {
 		expect.assertions(1);
 
 		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-edges-"));
+
 		onTestFinished(() => {
 			rmSync(directory, { force: true, recursive: true });
 		});
+
 		const filePath = nodePath.join(directory, "bad.json");
+
 		writeFileSync(filePath, '{"edges": [{"from": "no-print"}]}', "utf8");
 
 		expect(() => readGeneratedEdges(filePath)).toThrow("Invalid relation edge");

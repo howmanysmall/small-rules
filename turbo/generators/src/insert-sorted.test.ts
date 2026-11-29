@@ -9,6 +9,7 @@ describe("insertSorted", () => {
 		expect.assertions(1);
 
 		const lines = ["[", '\t"alpha",', '\t"gamma",', "]"];
+
 		insertSorted(lines, [0, 3], ENTRY_REGEXP, '\t"beta",');
 
 		expect(lines).toStrictEqual(["[", '\t"alpha",', '\t"beta",', '\t"gamma",', "]"]);
@@ -18,6 +19,7 @@ describe("insertSorted", () => {
 		expect.assertions(1);
 
 		const lines = ["[", '\t"alpha",', '\t"beta",', "]"];
+
 		insertSorted(lines, [0, 3], ENTRY_REGEXP, '\t"omega",');
 
 		expect(lines).toStrictEqual(["[", '\t"alpha",', '\t"beta",', '\t"omega",', "]"]);
@@ -27,6 +29,7 @@ describe("insertSorted", () => {
 		expect.assertions(1);
 
 		const lines = ['\t"zeta",', "[", '\t"alpha",', "]"];
+
 		insertSorted(lines, [1, 3], ENTRY_REGEXP, '\t"beta",');
 
 		expect(lines).toStrictEqual(['\t"zeta",', "[", '\t"alpha",', '\t"beta",', "]"]);

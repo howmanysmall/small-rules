@@ -96,6 +96,7 @@ describe("compactDefaultProperties", () => {
 		expect(() => compactDefaultProperties({ classes: { Part: { Anchored: { type: "bool" } } } })).toThrow(
 			TypeError,
 		);
+
 		expect(() => compactDefaultProperties({ version: 1 })).toThrow(TypeError);
 	});
 });

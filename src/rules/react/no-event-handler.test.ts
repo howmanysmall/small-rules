@@ -284,7 +284,6 @@ export function Search(): React.Element {
 `,
 			},
 			{
-				// https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect/issues/70
 				code: `
 import { useEffect } from "react";
 

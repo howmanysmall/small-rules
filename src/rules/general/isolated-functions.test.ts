@@ -382,7 +382,6 @@ describe("isolated-functions", () => {
 				"  return b;",
 				"});",
 			].join("\n"),
-			// The head of a qualified type name is a type position too.
 			[
 				'import type * as NS from "./types";',
 				"export const a = makeSynchronous((value: NS.Item): number => value.size);",

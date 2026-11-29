@@ -5,6 +5,7 @@ import rule from "$oxc-rules/general/no-real-temporary-directory";
 
 const TEMPORARY_DIRECTORY_ERROR = [{ messageId: "noRealTemporaryDirectory" }];
 const TMP_PACKAGE = [{ additionalFunctions: [{ functions: ["dirSync", "promises.dir"], source: "tmp" }] }];
+
 const NODE_FS_EXTRA = [
 	{
 		additionalFunctions: [

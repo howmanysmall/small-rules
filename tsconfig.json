@@ -19,7 +19,7 @@
 			"path": "./src"
 		},
 		{
-			"path": "./tests"
+			"path": "./test"
 		},
 		{
 			"path": "./tools/release-notes"

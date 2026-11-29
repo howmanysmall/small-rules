@@ -4,8 +4,8 @@ import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 import { Predicate } from "effect";
 
-import { ruleRedirects, SITE_BASE } from "./src/data/rule-redirects";
-import { ruleSidebarGroups } from "./src/data/rule-sidebar";
+import { ruleRedirects, SITE_BASE } from "./src/data/rule/rule-redirects";
+import { ruleSidebarGroups } from "./src/data/rule/rule-sidebar";
 import createContextualMenuIntegration from "./src/integrations/contextual-menu";
 import { syntaxDarkTheme, syntaxLightTheme } from "./src/utilities/syntax-themes";
 

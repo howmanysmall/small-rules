@@ -20,7 +20,6 @@ const MANY_REPLACEMENTS = Object.fromEntries(
 describe("prevent-abbreviations", () => {
 	ts.run("prevent-abbreviations", rule, {
 		invalid: [
-			// Variable declaration with abbreviation (const)
 			{
 				code: "const err = new Error();",
 				output: "const error = new Error();",
@@ -32,7 +31,6 @@ describe("prevent-abbreviations", () => {
 				],
 				documentation: { id: "fail", title: "Abbreviated variable names" },
 			},
-			// Default shorthand replacement takes priority
 			{
 				code: "let args = [1, 2, 3];",
 				output: "let parameters = [1, 2, 3];",
@@ -73,7 +71,6 @@ describe("prevent-abbreviations", () => {
 				output: "const character = getCharacter();",
 				errors: [{ messageId: "replace" }],
 			},
-			// Variable declaration with abbreviation (var)
 			{
 				code: "var dist = 10;",
 				output: "var distance = 10;",
@@ -84,7 +81,6 @@ describe("prevent-abbreviations", () => {
 					},
 				],
 			},
-			// Function parameter with abbreviation
 			{
 				code: "function foo(err) { return err; }",
 				output: "function foo(error) { return error; }",
@@ -115,7 +111,6 @@ describe("prevent-abbreviations", () => {
 				output: "const { plr: player } = obj;",
 				errors: [{ messageId: "replace" }],
 			},
-			// Property name with abbreviation (when checkProperties: true)
 			{
 				code: "const obj = { err: 'value' };",
 				output: "const obj = { error: 'value' };",
@@ -127,7 +122,6 @@ describe("prevent-abbreviations", () => {
 					},
 				],
 			},
-			// Multiple replacement suggestions (no auto-fix)
 			{
 				code: "const fn = () => {};",
 				errors: [
@@ -184,7 +178,6 @@ describe("prevent-abbreviations", () => {
 					},
 				],
 			},
-			// Custom replacements
 			{
 				code: "const custom = 'test';",
 				output: "const customReplacement = 'test';",
@@ -196,7 +189,6 @@ describe("prevent-abbreviations", () => {
 					},
 				],
 			},
-			// Custom shorthand replacement
 			{
 				code: "const result = obj.fr;",
 				options: [{ checkShorthandProperties: true, shorthands: { fr: "fullResult" } }],
@@ -342,8 +334,6 @@ describe("prevent-abbreviations", () => {
 					},
 				],
 			},
-			// Catches renaming to `arguments`, which strict module code cannot
-			// declare. Found by the isValidIdentifier property.
 			{
 				code: "const param = 1;\nuse(param);\nfunction run(param) { return param; }",
 				output: "const arguments_ = 1;\nuse(arguments_);\nfunction run(arguments_) { return arguments_; }",
@@ -374,7 +364,6 @@ describe("prevent-abbreviations", () => {
 					},
 				],
 			},
-			// CamelCase word splitting
 			{
 				code: "const myErr = new Error();",
 				output: "const myError = new Error();",
@@ -624,13 +613,11 @@ describe("prevent-abbreviations", () => {
 				options: [{ checkProperties: true }],
 				errors: [{ messageId: "replace" }],
 			},
-			// Three-level TSQualifiedName chain without import — still flagged
 			{
 				code: "namespace N { export namespace Root { export type Props = unknown; } } type T = N.Root.Props;",
 				options: [{ checkVariables: false, shorthands: { "*Props": "*Properties", "*Root": "*Base" } }],
 				errors: [{ messageId: "replace" }, { messageId: "replace" }],
 			},
-			// Locally declared types are owned even when reached through an alias
 			{
 				code: "type Story = { value: unknown }; const options: Story = { props: value };",
 				options: [{ checkProperties: true }],
@@ -641,7 +628,6 @@ describe("prevent-abbreviations", () => {
 				options: [{ checkProperties: true }],
 				errors: [{ messageId: "replace" }],
 			},
-			// Cyclic local aliases terminate and stay flagged
 			{
 				code: "type LoopA = LoopB; type LoopB = LoopA; const options: LoopA = { props: value };",
 				options: [{ checkProperties: true }],
@@ -652,7 +638,6 @@ describe("prevent-abbreviations", () => {
 				options: [{ checkProperties: true }],
 				errors: [{ messageId: "replace" }],
 			},
-			// Type arguments of a locally-owned generic do not transfer ownership
 			{
 				code: 'import type { RenderProps } from "@base-ui/react"; type Handler<T> = { value: T }; const options: Handler<RenderProps> = { props: value };',
 				options: [{ checkProperties: true }],
@@ -683,8 +668,6 @@ describe("prevent-abbreviations", () => {
 				options: [{ checkProperties: true }],
 				errors: [{ messageId: "replace" }],
 			},
-			// A name declared twice is one variable with two definitions; it
-			// is reported once
 			{
 				code: "var err = first(); var err = second();",
 				output: "var error = first(); var error = second();",
@@ -697,7 +680,6 @@ describe("prevent-abbreviations", () => {
 			},
 		],
 		valid: [
-			// CONSTANTS (all caps) should be ignored
 			{
 				code: "const ERR = 'error';",
 			},
@@ -705,36 +687,29 @@ describe("prevent-abbreviations", () => {
 				code: "const GEM_PANEL_FRAME = {};",
 				options: [{ shorthands: { "*PROPS": "*PROPERTIES" } }],
 			},
-			// AllowList entries bypass detection
 			{
 				code: "const err = new Error();",
 				options: [{ allowList: { err: true } }],
 			},
-			// Ignore patterns (regex)
 			{
 				code: "const testErr = new Error();",
 				options: [{ ignore: ["^test"] }],
 			},
-			// Ignore patterns (string)
 			{
 				code: "const testErr = new Error();",
 				options: [{ ignore: ["testErr"] }],
 			},
-			// Property names not checked by default
 			{
 				code: "const obj = { err: 'value' };",
 			},
-			// Variables not checked when checkVariables: false
 			{
 				code: "const err = new Error();",
 				options: [{ checkVariables: false }],
 			},
-			// Properties not checked when checkProperties: false (default)
 			{
 				code: "const obj = { err: 'value' };",
 				options: [{ checkProperties: false }],
 			},
-			// Valid full names
 			{
 				code: "const error = new Error();",
 				documentation: { id: "pass", title: "Expanded variable names" },
@@ -754,11 +729,9 @@ describe("prevent-abbreviations", () => {
 				code: "const value = 1;",
 				options: [{ checkFilenames: true }],
 			},
-			// Function with valid parameter name
 			{
 				code: "function foo(error) { return error; }",
 			},
-			// Property with valid name when checkProperties: true
 			{
 				code: "const obj = { error: 'value' };",
 				options: [{ checkProperties: true }],
@@ -767,7 +740,6 @@ describe("prevent-abbreviations", () => {
 				code: "const obj = { __proto__: value };",
 				options: [{ checkProperties: true }],
 			},
-			// Default shorthand property access remains allowed
 			{
 				code: "const model = entity.char;",
 				options: [{ checkProperties: true, checkShorthandProperties: true }],
@@ -840,7 +812,6 @@ describe("prevent-abbreviations", () => {
 				code: 'import type { Button } from "library"; type T = Button.Props;',
 				options: [{ shorthands: { "*Props": "*Properties" } }],
 			},
-			// Three-level TSQualifiedName chain with import — should not flag
 			{
 				code: 'import * as MenuPrimitive from "library"; type T = MenuPrimitive.Root.Props;',
 				options: [{ shorthands: { "*Props": "*Properties" } }],
@@ -849,7 +820,6 @@ describe("prevent-abbreviations", () => {
 				code: 'import * as MenuPrimitive from "library"; type T = MenuPrimitive.Root.Props;',
 				options: [{ shorthands: { "*Root": "*Base" } }],
 			},
-			// Three-level MemberExpression chain with import — should not flag
 			{
 				code: 'import * as MenuPrimitive from "library"; const result = MenuPrimitive.Root.Props;',
 				options: [{ checkShorthandProperties: true, shorthands: { "*Props": "*Properties" } }],
@@ -894,7 +864,6 @@ describe("prevent-abbreviations", () => {
 				code: 'import type { RenderProps } from "@base-ui/react"; const options = <RenderProps>{ props: value };',
 				options: [{ checkProperties: true }],
 			},
-			// Local type aliases resolving to external imports transfer ownership
 			{
 				code: 'import type { Meta, StoryObj } from "@storybook/react"; type Story = StoryObj<typeof meta>; export const Default: Story = { args: {} };',
 				options: [{ checkProperties: true }],
@@ -1006,12 +975,14 @@ describe("prevent-abbreviations", () => {
 				allowList: { ignored: "yes", kept: true },
 				ignore: [123, "test"],
 			});
+
 			const overlapOptions = prepareOptions({
 				extendDefaultReplacements: false,
 				replacements: {
 					txt: { textName: true },
 				},
 			});
+
 			const shorthandOptions = prepareOptions({
 				shorthands: {
 					"/^([A-Z])([A-Z]+)$/u": "$2$1",
@@ -1022,6 +993,7 @@ describe("prevent-abbreviations", () => {
 			expect(
 				getMessage("res", { samples: ["response", "result"], total: 2 }, "variable").data.replacementsText,
 			).toBe("`response`, `result`");
+
 			expect(getMessage("res", { total: 1 }, "variable").data.replacement).toBe("");
 			expect(getNameReplacements("ERRValue", options)).toStrictEqual({ total: 0 });
 			expect(getShorthandReplacement("", shorthandOptions.shorthandConfiguration)).toBeUndefined();
@@ -1039,12 +1011,10 @@ describe("prevent-abbreviations", () => {
 				ignore: [/^test/u, "ignored"],
 			});
 
-			// Both string and RegExp inputs become RegExp instances.
-			for (const pattern of options.ignore) {
-				expect(pattern instanceof RegExp).toBe(true);
+			for (const normalizedPattern of options.ignore) {
+				expect(normalizedPattern instanceof RegExp).toBe(true);
 			}
 
-			// Each pattern actually suppresses a matching abbreviation.
 			expect(getNameReplacements("testErr", options)).toStrictEqual({ total: 0 });
 			expect(getNameReplacements("ignoredErr", options)).toStrictEqual({ total: 0 });
 		});
@@ -1054,23 +1024,25 @@ describe("prevent-abbreviations", () => {
 		}) => {
 			expect.assertions(4);
 
-			// Catches a cached lookup returning a different answer than a fresh
-			// one.
 			const configuration = {
 				ignoreShorthands: ["Props"],
 				replacements: { res: { response: true, result: true } },
 				shorthands: { Props: "Properties" },
 			};
+
 			const firstOptions = prepareOptions(configuration);
 			const secondOptions = prepareOptions(configuration);
 			const firstShorthand = getShorthandReplacement("PanelProps", firstOptions.shorthandConfiguration);
 			const firstNameReplacements = getNameReplacements("res", firstOptions);
 
 			expect(firstShorthand?.replaced).toBe("PanelProperties");
+
 			expect(getShorthandReplacement("PanelProps", firstOptions.shorthandConfiguration)).toStrictEqual(
 				firstShorthand,
 			);
+
 			expect(getNameReplacements("res", firstOptions)).toStrictEqual(firstNameReplacements);
+
 			expect(getNameReplacements("res", secondOptions)).toStrictEqual({
 				samples: ["resource", "response", "result"],
 				total: 3,
@@ -1080,8 +1052,6 @@ describe("prevent-abbreviations", () => {
 		it("shares remembered lookups between files that use one configuration", ({ expect }) => {
 			expect.assertions(2);
 
-			// A configuration answers for every file it lints, so the second
-			// file must reuse the first file's lookups instead of redoing them.
 			const configuration = { replacements: { res: { response: true } } };
 			const firstFileOptions = prepareOptions(configuration);
 			const remembered = getNameReplacements("res", firstFileOptions);
@@ -1093,16 +1063,16 @@ describe("prevent-abbreviations", () => {
 		it("bounds how many lookups one configuration remembers", ({ expect }) => {
 			expect.assertions(3);
 
-			// A long-lived lint process sees an unbounded stream of names;
-			// forgetting them must never change an answer.
 			const options = prepareOptions({ shorthands: { Props: "Properties" } });
 			const nameCount = 40_000;
+
 			for (let index = 0; index < nameCount; index += 1) {
 				getNameReplacements(`value${index}Props`, options);
 			}
 
 			expect(options.nameReplacements.size).toBeLessThan(nameCount);
 			expect(options.shorthandConfiguration.replacementsByIdentifier.size).toBeLessThan(nameCount);
+
 			expect(getNameReplacements("value0Props", options)).toStrictEqual({
 				samples: ["value0Properties"],
 				total: 1,

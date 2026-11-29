@@ -11,13 +11,20 @@ import type { OxfmtOptions } from "@isentinel/eslint-config";
 import type { OxlintConfig, OxlintRules } from "@isentinel/eslint-config/oxlint";
 
 const CONFIGURATION_FILES = `**/*.config.${GLOB_SRC_EXT}`;
-const FIXTURES_FILES = `tests/fixtures/${GLOB_SRC}`;
+const FIXTURES_FILES = `test/fixtures/${GLOB_SRC}`;
 const SCRIPT_FILES = `scripts/${GLOB_SRC}`;
+
+const NON_BENCHMARKS = GLOB_TESTS.filter((glob) => !glob.includes(".bench."));
 
 // Resolved here: this package depends on them, the root does not.
 const LOCAL_RULES_PLUGIN = {
 	name: "local",
 	specifier: fileURLToPath(import.meta.resolve("@small-rules/local-rules")),
+};
+
+const LANDMINES_PLUGIN = {
+	name: "landmines",
+	specifier: fileURLToPath(import.meta.resolve("@interfere/landmines")),
 };
 
 const REACT_DOCTOR_PLUGIN = {
@@ -557,7 +564,7 @@ export async function getOxlintAsync({
 			test: {
 				vitest: {
 					extended: true,
-					files: GLOB_TESTS.filter((glob) => !glob.includes(".bench.")),
+					files: NON_BENCHMARKS,
 					typecheck: true,
 				},
 			},
@@ -660,7 +667,7 @@ export async function getOxlintAsync({
 			name: "small-rules/allow-git",
 			// rule-newness.ts spawns git to classify rules; the binary is a fixed
 			// system dependency.
-			files: ["documentation/src/data/rule-newness.ts"],
+			files: ["documentation/src/data/rule/rule-newness.ts"],
 			rules: {
 				"no-console": "off",
 				"sonar/no-os-command-from-path": "off",
@@ -668,7 +675,7 @@ export async function getOxlintAsync({
 		},
 		{
 			name: "small-rules/vitest",
-			files: GLOB_TESTS.filter((glob) => !glob.includes(".bench.")),
+			files: NON_BENCHMARKS,
 			plugins: ["vitest"],
 			rules: {
 				"flawless/no-conditional-in-test": "off",
@@ -798,11 +805,7 @@ export async function getOxlintAsync({
 		},
 		{
 			name: "small-rules/allow-null",
-			files: [
-				"vitest*.config.ts",
-				...GLOB_TESTS.filter((glob) => !glob.includes(".bench.")),
-				"**/*.tsx",
-			] satisfies ReadonlyArray<string>,
+			files: ["vitest*.config.ts", ...NON_BENCHMARKS, "**/*.tsx"] satisfies ReadonlyArray<string>,
 			rules: { "unicorn/no-null": "off" },
 		},
 		{
@@ -819,7 +822,7 @@ export async function getOxlintAsync({
 		},
 		{
 			name: "small-rules/documentation-react-tests",
-			files: ["documentation/tests/**/*.test.tsx"],
+			files: ["documentation/src/**/*.test.tsx"],
 			rules: reactTestRules,
 		},
 		{
@@ -912,6 +915,47 @@ export async function getOxlintAsync({
 			name: "small-rules/allow-complexity",
 			files: ["tools/rule-harness/**", "scripts/**"],
 			rules: { complexity: "off" },
+		},
+		{
+			name: "small-rules/landmines",
+			files: NON_BENCHMARKS,
+			jsPlugins: [LANDMINES_PLUGIN],
+			rules: {
+				"landmines/colocated-tests": "error",
+				"landmines/declared-test-inputs": "warn",
+				"landmines/max-exports-per-module": "warn",
+				"landmines/max-file-lines": "warn",
+				"landmines/max-files-per-directory": "warn",
+				"landmines/no-clipboard-read-text": "error",
+				"landmines/no-cold-import-in-test": "error",
+				"landmines/no-cold-start-in-test": "error",
+				"landmines/no-comments": ["error", { allow: ["WARNING", "SAFETY"] }],
+				"landmines/no-conditional-expect": "error",
+				"landmines/no-elapsed-time-bound": "error",
+				"landmines/no-explicit-return-types": "off",
+				"landmines/no-fixed-sleep": "error",
+				"landmines/no-flake-masking": "error",
+				"landmines/no-github-scripts": "error",
+				"landmines/no-imported-mutation": "error",
+				"landmines/no-inline-hex-encoding": "warn",
+				"landmines/no-parameter-branch": "error",
+				"landmines/no-prefix-cluster": "warn",
+				"landmines/no-project-max-workers": "error",
+				"landmines/no-scripts-directory": "off",
+				"landmines/no-self-container-query": "error",
+				"landmines/no-shared-signal": "error",
+				"landmines/no-silent-catch": "error",
+				"landmines/no-stale-render-assertion": "error",
+				"landmines/no-styling-class-assertion": "error",
+				"landmines/no-test-doubles": "error",
+				"landmines/no-unsignaled-poll": "error",
+				"landmines/package-exports": "error",
+				"landmines/package-scripts": "off",
+				"landmines/padding-between-statements": "warn",
+				"landmines/strict-msw": "error",
+				"landmines/test-dir-only-cross-functional": "error",
+				"landmines/test-file-names": "error",
+			},
 		},
 	);
 }

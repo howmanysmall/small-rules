@@ -1,9 +1,9 @@
-import { isDirectedKind } from "$documentation/data/rule-relations";
+import { isDirectedKind } from "$documentation/data/rule/rule-relations";
 
 import { compareRelationBaseline } from "./evaluation";
 import { compareStrings, getPairKey } from "./types";
 
-import type { RuleRelation, RuleRelationPair } from "$documentation/data/rule-relations";
+import type { RuleRelation, RuleRelationPair } from "$documentation/data/rule/rule-relations";
 
 import type { RelationBaselineComparison, RelationIdentity } from "./evaluation";
 import type { GeneratedEdge } from "./render";

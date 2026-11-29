@@ -23,6 +23,7 @@ describe("mergeIntoStackTop", () => {
 		expect.assertions(1);
 
 		const stack = new Array<{ inLoop: boolean }>();
+
 		mergeIntoStackTop(stack, { inLoop: true });
 
 		expect(stack).toStrictEqual([]);

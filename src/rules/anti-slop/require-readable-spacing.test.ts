@@ -18,8 +18,6 @@ interface KindCase {
 	readonly other?: string;
 }
 
-// Statements that start with `module:` sit at module scope; the rest sit in a
-// function body. Each pair is followed by `go();`.
 const KIND_CASES: ReadonlyArray<KindCase> = [
 	{ kind: "*", matching: "go();" },
 	{ kind: "binding", matching: "const a = 1;", other: "go();" },
@@ -49,8 +47,12 @@ const KIND_CASES: ReadonlyArray<KindCase> = [
 	{ kind: "type", matching: "type T = 1;", other: "go();" },
 ];
 
+const MODULE_SCOPE_PREFIX = "module:";
+
 function wrap(statement: string, gap: string): string {
-	if (statement.startsWith("module:")) return `${statement.slice("module:".length)}${gap}go();`;
+	const isModuleScope = statement.startsWith(MODULE_SCOPE_PREFIX);
+
+	if (isModuleScope) return `${statement.slice(MODULE_SCOPE_PREFIX.length)}${gap}go();`;
 
 	return `function f() {\n${statement}${gap}go();\n}`;
 }

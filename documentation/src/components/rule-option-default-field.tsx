@@ -2,7 +2,7 @@ import { RuleOptionDefaultActions } from "./rule-option-default-actions";
 
 import type { ReactNode } from "react";
 
-import type { ObjectOption } from "$data/rule-options";
+import type { ObjectOption } from "$data/rule/rule-options";
 
 import type { RuleOptionDefaultControls } from "./rule-option-default-actions";
 

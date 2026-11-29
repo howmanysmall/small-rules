@@ -131,13 +131,16 @@ function createDirectory(
 	onTestFinished: TestContext["onTestFinished"],
 ): string {
 	const directory = mkdtempSync(nodePath.join(tmpdir(), "local-rules-utilities-"));
+
 	onTestFinished(() => {
 		rmSync(directory, { force: true, recursive: true });
 	});
 
 	for (const [relativePath, contents] of Object.entries(files)) {
 		const filePath = nodePath.join(directory, relativePath);
+
 		mkdirSync(nodePath.dirname(filePath), { recursive: true });
+
 		writeFileSync(filePath, contents);
 	}
 
@@ -158,6 +161,7 @@ describe("createUtilitiesIndexLoader", () => {
 			},
 			onTestFinished,
 		);
+
 		const loadIndex = createUtilitiesIndexLoader({
 			locations: [{ directory, toSpecifier: (relativePath) => `$utilities/${relativePath}` }],
 			maxAgeMilliseconds: 0,
@@ -178,6 +182,7 @@ describe("createUtilitiesIndexLoader", () => {
 
 		const directory = createDirectory({ "react.ts": 'export const ROBLOX_TS = "roblox-ts";' }, onTestFinished);
 		let now = 0;
+
 		const loadIndex = createUtilitiesIndexLoader({
 			locations: [{ directory, toSpecifier: (relativePath) => relativePath }],
 			maxAgeMilliseconds: 1000,
@@ -187,6 +192,7 @@ describe("createUtilitiesIndexLoader", () => {
 		expect(loadIndex().getConstants("roblox-ts")).toHaveLength(1);
 
 		writeFileSync(nodePath.join(directory, "react.ts"), "export {};");
+
 		now = 500;
 
 		expect(loadIndex().getConstants("roblox-ts")).toHaveLength(1);

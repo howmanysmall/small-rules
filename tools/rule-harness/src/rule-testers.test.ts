@@ -21,6 +21,7 @@ const reportProgramRule = defineRule({
 		type: "problem",
 	},
 });
+
 const sourceTypeRule = defineRule({
 	create(context) {
 		return {
@@ -40,6 +41,7 @@ const sourceTypeRule = defineRule({
 const createOnceRule = defineRule({
 	createOnce(context) {
 		let programs = 0;
+
 		return {
 			after(): void {
 				if (programs === 2) {
@@ -50,7 +52,8 @@ const createOnceRule = defineRule({
 				programs += 1;
 			},
 			Program(): void {
-				// nobody gaf
+				// oxlint-disable-next-line landmines/no-comments -- shut up dude
+				// Does nothing
 			},
 		};
 	},
@@ -72,7 +75,9 @@ const scopeRule = defineRule({
 			},
 			Identifier(node): void {
 				if (node.name !== "useMemo" && node.name !== "value") return;
+
 				const variable = context.sourceCode.getScope(node).set.get(node.name);
+
 				if (variable?.defs[0]?.type === "ImportBinding") {
 					context.report({ data: { name: node.name }, messageId: "importBinding", node });
 				}
@@ -98,6 +103,7 @@ const sourceCodeRule = defineRule({
 		return {
 			"Program:exit"(node): void {
 				const [statement] = node.body;
+
 				if (
 					statement === undefined ||
 					context.sourceCode.getAllComments().length !== 2 ||
@@ -110,11 +116,13 @@ const sourceCodeRule = defineRule({
 			},
 			VariableDeclarator(node): void {
 				context.report({ messageId: "comments", node });
+
 				context.report({
 					data: { text: context.sourceCode.getText(node.id) },
 					messageId: "text",
 					node: node.id,
 				});
+
 				context.report({
 					data: { token: context.sourceCode.getTokenAfter(node.id)?.value ?? "" },
 					messageId: "tokenAfter",
@@ -138,6 +146,7 @@ const fixRule = defineRule({
 		return {
 			Identifier(node): void {
 				if (node.name !== "oldName") return;
+
 				context.report({
 					fix(fixer): Fix {
 						return fixer.replaceText(node, "newName");
@@ -207,6 +216,7 @@ describe("rule-testers documentation metadata", () => {
 		id: "invalid-script",
 		title: "Invalid script source type",
 	};
+
 	const validDocumentation: RuleCaseDocumentation = {
 		id: "valid-module",
 		title: "Valid module source type",
@@ -231,11 +241,9 @@ describe("rule-testers documentation metadata", () => {
 });
 
 describe("rule-testers createOnce", () => {
-	// The rule counts cases through one shared instance, which is how this
-	// harness runs `createOnce` rules and not how Oxlint's RuleTester does.
-	const tester = createRuleTester({ language: "js", oxlintParity: false });
+	const sharedInstanceTester = createRuleTester({ language: "js", oxlintParity: false });
 
-	tester.run("create-once-hooks", createOnceRule, {
+	sharedInstanceTester.run("create-once-hooks", createOnceRule, {
 		invalid: [{ code: "const value = 1;", errors: [{ messageId: "afterSecondCase" }] }],
 		valid: ["const value = 1;"],
 	});
@@ -314,6 +322,7 @@ describe("rule-testers configuration validation", () => {
 
 		const legacyLanguageOptionsKey = ["language", "Options"].join("");
 		const legacyParserKey = ["pars", "er"].join("");
+
 		const parserCase = {
 			code: "const value = 1;",
 			errors: [{ messageId: "program" }],

@@ -6,7 +6,6 @@ import rule from "$oxc-rules/roblox/no-instance-methods-without-this";
 describe("no-instance-methods-without-this", () => {
 	tsx.run("no-instance-methods-without-this", rule, {
 		invalid: [
-			// Private methods without this
 			{
 				code: `
 class MyClass {
@@ -18,7 +17,6 @@ class MyClass {
 				errors: [{ messageId: "noInstanceMethodWithoutThis" }],
 				documentation: { id: "fail", title: "instance method without this" },
 			},
-			// Protected methods without this
 			{
 				code: `
 class MyClass {
@@ -29,7 +27,6 @@ class MyClass {
 `,
 				errors: [{ messageId: "noInstanceMethodWithoutThis" }],
 			},
-			// Public methods without this
 			{
 				code: `
 class MyClass {
@@ -40,7 +37,6 @@ class MyClass {
 `,
 				errors: [{ messageId: "noInstanceMethodWithoutThis" }],
 			},
-			// Default visibility (public) without this
 			{
 				code: `
 class MyClass {
@@ -51,7 +47,6 @@ class MyClass {
 `,
 				errors: [{ messageId: "noInstanceMethodWithoutThis" }],
 			},
-			// Empty method without this
 			{
 				code: `
 class MyClass {
@@ -60,7 +55,6 @@ class MyClass {
 `,
 				errors: [{ messageId: "noInstanceMethodWithoutThis" }],
 			},
-			// Method with only parameters, no this
 			{
 				code: `
 class MyClass {
@@ -71,8 +65,6 @@ class MyClass {
 `,
 				errors: [{ messageId: "noInstanceMethodWithoutThis" }],
 			},
-			// Computed method names fall back to an unknown method name in
-			// diagnostics
 			{
 				code: `
 class MyClass {
@@ -88,7 +80,6 @@ class MyClass {
 					},
 				],
 			},
-			// Method calling utility function but no this
 			{
 				code: `
 class MyClass {
@@ -100,7 +91,6 @@ class MyClass {
 `,
 				errors: [{ messageId: "noInstanceMethodWithoutThis" }],
 			},
-			// Multiple methods without this
 			{
 				code: `
 class MyClass {
@@ -115,8 +105,6 @@ class MyClass {
 `,
 				errors: [{ messageId: "noInstanceMethodWithoutThis" }, { messageId: "noInstanceMethodWithoutThis" }],
 			},
-			// Another method using this must not hide this method
-			// (this was a valid case that pinned the bug)
 			{
 				code: `
 class MyClass {
@@ -145,7 +133,6 @@ export class Counter {
 `,
 				errors: [{ data: { methodName: "describe" }, messageId: "noInstanceMethodWithoutThis" }],
 			},
-			// This inside a nested non-arrow function belongs to that function
 			{
 				code: `
 class MyClass {
@@ -171,7 +158,6 @@ class MyClass {
 `,
 				errors: [{ messageId: "noInstanceMethodWithoutThis" }],
 			},
-			// This inside a nested class body belongs to that class
 			{
 				code: `
 class MyClass {
@@ -184,7 +170,6 @@ class MyClass {
 `,
 				errors: [{ messageId: "noInstanceMethodWithoutThis" }],
 			},
-			// Array holes are not nodes and are skipped while searching for this
 			{
 				code: `
 class MyClass {
@@ -195,8 +180,6 @@ class MyClass {
 `,
 				errors: [{ messageId: "noInstanceMethodWithoutThis" }],
 			},
-			// Overload signatures are skipped, but the implementation is still
-			// flagged
 			{
 				code: `
 class UniqueRandom {
@@ -211,7 +194,6 @@ class UniqueRandom {
 			},
 		],
 		valid: [
-			// Static methods are skipped
 			{
 				code: `
 class MyClass {
@@ -222,7 +204,6 @@ class MyClass {
 `,
 				documentation: { id: "pass", title: "static method without this" },
 			},
-			// Methods using this.property
 			{
 				code: `
 class MyClass {
@@ -234,7 +215,6 @@ class MyClass {
 }
 `,
 			},
-			// Methods using super
 			{
 				code: `
 class MyClass extends BaseClass {
@@ -244,7 +224,6 @@ class MyClass extends BaseClass {
 }
 `,
 			},
-			// This in a default parameter belongs to the method
 			{
 				code: `
 class MyClass {
@@ -256,7 +235,6 @@ class MyClass {
 }
 `,
 			},
-			// This in a nested class header or computed key belongs to the method
 			{
 				code: `
 class MyClass {
@@ -301,7 +279,6 @@ class MyClass {
 }
 `,
 			},
-			// Method with this in nested function
 			{
 				code: `
 class MyClass {
@@ -315,7 +292,6 @@ class MyClass {
 }
 `,
 			},
-			// Method with this in callback
 			{
 				code: `
 class MyClass {
@@ -328,7 +304,6 @@ class MyClass {
 }
 `,
 			},
-			// Method with complex this usage
 			{
 				code: `
 class MyClass {
@@ -342,7 +317,6 @@ class MyClass {
 }
 `,
 			},
-			// Method assignment using this
 			{
 				code: `
 class MyClass {
@@ -354,7 +328,6 @@ class MyClass {
 }
 `,
 			},
-			// Getter (not a method, skipped)
 			{
 				code: `
 class MyClass {
@@ -366,7 +339,6 @@ class MyClass {
 }
 `,
 			},
-			// Setter (not a method, skipped)
 			{
 				code: `
 class MyClass {
@@ -378,7 +350,6 @@ class MyClass {
 }
 `,
 			},
-			// Constructor (not a method kind)
 			{
 				code: `
 class MyClass {
@@ -388,7 +359,6 @@ class MyClass {
 }
 `,
 			},
-			// TypeScript method overload signatures are not implementations
 			{
 				code: `
 class UniqueRandom {
@@ -402,7 +372,6 @@ class UniqueRandom {
 }
 `,
 			},
-			// Abstract methods have no body to check
 			{
 				code: `
 abstract class MyClass {
@@ -410,7 +379,6 @@ abstract class MyClass {
 }
 `,
 			},
-			// Example from issue - using standalone function
 			{
 				code: `type OnChange = (currentValue: number, previousValue: number) => void;
 
@@ -434,7 +402,6 @@ class MyClass {
 		],
 	});
 
-	// Configuration tests
 	describe("with configuration options", () => {
 		tsx.run("no-instance-methods-without-this (checkPrivate: false)", rule, {
 			invalid: [

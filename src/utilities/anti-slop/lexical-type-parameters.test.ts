@@ -22,6 +22,7 @@ function parseCode(code: string): HarnessSourceCode {
 
 function findConditionalType(source: HarnessSourceCode): ESTree.TSConditionalType {
 	let found: ESTree.TSConditionalType | undefined;
+
 	traverseAst(source.ast, {
 		TSConditionalType(node: HarnessNode) {
 			if (isNode(node) && node.type === "TSConditionalType") {
@@ -32,7 +33,9 @@ function findConditionalType(source: HarnessSourceCode): ESTree.TSConditionalTyp
 
 	if (found === undefined) {
 		const error = new Error('Node of type "TSConditionalType" not found.');
+
 		Error.captureStackTrace(error, findConditionalType);
+
 		throw error;
 	}
 
@@ -41,6 +44,7 @@ function findConditionalType(source: HarnessSourceCode): ESTree.TSConditionalTyp
 
 function findMappedTypeAnnotation(source: HarnessSourceCode): ESTree.TSType {
 	let found: ESTree.TSType | undefined;
+
 	traverseAst(source.ast, {
 		TSMappedType(node: HarnessNode) {
 			if (isNode(node) && node.type === "TSMappedType" && node.typeAnnotation !== null) {
@@ -51,7 +55,9 @@ function findMappedTypeAnnotation(source: HarnessSourceCode): ESTree.TSType {
 
 	if (found === undefined) {
 		const error = new Error("TSMappedType annotation not found.");
+
 		Error.captureStackTrace(error, findMappedTypeAnnotation);
+
 		throw error;
 	}
 
@@ -76,8 +82,7 @@ describe("getLexicalTypeParameterNames", () => {
 		const conditional = findConditionalType(source);
 		const names = getLexicalTypeParameterNames(conditional.trueType, source.visitorKeys);
 
-		// biome-ignore lint/suspicious/useArraySortCompare: no.
-		expect([...names].toSorted()).toStrictEqual(["Item", "Value"]);
+		expect([...names].toSorted((left, right) => left.localeCompare(right))).toStrictEqual(["Item", "Value"]);
 	});
 
 	it("collects mapped type key names from nested descendants", ({ expect }) => {
@@ -87,7 +92,6 @@ describe("getLexicalTypeParameterNames", () => {
 		const annotation = findMappedTypeAnnotation(source);
 		const names = getLexicalTypeParameterNames(annotation, source.visitorKeys);
 
-		// biome-ignore lint/suspicious/useArraySortCompare: no.
-		expect([...names].toSorted()).toStrictEqual(["Key", "Target"]);
+		expect([...names].toSorted((left, right) => left.localeCompare(right))).toStrictEqual(["Key", "Target"]);
 	});
 });

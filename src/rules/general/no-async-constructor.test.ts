@@ -6,7 +6,6 @@ import rule from "$oxc-rules/general/no-async-constructor";
 describe("no-async-constructor", () => {
 	tsx.run("no-async-constructor", rule, {
 		invalid: [
-			// .then() chain
 			{
 				code: `
 class BadThen {
@@ -27,7 +26,6 @@ class BadThen {
 				documentation: { id: "fail", title: "Promise chain inside constructor" },
 			},
 
-			// .catch() chain on async method
 			{
 				code: `
 class BadCatchOnAsync {
@@ -40,7 +38,6 @@ class BadCatchOnAsync {
 				errors: [{ messageId: "promiseChainInConstructor" }],
 			},
 
-			// .finally() chain on async method
 			{
 				code: `
 class BadFinallyOnAsync {
@@ -53,7 +50,6 @@ class BadFinallyOnAsync {
 				errors: [{ messageId: "promiseChainInConstructor" }],
 			},
 
-			// Async IIFE with arrow function
 			{
 				code: `
 class BadAsyncIIFE {
@@ -67,7 +63,6 @@ class BadAsyncIIFE {
 				errors: [{ messageId: "asyncIifeInConstructor" }, { messageId: "awaitInConstructor" }],
 			},
 
-			// Async IIFE with function keyword
 			{
 				code: `
 class BadAsyncIIFEFunction {
@@ -81,7 +76,6 @@ class BadAsyncIIFEFunction {
 				errors: [{ messageId: "asyncIifeInConstructor" }, { messageId: "awaitInConstructor" }],
 			},
 
-			// Unhandled async method call (ExpressionStatement)
 			{
 				code: `
 class BadUnhandled {
@@ -94,7 +88,6 @@ class BadUnhandled {
 				errors: [{ messageId: "unhandledAsyncCall" }],
 			},
 
-			// Orphaned promise in local variable
 			{
 				code: `
 class BadOrphaned {
@@ -107,7 +100,6 @@ class BadOrphaned {
 				errors: [{ messageId: "orphanedPromise" }],
 			},
 
-			// A stored promise that is only overwritten is still orphaned
 			{
 				code: `
 class BadReassigned {
@@ -121,7 +113,6 @@ class BadReassigned {
 				errors: [{ messageId: "orphanedPromise" }],
 			},
 
-			// Multiple unhandled calls
 			{
 				code: `
 class BadMultiple {
@@ -136,7 +127,6 @@ class BadMultiple {
 				errors: [{ messageId: "unhandledAsyncCall" }, { messageId: "unhandledAsyncCall" }],
 			},
 
-			// Promise.resolve().then()
 			{
 				code: `
 class BadPromiseResolve {
@@ -149,7 +139,6 @@ class BadPromiseResolve {
 				errors: [{ messageId: "promiseChainInConstructor" }],
 			},
 
-			// Nested .then() chains
 			{
 				code: `
 class BadNestedThen {
@@ -162,7 +151,6 @@ class BadNestedThen {
 				errors: [{ messageId: "promiseChainInConstructor" }, { messageId: "promiseChainInConstructor" }],
 			},
 
-			// Async method call inside condition
 			{
 				code: `
 class BadConditional {
@@ -177,7 +165,6 @@ class BadConditional {
 				errors: [{ messageId: "unhandledAsyncCall" }],
 			},
 
-			// Async method call inside loop
 			{
 				code: `
 class BadLoop {
@@ -193,7 +180,6 @@ class BadLoop {
 				errors: [{ messageId: "unhandledAsyncCall" }],
 			},
 
-			// Multiple orphaned promises
 			{
 				code: `
 class BadMultipleOrphaned {
@@ -209,7 +195,6 @@ class BadMultipleOrphaned {
 			},
 		],
 		valid: [
-			// A stored promise that is read afterwards is consumed
 			`
 class Store {
     constructor() {
@@ -219,7 +204,6 @@ class Store {
     async load() {}
 }
 `,
-			// Static factory pattern
 			{
 				code: `
 class GoodFactory {
@@ -233,7 +217,6 @@ class GoodFactory {
 				documentation: { id: "pass", title: "Static async factory method" },
 			},
 
-			// Storing promise on this for later consumption
 			{
 				code: `
 class GoodStoredPromise {
@@ -246,7 +229,6 @@ class GoodStoredPromise {
 `,
 			},
 
-			// Init method pattern (async work outside constructor)
 			{
 				code: `
 class GoodInitMethod {
@@ -258,7 +240,6 @@ class GoodInitMethod {
 `,
 			},
 
-			// Storing async callback (not invoking)
 			{
 				code: `
 class GoodStoredCallback {
@@ -273,7 +254,6 @@ class GoodStoredCallback {
 `,
 			},
 
-			// Non-async method call is fine
 			{
 				code: `
 class GoodSyncMethod {
@@ -285,7 +265,6 @@ class GoodSyncMethod {
 `,
 			},
 
-			// Regular sync constructor
 			{
 				code: `
 class GoodSyncConstructor {
@@ -297,7 +276,6 @@ class GoodSyncConstructor {
 `,
 			},
 
-			// Calling external sync function
 			{
 				code: `
 class GoodExternalSync {
@@ -308,7 +286,6 @@ class GoodExternalSync {
 `,
 			},
 
-			// Empty constructor
 			{
 				code: `
 class GoodEmpty {
@@ -317,7 +294,6 @@ class GoodEmpty {
 `,
 			},
 
-			// Constructor with parameters only
 			{
 				code: `
 class GoodParams {
@@ -326,7 +302,6 @@ class GoodParams {
 `,
 			},
 
-			// Class without constructor
 			{
 				code: `
 class GoodNoConstructor {
@@ -338,7 +313,6 @@ class GoodNoConstructor {
 `,
 			},
 
-			// Calling method that is NOT async
 			{
 				code: `
 class GoodNonAsyncMethod {
@@ -352,7 +326,6 @@ class GoodNonAsyncMethod {
 `,
 			},
 
-			// Async method defined but not called in constructor
 			{
 				code: `
 class GoodAsyncNotCalled {
@@ -365,7 +338,6 @@ class GoodAsyncNotCalled {
 `,
 			},
 
-			// Storing multiple promises on this
 			{
 				code: `
 class GoodMultipleStored {
@@ -381,7 +353,6 @@ class GoodMultipleStored {
 `,
 			},
 
-			// Assignment to this with non-async method
 			{
 				code: `
 class GoodAssignSync {
@@ -396,7 +367,6 @@ class GoodAssignSync {
 `,
 			},
 
-			// Computed property method (not tracked)
 			{
 				code: `
 class GoodComputedMethod {
@@ -430,7 +400,6 @@ class GoodDestructuredPromise {
 `,
 			},
 
-			// Getter/setter (not async methods)
 			{
 				code: `
 class GoodGetterSetter {
@@ -444,7 +413,6 @@ class GoodGetterSetter {
 `,
 			},
 
-			// Static async method (not an instance method)
 			{
 				code: `
 class GoodStaticAsync {
@@ -457,7 +425,6 @@ class GoodStaticAsync {
 `,
 			},
 
-			// Arrow function property (not a method definition)
 			{
 				code: `
 class GoodArrowProperty {

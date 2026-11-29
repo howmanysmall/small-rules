@@ -1,10 +1,10 @@
 import { RuleIndex } from "$components/rule-index";
 import { createRuleIndexCategories } from "$components/rule-index-data";
-import { getRuleFactCategory } from "$data/rule-facts";
+import { getRuleFactCategory } from "$data/rule/rule-facts";
 
 import type { ReactNode } from "react";
 
-import type { RuleCategoryKey } from "$data/rule-manifest";
+import type { RuleCategoryKey } from "$data/rule/rule-manifest";
 
 interface RuleCategoryPageProperties {
 	category: RuleCategoryKey;

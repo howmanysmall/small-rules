@@ -6,9 +6,6 @@ import rule from "$oxc-rules/general/no-unused-imports";
 describe("no-unused-imports", () => {
 	ts.run("no-unused-imports", rule, {
 		invalid: [
-			// An import the lookup cannot find (it lives in another scope, such
-			// as a `declare module` block) is still reported, but it may be in
-			// use there, so the fix does not delete it.
 			{
 				code: [
 					'import { Top } from "./top";',
@@ -21,8 +18,6 @@ describe("no-unused-imports", () => {
 				output: null,
 				errors: [{ data: { identifierName: "Shared" }, messageId: "unusedImport" }],
 			},
-			// With a `declare module` block first, a top-level import the
-			// lookup cannot find is reported without a fix.
 			{
 				code: [
 					'declare module "./augmented" {',
@@ -35,8 +30,6 @@ describe("no-unused-imports", () => {
 				output: null,
 				errors: [{ data: { identifierName: "Outer" }, messageId: "unusedImport" }],
 			},
-			// An unused import inside a `declare module` block is reported,
-			// but the fix does not delete it.
 			{
 				code: ['declare module "./augmented" {', '\timport { Inner } from "./inner";', "}"].join("\n"),
 				output: null,

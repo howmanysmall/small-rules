@@ -1,9 +1,9 @@
-import { getRuleNewness } from "$data/rule-newness";
+import { getRuleNewness } from "$data/rule/rule-newness";
 
 import type { Writable } from "type-fest";
 
-import type { RuleFactCategory } from "$data/rule-facts";
-import type { RuleNewness } from "$data/rule-newness";
+import type { RuleFactCategory } from "$data/rule/rule-facts";
+import type { RuleNewness } from "$data/rule/rule-newness";
 
 interface Rule {
 	readonly name: string;

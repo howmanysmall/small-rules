@@ -130,8 +130,6 @@ export function MyComponent(): React.Element {
 		],
 		valid: [
 			{
-				// A setter called through `void` is not synchronous within the
-				// effect.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -151,10 +149,9 @@ export function Game(): React.Element {
 	);
 }
 `,
+				documentation: { id: "pass-void-setter", title: "Setter called through void, so not synchronous" },
 			},
 			{
-				// A state setter returned from the effect is not inside any call
-				// callee, so `getCallExpression` cannot resolve it.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -164,24 +161,25 @@ export function Game(): React.Element {
 
 	// oxlint-disable-next-line typescript/consistent-return -- The conditional return leaves the setter outside any call callee, which the rule must treat as valid.
 	useEffect(() => {
-		if (round > 10) {
-			return setIsGameOver;
-		}
-	}, [round]);
+				if (round > 10) {
+					return setIsGameOver;
+				}
+			}, [round]);
 
-	return (
-		<frame>
-			<textlabel Text={isGameOver} />
-			<textbutton Text={round} onActivated={() => setRound(round + 1)} />
-		</frame>
-	);
-}
+		return (
+			<frame>
+				<textlabel Text={isGameOver} />
+				<textbutton Text={round} onActivated={() => setRound(round + 1)} />
+			</frame>
+		);
+	}
 `,
+				documentation: {
+					id: "pass-returned-setter",
+					title: "Setter returned from the effect, outside any call",
+				},
 			},
 			{
-				// A setter bound to the name `useState` matches `isUseState`
-				// itself, so `getStateName` finds no destructured declaration and
-				// yields undefined.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -198,10 +196,9 @@ export function Game(): React.Element {
 	return <textlabel Text={data} />;
 }
 `,
+				documentation: { id: "pass-hook-name-alias", title: "Setter aliased to the hook name" },
 			},
 			{
-				// An effect without a dependency array has no dependency
-				// references to analyze.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -223,6 +220,7 @@ export function Game(): React.Element {
 	);
 }
 `,
+				documentation: { id: "pass-no-dependency-array", title: "Effect without a dependency array" },
 			},
 			{
 				code: `
@@ -349,8 +347,6 @@ export function Game(): React.Element {
 `,
 			},
 			{
-				// Because we don't trace the args passed to `JSON.stringify`
-				// (hard to generalize)
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -359,18 +355,16 @@ export function Feed(): React.Element {
 	const [posts, setPosts] = useState<ReadonlyArray<string>>([]);
 	const [scrollPosition, setScrollPosition] = useState(0);
 
-	useEffect(() => {
-		setScrollPosition(0);
-	}, [JSON.stringify(posts)]);
+		useEffect(() => {
+			setScrollPosition(0);
+		}, [JSON.stringify(posts)]);
 
-	return <textlabel Text={scrollPosition} />;
-}
+		return <textlabel Text={scrollPosition} />;
+	}
 `,
+				documentation: { id: "pass-json-stringify", title: "Dependency wrapped in JSON.stringify" },
 			},
 			{
-				// An alias-RHS setter inside the effect has no call expression,
-				// so the rule skips it; the aliased call with state-derived args
-				// is valid.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -391,6 +385,7 @@ export function Counter(): React.Element {
 	);
 }
 `,
+				documentation: { id: "pass-aliased-setter", title: "Setter aliased inside the effect" },
 			},
 		],
 	});

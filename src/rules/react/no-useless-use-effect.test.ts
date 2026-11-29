@@ -135,7 +135,6 @@ function Component(properties) {
 				errors: [{ messageId: "derivedState" }],
 			},
 
-			// NotifyParent - existing
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -221,7 +220,6 @@ function Component({ onMount }) {
 				errors: [{ messageId: "notifyParent" }],
 			},
 
-			// EventFlag - existing
 			{
 				code: `
 import * as React from "@rbxts/react";
@@ -302,8 +300,6 @@ function Component() {
 				errors: [{ messageId: "eventFlag" }],
 			},
 
-			// ========== NEW: NAMED FUNCTION RESOLUTION ==========
-
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -380,11 +376,6 @@ function Component() {
 				errors: [{ messageId: "eventFlag" }],
 			},
 
-			// ========== NEW: emptyEffect ==========
-			// Note: Empty arrow function bodies like `() => {}` may have subtle
-			// parsing Differences. The following tests check for effects with
-			// truly empty bodies.
-
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -407,8 +398,6 @@ function Component() {
 `,
 				errors: [{ messageId: "emptyEffect" }],
 			},
-
-			// ========== NEW: initializeState ==========
 
 			{
 				code: `
@@ -541,8 +530,6 @@ function Component(properties) {
 				errors: [{ messageId: "derivedState" }],
 			},
 
-			// ========== NEW: resetState ==========
-
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -596,8 +583,6 @@ function Component({ userId }) {
 				errors: [{ messageId: "resetState" }],
 			},
 
-			// ========== NEW: adjustState ==========
-
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -630,11 +615,6 @@ function Component({ user }) {
 `,
 				errors: [{ messageId: "adjustState" }],
 			},
-			// ========== NEW: eventSpecificLogic ==========
-			// Note: This detection is intentionally conservative to avoid false
-			// positives On legitimate synchronization patterns like "fetch data,
-			// then process it" The eventFlag pattern handles the common "toggle
-			// flag -> run side effect" case
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -670,8 +650,6 @@ function Component() {
 `,
 				errors: [{ messageId: "eventSpecificLogic" }, { messageId: "effectChain" }],
 			},
-
-			// ========== NEW: mixedDerivedState ==========
 
 			{
 				code: `
@@ -716,8 +694,6 @@ function Component({ count }) {
 				errors: [{ messageId: "mixedDerivedState" }],
 			},
 
-			// ========== NEW: passRefToParent ==========
-
 			{
 				code: `
 import { useEffect, useRef } from "@rbxts/react";
@@ -746,8 +722,6 @@ function Component({ onReady }) {
 `,
 				errors: [{ messageId: "passRefToParent" }],
 			},
-
-			// ========== NEW: externalStore ==========
 
 			{
 				code: `
@@ -784,8 +758,6 @@ function Component() {
 `,
 				errors: [{ messageId: "externalStore" }],
 			},
-
-			// ========== NEW: logOnly ==========
 
 			{
 				code: `
@@ -824,8 +796,6 @@ function Component({ count }) {
 `,
 				errors: [{ messageId: "logOnly" }],
 			},
-
-			// ========== NEW: duplicateDeps ==========
 
 			{
 				code: `
@@ -868,12 +838,6 @@ function Component({ count }) {
 				],
 			},
 
-			// ========== NEW: effectChain ==========
-			// Note: EffectChain detection identifies chains of effects where one
-			// effect Sets state that triggers another effect. The individual
-			// effects in the chain May not trigger derivedState if they use
-			// callback form setters or set constants.
-
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -895,7 +859,6 @@ function Component() {
     }, [goldCardCount]);
 }
 `,
-				// Only effectChain, not derivedState for individual effects
 				errors: [{ messageId: "effectChain" }],
 			},
 			{
@@ -919,7 +882,6 @@ function Component() {
 			},
 		],
 		valid: [
-			// ========== EXISTING VALID TESTS ==========
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -1371,9 +1333,6 @@ function Component() {
 `,
 			},
 
-			// ========== NEW VALID: Legitimate useEffect usage ==========
-
-			// Data fetching with cleanup
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -1390,7 +1349,6 @@ function Component({ userId }) {
 `,
 			},
 
-			// External system sync without setState
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -1403,7 +1361,6 @@ function Component({ title }) {
 `,
 			},
 
-			// Analytics tracking
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -1417,7 +1374,6 @@ useEffect(() => {
 				documentation: { id: "pass", title: "Effect synchronizes external system" },
 			},
 
-			// Named function with actual side effects
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -1431,7 +1387,6 @@ function Component({ isOpen }) {
 `,
 			},
 
-			// WebSocket connection
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -1448,7 +1403,6 @@ function Component({ channelId }) {
 `,
 			},
 
-			// Third-party library integration
 			{
 				code: `
 import { useEffect, useRef } from "@rbxts/react";
@@ -1463,7 +1417,6 @@ function Component() {
 `,
 			},
 
-			// Timer/interval
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -1479,7 +1432,6 @@ function Component() {
 `,
 			},
 
-			// Local storage sync (external system)
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -1492,7 +1444,6 @@ function Component({ key, value }) {
 `,
 			},
 
-			// Animation library integration
 			{
 				code: `
 import { useEffect, useRef } from "@rbxts/react";
@@ -1507,7 +1458,6 @@ function Component({ isOpen }) {
 `,
 			},
 
-			// Effect with non-empty deps but no state setting
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -1520,7 +1470,6 @@ function Component({ query }) {
 `,
 			},
 
-			// Named effect function with external side effects
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -1534,7 +1483,6 @@ function Component({ userId }) {
 `,
 			},
 
-			// Different dependency arrays (not duplicate)
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -1551,8 +1499,6 @@ function Component({ userId, projectId }) {
 `,
 			},
 
-			// Effect chain with actual side effects (valid)
-			// This has no state setters in the second effect, so it's legitimate
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -1577,9 +1523,6 @@ function Component({ userId }) {
 `,
 			},
 
-			// ========== REGRESSION: False-positive guards ==========
-
-			// Duplicate deps across separate hooks should be valid
 			{
 				code: `
 import { useEffect } from "react";
@@ -1601,7 +1544,6 @@ export function useSecondary(total: number, sync?: (value: number) => void): voi
 				options: [{ environment: "standard" }],
 			},
 
-			// Subscription lifecycle with cleanup
 			{
 				code: `
 import { useEffect, useState } from "react";
@@ -1625,7 +1567,6 @@ export function useChannelValue(channel: Channel): string {
 				options: [{ environment: "standard" }],
 			},
 
-			// Async resolution with cancellation guard
 			{
 				code: `
 import { useEffect, useState } from "react";
@@ -1653,7 +1594,6 @@ export function useAsyncTitle(task: Promise<string>): string | undefined {
 				options: [{ environment: "standard" }],
 			},
 
-			// Timer orchestration with cleanup
 			{
 				code: `
 import { useEffect, useRef, useState } from "react";
@@ -1692,7 +1632,6 @@ export function useStaggeredVisibility(isVisible: boolean, waitMs: number): bool
 				options: [{ environment: "standard" }],
 			},
 
-			// Imperative animation bridge
 			{
 				code: `
 import { useEffect } from "react";
@@ -1710,7 +1649,6 @@ export function useMotionBridge(goal: number, controller: MotionController): voi
 				options: [{ environment: "standard" }],
 			},
 
-			// Observer registration with teardown
 			{
 				code: `
 import { useEffect, useState } from "react";
@@ -1741,7 +1679,6 @@ export function useFocusHoverState(watch: Watch): boolean {
 				options: [{ environment: "standard" }],
 			},
 
-			// Custom hook callback notification
 			{
 				code: `
 import { useEffect } from "react";
@@ -1805,7 +1742,6 @@ function Component() {
 `,
 			},
 
-			// InitializeState disabled via options
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -1820,7 +1756,6 @@ function Component() {
 				options: [{ reportInitializeState: false }],
 			},
 
-			// LogOnly disabled via options
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -1834,7 +1769,6 @@ function Component({ value }) {
 				options: [{ reportLogOnly: false }],
 			},
 
-			// ExternalStore disabled via options
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";

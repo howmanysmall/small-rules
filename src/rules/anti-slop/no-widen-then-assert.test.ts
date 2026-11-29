@@ -98,8 +98,6 @@ describe("no-widen-then-assert", () => {
 				].join("\n"),
 				errors: [widenThenAssert],
 			},
-			// Object-widened bindings assert through every definitely-object
-			// shape.
 			{
 				code: [
 					"const pair = ['a', 1];",
@@ -243,7 +241,6 @@ describe("no-widen-then-assert", () => {
 				"\treturn () => widened as { readonly id: string };",
 				"}",
 			].join("\n"),
-			// Evidence the helper cannot establish stays unreported.
 			"class Owner {}\nconst made = new Owner();\nconst widened: object = made;\nconst parsed = widened as Owner;",
 			"declare namespace NS { export type Thing = { readonly id: string } }\nconst source = { id: 'x' };\nconst widened: object = source;\nconst parsed = widened as NS.Thing;",
 			"const s = {};\nfunction g() { const w: unknown = s; const p = w as { readonly id: string }; return p; }",

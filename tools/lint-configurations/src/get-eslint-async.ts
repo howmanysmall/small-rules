@@ -106,7 +106,7 @@ export async function getEslintAsync(tsconfigPath: string): Promise<LintConfigur
 		},
 		{
 			name: "small-rules/fixture-package-json",
-			files: ["tests/fixtures/tsgolint-version/*/package.json"],
+			files: ["test/fixtures/tsgolint-version/*/package.json"],
 			rules: {
 				"package-json/valid-devDependencies": "off",
 			},
@@ -117,8 +117,8 @@ export async function getEslintAsync(tsconfigPath: string): Promise<LintConfigur
 				"{.omo,.rumdl_cache}/**",
 				".github/workflows/react-doctor.yml",
 				"**/*.js",
-				"tests/fixtures/*/{invalid-*,*-invalid}/*.json",
-				"tests/fixtures/tsgolint-version/json-array/package.json",
+				"test/fixtures/*/{invalid-*,*-invalid}/*.json",
+				"test/fixtures/tsgolint-version/json-array/package.json",
 			],
 		},
 		{

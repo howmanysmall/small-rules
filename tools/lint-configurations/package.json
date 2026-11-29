@@ -16,6 +16,7 @@
 	},
 	"dependencies": {
 		"@howmanysmall/linter-utilities": "workspace:*",
+		"@interfere/landmines": "catalog:lint",
 		"@isentinel/eslint-config": "catalog:lint",
 		"eslint-plugin-astro": "catalog:lint",
 		"oxlint-plugin-react-doctor": "catalog:lint"

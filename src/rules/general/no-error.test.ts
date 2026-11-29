@@ -33,7 +33,6 @@ describe("no-error", () => {
 			},
 		],
 		valid: [
-			// A local binding of the same name is not the global.
 			'import { error } from "./log"; error("message");',
 			"function run(error) { error('message'); }",
 			"function error(message) { return message; } error('message');",

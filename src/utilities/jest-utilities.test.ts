@@ -31,16 +31,19 @@ describe("jest utilities", () => {
 				CallExpression(node): void {
 					if (isExpectAssertionsCall(node)) {
 						context.report({ messageId: "expect-assertions", node });
+
 						return;
 					}
 
 					if (isExpectHasAssertionsCall(node)) {
 						context.report({ messageId: "has-assertions", node });
+
 						return;
 					}
 
 					if (!isTestCaseCall(node)) {
 						context.report({ messageId: "not-test", node });
+
 						return;
 					}
 
@@ -88,18 +91,22 @@ describe("jest utilities", () => {
 					if (node.body === null) return;
 
 					const count = countExpectCalls(node.body, ["assert"]);
+
 					if (count.hasExpectInLoop) {
 						context.report({ messageId: "loop", node });
+
 						return;
 					}
 
 					if (count.hasExpectInCallback) {
 						context.report({ messageId: "callback", node });
+
 						return;
 					}
 
 					if (count.hasIndeterminate) {
 						context.report({ messageId: "indeterminate", node });
+
 						return;
 					}
 

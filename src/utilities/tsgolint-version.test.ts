@@ -9,7 +9,7 @@ import {
 	resolveTsgoLintVersion,
 } from "$oxc-utilities/tsgolint-version";
 
-const FIXTURES = nodePath.join(import.meta.dirname, "..", "..", "tests", "fixtures", "tsgolint-version");
+const FIXTURES = nodePath.join(import.meta.dirname, "..", "..", "test", "fixtures", "tsgolint-version");
 
 function getFixtureDirectory(name: string): string {
 	return nodePath.join(FIXTURES, name);
@@ -107,6 +107,7 @@ describe("resolveTsgolintVersion", () => {
 		expect(
 			resolveTsgoLintVersion({ "small-rules": { tsgolintVersion: "7.0.2001" } }, getFixtureDirectory("v2002")),
 		).toBe("7.0.2001");
+
 		expect(resolveTsgoLintVersion({}, getFixtureDirectory("v2002"))).toBe("7.0.2002");
 	});
 });

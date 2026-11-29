@@ -6,13 +6,9 @@ import { describe, it } from "vitest";
 
 import { existsAsync, isFileAccessibleAsync } from "./index.ts";
 
-// Bugs these tests guard: a missing path must resolve to `false` instead of
-// throwing, while any other failure — permissions, a non-directory in the
-// path — must propagate instead of masquerading as "does not exist".
 const existingFilePath = fileURLToPath(new URL("../package.json", import.meta.url));
 
-// A path through a regular file lstat answers ENOTDIR, not ENOENT (POSIX).
-const pathThroughFile = fileURLToPath(new URL("../package.json/child", import.meta.url));
+const pathThroughFileAnswersEnotdir = fileURLToPath(new URL("../package.json/child", import.meta.url));
 
 describe("existsAsync", () => {
 	it("returns true for an existing file", async ({ expect }) => {
@@ -36,14 +32,10 @@ describe("existsAsync", () => {
 	it("rethrows failures that are not a missing path", async ({ expect }) => {
 		expect.assertions(1);
 
-		await expect(existsAsync(pathThroughFile)).rejects.toMatchObject({ code: "ENOTDIR" });
+		await expect(existsAsync(pathThroughFileAnswersEnotdir)).rejects.toMatchObject({ code: "ENOTDIR" });
 	});
 });
 
-// Bugs these tests guard: a missing path must report inaccessible instead of
-// throwing. Unlike `existsAsync`, every `access` failure — missing path or
-// permission-denied — folds into `false`, because callers only use it to
-// skip candidate directories.
 describe("isFileAccessibleAsync", () => {
 	it("returns true for an existing file", async ({ expect }) => {
 		expect.assertions(1);

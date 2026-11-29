@@ -46,12 +46,12 @@ Every case runs twice. The first run is in the harness. The second goes through 
 
 The `RuleTester` is close to the binary and is not the binary. It knows only the ECMAScript built-ins, so a case that reads another global declares it: `globals: { console: "readonly" }`. It does not parse JSX in a `.js` file, which the binary does. `harnessOnly: "<reason>"` on a case skips its second run and is for a `RuleTester` limit of that kind. The reason states the limit, and a new case does not get one to hide a failure. A documented case carries neither field, because the docs extractor rejects them.
 
-Documented examples (`documentation: { id, title }` on a case) are automatically formatted with `oxfmt` by the documentation pipeline before rendering (`documentation: { id, preserveFormatting: true, title }` opts out for layout-sensitive examples), and `documentation/tests/unit/rule-examples.test.ts` enforces both formatting and Oxlint semantic preservation.
+Documented examples (`documentation: { id, title }` on a case) are automatically formatted with `oxfmt` by the documentation pipeline before rendering (`documentation: { id, preserveFormatting: true, title }` opts out for layout-sensitive examples), and `documentation/src/data/rule/rule-examples.test.ts` enforces both formatting and Oxlint semantic preservation.
 
-A new fixable rule needs a program generator in `tests/properties/support/fixable-cases-*.ts`; `tests/properties/fixes-settle.test.ts` fails until it has one. Property tests take their run count from `PROPERTY_RUNS` in `@small-rules/rule-harness` so the weekly deep run can raise it.
+A new fixable rule needs a program generator in `src/properties/fixable-cases-*.ts`; `src/properties/fixes-settle.test.ts` fails until it has one. Property tests take their run count from `PROPERTY_RUNS` in `@small-rules/rule-harness` so the weekly deep run can raise it.
 
 ## Beyond the Rule
 
-- **Docs site**: when adding or removing a rule, update `documentation/src/data/rule-manifest.ts` and run `cd documentation && pnpm exec vitest run tests/unit`. Derive category counts in docs tests from the manifest so the next rule lands without touching them.
+- **Docs site**: when adding or removing a rule, update `documentation/src/data/rule/rule-manifest.ts` and run `cd documentation && pnpm exec vitest run src`. Derive category counts in docs tests from the manifest so the next rule lands without touching them.
 - **Dependencies**: add with `pnpm add` (`-D` for dev); versions resolve through the catalogs in `pnpm-workspace.yaml`.
 - **Vendored code**: before copying third-party code into the repo, read [`docs/vendoring.md`](docs/vendoring.md).

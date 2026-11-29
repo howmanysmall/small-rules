@@ -124,14 +124,11 @@ const configuration: ServerConfiguration = {
 			`void (async () => {
 	await getAllAsync();
 })();`,
-			// Object literal method shorthand passed as call argument — name is
-			// API-required
 			`Bun.serve({
 	async fetch(request: Request): Promise<Response> {
 		return new Response("ok");
 	},
 });`,
-			// Object literal method shorthand passed as new expression argument
 			`new SomeServer({
 	async fetch(request: Request): Promise<Response> {
 		return new Response("ok");
@@ -169,7 +166,6 @@ const configuration: ServerConfiguration = {
 }`,
 				options: [{ except: ["getAll"] }],
 			},
-			// Overridden methods/fields are constrained by a base class contract.
 			`class Bruh extends Base {
 	public override async getAll(): Promise<string> {
 		return "value";

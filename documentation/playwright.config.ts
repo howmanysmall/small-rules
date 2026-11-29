@@ -12,7 +12,7 @@ export default defineConfig({
 		},
 	],
 	reporter: "list",
-	testDir: "./tests/browser",
+	testDir: "./test/browser",
 	testMatch: "**/*.test.ts",
 	use: {
 		baseURL: `http://${host}:${port}/small-rules`,

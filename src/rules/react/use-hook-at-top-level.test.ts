@@ -6,7 +6,6 @@ import rule from "$oxc-rules/react/use-hook-at-top-level";
 describe("use-hook-at-top-level", () => {
 	jsx.run("use-hook-at-top-level", rule, {
 		invalid: [
-			// Conditional execution - if statement
 			{
 				code: `
 function Component() {
@@ -19,7 +18,6 @@ function Component() {
 				documentation: { id: "fail", title: "Conditional hook call" },
 			},
 
-			// Conditional execution - ternary operator
 			{
 				code: `
 function Component() {
@@ -29,7 +27,6 @@ function Component() {
 				errors: [{ messageId: "conditionalHook" }],
 			},
 
-			// Conditional execution - logical AND
 			{
 				code: `
 function Component() {
@@ -39,7 +36,6 @@ function Component() {
 				errors: [{ messageId: "conditionalHook" }],
 			},
 
-			// Conditional execution - logical OR
 			{
 				code: `
 function Component() {
@@ -49,7 +45,6 @@ function Component() {
 				errors: [{ messageId: "conditionalHook" }],
 			},
 
-			// A doubly nested callback must not end the component's tracking
 			{
 				code: `
 function Component({ flag }) {
@@ -80,7 +75,6 @@ function Component({ flag, items }) {
 				errors: [{ messageId: "conditionalHook" }],
 			},
 
-			// A hook two functions deep is still in a nested function
 			{
 				code: `
 function Component() {
@@ -94,7 +88,6 @@ function Component() {
 				errors: [{ messageId: "nestedFunction" }],
 			},
 
-			// A nested conditional must not clear the outer one
 			{
 				code: `
 function Component({ flag, other }) {
@@ -108,7 +101,6 @@ function Component({ flag, other }) {
 				errors: [{ messageId: "conditionalHook" }],
 			},
 
-			// A nested loop must not clear the outer one
 			{
 				code: `
 function Component({ rows }) {
@@ -123,7 +115,6 @@ function Component({ rows }) {
 				errors: [{ messageId: "loopHook" }],
 			},
 
-			// A nested try must not clear the outer one
 			{
 				code: `
 function Component() {
@@ -138,7 +129,6 @@ function Component() {
 				errors: [{ messageId: "tryBlockHook" }],
 			},
 
-			// A `finally` more than 20 ancestors up is not recognized
 			{
 				code: `
 function Component() {
@@ -152,7 +142,6 @@ function Component() {
 				errors: [{ messageId: "tryBlockHook" }],
 			},
 
-			// Anonymous components passed to memo and forwardRef
 			{
 				code: `
 const MemoArrow = memo(({ flag }) => {
@@ -187,7 +176,6 @@ export default memo(function ({ flag }) {
 				errors: [{ messageId: "loopHook" }],
 			},
 
-			// The hook's own name is restored after a nested declaration exits
 			{
 				code: `
 function useCountdown(remaining) {
@@ -203,7 +191,6 @@ function useCountdown(remaining) {
 				errors: [{ messageId: "recursiveHookCall" }],
 			},
 
-			// Conditional execution - switch statement
 			{
 				code: `
 function Component() {
@@ -217,7 +204,6 @@ function Component() {
 				errors: [{ messageId: "conditionalHook" }],
 			},
 
-			// Early return
 			{
 				code: `
 function Component() {
@@ -228,7 +214,6 @@ function Component() {
 				errors: [{ messageId: "afterEarlyReturn" }],
 			},
 
-			// Multiple early returns
 			{
 				code: `
 function Component() {
@@ -240,7 +225,6 @@ function Component() {
 				errors: [{ messageId: "afterEarlyReturn" }],
 			},
 
-			// Loop - for statement
 			{
 				code: `
 function Component() {
@@ -252,7 +236,6 @@ function Component() {
 				errors: [{ messageId: "loopHook" }],
 			},
 
-			// Loop - while statement
 			{
 				code: `
 function Component() {
@@ -264,7 +247,6 @@ function Component() {
 				errors: [{ messageId: "loopHook" }],
 			},
 
-			// Loop - do-while statement
 			{
 				code: `
 function Component() {
@@ -276,7 +258,6 @@ function Component() {
 				errors: [{ messageId: "loopHook" }],
 			},
 
-			// Loop - for-of statement
 			{
 				code: `
 function Component() {
@@ -288,7 +269,6 @@ function Component() {
 				errors: [{ messageId: "loopHook" }],
 			},
 
-			// Loop - for-in statement
 			{
 				code: `
 function Component() {
@@ -300,7 +280,6 @@ function Component() {
 				errors: [{ messageId: "loopHook" }],
 			},
 
-			// Nested function - arrow function
 			{
 				code: `
 function Component() {
@@ -312,7 +291,6 @@ function Component() {
 				errors: [{ messageId: "nestedFunction" }],
 			},
 
-			// Nested function - function expression
 			{
 				code: `
 function Component() {
@@ -324,7 +302,6 @@ function Component() {
 				errors: [{ messageId: "nestedFunction" }],
 			},
 
-			// Nested function - function declaration
 			{
 				code: `
 function Component() {
@@ -336,7 +313,6 @@ function Component() {
 				errors: [{ messageId: "nestedFunction" }],
 			},
 
-			// Try block
 			{
 				code: `
 function Component() {
@@ -348,7 +324,6 @@ function Component() {
 				errors: [{ messageId: "tryBlockHook" }],
 			},
 
-			// Catch block
 			{
 				code: `
 function Component() {
@@ -362,7 +337,6 @@ function Component() {
 				errors: [{ messageId: "tryBlockHook" }],
 			},
 
-			// Recursive call
 			{
 				code: `
 function useRecursive() {
@@ -374,7 +348,6 @@ function useRecursive() {
 				errors: [{ messageId: "recursiveHookCall" }],
 			},
 
-			// Custom hook - arrow function
 			{
 				code: `
 const useCustom = () => {
@@ -386,7 +359,6 @@ const useCustom = () => {
 				errors: [{ messageId: "conditionalHook" }],
 			},
 
-			// React Lua - useBinding in conditional
 			{
 				code: `
 function Component() {
@@ -398,7 +370,6 @@ function Component() {
 				errors: [{ messageId: "conditionalHook" }],
 			},
 
-			// React Lua - useBinding in loop
 			{
 				code: `
 function Component() {
@@ -410,7 +381,6 @@ function Component() {
 				errors: [{ messageId: "loopHook" }],
 			},
 
-			// Complex nesting
 			{
 				code: `
 function Component() {
@@ -424,7 +394,6 @@ function Component() {
 				errors: [{ messageId: "conditionalHook" }],
 			},
 
-			// Hook after conditional with early return
 			{
 				code: `
 function Component() {
@@ -435,7 +404,6 @@ function Component() {
 				errors: [{ messageId: "afterEarlyReturn" }],
 			},
 
-			// Configuration: onlyHooks should only check specified hooks
 			{
 				code: `
 function Component() {
@@ -449,7 +417,6 @@ function Component() {
 				errors: [{ messageId: "conditionalHook" }],
 			},
 
-			// Configuration: importSources - should check React hooks
 			{
 				code: `
 import { useState } from 'react';
@@ -476,7 +443,6 @@ function Component() {
 				errors: [{ messageId: "conditionalHook" }],
 			},
 
-			// A try nested in a finally is still a try block
 			{
 				code: `
 function Component() {
@@ -494,7 +460,6 @@ function Component() {
 			},
 		],
 		valid: [
-			// A component declared inside an outer function's conditional
 			`
 function outer(flag) {
     if (flag) {
@@ -506,14 +471,12 @@ function outer(flag) {
 }
 `,
 
-			// A module-level hook call inside an if
 			`
 if (condition) {
     useFoo();
 }
 `,
 
-			// Basic top-level call
 			{
 				code: `
 function Component() {
@@ -523,7 +486,6 @@ function Component() {
 				documentation: { id: "pass", title: "Top-level hook call" },
 			},
 
-			// Multiple hooks at top level
 			`
 function Component() {
     useState(0);
@@ -532,7 +494,6 @@ function Component() {
 }
 `,
 
-			// Conditional logic inside hook
 			`
 function Component() {
     useEffect(() => {
@@ -543,7 +504,6 @@ function Component() {
 }
 `,
 
-			// Custom hook
 			`
 function useCustom() {
     const [state, setState] = useState(0);
@@ -552,22 +512,18 @@ function useCustom() {
 }
 `,
 
-			// Arrow function component
 			`
 const Component = () => {
     useEffect(() => {});
 };
 `,
 
-			// Function expression component
 			`
 const Component = function() {
     useState(0);
 };
 `,
 
-			// As in React's own rule, the left side of a logical expression and
-			// the test of a ternary, an if or a switch always run
 			`
 function Component() {
     const theme = useContext(ThemeContext) ?? "light";
@@ -592,7 +548,6 @@ function Component() {
 }
 `,
 
-			// A hook after a loop and a try statement is at the top level again
 			`
 function Component({ items }) {
     let total = 0;
@@ -609,7 +564,6 @@ function Component({ items }) {
 }
 `,
 
-			// A return inside a doubly nested callback is not an early return
 			`
 function Component({ items }) {
     const handler = () => {
@@ -622,7 +576,6 @@ function Component({ items }) {
 }
 `,
 
-			// memo and forwardRef components with top-level hooks
 			`
 const MemoArrow = memo(() => {
     useState(0);
@@ -630,7 +583,6 @@ const MemoArrow = memo(() => {
 });
 `,
 
-			// Finally block (always executes)
 			`
 function Component() {
     try {
@@ -641,7 +593,6 @@ function Component() {
 }
 `,
 
-			// Non-hook function calls in conditionals (should not error)
 			`
 function Component() {
     if (condition) {
@@ -650,7 +601,6 @@ function Component() {
 }
 `,
 
-			// Hook before early return
 			`
 function Component() {
     useEffect(() => {});
@@ -658,14 +608,12 @@ function Component() {
 }
 `,
 
-			// Hook IN return statement (not after)
 			`
 function Component() {
     return useMemo(() => ({ value: 1 }), []);
 }
 `,
 
-			// Hook IN return statement with complex expression
 			`
 function usePixel() {
     const binding = useBinding(0);
@@ -678,7 +626,6 @@ function usePixel() {
 }
 `,
 
-			// Non-component function (hooks don't apply)
 			`
 function helper() {
     if (condition) {
@@ -687,14 +634,12 @@ function helper() {
 }
 `,
 
-			// React Lua - useBinding at top level
 			`
 function Component() {
     const [binding, setBinding] = useBinding(0);
 }
 `,
 
-			// React Lua - useBinding in custom hook
 			`
 function useCustomBinding() {
     const [binding, setBinding] = useBinding(0);
@@ -702,14 +647,12 @@ function useCustomBinding() {
 }
 `,
 
-			// Member expression hook call
 			`
 function Component() {
     React.useEffect(() => {});
 }
 `,
 
-			// Multiple custom hooks
 			`
 function useMultiple() {
     useEffect(() => {});
@@ -718,7 +661,6 @@ function useMultiple() {
 }
 `,
 
-			// Hooks with all standard names
 			`
 function Component() {
     useState(0);
@@ -734,7 +676,6 @@ function Component() {
 }
 `,
 
-			// Component with props
 			`
 function Component(props) {
     useEffect(() => {
@@ -743,7 +684,6 @@ function Component(props) {
 }
 `,
 
-			// Arrow function with implicit return
 			`
 const Component = () => {
     const value = useMemo(() => expensive());
@@ -751,7 +691,6 @@ const Component = () => {
 };
 `,
 
-			// Hooks in object method that looks like component
 			`
     const obj = {
         Component() {
@@ -759,7 +698,6 @@ const Component = () => {
         }
     };
     `,
-			// Hooks in class method that looks like component
 			`
     class Foo {
         Component() {
@@ -782,7 +720,6 @@ const Component = () => {
     };
     `,
 
-			// All React Lua hooks
 			`
     function Component() {
         useState(0);
@@ -791,8 +728,6 @@ const Component = () => {
     }
     `,
 
-			// Configuration: importSources - no matching import should fall back
-			// to checking the hook
 			{
 				code: `
     function Component() {
@@ -824,7 +759,6 @@ function Component() {
 				options: [{ importSources: { react: true } }],
 			},
 
-			// Configuration: ignoreHooks - should ignore specified hooks
 			{
 				code: `
     function Component() {
@@ -838,7 +772,6 @@ function Component() {
 				options: [{ ignoreHooks: ["useEntity", "useComponent"] }],
 			},
 
-			// Configuration: onlyHooks - should only check specified hooks
 			{
 				code: `
 function Component() {
@@ -852,7 +785,6 @@ function Component() {
 				options: [{ onlyHooks: ["useState", "useEffect"] }],
 			},
 
-			// Configuration: importSources - should ignore ECS hooks
 			{
 				code: `
 import { useState } from 'react';
@@ -867,7 +799,6 @@ function Component() {
 				options: [{ importSources: { "my-ecs": false, react: true } }],
 			},
 
-			// Configuration: importSources with member expressions
 			{
 				code: `
 function Component() {

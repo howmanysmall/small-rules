@@ -17,7 +17,6 @@ function makeExampleRule(): CreateRule {
 }
 
 describe("createRule", () => {
-	// Catches a rule's diagnostics linking to a 404.
 	it("publishes the documented docs URL for a registered rule", ({ expect }) => {
 		expect.assertions(1);
 
@@ -33,7 +32,6 @@ describe("createRule", () => {
 		expect(decorated.meta?.docs?.description).toBe("Keeps its description.");
 	});
 
-	// Catches registering a bare rule (meta is optional) crashing the plugin.
 	it("returns a rule without meta unchanged", ({ expect }) => {
 		expect.assertions(2);
 
@@ -44,11 +42,11 @@ describe("createRule", () => {
 		expect(decorated.create).toBeTypeOf("function");
 	});
 
-	// Catches decorating one rule mutating the shared module object.
 	it("does not mutate the rule it decorates", ({ expect }) => {
 		expect.assertions(1);
 
 		const original = makeExampleRule();
+
 		createRule("example-rule", "general", original);
 
 		expect(original.meta?.docs?.url).toBeUndefined();

@@ -7,7 +7,6 @@ const IMPORT_COMMAND = 'import { Command } from "@cliffy/command";';
 const DECLARE_RUN = "function run(...values) {}";
 
 const FORWARDING_HANDLERS: ReadonlyArray<string> = [
-	// Every shape a one-call handler can take.
 	"(flags) => run(flags)",
 	"async (flags) => run(flags)",
 	"async (flags) => await run(flags)",
@@ -19,7 +18,6 @@ const FORWARDING_HANDLERS: ReadonlyArray<string> = [
 	"(flags) => { void run(flags); }",
 	"function (flags) { run(flags); }",
 	"() => run()",
-	// Every way the arguments can be handed along.
 	"(flags, search) => run(search, flags)",
 	"(flags, ...models) => run(models, flags)",
 	"(flags, ...models) => run(flags, ...models)",
@@ -38,13 +36,6 @@ const FORWARDING_HANDLERS: ReadonlyArray<string> = [
 	"(flags) => run(flags!)",
 ];
 
-/**
- * Wraps a handler in a recognized Cliffy command with a local `run` to forward
- * to.
- *
- * @param handler - The handler's source text.
- * @returns The program source.
- */
 function createProgram(handler: string): string {
 	return [IMPORT_COMMAND, DECLARE_RUN, `new Command().action(${handler});`].join("\n");
 }
@@ -74,7 +65,7 @@ describe("no-cliffy-action-wrapper", () => {
 				code: createProgram(handler),
 				errors: [{ data: { name: "run" }, messageId: "actionWrapper" as const }],
 			})),
-			// Catches the wrapper when the target isn't a function declaration.
+
 			{
 				code: [
 					IMPORT_COMMAND,
@@ -83,7 +74,7 @@ describe("no-cliffy-action-wrapper", () => {
 				].join("\n"),
 				errors: [{ messageId: "actionWrapper" }],
 			},
-			// Catches the wrapper when the implementation lives in another file.
+
 			{
 				code: [
 					IMPORT_COMMAND,
@@ -92,7 +83,7 @@ describe("no-cliffy-action-wrapper", () => {
 				].join("\n"),
 				errors: [{ messageId: "actionWrapper" }],
 			},
-			// Catches the wrapper partway down a builder chain.
+
 			{
 				code: [
 					IMPORT_COMMAND,
@@ -116,7 +107,7 @@ describe("no-cliffy-action-wrapper", () => {
 				options: [{ factories: ["makeCommand"] }],
 				errors: [{ messageId: "actionWrapper" }],
 			},
-			// Catches a command built before `.action` is attached.
+
 			{
 				code: [
 					IMPORT_COMMAND,
@@ -142,20 +133,20 @@ describe("no-cliffy-action-wrapper", () => {
 				].join("\n"),
 				documentation: { id: "pass", title: "The implementation lives in the handler" },
 			},
-			// Lazy loading is real work, not a wrapper.
+
 			createProgram('async (flags) => { const { load } = await import("./load"); await load(flags); }'),
-			// A bare reference has no wrapper to remove.
+
 			createProgram("run"),
 			createProgram("() => {}"),
 			createProgram("() => 1"),
 			createProgram("() => { return; }"),
 			createProgram("(flags) => { flags; }"),
 			createProgram("(flags) => { if (flags.json) run(flags); }"),
-			// Printing is the whole command; there's no function worth inlining.
+
 			createProgram("(options) => console.log(options)"),
 			createProgram("function () { this.showHelp(); }"),
 			createProgram("(flags) => getRun()(flags)"),
-			// Fixed or outside values mean the call isn't only forwarding.
+
 			createProgram("() => run(0)"),
 			createProgram('(flags) => run(flags, "list")'),
 			createProgram("(flags) => run(flags, config)"),
@@ -165,13 +156,13 @@ describe("no-cliffy-action-wrapper", () => {
 			createProgram("(flags) => run({ json() {} })"),
 			createProgram("(flags) => run([, flags])"),
 			createProgram("(flags) => run?.(flags)"),
-			// The target has to be something this file can inline or import.
+
 			createProgram("(flags) => print(flags)"),
 			createProgram("({ run }) => run()"),
 			[IMPORT_COMMAND, "function configure(run) {", "\tnew Command().action((flags) => run(flags));", "}"].join(
 				"\n",
 			),
-			// Only Cliffy's `.action` is in scope.
+
 			[DECLARE_RUN, "program.action((flags) => run(flags));"].join("\n"),
 			['import { Command } from "commander";', DECLARE_RUN, "new Command().action((flags) => run(flags));"].join(
 				"\n",
@@ -181,7 +172,7 @@ describe("no-cliffy-action-wrapper", () => {
 				code: [DECLARE_RUN, 'createBaseCommand("list").action((flags) => run(flags));'].join("\n"),
 				options: [{ factories: [] }],
 			},
-			// Malformed calls must not crash the rule.
+
 			[IMPORT_COMMAND, "new Command().action();"].join("\n"),
 			[IMPORT_COMMAND, "new Command().action(...handlers);"].join("\n"),
 			[IMPORT_COMMAND, DECLARE_RUN, "new Command().name((flags) => run(flags));"].join("\n"),

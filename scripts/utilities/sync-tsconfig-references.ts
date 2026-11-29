@@ -31,7 +31,7 @@ const STANDALONE_PROJECTS = ["tools/release-notes"] as const;
  * Projects of the root package the solution references in addition to
  * workspace projects.
  */
-const ROOT_PROJECTS = ["scripts", "src", "tests", "tsconfig.node.json"] as const;
+const ROOT_PROJECTS = ["scripts", "src", "test", "tsconfig.node.json"] as const;
 
 const isManifest = type({
 	name: isNonEmptyString,

@@ -118,8 +118,6 @@ export function ProfilePage({ userId, friends }: { userId: string; friends: Read
 				errors: [{ data: { prop: "userId" }, messageId: "avoidResettingAllStateWhenAPropChanges" }],
 			},
 			{
-				// These are equivalent because state initializes to `undefined`
-				// when it has no argument
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -156,7 +154,6 @@ function getInitialComment(): string {
 				errors: [{ data: { prop: "userId" }, messageId: "avoidResettingAllStateWhenAPropChanges" }],
 			},
 			{
-				// `React.useState` member calls count as useState declarations.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -180,9 +177,6 @@ export function ProfilePage({ userId }: { userId: string }): React.Element {
 				errors: [{ data: { prop: "userId" }, messageId: "avoidResettingAllStateWhenAPropChanges" }],
 			},
 			{
-				// A call whose callee is neither an identifier nor a member
-				// expression (an arrow IIFE) is skipped by `countUseStates`, but
-				// the recognized setter still resets all counted state.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -200,9 +194,6 @@ export function ProfilePage({ userId }: { userId: string }): React.Element {
 				errors: [{ data: { prop: "userId" }, messageId: "avoidResettingAllStateWhenAPropChanges" }],
 			},
 			{
-				// A computed member call is skipped by `countUseStates`, but the
-				// recognized `React.useState` setter still resets to its initial
-				// value.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -282,7 +273,6 @@ export function Page({ userId }: { userId: string }): React.Element {
 				documentation: { id: "pass", title: "Component reset with a key" },
 			},
 			{
-				// Because undefined !== null
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -299,11 +289,6 @@ export function List({ items }: { items: ReadonlyArray<string> }): React.Element
 `,
 			},
 			{
-				// Verifies that the rule doesn't crash when it can't find the
-				// containing component to count `useState`s. This *is* a
-				// rule-break, but detecting the lowercased function name would
-				// probably introduce more false positives than it'd save in false
-				// negatives.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -358,7 +343,6 @@ export function ProfilePage({ userId }: { userId: string }): React.Element {
 `,
 			},
 			{
-				// https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect/issues/55
 				code: `
 import React, { useEffect, useState, useTransition } from "@rbxts/react";
 
@@ -377,9 +361,6 @@ export function Foo(): React.Element {
 `,
 			},
 			{
-				// `countUseStates` only counts member calls whose object is
-				// named `React`, so a differently-named object isn't recognized
-				// and the state isn't counted.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -396,8 +377,6 @@ export function ProfilePage({ userId }: { userId: string }): React.Element {
 `,
 			},
 			{
-				// A computed member call without a recognized setter: no state
-				// calls are detected, so the effect isn't an all-state reset.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -414,9 +393,6 @@ export function ProfilePage({ userId }: { userId: string }): React.Element {
 `,
 			},
 			{
-				// The HOC's first argument is an options object rather than the
-				// component, so `countUseStates` cannot count the component's
-				// `useState` calls.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -440,8 +416,6 @@ export default ProfilePage;
 `,
 			},
 			{
-				// An effect with no dependency array has no dependency
-				// references to check.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -457,9 +431,6 @@ export function ProfilePage(): React.Element {
 `,
 			},
 			{
-				// A state setter referenced through an alias has no call
-				// expression, so `isSetStateToInitialValue` can't confirm the
-				// reset.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 

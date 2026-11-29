@@ -18,6 +18,7 @@ function createComparisonRule(
 					if (node.callee.type !== "Identifier" || node.callee.name !== "check") return;
 
 					const [argument] = node.arguments;
+
 					if (argument === undefined || argument.type === "SpreadElement") return;
 
 					context.report({
@@ -240,8 +241,7 @@ describe("no-useless-default comparison helpers", () => {
 	describe("unsupported canonical values", () => {
 		ts.run(
 			"no-useless-default unsupported defaults",
-			// @ts-expect-error Deliberately exercises the runtime fallback for
-			// unknown canonical types.
+			// @ts-expect-error Unknown type hits the runtime fallback.
 			createComparisonRule({ type: "unsupported", value: "x" }),
 			{
 				invalid: [{ code: "check('x');", errors: [{ messageId: "mismatch" }] }],
@@ -529,8 +529,6 @@ describe("no-useless-default imperative detection", () => {
 				],
 			},
 			{
-				// Reported as before, but the fix is withheld: removing it
-				// would leave the label with the "Label" default.
 				code: 'function makeLabel() { const label = new Instance("TextLabel"); label.Text = ""; return label; }',
 				output: null,
 				errors: [
@@ -551,7 +549,6 @@ describe("no-useless-default imperative detection", () => {
 				],
 			},
 			{
-				// A bare return does not stop tracking.
 				code: 'function d() { const c = new Instance("UISizeConstraint"); return; c.MinSize = new Vector2(); }',
 				output: 'function d() { const c = new Instance("UISizeConstraint"); return; }',
 				errors: [
@@ -562,7 +559,6 @@ describe("no-useless-default imperative detection", () => {
 				],
 			},
 			{
-				// `new Instance` makes "Label", not the JSX default.
 				code: 'function makeLabel() { const label = new Instance("TextLabel"); label.Text = "Label"; return label; }',
 				output: 'function makeLabel() { const label = new Instance("TextLabel"); return label; }',
 				errors: [
@@ -573,7 +569,6 @@ describe("no-useless-default imperative detection", () => {
 				],
 			},
 			{
-				// An escape through a declaration withholds the fix.
 				code: 'const p = new Instance("Part"); const weld = attach(p); p.Anchored = false;',
 				output: null,
 				errors: [{ data: { className: "Part", propertyName: "Anchored" }, messageId: "uselessDefault" }],
@@ -636,7 +631,6 @@ describe("no-useless-default imperative detection", () => {
 			{
 				code: 'const className = "UISizeConstraint"; const c = new Instance(className); c.MinSize = new Vector2();',
 			},
-			// An earlier write to the same property means this one resets it.
 			{ code: 'const p = new Instance("Part"); p.Anchored = true; p.Anchored = false;' },
 			{ code: 'const p = new Instance("Part"); const q = p; q.Anchored = true; p.Anchored = false;' },
 		],

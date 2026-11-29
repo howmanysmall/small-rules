@@ -10,6 +10,7 @@ describe("local-rules", () => {
 		expect.assertions(2);
 
 		expect(localRules.meta?.name).toBe("local");
+
 		expect(localRules.rules).toStrictEqual({
 			"prefer-existing-guard": preferExistingGuard,
 			"prefer-node-type-constant": preferNodeTypeConstant,

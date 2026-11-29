@@ -428,7 +428,7 @@ formatting and Oxlint semantic preservation.
 ### 2. Add the Rule to the Documentation Manifest
 
 Add `{ name: "my-rule" }` to the correct category in
-`documentation/src/data/rule-manifest.ts`:
+`documentation/src/data/rule/rule-manifest.ts`:
 
 - `general` — control flow, correctness, and general code quality
 - `naming` — naming, type style, and file conventions
@@ -437,7 +437,7 @@ Add `{ name: "my-rule" }` to the correct category in
 
 The manifest drives the rule index, category pages, sidebar, facts, options,
 and canonical route. Do not duplicate that data elsewhere. Add an entry to
-`documentation/src/data/rule-relations.ts` only when a real relationship with
+`documentation/src/data/rule/rule-relations.ts` only when a real relationship with
 another rule exists.
 
 ### 3. Create the Thin MDX Page
@@ -457,7 +457,7 @@ import RulePage from "$components/rule-page.astro";
 ```
 
 Use the title produced by `formatRuleTitle` in
-`documentation/src/data/rule-manifest.ts`. Do not copy diagnostics,
+`documentation/src/data/rule/rule-manifest.ts`. Do not copy diagnostics,
 configuration, options, or examples into MDX; `RulePage` derives them from the
 rule metadata, manifest, and documented test cases. Add a rationale slot only
 when the rule needs explanation beyond those generated sections.
@@ -897,7 +897,7 @@ Please create new utility functions / modules to reduce duplicated code.
 - [ ] Exactly one documented failing case and one documented passing case in
       `src/rules/{category}/{rule-name}.test.ts`, or a reasoned manifest `exampleExemption`
 - [ ] Added to the correct category in
-      `documentation/src/data/rule-manifest.ts`
+      `documentation/src/data/rule/rule-manifest.ts`
 - [ ] Thin rule page created at
       `documentation/src/content/docs/rules/{category}/{rule-name}.mdx`
 - [ ] Did **not** hardcode docs catalog/category rule counts; counts come from

@@ -9,7 +9,7 @@ export const vitiateConfiguration = mergeConfig(sharedConfiguration, {
 		name: "fuzz",
 		coverage: { enabled: false },
 		fileParallelism: false,
-		include: ["tests/**/*.fuzz.ts"],
+		include: ["test/**/*.fuzz.ts"],
 		maxWorkers: 1,
 		// --fuzz-time is the per-target budget; a vitest timeout would cut it
 		// short.

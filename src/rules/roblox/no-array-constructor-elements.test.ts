@@ -285,7 +285,6 @@ consume(items);
 				options: [{ requireExplicitGenericOnNewArray: false }],
 				errors: [{ messageId: "collapseArrayPushInitialization" }],
 			},
-			// A push that reads the array still reports, with no fix to offer
 			{
 				code: `
 const items = new Array<number>();

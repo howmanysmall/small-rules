@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import nodePath from "node:path";
 import { describe, it } from "vitest";
 
-import { parseGeneratedRelations } from "$documentation/data/rule-relations";
+import { parseGeneratedRelations } from "$documentation/data/rule/rule-relations";
 import {
 	createCacheKey,
 	createJudgmentCache,
@@ -16,7 +16,7 @@ import { checkRelationsDocument } from "$script-utilities/rule-relations/validat
 
 import { createJudgments } from "./fixtures";
 
-import type { RuleRelation } from "$documentation/data/rule-relations";
+import type { RuleRelation } from "$documentation/data/rule/rule-relations";
 import type { RuleCard } from "$script-utilities/rule-relations/types";
 
 const cacheKeyPattern = /^[0-9a-f]{64}$/u;
@@ -98,10 +98,12 @@ describe("stableStringify", () => {
 			["y", 2],
 			["x", 1],
 		]);
+
 		const reorderedObject = recordFromEntries<number | Record<string, number>>([
 			["nested", reorderedNested],
 			["a", 1],
 		]);
+
 		const reorderedPair = recordFromEntries([
 			["b", 2],
 			["a", 1],
@@ -124,13 +126,16 @@ describe("file caches", () => {
 		expect.assertions(4);
 
 		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-cache-"));
+
 		onTestFinished(() => {
 			rmSync(directory, { force: true, recursive: true });
 		});
+
 		const judgmentCache = createJudgmentCache(nodePath.join(directory, "judgments"));
 		const reasonCache = createReasonCache(nodePath.join(directory, "reasons"));
 
 		judgmentCache.set("pair", judgmentsFixture);
+
 		reasonCache.set("pair", "One sentence.");
 
 		expect(judgmentCache.get("pair")).toStrictEqual(judgmentsFixture);
@@ -143,10 +148,13 @@ describe("file caches", () => {
 		expect.assertions(2);
 
 		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-cache-"));
+
 		onTestFinished(() => {
 			rmSync(directory, { force: true, recursive: true });
 		});
+
 		writeFileSync(nodePath.join(directory, "broken.json"), "not json", "utf8");
+
 		writeFileSync(nodePath.join(directory, "wrong.json"), '{"unexpected": true}', "utf8");
 
 		expect(createJudgmentCache(directory).get("broken")).toBeUndefined();
@@ -187,6 +195,7 @@ describe("createReasonMessages", () => {
 
 		const base = { left: cardFixtures["no-print"], relation: relatedDraft, right: cardFixtures["no-warn"] };
 		const [first] = createReasonMessages(base);
+
 		const [retry] = createReasonMessages({
 			...base,
 			previous: {
@@ -223,6 +232,7 @@ describe("validateReason", () => {
 		expect(validateReason({ allNames, reason: "See no-error for failures.", relation: relatedDraft })).toHaveLength(
 			1,
 		);
+
 		expect(validateReason({ allNames, reason: "  ", relation: relatedDraft })).toHaveLength(1);
 		expect(validateReason({ allNames, reason: "One\ntwo.", relation: relatedDraft })).toHaveLength(1);
 		expect(validateReason({ allNames, reason: "x".repeat(161), relation: relatedDraft })).toHaveLength(1);
@@ -299,12 +309,14 @@ describe("checkRelationsDocument", () => {
 			maxRelationsPerRule: 8,
 			pins: [],
 		});
+
 		const duplicatePins = checkRelationsDocument({
 			denylist: [],
 			edges: [],
 			maxRelationsPerRule: 8,
 			pins: [relatedDraft, { ...relatedDraft, reason: "Second." }],
 		});
+
 		const overCap = checkRelationsDocument({
 			denylist: [],
 			edges: [

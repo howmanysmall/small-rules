@@ -14,6 +14,7 @@ const testRule = defineRule({
 				if (node.callee.type !== "Identifier" || node.callee.name !== "check") return;
 
 				const [argument] = node.arguments;
+
 				if (argument === undefined || argument.type === "SpreadElement") return;
 
 				context.report({
@@ -42,7 +43,6 @@ describe("isExpressionSideEffectSafe", () => {
 	it("should treat private identifier property keys as safe parser keys", ({ expect }) => {
 		expect.assertions(1);
 
-		// Arrange
 		const expression: ESTree.Expression = fromPartial({
 			properties: [
 				{
@@ -57,10 +57,8 @@ describe("isExpressionSideEffectSafe", () => {
 			type: "ObjectExpression",
 		});
 
-		// Act
 		const result = isExpressionSideEffectSafe(expression);
 
-		// Assert
 		expect(result).toBe(true);
 	});
 

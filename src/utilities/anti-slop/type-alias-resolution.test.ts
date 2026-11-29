@@ -35,6 +35,7 @@ function parseCode(code: string): HarnessSourceCode {
 
 function getProgram(source: HarnessSourceCode): ESTree.Program {
 	if (isNode(source.ast) && source.ast.type === "Program") return source.ast;
+
 	throw new Error("Source AST is not a program node.");
 }
 
@@ -44,6 +45,7 @@ function findTypeReference(source: HarnessSourceCode, name: string): ESTree.TSTy
 
 function findNthTypeReference(source: HarnessSourceCode, name: string, index: number): ESTree.TSTypeReference {
 	const found = new Array<ESTree.TSTypeReference>();
+
 	traverseAst(source.ast, {
 		TSTypeReference(node: HarnessNode) {
 			if (
@@ -56,7 +58,9 @@ function findNthTypeReference(source: HarnessSourceCode, name: string, index: nu
 			}
 		},
 	});
+
 	const reference = found[index];
+
 	if (reference === undefined) {
 		throw new Error(`Type reference "${name}" at index ${index} not found.`);
 	}
@@ -66,6 +70,7 @@ function findNthTypeReference(source: HarnessSourceCode, name: string, index: nu
 
 function findQualifiedTypeReference(source: HarnessSourceCode): ESTree.TSTypeReference {
 	let found: ESTree.TSTypeReference | undefined;
+
 	traverseAst(source.ast, {
 		TSTypeReference(node: HarnessNode) {
 			if (isNode(node) && node.type === "TSTypeReference" && node.typeName.type === "TSQualifiedName") {
@@ -90,6 +95,7 @@ const matchesUnknown: ResolvedTypeMatcher = function matchesUnknown(resolved, en
 
 	if (resolved.type === "TSParenthesizedType") {
 		enqueue(resolved.typeAnnotation);
+
 		return false;
 	}
 
@@ -103,6 +109,7 @@ const matchesUnknown: ResolvedTypeMatcher = function matchesUnknown(resolved, en
 
 	if (resolved.type === "TSFunctionType") {
 		enqueue(resolved.returnType.typeAnnotation);
+
 		return false;
 	}
 
@@ -116,6 +123,7 @@ const matchesUnknown: ResolvedTypeMatcher = function matchesUnknown(resolved, en
 
 	if (resolved.type === "TSConditionalType") {
 		enqueue(resolved.trueType);
+
 		return false;
 	}
 
@@ -125,12 +133,11 @@ const matchesUnknown: ResolvedTypeMatcher = function matchesUnknown(resolved, en
 function doesReferenceResolveToUnknown(code: string, name: string, index = 0): boolean {
 	const source = parseCode(code);
 	const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
+
 	return getResolvedTypeMatches(findNthTypeReference(source, name, index), environment, matchesUnknown);
 }
 
 describe("visibleTypeAlias", () => {
-	// Catches a module alias being unavailable at a lexical use site.
-	// The expected declaration follows TypeScript's module type namespace.
 	it("collects known module and nested aliases under their names", () => {
 		expect.assertions(3);
 
@@ -142,6 +149,7 @@ describe("visibleTypeAlias", () => {
 				"let value: Payload;",
 			].join("\n"),
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 		const use = findTypeReference(source, "Payload");
 		const alias = getVisibleTypeAlias("Payload", use, environment);
@@ -149,9 +157,11 @@ describe("visibleTypeAlias", () => {
 		expect(environment.getBindings("Payload").map((candidate) => candidate.alias?.id.name)).toStrictEqual([
 			"Payload",
 		]);
+
 		expect(
 			new Set(environment.getBindings("Duplicate").map((candidate) => getAnnotationType(candidate.alias))),
 		).toStrictEqual(new Set(["TSNumberKeyword", "TSStringKeyword"]));
+
 		expect(getAnnotationType(alias)).toBe("TSUnknownKeyword");
 	});
 
@@ -308,6 +318,7 @@ describe("visibleTypeAlias", () => {
 		const source = parseCode(
 			"const Local = class Record { value!: Record }; let outside: Record<string, unknown>;",
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 		const inside = findNthTypeReference(source, "Record", 0);
 		const outside = findNthTypeReference(source, "Record", 1);
@@ -371,6 +382,7 @@ describe("visibleTypeAlias", () => {
 				"let outside: Shared;",
 			].join("\n"),
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 		const inside = getVisibleTypeAlias("Shared", findNthTypeReference(source, "Shared", 0), environment);
 		const outside = getVisibleTypeAlias("Shared", findNthTypeReference(source, "Shared", 1), environment);
@@ -436,6 +448,7 @@ describe("visibleTypeAlias", () => {
 		const source = parseCode(
 			`type Shared = unknown; namespace Owner { ${declaration} } namespace Owner { let value: Shared; }`,
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 		const use = findTypeReference(source, "Shared");
 
@@ -482,6 +495,7 @@ describe("visibleTypeAlias", () => {
 				"namespace A { namespace B { let value: Shared; } }",
 			].join("\n"),
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 
 		expect(getVisibleTypeAlias("Shared", findTypeReference(source, "Shared"), environment)).toBeUndefined();
@@ -532,6 +546,7 @@ describe("visibleTypeAlias", () => {
 		const source = parseCode(
 			'declare module "Owner" { type Shared = unknown; } namespace Owner { let value: Shared; }',
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 
 		expect(getVisibleTypeAlias("Shared", findTypeReference(source, "Shared"), environment)).toBeUndefined();
@@ -546,6 +561,7 @@ describe("visibleTypeAlias", () => {
 				"namespace Owner { let value: Shared; }",
 			].join("\n"),
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 
 		expect(getVisibleTypeAlias("Shared", findTypeReference(source, "Shared"), environment)).toBeUndefined();
@@ -576,6 +592,7 @@ describe("visibleTypeAlias", () => {
 				'declare module "pkg" { namespace A { let value: X; } }',
 			].join("\n"),
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 
 		expect(getVisibleTypeAlias("X", findTypeReference(source, "X"), environment)).toBeUndefined();
@@ -599,6 +616,7 @@ describe("visibleTypeAlias", () => {
 				"declare global { namespace Scope { type Global = unknown; let global: Local; } }",
 			].join("\n"),
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 
 		expect(getVisibleTypeAlias("Global", findTypeReference(source, "Global"), environment)).toBeUndefined();
@@ -622,6 +640,7 @@ describe("visibleInterfaceDeclarations", () => {
 		const source = parseCode(
 			"interface Item { outer: string } function run() { interface Item { local: string } let local: Item; } let outer: Item;",
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 		const local = getVisibleInterfaceDeclarations("Item", findNthTypeReference(source, "Item", 0), environment);
 		const outer = getVisibleInterfaceDeclarations("Item", findNthTypeReference(source, "Item", 1), environment);
@@ -657,6 +676,7 @@ describe("visibleInterfaceDeclarations", () => {
 		const source = parseCode(
 			"namespace Owner { export interface Shared {} } namespace Owner { export interface Shared { value: string } let item: Shared; }",
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 
 		expect(
@@ -681,7 +701,9 @@ describe("visibleInterfaceDeclarations", () => {
 		const source = parseCode(
 			"export {}; declare global { interface Shared { global: string } } let outside: Shared;",
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
+
 		const declarations = getVisibleInterfaceDeclarations(
 			"Shared",
 			findTypeReference(source, "Shared"),
@@ -701,12 +723,15 @@ describe("visibleInterfaceDeclarations", () => {
 				"let outside: Shared;",
 			].join("\n"),
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
+
 		const inside = getVisibleInterfaceDeclarations(
 			"Shared",
 			findNthTypeReference(source, "Shared", 0),
 			environment,
 		);
+
 		const outside = getVisibleInterfaceDeclarations(
 			"Shared",
 			findNthTypeReference(source, "Shared", 1),
@@ -721,8 +746,10 @@ describe("visibleInterfaceDeclarations", () => {
 function getInterfacePropertyNames(declarations?: ReadonlyArray<ESTree.TSInterfaceDeclaration>): Array<string> {
 	const names = new Array<string>();
 	const visibleDeclarations = declarations ?? [];
+
 	for (const declaration of visibleDeclarations) {
 		const { body } = declaration.body;
+
 		for (const member of body) {
 			if (member.type === "TSPropertySignature" && member.key.type === "Identifier") {
 				names.push(member.key.name);
@@ -806,6 +833,7 @@ describe("resolvedTypeMatches", () => {
 		const source = parseCode(
 			"type Value = unknown; declare namespace Owner { type Value = string } let value: Owner.Value;",
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 
 		expect(getResolvedTypeMatches(findQualifiedTypeReference(source), environment, matchesUnknown)).toBe(false);
@@ -834,6 +862,7 @@ describe("resolvedTypeMatches", () => {
 		expect(doesReferenceResolveToUnknown("type Outer<T> = <T>() => T; let value: Outer<unknown>;", "Outer")).toBe(
 			false,
 		);
+
 		expect(doesReferenceResolveToUnknown("type Outer<T> = () => T; let value: Outer<unknown>;", "Outer")).toBe(
 			true,
 		);
@@ -958,6 +987,7 @@ describe("type resolution", () => {
 		const source = parseCode(
 			"type Identity<Value> = Value; type Outer<T> = Identity<Readonly<T>>; let value: Outer<unknown>;",
 		);
+
 		const environment = createTypeAliasEnvironment(getProgram(source), source.visitorKeys);
 		const outer = resolveTypeReference(createTypeResolution(findNthTypeReference(source, "Outer", 0)), environment);
 		const identity = resolveNext(outer, environment);
@@ -980,6 +1010,7 @@ describe("type resolution", () => {
 
 function getFirstTypeArgument(type: ESTree.TSType): ESTree.TSType | undefined {
 	if (type.type !== "TSTypeReference") return undefined;
+
 	return type.typeArguments?.params[0];
 }
 
@@ -988,8 +1019,11 @@ function resolveFirstTypeArgument(
 	environment: ReturnType<typeof createTypeAliasEnvironment>,
 ): TypeResolution | undefined {
 	if (resolution === undefined) return undefined;
+
 	const argument = getFirstTypeArgument(resolution.type);
+
 	if (argument === undefined) return undefined;
+
 	return resolveTypeReference(continueTypeResolution(resolution, argument), environment);
 }
 

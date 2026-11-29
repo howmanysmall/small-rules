@@ -33,13 +33,18 @@ describe("no-warn", () => {
 			},
 		],
 		valid: [
-			// A local binding of the same name is not the global.
-			'import { warn } from "./log"; warn("message");',
-			"function run(warn) { warn('message'); }",
+			{
+				code: 'import { warn } from "./log"; warn("message");',
+				documentation: { id: "pass", title: "imported warn binding" },
+			},
+			{
+				code: "function run(warn) { warn('message'); }",
+				documentation: { id: "pass-parameter", title: "warn as a parameter name" },
+			},
 			"function warn(message) { return message; } warn('message');",
 			{
 				code: "Log.warn('Hello');",
-				documentation: { id: "pass", title: "logger warn call" },
+				documentation: { id: "pass-logger-call", title: "logger warn call" },
 			},
 			"Log.Warning(value);",
 			"console.log('test');",
@@ -52,8 +57,7 @@ describe("no-warn", () => {
 		],
 	});
 
-	// A type-only binding of the same name does not shadow the global.
-	ts.run("no-warn type bindings", rule, {
+	ts.run("no-warn type-only bindings", rule, {
 		invalid: [
 			{ code: 'type warn = string;\nwarn("a");', errors: [{ messageId: "noWarn" }] },
 			{ code: 'interface warn {}\nwarn("a");', errors: [{ messageId: "noWarn" }] },

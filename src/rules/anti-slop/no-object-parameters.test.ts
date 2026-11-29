@@ -4,6 +4,7 @@ import { ts } from "@small-rules/rule-harness/rule-testers";
 import rule from "$oxc-rules/anti-slop/no-object-parameters";
 
 const objectParameter = { messageId: "objectParameter" };
+
 const objectParameterSyntaxes = [
 	"const consume = (value: object) => {};",
 	"const consume = function (value: object) {};",

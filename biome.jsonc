@@ -64,7 +64,7 @@
 			"!**/*.js",
 			"!**/{dist,do-not-sync-ever,garbage,node_modules}/**",
 			"!documentation/src/components/rule-index-data.ts",
-			"!tests/fixtures/tsgolint-version/**/*.yaml"
+			"!test/fixtures/tsgolint-version/**/*.yaml"
 		],
 		"indentStyle": "tab",
 		"indentWidth": 4,
@@ -530,7 +530,7 @@
 		},
 
 		{
-			"includes": ["tests/fixtures/**/*"],
+			"includes": ["test/fixtures/**/*"],
 			"linter": {
 				"rules": {
 					"correctness": {
@@ -586,7 +586,7 @@
 		},
 
 		{
-			"includes": ["documentation/src/**/*.astro", "tests/fixtures/**/*.tsx"],
+			"includes": ["documentation/src/**/*.astro", "test/fixtures/**/*.tsx"],
 			"linter": {
 				"domains": {
 					"react": "none"
@@ -609,7 +609,7 @@
 		},
 
 		{
-			"includes": ["**/*.test.ts", "scripts/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}"],
+			"includes": ["**/*.test.ts", "scripts/**/*.{ts,tsx}", "test/**/*.{ts,tsx}"],
 			"linter": {
 				"rules": {
 					"complexity": {

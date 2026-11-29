@@ -33,7 +33,6 @@ describe("no-print", () => {
 			},
 		],
 		valid: [
-			// A local binding of the same name is not the global.
 			'import { print } from "./log"; print("message");',
 			"function run(print) { print('message'); }",
 			"function print(message) { return message; } print('message');",
@@ -52,8 +51,7 @@ describe("no-print", () => {
 		],
 	});
 
-	// A type-only binding of the same name does not shadow the global.
-	ts.run("no-print type bindings", rule, {
+	ts.run("no-print type-only bindings do not shadow the global", rule, {
 		invalid: [
 			{ code: 'type print = string;\nprint("a");', errors: [{ messageId: "noPrint" }] },
 			{ code: 'interface print {}\nprint("a");', errors: [{ messageId: "noPrint" }] },

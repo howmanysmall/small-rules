@@ -12,6 +12,7 @@ import type { PairJudgments, RelationResolution } from "$script-utilities/rule-r
 
 function createResult(judgments: PairJudgments): RegenerationResult {
 	const key = getPairKey("no-print", "no-warn");
+
 	return {
 		edges: [],
 		judgments: new Map([[key, judgments]]),
@@ -66,6 +67,7 @@ describe("relation review report", () => {
 			negativeLabelCount: 1,
 			positiveLabelCount: 0,
 		});
+
 		expect(report.qualityEvaluation.unjudgedPairs).toStrictEqual([{ from: "no-error", to: "no-print" }]);
 		expect(report.modelJudgments.rejectedCount).toBe(1);
 	});
@@ -87,11 +89,13 @@ describe("relation review report", () => {
 		expect.assertions(2);
 
 		const base = { denylist: [], previous: [] };
+
 		const related = createRelationReviewReport({
 			...base,
 			pins: [{ from: "no-warn", kind: "related", reason: "Fixture.", to: "no-print" }],
 			result: createResult(createJudgments()),
 		});
+
 		const reversed = createRelationReviewReport({
 			...base,
 			pins: [{ from: "no-warn", kind: "depends-on", reason: "Fixture.", to: "no-print" }],
@@ -118,6 +122,7 @@ describe("relation review report", () => {
 		expect(report.modelJudgments.needsReview).toMatchObject([
 			{ judgments: { assessment: { probabilities: { "2": 0.9 } } } },
 		]);
+
 		expect(report.modelJudgments.capped).toHaveLength(0);
 		expect(report.modelJudgments.rejectedCount).toBe(0);
 		expect(report.modelJudgments.published).toHaveLength(0);
@@ -215,12 +220,14 @@ describe("relation review report", () => {
 
 		expect(report.modelJudgments.needsReviewCount).toBe(5);
 		expect(report.modelJudgments.omittedLowSignalReviewCount).toBe(1);
+
 		expect(report.modelJudgments.needsReview.map((finding) => [finding.left, finding.right])).toStrictEqual([
 			["no-print", "no-warn"],
 			["no-error", "no-print"],
 			["no-error", "no-warn"],
 			["no-print", "prefer-idiv"],
 		]);
+
 		expect(report.modelJudgments.capped).toHaveLength(0);
 	});
 
@@ -249,12 +256,14 @@ describe("relation review report", () => {
 		});
 
 		expect(report.qualityEvaluation.checkedPairCount).toBe(1);
+
 		expect(report.qualityEvaluation.disagreements).toMatchObject([
 			{
 				actual: { relation: { kind: "supersedes" } },
 				expected: { from: "no-print", kind: "related", to: "no-warn" },
 			},
 		]);
+
 		expect(report.modelJudgments.capped).toMatchObject([{ relation: { kind: "supersedes" } }]);
 	});
 });

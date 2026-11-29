@@ -14,6 +14,7 @@ const traversalRule = defineRule({
 		return {
 			"Program:exit"(node): void {
 				let callCount = 0;
+
 				forEachNode(node, (current) => {
 					if (current.type === "FunctionDeclaration") return false;
 
@@ -64,6 +65,7 @@ const resolutionRule = defineRule({
 		return {
 			Identifier(node): void {
 				const variable = getResolvedVariable(context.sourceCode, node);
+
 				if (variable === undefined) {
 					context.report({ messageId: "unresolved", node });
 				} else {
@@ -83,8 +85,6 @@ describe("getResolvedVariable", () => {
 	js.run("get-resolved-variable", resolutionRule, {
 		invalid: [
 			{
-				// A declaration with an initializer writes its own name, so
-				// the declared name and the later use both resolve.
 				code: "const value = 1; value;",
 				errors: [
 					{ data: { definitions: "1" }, messageId: "resolved" },
@@ -92,13 +92,10 @@ describe("getResolvedVariable", () => {
 				],
 			},
 			{
-				// A reference no binding declares stays unresolved.
 				code: "missing;",
 				errors: [{ messageId: "unresolved" }],
 			},
 			{
-				// A function's own name is a binding and not a reference, so
-				// the lookup climbs every enclosing scope before giving up.
 				code: "function outer() { const inner = 1; return inner; }",
 				errors: [
 					{ messageId: "unresolved" },
