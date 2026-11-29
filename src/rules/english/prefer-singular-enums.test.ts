@@ -9,17 +9,17 @@ function errorWithName(name: string): RuleTestError {
 	return { message: `Enum name "${name}" should be singular.` };
 }
 
-const regularPluralCases: InvalidRuleCase[] = [
+const regularPluralCases: Array<InvalidRuleCase> = [
 	{
 		code: "enum SortOrders {MostRecent, LeastRecent, Newest, Oldest}",
-		errors: [{ message: 'Enum name "SortOrders" should be singular.' }],
 		documentation: { id: "fail", title: "Plural enum names" },
+		errors: [{ message: 'Enum name "SortOrders" should be singular.' }],
 	},
 	{ code: "enum Commands {Up, Down}", errors: [errorWithName("Commands")] },
 	{ code: "enum Pages {Products, Orders}", errors: [errorWithName("Pages")] },
 ];
 
-const programmingPluralCases: InvalidRuleCase[] = [
+const programmingPluralCases: Array<InvalidRuleCase> = [
 	{ code: "enum UserStatuses {}", errors: [errorWithName("UserStatuses")] },
 	{ code: "enum Properties {}", errors: [errorWithName("Properties")] },
 	{ code: "enum Categories {}", errors: [errorWithName("Categories")] },
@@ -31,14 +31,14 @@ const programmingPluralCases: InvalidRuleCase[] = [
 	{ code: "enum Keys {}", errors: [errorWithName("Keys")] },
 ];
 
-const acronymPluralCases: InvalidRuleCase[] = [
+const acronymPluralCases: Array<InvalidRuleCase> = [
 	{ code: "enum IDs {}", errors: [errorWithName("IDs")] },
 	{ code: "enum URLs {}", errors: [errorWithName("URLs")] },
 	{ code: "enum APIs {}", errors: [errorWithName("APIs")] },
 	{ code: "enum DTOs {}", errors: [errorWithName("DTOs")] },
 ];
 
-const irregularPluralCases: InvalidRuleCase[] = [
+const irregularPluralCases: Array<InvalidRuleCase> = [
 	{ code: "enum Feet {Left, Right}", errors: [errorWithName("Feet")] },
 	{ code: "enum People {}", errors: [errorWithName("People")] },
 	{ code: "enum Children {}", errors: [errorWithName("Children")] },
@@ -48,22 +48,22 @@ const irregularPluralCases: InvalidRuleCase[] = [
 	{ code: "enum Axes {}", errors: [errorWithName("Axes")] },
 ];
 
-const snakeCasePluralCases: InvalidRuleCase[] = [
+const snakeCasePluralCases: Array<InvalidRuleCase> = [
 	{ code: "enum USER_STATUSES {}", errors: [errorWithName("USER_STATUSES")] },
 ];
 
-const allCapsAndLowercaseSPluralCases: InvalidRuleCase[] = [
+const allCapsAndLowercaseSPluralCases: Array<InvalidRuleCase> = [
 	{ code: "enum USERS {}", errors: [errorWithName("USERS")] },
 	{ code: "enum UserIDs {}", errors: [errorWithName("UserIDs")] },
 ];
 
-const shortAcronymPluralCases: InvalidRuleCase[] = [
+const shortAcronymPluralCases: Array<InvalidRuleCase> = [
 	{ code: "enum USER_IDS {}", errors: [errorWithName("USER_IDS")] },
 	{ code: "enum UserIDS {}", errors: [errorWithName("UserIDS")] },
 	{ code: "enum IDS {}", errors: [errorWithName("IDS")] },
 ];
 
-const singularNameCases: ValidRuleCase[] = [
+const singularNameCases: Array<ValidRuleCase> = [
 	{ code: "enum _ {Value}" },
 	{ code: "enum SortOrder {MostRecent, LeastRecent, Newest, Oldest}" },
 	{ code: "enum Command {Up, Down}" },
@@ -83,7 +83,7 @@ const singularNameCases: ValidRuleCase[] = [
 	{ code: "enum Species {}" },
 ];
 
-const acronymEndingInSCases: ValidRuleCase[] = [
+const acronymEndingInSCases: Array<ValidRuleCase> = [
 	{ code: "enum OS {}" },
 	{ code: "enum TargetOS {}" },
 	{ code: "enum GPS {}" },

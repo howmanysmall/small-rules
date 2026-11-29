@@ -64,8 +64,8 @@ describe("no-increment-decrement", () => {
 				output: "let count = 0;\n(count as number) += 1;",
 				options: [{ allowAutofix: true }],
 				errors: [{ messageId: "noIncrement" }],
-				language: "ts",
 				documentation: { id: "fail", title: "Fix keeps parentheses so the type assertion still parses" },
+				language: "ts",
 			},
 			{
 				code: "let count = 0;\n(<number>count)--;",

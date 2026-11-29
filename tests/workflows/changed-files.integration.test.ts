@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, it } from "vitest";
 import { isMaybeString, isString, isUndefined } from "@small-rules/arktype-utilities";
 import { type } from "arktype";
 import { parseYAML } from "confbox";
@@ -67,7 +67,7 @@ describe("changed file collection", () => {
 		changedFiles = collectChangedFiles(command);
 	});
 
-	it("selects only pull request changes after the base branch advances", () => {
+	it("selects only pull request changes after the base branch advances", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(changedFiles).toStrictEqual(Buffer.from("docs.txt\0"));

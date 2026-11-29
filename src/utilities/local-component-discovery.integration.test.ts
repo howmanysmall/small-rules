@@ -138,7 +138,8 @@ describe("addLocalComponentImportIdentifiers Oxc IdentifierName behavior", () =>
 			type: "ImportDeclaration",
 		};
 
-		// @ts-expect-error -- Oxc IdentifierName shape is not expressible in espree types
+		// @ts-expect-error -- Oxc IdentifierName shape is not expressible in
+		// espree types
 		addLocalComponentImportIdentifiers(node, MATCHING_INSPECTION, COMPONENT_NAME, identifiers);
 
 		expect(identifiers.has("Button")).toBe(false);
@@ -163,7 +164,8 @@ describe("addLocalComponentImportIdentifiers", () => {
 			type: "ImportDeclaration",
 		};
 
-		// @ts-expect-error -- minimal ESTree shape for the public utility contract
+		// @ts-expect-error -- minimal ESTree shape for the public utility
+		// contract
 		addLocalComponentImportIdentifiers(node, MATCHING_INSPECTION, COMPONENT_NAME, identifiers);
 
 		expect(identifiers.size).toBe(0);
@@ -187,7 +189,8 @@ describe("inspectRelativeLocalComponentImport", () => {
 		};
 
 		const inspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			node,
 			filename,
 			createComponentDefinition(),
@@ -215,7 +218,8 @@ describe("inspectRelativeLocalComponentImport", () => {
 		};
 
 		const bareInspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			bareImportNode,
 			nodePath.join(project, "src", "screen.tsx"),
 			createComponentDefinition(),
@@ -243,7 +247,8 @@ describe("inspectRelativeLocalComponentImport", () => {
 		};
 
 		const inspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			node,
 			nodePath.join(project, "src", "screen.tsx"),
 			createComponentDefinition(),
@@ -271,7 +276,8 @@ describe("inspectRelativeLocalComponentImport", () => {
 		};
 
 		const inspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			node,
 			nodePath.join(project, "src", "screen.tsx"),
 			createComponentDefinition(),
@@ -299,7 +305,8 @@ describe("inspectRelativeLocalComponentImport", () => {
 		};
 
 		const inspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			node,
 			nodePath.join(project, "src", "screen.tsx"),
 			createComponentDefinition(),
@@ -327,7 +334,8 @@ describe("inspectRelativeLocalComponentImport", () => {
 		};
 
 		const inspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			node,
 			nodePath.join(project, "src", "screen.tsx"),
 			createComponentDefinition(),
@@ -355,7 +363,8 @@ describe("inspectRelativeLocalComponentImport", () => {
 		};
 
 		const inspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			node,
 			nodePath.join(project, "src", "screen.tsx"),
 			createComponentDefinition(),
@@ -383,7 +392,8 @@ describe("inspectRelativeLocalComponentImport", () => {
 		};
 
 		const inspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			node,
 			nodePath.join(project, "src", "screen.tsx"),
 			createComponentDefinition(),
@@ -411,7 +421,8 @@ describe("inspectRelativeLocalComponentImport", () => {
 		};
 
 		const inspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			node,
 			nodePath.join(project, "src", "screen.tsx"),
 			createComponentDefinition(),
@@ -448,13 +459,15 @@ describe("inspectRelativeLocalComponentImport", () => {
 		};
 
 		const matchingInspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			node,
 			nodePath.join(project, "src", "screen.tsx"),
 			definition,
 		);
 		const nonMatchingInspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			node,
 			nodePath.join(project, "src", "screen.tsx"),
 			missingMarkerDefinition,
@@ -485,7 +498,8 @@ describe("inspectRelativeLocalComponentImport", () => {
 
 		for (let index = 0; index < MAX_REGEX_CACHE_SIZE + 6; index += 1) {
 			inspectRelativeLocalComponentImport(
-				// @ts-expect-error -- minimal ESTree shape for the public utility contract
+				// @ts-expect-error -- minimal ESTree shape for the public
+				// utility contract
 				node,
 				filename,
 				{ componentName: `Missing${index}`, fileNames: ["button"] },
@@ -493,7 +507,8 @@ describe("inspectRelativeLocalComponentImport", () => {
 		}
 
 		const inspection = inspectRelativeLocalComponentImport(
-			// @ts-expect-error -- minimal ESTree shape for the public utility contract
+			// @ts-expect-error -- minimal ESTree shape for the public utility
+			// contract
 			node,
 			filename,
 			createComponentDefinition(),
