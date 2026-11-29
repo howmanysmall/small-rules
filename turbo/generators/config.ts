@@ -18,7 +18,7 @@ const RULE_IMPORT_REGEXP = /^import \w+ from "\$oxc-rules\/(?<key>[^"]+)";$/u;
 const RULE_ENTRY_REGEXP = /^\t{2}"(?<key>[^"]+)": \w+,$/u;
 const MANIFEST_ENTRY_REGEXP = /^\t{4}\{ name: "(?<key>[^"]+)" \},$/u;
 
-const MANIFEST_PATH = "documentation/src/data/rule-manifest.ts";
+const MANIFEST_PATH = "documentation/src/data/rule/rule-manifest.ts";
 const PLUGIN_INDEX_PATH = "src/index.ts";
 
 const isAnswers = type({

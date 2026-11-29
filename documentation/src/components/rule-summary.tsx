@@ -5,7 +5,7 @@ import { RuleOptionIcon } from "./rule-option-icon";
 
 import type { PropsWithChildren, ReactNode } from "react";
 
-import type { RuleName } from "$data/rule-manifest";
+import type { RuleName } from "$data/rule/rule-manifest";
 
 interface RuleSummaryProperties {
 	description: string;

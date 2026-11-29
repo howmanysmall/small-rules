@@ -1,6 +1,6 @@
 import { describe, it } from "vitest";
 
-import { appendRulePageSections, findRuleNameByPath, getRulePageSections } from "$data/rule-page-sections";
+import { appendRulePageSections, findRuleNameByPath, getRulePageSections } from "$data/rule/rule-page-sections";
 
 describe("getRulePageSections", () => {
 	it("lists every section a rule page renders, in page order", ({ expect }) => {

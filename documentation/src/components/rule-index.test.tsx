@@ -4,7 +4,7 @@ import { describe, it } from "vitest";
 
 import { RuleIndex } from "$components/rule-index";
 import { createRuleIndexCategories } from "$components/rule-index-data";
-import { ruleFactCategories } from "$data/rule-facts";
+import { ruleFactCategories } from "$data/rule/rule-facts";
 
 const catalogCategories = createRuleIndexCategories(ruleFactCategories.values());
 const catalogRuleCount = catalogCategories.flatMap((category) => category.rules).length;

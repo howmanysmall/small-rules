@@ -2,7 +2,7 @@ import { siteBasePath } from "$utilities/site-base-path";
 
 import type { ReactNode } from "react";
 
-import type { RuleCategoryKey } from "$data/rule-manifest";
+import type { RuleCategoryKey } from "$data/rule/rule-manifest";
 
 interface CategoryCardProperties {
 	category: RuleCategoryKey;

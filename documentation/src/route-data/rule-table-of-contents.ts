@@ -1,6 +1,6 @@
 import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
 
-import { appendRulePageSections, findRuleNameByPath, getRulePageSections } from "$data/rule-page-sections";
+import { appendRulePageSections, findRuleNameByPath, getRulePageSections } from "$data/rule/rule-page-sections";
 
 const RATIONALE_SLOT = /slot=["']rationale["']/u;
 

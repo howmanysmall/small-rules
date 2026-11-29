@@ -23,7 +23,7 @@ import { getPairKey, judgmentDimensions } from "$script-utilities/rule-relations
 
 import { createJudgments } from "./fixtures";
 
-import type { RuleName } from "$documentation/data/rule-manifest";
+import type { RuleName } from "$documentation/data/rule/rule-manifest";
 import type { ReasonCache } from "$script-utilities/rule-relations/cache";
 import type { RegenerationResult } from "$script-utilities/rule-relations/run";
 import type {

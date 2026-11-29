@@ -1,9 +1,9 @@
 import { describe, it } from "vitest";
 
-import { ruleManifest } from "$data/rule-manifest";
-import { createRuleRedirects, ruleRedirects } from "$data/rule-redirects";
+import { ruleManifest } from "$data/rule/rule-manifest";
+import { createRuleRedirects, ruleRedirects } from "$data/rule/rule-redirects";
 
-import type { RuleManifest } from "$data/rule-manifest";
+import type { RuleManifest } from "$data/rule/rule-manifest";
 
 const fixtureManifest = {
 	categories: [

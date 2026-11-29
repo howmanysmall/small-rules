@@ -1,8 +1,8 @@
 import { compareWithLocale } from "@small-rules/string-utilities/compare-with-locale";
 import { type } from "arktype";
 
-import type { RuleName } from "$documentation/data/rule-manifest";
-import type { RuleRelationKind } from "$documentation/data/rule-relations";
+import type { RuleName } from "$documentation/data/rule/rule-manifest";
+import type { RuleRelationKind } from "$documentation/data/rule/rule-relations";
 import type { RuleExample } from "$documentation/utilities/extract-rule-examples";
 
 export type RuleCardExample = Pick<

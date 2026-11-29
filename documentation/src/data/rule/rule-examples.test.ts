@@ -5,8 +5,8 @@ import { Predicate } from "effect";
 import { RuleTester } from "oxlint/plugins-dev";
 import { parse, walk } from "yuku";
 
-import { ruleExamples } from "$data/rule-examples";
-import { ruleManifest } from "$data/rule-manifest";
+import { ruleExamples } from "$data/rule/rule-examples";
+import { ruleManifest } from "$data/rule/rule-manifest";
 import smallRules from "$small-rules";
 import { formatExampleSnippetAsync } from "$utilities/format-rule-example";
 

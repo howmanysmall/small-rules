@@ -4,7 +4,7 @@ import { describe, it, vi } from "vitest";
 
 import { RuleOptionsTable } from "$components/rule-options-table";
 
-import type { ObjectOption } from "$data/rule-options";
+import type { ObjectOption } from "$data/rule/rule-options";
 
 const inlineOption = {
 	name: "environment",

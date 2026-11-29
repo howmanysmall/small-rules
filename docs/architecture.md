@@ -12,7 +12,7 @@ One rule per file. Every rule is built with `createRule(name, category, rule)` f
 
 `createBannedGlobalCallRule({ name, alternative, category, message, messageId, ruleName })` from `src/utilities/banned-global-call-rule.ts` builds the simple global-call bans such as `no-print` and `no-warn`.
 
-`turbo gen rule` scaffolds a rule: the source, its test, and its docs page, registered in `src/index.ts` and `documentation/src/data/rule-manifest.ts`. `turbo gen package` and `turbo gen opencode-plugin` scaffold the other workspaces. The generators live in `turbo/generators/`.
+`turbo gen rule` scaffolds a rule: the source, its test, and its docs page, registered in `src/index.ts` and `documentation/src/data/rule/rule-manifest.ts`. `turbo gen package` and `turbo gen opencode-plugin` scaffold the other workspaces. The generators live in `turbo/generators/`.
 
 ## Tasks - `turbo.json`
 

@@ -1,9 +1,9 @@
 import { describe, it } from "vitest";
 
 import generatedRelationsDocument from "$data/generated/rule-relations.json";
-import { getRelatedRules, isDirectedKind, mergeRelations, parseGeneratedRelations } from "$data/rule-relations";
+import { getRelatedRules, isDirectedKind, mergeRelations, parseGeneratedRelations } from "$data/rule/rule-relations";
 
-import type { RuleRelation, RuleRelationPair } from "$data/rule-relations";
+import type { RuleRelation, RuleRelationPair } from "$data/rule/rule-relations";
 
 const generatedFixture = {
 	from: "no-print",

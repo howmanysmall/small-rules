@@ -11,7 +11,7 @@ import {
 
 import type { DecisionsResponse } from "@openrouter/sdk/models";
 
-import type { RuleName } from "$documentation/data/rule-manifest";
+import type { RuleName } from "$documentation/data/rule/rule-manifest";
 import type { RelationUsage, RuleCard } from "$script-utilities/rule-relations/types";
 
 const noPrintCard: RuleCard = {

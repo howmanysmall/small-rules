@@ -1,6 +1,6 @@
 import { describe, it } from "vitest";
 
-import { ruleManifest } from "$data/rule-manifest";
+import { ruleManifest } from "$data/rule/rule-manifest";
 import smallRules from "$small-rules";
 
 function getManifestRuleNames(): ReadonlyArray<string> {
