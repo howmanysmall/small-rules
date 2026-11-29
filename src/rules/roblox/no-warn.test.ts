@@ -39,12 +39,12 @@ describe("no-warn", () => {
 			},
 			{
 				code: "function run(warn) { warn('message'); }",
-				documentation: { id: "pass", title: "warn as a parameter name" },
+				documentation: { id: "pass-parameter", title: "warn as a parameter name" },
 			},
 			"function warn(message) { return message; } warn('message');",
 			{
 				code: "Log.warn('Hello');",
-				documentation: { id: "pass", title: "logger warn call" },
+				documentation: { id: "pass-logger-call", title: "logger warn call" },
 			},
 			"Log.Warning(value);",
 			"console.log('test');",

@@ -10,11 +10,6 @@ function errorWithName(name: string): RuleTestError {
 }
 
 const regularPluralCases: Array<InvalidRuleCase> = [
-	{
-		code: "enum SortOrders {MostRecent, LeastRecent, Newest, Oldest}",
-		documentation: { id: "fail", title: "Plural enum names" },
-		errors: [{ message: 'Enum name "SortOrders" should be singular.' }],
-	},
 	{ code: "enum Commands {Up, Down}", errors: [errorWithName("Commands")] },
 	{ code: "enum Pages {Products, Orders}", errors: [errorWithName("Pages")] },
 ];
@@ -68,10 +63,6 @@ const singularNameCases: Array<ValidRuleCase> = [
 	{ code: "enum SortOrder {MostRecent, LeastRecent, Newest, Oldest}" },
 	{ code: "enum Command {Up, Down}" },
 	{ code: "enum Page {Products, Orders}" },
-	{
-		code: "enum Status {}",
-		documentation: { id: "pass", title: "Singular enum names" },
-	},
 	{ code: "enum UserStatus {}" },
 	{ code: "enum ID {}" },
 	{ code: "enum URL {}" },
@@ -94,6 +85,11 @@ const acronymEndingInSCases: Array<ValidRuleCase> = [
 describe("prefer-singular-enums", () => {
 	ts.run("prefer-singular-enums", rule, {
 		invalid: [
+			{
+				code: "enum SortOrders {MostRecent, LeastRecent, Newest, Oldest}",
+				errors: [{ message: 'Enum name "SortOrders" should be singular.' }],
+				documentation: { id: "fail", title: "Plural enum names" },
+			},
 			...regularPluralCases,
 			...programmingPluralCases,
 			...acronymPluralCases,
@@ -102,6 +98,13 @@ describe("prefer-singular-enums", () => {
 			...allCapsAndLowercaseSPluralCases,
 			...shortAcronymPluralCases,
 		],
-		valid: [...singularNameCases, ...acronymEndingInSCases],
+		valid: [
+			{
+				code: "enum Status {}",
+				documentation: { id: "pass", title: "Singular enum names" },
+			},
+			...singularNameCases,
+			...acronymEndingInSCases,
+		],
 	});
 });
