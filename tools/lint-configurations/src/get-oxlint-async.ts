@@ -950,7 +950,7 @@ export async function getOxlintAsync({
 				"landmines/no-test-doubles": "error",
 				"landmines/no-unsignaled-poll": "error",
 				"landmines/package-exports": "error",
-				"landmines/package-scripts": "warn",
+				"landmines/package-scripts": "off",
 				"landmines/padding-between-statements": "warn",
 				"landmines/strict-msw": "error",
 				"landmines/test-dir-only-cross-functional": "error",
