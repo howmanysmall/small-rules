@@ -652,9 +652,6 @@ importers:
       '@howmanysmall/lint-configurations':
         specifier: workspace:*
         version: link:tools/lint-configurations
-      '@interfere/landmines':
-        specifier: catalog:lint
-        version: 0.4.0(oxlint@1.95.0(oxlint-tsgolint@7.0.2009))
       '@isentinel/eslint-config':
         specifier: catalog:lint
         version: 8.0.0(patch_hash=1b233ac4095531c7d06d8c3fa70e322add76bfb16cbf1bc584644ad3cd4b7224)(886ab0259f72c8c266032decc951d273)
@@ -1174,6 +1171,9 @@ importers:
       '@howmanysmall/linter-utilities':
         specifier: workspace:*
         version: link:../linter-utilities
+      '@interfere/landmines':
+        specifier: catalog:lint
+        version: 0.4.0(oxlint@1.95.0(oxlint-tsgolint@7.0.2009))
       '@isentinel/eslint-config':
         specifier: catalog:lint
         version: 8.0.0(patch_hash=1b233ac4095531c7d06d8c3fa70e322add76bfb16cbf1bc584644ad3cd4b7224)(886ab0259f72c8c266032decc951d273)

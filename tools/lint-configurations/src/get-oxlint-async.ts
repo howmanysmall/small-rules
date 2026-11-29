@@ -22,6 +22,11 @@ const LOCAL_RULES_PLUGIN = {
 	specifier: fileURLToPath(import.meta.resolve("@small-rules/local-rules")),
 };
 
+const LANDMINES_PLUGIN = {
+	name: "landmines",
+	specifier: fileURLToPath(import.meta.resolve("@interfere/landmines")),
+};
+
 const REACT_DOCTOR_PLUGIN = {
 	name: "react-doctor",
 	specifier: fileURLToPath(import.meta.resolve("oxlint-plugin-react-doctor")),
@@ -914,12 +919,7 @@ export async function getOxlintAsync({
 		{
 			name: "small-rules/landmines",
 			files: NON_BENCHMARKS,
-			jsPlugins: [
-				{
-					name: "landmines",
-					specifier: "@interfere/landmines",
-				},
-			],
+			jsPlugins: [LANDMINES_PLUGIN],
 			rules: {
 				"landmines/colocated-tests": "error",
 				"landmines/declared-test-inputs": "warn",
