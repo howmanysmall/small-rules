@@ -107,7 +107,6 @@ async function getWorkspacePackageNamesAsync(): Promise<ReadonlySet<string>> {
 }
 
 describe("release workflow", () => {
-	// Catches two tag pushes racing into a double or cancelled publish.
 	it("serializes all releases through one never-cancelling concurrency group", ({ expect }) => {
 		expect.assertions(2);
 
@@ -117,8 +116,7 @@ describe("release workflow", () => {
 		expect(workflow.concurrency?.["cancel-in-progress"]).toBe(false);
 	});
 
-	// Catches npm publish, which drops provenance and leaks catalog: refs.
-	it("publishes with provenance through pnpm", ({ expect }) => {
+	it("publishes with provenance through pnpm rather than npm", ({ expect }) => {
 		expect.assertions(2);
 
 		const workflow = isWorkflow.assert(parseYAML(RELEASE_YAML));
@@ -130,14 +128,12 @@ describe("release workflow", () => {
 		expect(publishStep?.run).toContain("--provenance");
 	});
 
-	// A tag commit is validated on main; re-running checks doubles the bill.
 	it("does not rerun CI checks for a tag already validated on main", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(RELEASE_YAML).not.toContain("uses: ./.github/workflows/checks.yaml");
 	});
 
-	// Catches publishing a commit that CI never validated.
 	it("waits for the matching main-branch CI run before publishing", ({ expect }) => {
 		expect.assertions(2);
 
@@ -145,9 +141,7 @@ describe("release workflow", () => {
 		expect(RELEASE_YAML).toContain('gh run watch "$CI_RUN_ID" --exit-status');
 	});
 
-	// Ordering is the contract: notes must land on main before the tag
-	// publishes, or the documentation deployment from main misses them.
-	it("commits release notes to main before publishing the tag", ({ expect }) => {
+	it("commits release notes to main before publishing the tag so the docs deployment sees them", ({ expect }) => {
 		expect.assertions(3);
 
 		const worktreeIndex = RELEASE_YAML.indexOf("git worktree add");
@@ -158,7 +152,6 @@ describe("release workflow", () => {
 		expect(RELEASE_YAML).toContain('git -C "$RELEASE_WORKTREE" push origin HEAD:main');
 	});
 
-	// Catches a dry run mutating the repository, which CI cannot surface.
 	it("keeps dry runs read-only", ({ expect }) => {
 		expect.assertions(2);
 
@@ -166,9 +159,7 @@ describe("release workflow", () => {
 		expect(RELEASE_YAML).not.toContain("env.DRY_RUN == 'true'\n        run: git");
 	});
 
-	// A stray prepublish script or Build step would double-build or ship
-	// stale output.
-	it("uses prepublishOnly as the single real-release build", ({ expect }) => {
+	it("uses prepublishOnly as the single real-release build instead of a prepublish script or Build step", ({ expect }) => {
 		expect.assertions(3);
 
 		const manifest = isPackageScripts.assert(JSON.parse(PACKAGE_JSON));
@@ -184,9 +175,7 @@ describe("release workflow", () => {
 		await expect(packManifestAsync()).resolves.not.toContain("catalog:");
 	});
 
-	// Catches v3.3.0: a workspace package in dependencies packs as 0.0.0 and
-	// 404s for every consumer, because workspace packages are never published.
-	it("depends at runtime only on packages published to the registry", async ({ expect }) => {
+	it("depends at runtime only on packages published to the registry, never on workspace packages", async ({ expect }) => {
 		expect.assertions(1);
 
 		const [manifest, workspacePackages] = await Promise.all([packManifestAsync(), getWorkspacePackageNamesAsync()]);

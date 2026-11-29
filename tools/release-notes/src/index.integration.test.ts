@@ -12,12 +12,6 @@ import {
 	readCommuniqueDefaults,
 } from "./index.ts";
 
-// Bugs these tests guard: the regeneration script picking up non-release
-// files from the releases directory, sorting `v2.10.0` before `v2.9.0`
-// (string order), silently regenerating with a stale model when
-// `communique.toml` moves the key, and the preview summary misreporting how
-// much a release note changed.
-
 describe("release-notes-utilities", () => {
 	describe("getReleaseTag", () => {
 		it("returns the tag for a release note file", ({ expect }) => {

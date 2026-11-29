@@ -3,9 +3,7 @@ import { describe, it } from "vitest";
 import { expandInlineRules } from "./expand-inline-rules";
 
 describe("expandInlineRules", () => {
-	// Catches a new rule landing in the next category because the formatter
-	// collapsed this category's short list onto one line.
-	it("puts each entry of a one-line list on its own line", ({ expect }) => {
+	it("puts each entry of a one-line list on its own line so nothing merges into the next category", ({ expect }) => {
 		expect.assertions(1);
 
 		const lines = ['\t\t\tkey: "cliffy",', '\t\t\trules: [{ name: "first" }, { name: "second" }],', "\t\t},"];
@@ -43,8 +41,7 @@ describe("expandInlineRules", () => {
 		expect(lines).toStrictEqual(["\t\t\trules: [", '\t\t\t\t{ name: "first" },', "\t\t\t],"]);
 	});
 
-	// Catches an edit to the wrong category's list.
-	it("only touches the first list at or after the given line", ({ expect }) => {
+	it("only touches the first list at or after the given line, not a neighbouring category's", ({ expect }) => {
 		expect.assertions(1);
 
 		const lines = [

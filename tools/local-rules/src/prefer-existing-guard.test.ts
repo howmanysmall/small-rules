@@ -328,7 +328,6 @@ describe("prefer-existing-guard inside longer chains", () => {
 		valid: [
 			'const isNamed = isUsed(target) && target.type === "Identifier" /* note */ && target.name === "first";',
 			'const isOther = target.type !== "Identifier" || target.name === "first";',
-			// `!=` coerces where the guard's `===` does not.
 			'const isOther = target.type != "Identifier" || target.name != "first";',
 		],
 	});

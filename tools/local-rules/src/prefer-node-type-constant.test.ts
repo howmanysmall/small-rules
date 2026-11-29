@@ -24,8 +24,7 @@ const catalog = createNodeTypeCatalog(
 	}),
 );
 
-/** Inline uses in other files of the bundle. */
-const OTHER_FILE_USAGE = new Map([["ContinueStatement", 1]]);
+const otherFileUsageCounts = new Map([["ContinueStatement", 1]]);
 
 const utilities = indexUtilities([
 	{
@@ -41,7 +40,7 @@ const utilities = indexUtilities([
 const rule = createPreferNodeTypeConstantRule({
 	catalog,
 	countUsage: (nodeType, _filename, liveCounts) =>
-		(liveCounts.get(nodeType) ?? 0) + (OTHER_FILE_USAGE.get(nodeType) ?? 0),
+		(liveCounts.get(nodeType) ?? 0) + (otherFileUsageCounts.get(nodeType) ?? 0),
 	getUtilities: () => utilities,
 });
 

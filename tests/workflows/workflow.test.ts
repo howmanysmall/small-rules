@@ -165,7 +165,6 @@ const isManifestScripts = type({
 	"scripts?": type({ "[string]": isString }).or(isUndefined),
 });
 
-/** The turbo tasks the Validate, Documentation, and Test jobs run. */
 const CI_TASKS: ReadonlyArray<string> = ["build", "check", "test", "test:browser", "test:unit", "type-check"];
 
 function isExcludedFromSample(path: string): boolean {
@@ -177,10 +176,8 @@ function isSelectedByCi(file: string): boolean {
 }
 
 function getSampleSourceFile(directory: string): string | undefined {
-	// A source file rather than the manifest, so a pattern such as
-	// `**/package.json` cannot select the workspace by accident.
-	const [sample] = globSync(`${directory}/**/*.{ts,tsx,astro}`, { exclude: isExcludedFromSample });
-	return sample;
+	const [sourceFile] = globSync(`${directory}/**/*.{ts,tsx,astro}`, { exclude: isExcludedFromSample });
+	return sourceFile;
 }
 
 function getWorkspacesRunByCi(): ReadonlyArray<string> {
@@ -198,8 +195,8 @@ function getWorkspacesRunByCi(): ReadonlyArray<string> {
 
 function getUnselectedWorkspaces(): ReadonlyArray<string> {
 	return getWorkspacesRunByCi().filter((directory) => {
-		const sample = getSampleSourceFile(directory);
-		return sample === undefined || !isSelectedByCi(sample);
+		const sourceFile = getSampleSourceFile(directory);
+		return sourceFile === undefined || !isSelectedByCi(sourceFile);
 	});
 }
 
@@ -308,9 +305,6 @@ function checkoutAudit(): CheckoutAudit {
 	};
 }
 
-// Only the Pages deploy job may hold write scopes. The coverage job mints an
-// OIDC token for Codecov, which grants no write access to the repository, and
-// it runs no pull request code.
 const ALLOWED_WRITE_SCOPES: ReadonlyMap<string, ReadonlySet<string>> = new Map([
 	["ci/coverage", new Set(["id-token"])],
 	["docs/deploy", new Set(["id-token", "pages"])],
@@ -350,9 +344,6 @@ function writeViolations(): ReadonlyArray<WriteViolation> {
 }
 
 describe("validation workflow triggers", () => {
-	// Bug: a change confined to a workspace package merges with no CI run,
-	// although CI runs that package's tests or type check.
-	// Oracle: every workspace with a CI task has a source file CI selects.
 	it("runs for every workspace package that CI tests or type-checks", ({ expect }) => {
 		expect.assertions(2);
 
@@ -362,9 +353,6 @@ describe("validation workflow triggers", () => {
 });
 
 describe("documentation deployment workflow", () => {
-	// Bug: the public site updates from a dry run or before the package
-	// publishes.
-	// Oracle: the deploy job must wait for publish and require a tag ref.
 	it("releases docs only for version tags, after publish succeeds", ({ expect }) => {
 		expect.assertions(2);
 
@@ -372,17 +360,12 @@ describe("documentation deployment workflow", () => {
 		expect(getDeployNeeds()).toContain("publish");
 	});
 
-	// Bug: an ordinary CI run redeploys the public site.
-	// The missing call is its only trace.
 	it("is never called by ordinary CI", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(getCiJobsCallingDocs()).toStrictEqual([]);
 	});
 
-	// Bug: docs deploy from a pull request push instead of through the release.
-	// Oracle: workflow_call is the release handoff; push and
-	// pull_request are untrusted for a deploy target.
 	it("is callable for releases, not for pull requests", ({ expect }) => {
 		expect.assertions(3);
 
@@ -393,10 +376,6 @@ describe("documentation deployment workflow", () => {
 		expect(triggers.pullRequest).toBeUndefined();
 	});
 
-	// Bug: the deployment gains unneeded write access,
-	// or loses access it needs.
-	// Oracle: Pages deployment needs exactly contents read,
-	// plus pages write and id-token write.
 	it("deploys to GitHub Pages with only the permissions Pages requires", ({ expect }) => {
 		expect.assertions(1);
 
@@ -407,9 +386,6 @@ describe("documentation deployment workflow", () => {
 		});
 	});
 
-	// Bug: a checkout step persists credentials into every following step.
-	// Oracle: hygiene requires persist-credentials: false
-	// on every checkout.
 	it("never persists checkout credentials", ({ expect }) => {
 		expect.assertions(2);
 
@@ -419,10 +395,6 @@ describe("documentation deployment workflow", () => {
 		expect(audit.total).toBeGreaterThan(0);
 	});
 
-	// Bug: a validation workflow gains write credentials
-	// and becomes a confused deputy.
-	// Oracle: least privilege; only the Pages deploy job may hold write scopes,
-	// plus the OIDC token the coverage job sends to Codecov.
 	it("grants validation workflows no write access", ({ expect }) => {
 		expect.assertions(1);
 
