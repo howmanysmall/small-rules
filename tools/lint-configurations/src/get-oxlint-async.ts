@@ -14,6 +14,8 @@ const CONFIGURATION_FILES = `**/*.config.${GLOB_SRC_EXT}`;
 const FIXTURES_FILES = `tests/fixtures/${GLOB_SRC}`;
 const SCRIPT_FILES = `scripts/${GLOB_SRC}`;
 
+const NON_BENCHMARKS = GLOB_TESTS.filter((glob) => !glob.includes(".bench."));
+
 // Resolved here: this package depends on them, the root does not.
 const LOCAL_RULES_PLUGIN = {
 	name: "local",
@@ -557,7 +559,7 @@ export async function getOxlintAsync({
 			test: {
 				vitest: {
 					extended: true,
-					files: GLOB_TESTS.filter((glob) => !glob.includes(".bench.")),
+					files: NON_BENCHMARKS,
 					typecheck: true,
 				},
 			},
@@ -668,7 +670,7 @@ export async function getOxlintAsync({
 		},
 		{
 			name: "small-rules/vitest",
-			files: GLOB_TESTS.filter((glob) => !glob.includes(".bench.")),
+			files: NON_BENCHMARKS,
 			plugins: ["vitest"],
 			rules: {
 				"flawless/no-conditional-in-test": "off",
@@ -798,11 +800,7 @@ export async function getOxlintAsync({
 		},
 		{
 			name: "small-rules/allow-null",
-			files: [
-				"vitest*.config.ts",
-				...GLOB_TESTS.filter((glob) => !glob.includes(".bench.")),
-				"**/*.tsx",
-			] satisfies ReadonlyArray<string>,
+			files: ["vitest*.config.ts", ...NON_BENCHMARKS, "**/*.tsx"] satisfies ReadonlyArray<string>,
 			rules: { "unicorn/no-null": "off" },
 		},
 		{
@@ -912,6 +910,36 @@ export async function getOxlintAsync({
 			name: "small-rules/allow-complexity",
 			files: ["tools/rule-harness/**", "scripts/**"],
 			rules: { complexity: "off" },
+		},
+		{
+			name: "small-rules/landmines",
+			files: NON_BENCHMARKS,
+			jsPlugins: [
+				{
+					name: "landmines",
+					specifier: "@interfere/landmines",
+				},
+			],
+			rules: {
+				"landmines/no-clipboard-read-text": "error",
+				"landmines/no-cold-import-in-test": "error",
+				"landmines/no-cold-start-in-test": "error",
+				"landmines/no-conditional-expect": "error",
+				"landmines/no-elapsed-time-bound": "error",
+				"landmines/no-fixed-sleep": "error",
+				"landmines/no-flake-masking": "error",
+				"landmines/no-imported-mutation": "error",
+				"landmines/no-parameter-branch": "error",
+				"landmines/no-project-max-workers": "error",
+				"landmines/no-self-container-query": "error",
+				"landmines/no-shared-signal": "error",
+				"landmines/no-silent-catch": "error",
+				"landmines/no-stale-render-assertion": "error",
+				"landmines/no-styling-class-assertion": "error",
+				"landmines/no-test-doubles": "error",
+				"landmines/no-unsignaled-poll": "error",
+				"landmines/strict-msw": "error",
+			},
 		},
 	);
 }
