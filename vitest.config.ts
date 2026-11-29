@@ -9,7 +9,7 @@ const isFuzzRun = env.VITIATE_FUZZ === "1" || env.VITIATE_OPTIMIZE === "1" || en
 
 const NARROWING_FLAGS = new Set(["--changed", "--project", "--related", "--shard", "--testNamePattern", "-t"]);
 const TEST_FILE_ARGUMENT = /\.(?:fuzz|test)\.[cm]?tsx?$/u;
-const TEST_ROOTS = ["documentation/", "scripts/", "src/", "tests/"];
+const TEST_ROOTS = ["documentation/", "scripts/", "src/", "test/"];
 
 function getFlagName(argument: string): string {
 	const equalsIndex = argument.indexOf("=");
@@ -31,7 +31,7 @@ const testConfiguration = mergeConfig(
 	defineConfig({
 		test: {
 			benchmark: {
-				include: ["{scripts,src,tests}/**/*.bench.ts"],
+				include: ["{scripts,src,test}/**/*.bench.ts"],
 			},
 			coverage: {
 				clean: true,
@@ -39,6 +39,7 @@ const testConfiguration = mergeConfig(
 				exclude: [
 					"**/*.{bench,test}.ts",
 					"src/index.ts",
+					"src/properties/**",
 					"src/types/**/*.ts",
 					"src/utilities/prevent-abbreviations/types.ts",
 					// Build and test tooling: nothing ships from these.
@@ -55,7 +56,7 @@ const testConfiguration = mergeConfig(
 				{
 					test: {
 						name: "small-rules",
-						include: ["{scripts,src,tests}/**/*.test.ts"],
+						include: ["{scripts,src,test}/**/*.test.ts"],
 					},
 				},
 				{
@@ -65,7 +66,7 @@ const testConfiguration = mergeConfig(
 						typecheck: {
 							checker: "tsrs",
 							enabled: true,
-							// scripts/ and tests/ reference src, which needs
+							// scripts/ and test/ reference src, which needs
 							// `tsrs --build`; `type-check` covers them.
 							include: ["src/**/*.test.ts", "src/**/*.test-d.ts"],
 							only: true,

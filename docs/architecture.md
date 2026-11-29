@@ -33,17 +33,17 @@ Ambient declarations only: a module augmentation for `oxlint-plugin-utilities` a
 | Project | Aliases | References |
 |---|---|---|
 | `src/` | `$oxc-generated/*`, `$oxc-rules/*`, `$oxc-utilities/*`, `$small-rules` | |
-| `tests/` | `$oxc-rules/*`, `$oxc-utilities/*`, `$small-rules` | `src` |
+| `test/` | `$oxc-rules/*`, `$oxc-utilities/*`, `$small-rules` | `src` |
 | `scripts/` | `$script-*/*`, `$documentation/*`, `$oxc-generated/*`, `$small-rules` | `src` |
 | `documentation/` | `$classes/*`, `$components/*`, `$data/*`, `$utilities/*`, `$small-rules` | `src` |
 
 `src/tsconfig.json` is the only composite project; `src/tsconfig.build.json` narrows it to shipped files for `tsdown`. Vite and Bun resolve the same aliases from the nearest `tsconfig.json` (`resolve.tsconfigPaths`).
 
-`tsconfig.json` is a solution file over `src/`, `tests/`, `scripts/`, `tsconfig.node.json` (root config files), and the workspace packages. Project references are derived from each `package.json`, and a missing one is silent: `tsrs --build` resolves the import through the root `node_modules` and skips the project. `nr references:check` catches it and `nr references:sync` repairs it.
+`tsconfig.json` is a solution file over `src/`, `test/`, `scripts/`, `tsconfig.node.json` (root config files), and the workspace packages. Project references are derived from each `package.json`, and a missing one is silent: `tsrs --build` resolves the import through the root `node_modules` and skips the project. `nr references:check` catches it and `nr references:sync` repairs it.
 
 ## Tests
 
-A test sits beside the file it covers as `<name>.test.ts`: `src/rules/<category>/<rule>.test.ts` (one per rule), `src/utilities/`, `src/index.test.ts` (plugin metadata), `scripts/utilities/` (generators, vendoring, and `rule-relations/`), and `documentation/tests/unit/` (docs site). The root `tests/` holds only what belongs to no single file: `tests/properties/` (fast-check rule properties), `tests/fuzz/*.fuzz.ts`, `tests/workflows/` (GitHub workflow checks), and `tests/fixtures/` (on-disk fixture projects). The rule harness is the workspace package `@small-rules/rule-harness` in `tools/rule-harness`; how to write a rule test is in [`CODING_STANDARDS.md`](../CODING_STANDARDS.md).
+A test sits beside the file it covers as `<name>.test.ts`: `src/rules/<category>/<rule>.test.ts` (one per rule), `src/utilities/`, `src/index.test.ts` (plugin metadata), `scripts/utilities/` (generators, vendoring, and `rule-relations/`), and `documentation/src/` (docs site). A suite that crosses the whole plugin sits in the folder it belongs to: `src/properties/` holds the fast-check rule properties, because they import package source. The root `test/` holds only what belongs to no single file: `test/fuzz/*.fuzz.ts`, `test/workflows/` (GitHub workflow checks), and `test/fixtures/` (on-disk fixture projects). The rule harness is the workspace package `@small-rules/rule-harness` in `tools/rule-harness`; how to write a rule test is in [`CODING_STANDARDS.md`](../CODING_STANDARDS.md).
 
 ## Quality Thresholds
 

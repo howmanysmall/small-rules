@@ -6,8 +6,8 @@ import { compareWithLocale } from "@small-rules/string-utilities/compare-with-lo
 
 import smallRules from "$small-rules";
 
-import { isValidProgram, runFixLoop } from "./support/fix-loop";
-import { FIXABLE_CASES } from "./support/fixable-cases";
+import { isValidProgram, runFixLoop } from "./fix-loop";
+import { FIXABLE_CASES } from "./fixable-cases";
 
 const MINIMUM_FIX_TRIGGER_RATIO = 0.5;
 

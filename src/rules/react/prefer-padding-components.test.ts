@@ -4,7 +4,7 @@ import { tsx } from "@small-rules/rule-harness/rule-testers";
 
 import rule from "$oxc-rules/react/prefer-padding-components";
 
-const FIXTURES = nodePath.join(import.meta.dirname, "..", "..", "..", "tests", "fixtures", "prefer-padding-components");
+const FIXTURES = nodePath.join(import.meta.dirname, "..", "..", "..", "test", "fixtures", "prefer-padding-components");
 const WITH_COMPONENTS = nodePath.join(FIXTURES, "with-components");
 const WITHOUT_COMPONENTS = nodePath.join(FIXTURES, "without-components");
 const FIXTURE_ONLY_COMPONENTS = nodePath.join(FIXTURES, "fixture-only");
@@ -16,7 +16,7 @@ describe("prefer-padding-components", () => {
 	tsx.run("prefer-padding-components", rule, {
 		invalid: [
 			{
-				filename: "tests/fixtures/prefer-padding-components/with-components/src/screens/equal.tsx",
+				filename: "test/fixtures/prefer-padding-components/with-components/src/screens/equal.tsx",
 				code: `import { EqualPadding } from "../ui/equal-padding";
 
 export function Example(padding: UDim) {
@@ -221,7 +221,7 @@ export function Card() {
 }`,
 			},
 			{
-				filename: "tests/fixtures/prefer-padding-components/without-components/src/screens/example.tsx",
+				filename: "test/fixtures/prefer-padding-components/without-components/src/screens/example.tsx",
 				code: `import { EqualPadding } from "../ui/equal-padding";
 
 export function Example(padding: UDim) {

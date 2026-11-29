@@ -1,7 +1,6 @@
 import { expect as playwrightExpect, test as playwrightIt } from "@playwright/test";
 
-import { ruleManifest } from "$data/rule-manifest";
-import { getRuleNewness } from "$data/rule-newness";
+import { categoryCount, freshRuleCount, ruleCount } from "./rule-counts.fixture";
 
 import type { Page } from "@playwright/test";
 
@@ -85,15 +84,13 @@ playwrightIt("renders the custom homepage sections", async ({ page }) => {
 
 	await playwrightExpect(page.locator(".hero-preview code")).toContainText('"@pobammer-ts/small-rules"');
 
-	await playwrightExpect(page.locator(".category-card")).toHaveCount(ruleManifest.categories.length);
+	await playwrightExpect(page.locator(".category-card")).toHaveCount(categoryCount);
 
 	await playwrightExpect(page.locator(".feature-card")).toHaveCount(3);
 
 	await playwrightExpect(page.locator(".overprint")).toHaveCount(1);
 
-	await playwrightExpect(page.locator(".overprint")).toHaveText(
-		String(ruleManifest.categories.reduce((total, category) => total + category.rules.length, 0)),
-	);
+	await playwrightExpect(page.locator(".overprint")).toHaveText(String(ruleCount));
 
 	await playwrightExpect(page.getByRole("link", { name: "Get started" })).toHaveAttribute(
 		"href",
@@ -228,10 +225,6 @@ playwrightIt("renders sidebar badges with the rule page badge component", async 
 	await page.goto(`${baseUrl}${rulePath}`);
 
 	const sidebar = page.locator(".sidebar-content");
-
-	const freshRuleCount = [...getRuleNewness().values()].filter(
-		(freshness) => freshness.isNew || freshness.isUpdated,
-	).length;
 
 	await playwrightExpect(sidebar.locator(".sl-badge")).toHaveCount(0);
 

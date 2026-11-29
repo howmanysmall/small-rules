@@ -6,14 +6,14 @@ import { compareWithLocale } from "@small-rules/string-utilities/compare-with-lo
 
 import smallRules from "$small-rules";
 
-import { isValidProgram } from "./support/fix-loop";
-import { FIXABLE_CASES } from "./support/fixable-cases";
+import { isValidProgram } from "./fix-loop";
+import { FIXABLE_CASES } from "./fixable-cases";
 import {
 	lineSeparatorArbitrary,
 	renameGeneratedIdentifiers,
 	renameSuffixArbitrary,
 	separateLines,
-} from "./support/harmless-changes";
+} from "./harmless-changes";
 
 import type { RuleExecutionResult } from "@small-rules/rule-harness/types";
 

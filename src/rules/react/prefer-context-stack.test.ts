@@ -4,7 +4,7 @@ import { tsx } from "@small-rules/rule-harness/rule-testers";
 
 import rule from "$oxc-rules/react/prefer-context-stack";
 
-const FIXTURES = nodePath.join(import.meta.dirname, "..", "..", "..", "tests", "fixtures", "prefer-context-stack");
+const FIXTURES = nodePath.join(import.meta.dirname, "..", "..", "..", "test", "fixtures", "prefer-context-stack");
 const WITH_CONTEXT_STACK = nodePath.join(FIXTURES, "with-context-stack");
 const WITHOUT_CONTEXT_STACK = nodePath.join(FIXTURES, "without-context-stack");
 const FIXTURE_ONLY_CONTEXT_STACK = nodePath.join(FIXTURES, "fixture-only");
@@ -13,7 +13,7 @@ describe("prefer-context-stack", () => {
 	tsx.run("prefer-context-stack", rule, {
 		invalid: [
 			{
-				filename: "tests/fixtures/prefer-context-stack/with-context-stack/src/screens/basic.tsx",
+				filename: "test/fixtures/prefer-context-stack/with-context-stack/src/screens/basic.tsx",
 				code: `import ContextStack from "../providers/context-stack";
 
 export function Example(locale: string, theme: string) {
@@ -90,7 +90,7 @@ export function Example(locale: string, theme: string) {
 }`,
 			},
 			{
-				filename: "tests/fixtures/prefer-context-stack/with-context-stack/src/screens/single.tsx",
+				filename: "test/fixtures/prefer-context-stack/with-context-stack/src/screens/single.tsx",
 				code: `import ContextStack from "../providers/context-stack";
 
 export function Example(theme: string) {

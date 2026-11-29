@@ -11,7 +11,7 @@ import type { OxfmtOptions } from "@isentinel/eslint-config";
 import type { OxlintConfig, OxlintRules } from "@isentinel/eslint-config/oxlint";
 
 const CONFIGURATION_FILES = `**/*.config.${GLOB_SRC_EXT}`;
-const FIXTURES_FILES = `tests/fixtures/${GLOB_SRC}`;
+const FIXTURES_FILES = `test/fixtures/${GLOB_SRC}`;
 const SCRIPT_FILES = `scripts/${GLOB_SRC}`;
 
 const NON_BENCHMARKS = GLOB_TESTS.filter((glob) => !glob.includes(".bench."));
@@ -817,7 +817,7 @@ export async function getOxlintAsync({
 		},
 		{
 			name: "small-rules/documentation-react-tests",
-			files: ["documentation/tests/**/*.test.tsx"],
+			files: ["documentation/src/**/*.test.tsx"],
 			rules: reactTestRules,
 		},
 		{

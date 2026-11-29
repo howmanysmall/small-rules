@@ -4,7 +4,7 @@ import { js } from "@small-rules/rule-harness/rule-testers";
 
 import rule from "$oxc-rules/react/strict-component-boundaries";
 
-const FIXTURES = nodePath.join(import.meta.dirname, "..", "..", "..", "tests", "fixtures", "strict-boundaries");
+const FIXTURES = nodePath.join(import.meta.dirname, "..", "..", "..", "test", "fixtures", "strict-boundaries");
 const BASIC_APP = nodePath.join(FIXTURES, "basic-app", "app");
 
 const errors = [
@@ -18,7 +18,7 @@ describe("strict-component-boundaries", () => {
 	js.run("strict-component-boundaries", rule, {
 		invalid: [
 			{
-				filename: "tests/fixtures/strict-boundaries/basic-app/app/components/Foo/index.ts",
+				filename: "test/fixtures/strict-boundaries/basic-app/app/components/Foo/index.ts",
 				code: "import someThing from '../Bar/any-path';",
 				errors: [
 					{
@@ -58,7 +58,7 @@ describe("strict-component-boundaries", () => {
 		],
 		valid: [
 			{
-				filename: "tests/fixtures/strict-boundaries/basic-app/app/index.ts",
+				filename: "test/fixtures/strict-boundaries/basic-app/app/index.ts",
 				code: "import {someThing} from './components';",
 				documentation: { id: "pass", title: "Shared components import" },
 			},

@@ -64,7 +64,7 @@ run = "fallow audit --quiet --gate-marker hk"
 description = "Generate a coverage report with Vitest and Istanbul."
 sources = [
 	"src/**",
-	"tests/**",
+	"test/**",
 	"packages/**",
 	"documentation/**",
 	"scripts/**",

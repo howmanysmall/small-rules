@@ -9,7 +9,7 @@ const FIXTURES = nodePath.join(
 	"..",
 	"..",
 	"..",
-	"tests",
+	"test",
 	"fixtures",
 	"no-redundant-aspect-ratio-constraint",
 );

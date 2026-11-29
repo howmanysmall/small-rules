@@ -9,12 +9,12 @@ export default mergeConfig(
 			name: "documentation",
 			clearMocks: true,
 			environment: "jsdom",
-			include: ["tests/unit/**/*.test.{ts,tsx}"],
+			include: ["src/**/*.test.{ts,tsx}", "test/*.test.ts"],
 			// Component tests share a jsdom document, so keep the isolation the
 			// shared base turns off for the node suites.
 			isolate: true,
 			restoreMocks: true,
-			setupFiles: ["./tests/unit/setup.ts"],
+			setupFiles: ["./test/setup.ts"],
 		},
 	}),
 );

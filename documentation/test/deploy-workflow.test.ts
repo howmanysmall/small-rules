@@ -9,7 +9,7 @@ const PackageManifest = type({
 	"scripts?": "Record<string, string>",
 });
 
-const documentationDirectory = nodePath.join(import.meta.dirname, "..", "..");
+const documentationDirectory = nodePath.join(import.meta.dirname, "..");
 const workflowPath = nodePath.join(documentationDirectory, "..", ".github", "workflows", "docs.yaml");
 
 function findBuildCommand(workflowSource: string): string {

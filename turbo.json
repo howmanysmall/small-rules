@@ -10,7 +10,7 @@
 	"noUpdateNotifier": true,
 	"tasks": {
 		"//#build": {
-			"inputs": ["$TURBO_DEFAULT$", "!.github/**", "!documentation/**", "!tests/**"],
+			"inputs": ["$TURBO_DEFAULT$", "!.github/**", "!documentation/**", "!test/**"],
 			"outputs": ["dist/**"]
 		},
 		"//#lint": {

@@ -4,7 +4,7 @@ import { describe, it } from "vitest";
 
 import { getRulePath, ruleManifest } from "$data/rule-manifest";
 
-const docsContentDirectory = nodePath.join(import.meta.dirname, "..", "..", "src", "content", "docs");
+const docsContentDirectory = nodePath.join(import.meta.dirname, "..", "content", "docs");
 const rulePagesDirectory = nodePath.join(docsContentDirectory, "rules");
 const RULE_PAGE_PROPS = /<RulePage\s+rule="(?<name>[^"]+)"/gu;
 

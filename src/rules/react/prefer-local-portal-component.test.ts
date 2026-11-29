@@ -9,7 +9,7 @@ const FIXTURES = nodePath.join(
 	"..",
 	"..",
 	"..",
-	"tests",
+	"test",
 	"fixtures",
 	"prefer-local-portal-component",
 );
@@ -25,7 +25,7 @@ describe("prefer-local-portal-component", () => {
 	tsx.run("prefer-local-portal-component", rule, {
 		invalid: [
 			{
-				filename: "tests/fixtures/prefer-local-portal-component/with-portal/src/screens/example.tsx",
+				filename: "test/fixtures/prefer-local-portal-component/with-portal/src/screens/example.tsx",
 				code: `import Portal from "../components/portal";
 import { createPortal } from "@rbxts/react-roblox";
 
@@ -169,7 +169,7 @@ export default function Portal({ target, children }: PortalProperties) {
 }`,
 			},
 			{
-				filename: "tests/fixtures/prefer-local-portal-component/without-portal/src/screens/example.tsx",
+				filename: "test/fixtures/prefer-local-portal-component/without-portal/src/screens/example.tsx",
 				code: `import { createPortal } from "@rbxts/react-roblox";
 
 export function Example(target: Instance) {

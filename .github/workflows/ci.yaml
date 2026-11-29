@@ -32,7 +32,7 @@ on:
       - "src/**/*.json"
       - "src/**/*.ts"
       - "src/**/*.tsx"
-      - "tests/**"
+      - "test/**"
       - "tools/**"
       - "tsconfig*.json"
       - "turbo/**"

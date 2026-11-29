@@ -14,6 +14,7 @@ import {
 } from "./syntax";
 
 import type { FixableCase } from "./fixable-case";
+import { STANDARD } from "$oxc-utilities/react-utilities";
 
 /**
  * Rules that look for a local component resolve it from the project on disk,
@@ -24,7 +25,18 @@ import type { FixableCase } from "./fixable-case";
  * @returns A screen file path inside the fixture project.
  */
 function getFixtureScreen(rule: string, project: string): string {
-	return nodePath.join(import.meta.dirname, "..", "..", "fixtures", rule, project, "src", "screens", "generated.tsx");
+	return nodePath.join(
+		import.meta.dirname,
+		"..",
+		"..",
+		"test",
+		"fixtures",
+		rule,
+		project,
+		"src",
+		"screens",
+		"generated.tsx",
+	);
 }
 
 function wrapInProviders(child: string, providers: ReadonlyArray<readonly [string, string]>): string {
@@ -119,7 +131,7 @@ const preferTernaryConditionalRendering = defineFixableCase({
 });
 
 const requireNamedEffectFunctions = defineFixableCase({
-	options: [{ environment: "standard", inlineFunctionDeclarations: true }],
+	options: [{ environment: STANDARD, inlineFunctionDeclarations: true }],
 	render: ({ name, body, dependencies, hook }, id) => ({
 		module: [`import { ${hook} } from "react";`],
 		statements: [

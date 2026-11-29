@@ -11,13 +11,13 @@ const fixtureDirectory = nodePath.join(
 	"..",
 	"..",
 	"..",
-	"tests",
+	"test",
 	"fixtures",
 	"documentation-rule-extractor",
 );
 
 function extractFixture(fixtureName: string): ReturnType<typeof extractRuleExamples> {
-	const relativePath = `tests/fixtures/documentation-rule-extractor/${fixtureName}`;
+	const relativePath = `test/fixtures/documentation-rule-extractor/${fixtureName}`;
 	const sourceText = readFileSync(nodePath.join(fixtureDirectory, fixtureName), "utf8");
 
 	return extractRuleExamples(sourceText, relativePath);
@@ -96,7 +96,7 @@ describe("extractRuleExamples", () => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("duplicate-id.fixture.ts")).toThrow(
-			'tests/fixtures/documentation-rule-extractor/duplicate-id.fixture.ts:16:25: duplicate documentation example ID "same".',
+			'test/fixtures/documentation-rule-extractor/duplicate-id.fixture.ts:16:25: duplicate documentation example ID "same".',
 		);
 	});
 
@@ -104,7 +104,7 @@ describe("extractRuleExamples", () => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("interpolated-template.fixture.ts")).toThrow(
-			"tests/fixtures/documentation-rule-extractor/interpolated-template.fixture.ts:9:10: interpolated template literals are not supported.",
+			"test/fixtures/documentation-rule-extractor/interpolated-template.fixture.ts:9:10: interpolated template literals are not supported.",
 		);
 	});
 
@@ -112,7 +112,7 @@ describe("extractRuleExamples", () => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("identifier-reference.fixture.ts")).toThrow(
-			"tests/fixtures/documentation-rule-extractor/identifier-reference.fixture.ts:9:10: identifier references are not supported.",
+			"test/fixtures/documentation-rule-extractor/identifier-reference.fixture.ts:9:10: identifier references are not supported.",
 		);
 	});
 
@@ -120,7 +120,7 @@ describe("extractRuleExamples", () => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("spread.fixture.ts")).toThrow(
-			"tests/fixtures/documentation-rule-extractor/spread.fixture.ts:11:4: spread properties are not supported.",
+			"test/fixtures/documentation-rule-extractor/spread.fixture.ts:11:4: spread properties are not supported.",
 		);
 	});
 
@@ -128,7 +128,7 @@ describe("extractRuleExamples", () => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("call.fixture.ts")).toThrow(
-			"tests/fixtures/documentation-rule-extractor/call.fixture.ts:9:10: function calls are not supported.",
+			"test/fixtures/documentation-rule-extractor/call.fixture.ts:9:10: function calls are not supported.",
 		);
 	});
 
@@ -136,7 +136,7 @@ describe("extractRuleExamples", () => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("computed-key.fixture.ts")).toThrow(
-			"tests/fixtures/documentation-rule-extractor/computed-key.fixture.ts:12:4: computed object keys are not supported.",
+			"test/fixtures/documentation-rule-extractor/computed-key.fixture.ts:12:4: computed object keys are not supported.",
 		);
 	});
 
@@ -144,7 +144,7 @@ describe("extractRuleExamples", () => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("invalid-marker.fixture.ts")).toThrow(
-			"tests/fixtures/documentation-rule-extractor/invalid-marker.fixture.ts:11:25: documentation.id must evaluate to a string.",
+			"test/fixtures/documentation-rule-extractor/invalid-marker.fixture.ts:11:25: documentation.id must evaluate to a string.",
 		);
 	});
 
@@ -152,7 +152,7 @@ describe("extractRuleExamples", () => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("only.fixture.ts")).toThrow(
-			"tests/fixtures/documentation-rule-extractor/only.fixture.ts:11:4: documented cases cannot use only.",
+			"test/fixtures/documentation-rule-extractor/only.fixture.ts:11:4: documented cases cannot use only.",
 		);
 	});
 
@@ -160,7 +160,7 @@ describe("extractRuleExamples", () => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("skip.fixture.ts")).toThrow(
-			"tests/fixtures/documentation-rule-extractor/skip.fixture.ts:11:4: documented cases cannot use skip.",
+			"test/fixtures/documentation-rule-extractor/skip.fixture.ts:11:4: documented cases cannot use skip.",
 		);
 	});
 

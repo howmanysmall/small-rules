@@ -11,7 +11,7 @@ const DEFAULT_CONFIGURATION = {
 	ignorePatterns: [
 		"src/generated/",
 		"**/*.{md,toml,js,yml,toml}",
-		"tests/fixtures/**/{invalid-*,*-invalid}/**/*.json",
+		"test/fixtures/**/{invalid-*,*-invalid}/**/*.json",
 		"**/do-not-sync-ever/**",
 		".tsbuildinfo*",
 		"**/*-lock.json",
