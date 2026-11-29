@@ -174,7 +174,10 @@ export function Game(): React.Element {
 		);
 	}
 `,
-				documentation: { id: "pass-returned-setter", title: "Setter returned from the effect, outside any call" },
+				documentation: {
+					id: "pass-returned-setter",
+					title: "Setter returned from the effect, outside any call",
+				},
 			},
 			{
 				code: `

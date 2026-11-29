@@ -300,7 +300,6 @@ function Component() {
 				errors: [{ messageId: "eventFlag" }],
 			},
 
-
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -377,7 +376,6 @@ function Component() {
 				errors: [{ messageId: "eventFlag" }],
 			},
 
-
 			{
 				code: `
 import { useEffect } from "@rbxts/react";
@@ -400,7 +398,6 @@ function Component() {
 `,
 				errors: [{ messageId: "emptyEffect" }],
 			},
-
 
 			{
 				code: `
@@ -533,7 +530,6 @@ function Component(properties) {
 				errors: [{ messageId: "derivedState" }],
 			},
 
-
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -586,7 +582,6 @@ function Component({ userId }) {
 `,
 				errors: [{ messageId: "resetState" }],
 			},
-
 
 			{
 				code: `
@@ -656,7 +651,6 @@ function Component() {
 				errors: [{ messageId: "eventSpecificLogic" }, { messageId: "effectChain" }],
 			},
 
-
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -700,7 +694,6 @@ function Component({ count }) {
 				errors: [{ messageId: "mixedDerivedState" }],
 			},
 
-
 			{
 				code: `
 import { useEffect, useRef } from "@rbxts/react";
@@ -729,7 +722,6 @@ function Component({ onReady }) {
 `,
 				errors: [{ messageId: "passRefToParent" }],
 			},
-
 
 			{
 				code: `
@@ -766,7 +758,6 @@ function Component() {
 `,
 				errors: [{ messageId: "externalStore" }],
 			},
-
 
 			{
 				code: `
@@ -805,7 +796,6 @@ function Component({ count }) {
 `,
 				errors: [{ messageId: "logOnly" }],
 			},
-
 
 			{
 				code: `
@@ -847,7 +837,6 @@ function Component({ count }) {
 					{ messageId: "duplicateDeps" },
 				],
 			},
-
 
 			{
 				code: `
@@ -1344,7 +1333,6 @@ function Component() {
 `,
 			},
 
-
 			{
 				code: `
 import { useEffect, useState } from "@rbxts/react";
@@ -1534,7 +1522,6 @@ function Component({ userId }) {
 }
 `,
 			},
-
 
 			{
 				code: `

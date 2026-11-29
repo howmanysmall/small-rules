@@ -68,7 +68,7 @@ describe("toPascalCase properties", () => {
 					const camelCase = toCamelCase(words);
 					const pascalCase = toPascalCase(camelCase);
 
-						expect(pascalCase).toBe(words.map(capitalize).join(""));
+					expect(pascalCase).toBe(words.map(capitalize).join(""));
 				}),
 				{ numRuns: PROPERTY_RUNS },
 			),
@@ -85,7 +85,7 @@ describe("toPascalCase properties", () => {
 				fc.property(alphanumericNameArbitrary, (name) => {
 					const pascalCase = toPascalCase(name);
 
-						expect(pascalCase.toLowerCase()).toBe(name.toLowerCase());
+					expect(pascalCase.toLowerCase()).toBe(name.toLowerCase());
 				}),
 				{ numRuns: PROPERTY_RUNS },
 			),
@@ -103,7 +103,7 @@ describe("toPascalCase properties", () => {
 					const once = toPascalCase(name);
 					const twice = toPascalCase(once);
 
-						expect(twice).toBe(once);
+					expect(twice).toBe(once);
 				}),
 				{ numRuns: PROPERTY_RUNS },
 			),

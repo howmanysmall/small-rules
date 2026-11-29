@@ -64,12 +64,7 @@ describe("prefer-module-scope-constants", () => {
 	});
 
 	script.run("prefer-module-scope-constants (script)", rule, {
-		invalid: [
-			{ code: "function foo() { function bar() { const FOO = true; } }", errors: moduleScopeErrors },
-		],
-		valid: [
-			{ code: "const FOO = true;" },
-			{ code: "function foo() { const FOO = true; }" },
-		],
+		invalid: [{ code: "function foo() { function bar() { const FOO = true; } }", errors: moduleScopeErrors }],
+		valid: [{ code: "const FOO = true;" }, { code: "function foo() { const FOO = true; }" }],
 	});
 });

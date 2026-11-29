@@ -3,11 +3,7 @@ import { ts } from "@small-rules/rule-harness/rule-testers";
 
 import rule from "$oxc-rules/english/prefer-singular-enums";
 
-import type {
-	InvalidRuleCase,
-	RuleTestError,
-	ValidRuleCase,
-} from "@small-rules/rule-harness/types";
+import type { InvalidRuleCase, RuleTestError, ValidRuleCase } from "@small-rules/rule-harness/types";
 
 function errorWithName(name: string): RuleTestError {
 	return { message: `Enum name "${name}" should be singular.` };

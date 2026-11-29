@@ -1,4 +1,5 @@
 import { describe, it } from "vitest";
+
 import smallRules from "$small-rules";
 
 const DOCS_URL_PATTERN =

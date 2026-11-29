@@ -159,7 +159,9 @@ describe("release workflow", () => {
 		expect(RELEASE_YAML).not.toContain("env.DRY_RUN == 'true'\n        run: git");
 	});
 
-	it("uses prepublishOnly as the single real-release build instead of a prepublish script or Build step", ({ expect }) => {
+	it("uses prepublishOnly as the single real-release build instead of a prepublish script or Build step", ({
+		expect,
+	}) => {
 		expect.assertions(3);
 
 		const manifest = isPackageScripts.assert(JSON.parse(PACKAGE_JSON));
@@ -175,7 +177,9 @@ describe("release workflow", () => {
 		await expect(packManifestAsync()).resolves.not.toContain("catalog:");
 	});
 
-	it("depends at runtime only on packages published to the registry, never on workspace packages", async ({ expect }) => {
+	it("depends at runtime only on packages published to the registry, never on workspace packages", async ({
+		expect,
+	}) => {
 		expect.assertions(1);
 
 		const [manifest, workspacePackages] = await Promise.all([packManifestAsync(), getWorkspacePackageNamesAsync()]);
