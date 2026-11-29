@@ -4,9 +4,11 @@ import { cwd } from "node:process";
 
 import { extractRuleExamples } from "$utilities/extract-rule-examples";
 import { formatRuleExampleAsync } from "$utilities/format-rule-example";
+
 import { ruleManifest } from "./rule-manifest";
 
 import type { RuleExample } from "$utilities/extract-rule-examples";
+
 import type { RuleManifestEntry, RuleName } from "./rule-manifest";
 
 const workingDirectory = cwd();

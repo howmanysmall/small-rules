@@ -1,7 +1,7 @@
 import { describe } from "vitest";
 import { jsx } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/react/prefer-ternary-conditional-rendering";
+import rule from "$oxc-rules/react/prefer/prefer-ternary-conditional-rendering";
 
 describe("prefer-ternary-conditional-rendering", () => {
 	jsx.run("prefer-ternary-conditional-rendering", rule, {

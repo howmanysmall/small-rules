@@ -1,7 +1,7 @@
 import { describe } from "vitest";
 import { ts } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/general/prefer-expect-assertions";
+import rule from "$oxc-rules/general/prefer/prefer-expect-assertions";
 
 describe("prefer-expect-assertions", () => {
 	ts.run("prefer-expect-assertions", rule, {

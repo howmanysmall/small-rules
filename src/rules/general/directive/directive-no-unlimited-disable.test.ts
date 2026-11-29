@@ -1,7 +1,7 @@
 import { describe } from "vitest";
 import { js } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/general/directive-no-unlimited-disable";
+import rule from "$oxc-rules/general/directive/directive-no-unlimited-disable";
 
 describe("directive-no-unlimited-disable", () => {
 	js.run("directive-no-unlimited-disable", rule, {

@@ -124,6 +124,22 @@ describe("parseLastModCommits", () => {
 		expect(lastMods.has("subdir/nested/not-a-rule")).toBe(false);
 		expect(lastMods.has("not-a-rule")).toBe(false);
 	});
+
+	it("follows rules grouped in a folder named after their prefix", ({ expect }) => {
+		expect.assertions(2);
+
+		const lastMods = parseLastModuleCommits(
+			[
+				"__COMMIT__ffff6666",
+				"src/rules/roblox/prefer/prefer-idiv.ts",
+				"src/rules/roblox/jecs/no-has-before-remove-in-jecs.ts",
+				"",
+			].join("\n"),
+		);
+
+		expect(lastMods.get("prefer-idiv")).toBe("ffff6666");
+		expect(lastMods.has("no-has-before-remove-in-jecs")).toBe(false);
+	});
 });
 
 describe("resolveNewness", () => {

@@ -1,7 +1,7 @@
 import { describe } from "vitest";
 import { tsx } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/react/require-react-display-names";
+import rule from "$oxc-rules/react/require/require-react-display-names";
 
 describe("require-react-display-names", () => {
 	tsx.run("require-react-display-names", rule, {

@@ -4,7 +4,7 @@ import { createRuleExecutor } from "@small-rules/rule-harness/execute";
 import { fuzz } from "@vitiate/core";
 import { FuzzedDataProvider } from "@vitiate/fuzzed-data-provider";
 
-import rule from "$oxc-rules/react/prefer-padding-components";
+import rule from "$oxc-rules/react/prefer/prefer-padding-components";
 
 import { consumeHex } from "./support/consume-hex";
 

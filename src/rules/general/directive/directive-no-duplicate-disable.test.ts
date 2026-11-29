@@ -1,7 +1,7 @@
 import { describe } from "vitest";
 import { js } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/general/directive-no-duplicate-disable";
+import rule from "$oxc-rules/general/directive/directive-no-duplicate-disable";
 
 describe("directive-no-duplicate-disable", () => {
 	js.run("directive-no-duplicate-disable", rule, {

@@ -2,17 +2,9 @@ import nodePath from "node:path";
 import { describe } from "vitest";
 import { tsx } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/react/prefer-local-portal-component";
+import rule from "$oxc-rules/react/prefer/prefer-local-portal-component";
 
-const FIXTURES = nodePath.join(
-	import.meta.dirname,
-	"..",
-	"..",
-	"..",
-	"test",
-	"fixtures",
-	"prefer-local-portal-component",
-);
+const FIXTURES = nodePath.resolve("test", "fixtures", "prefer-local-portal-component");
 
 const WITH_PORTAL = nodePath.join(FIXTURES, "with-portal");
 const AMBIGUOUS_PORTAL = nodePath.join(FIXTURES, "ambiguous-portal");

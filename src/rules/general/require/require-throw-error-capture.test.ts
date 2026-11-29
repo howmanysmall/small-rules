@@ -1,7 +1,7 @@
 import { describe } from "vitest";
 import { ts } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/general/require-throw-error-capture";
+import rule from "$oxc-rules/general/require/require-throw-error-capture";
 
 const error = {
 	messageId: "missingCaptureStackTrace" as const,

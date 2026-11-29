@@ -1,7 +1,7 @@
 import { describe } from "vitest";
 import { ts } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/general/require-unicode-regex";
+import rule from "$oxc-rules/general/require/require-unicode-regex";
 
 describe("require-unicode-regex", () => {
 	ts.run("require-unicode-regex", rule, {

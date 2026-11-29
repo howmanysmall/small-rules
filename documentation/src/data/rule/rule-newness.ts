@@ -65,6 +65,15 @@ function getFirstLine(output: string): string | undefined {
 	return line.length === 0 ? undefined : line;
 }
 
+function isRuleModulePath(relativePath: string): boolean {
+	const segments = relativePath.split("/");
+	if (segments.length <= 2) return true;
+	if (segments.length !== 3) return false;
+
+	const [, groupingFolder, fileName] = segments;
+	return groupingFolder !== undefined && fileName?.startsWith(`${groupingFolder}-`) === true;
+}
+
 /**
  * Maps rule names to the first commit seen for them in a `git log
  * --format=__COMMIT__%H --name-only -- src/rules/` stream. Feed it a
@@ -84,12 +93,11 @@ function parseTouchedRules(logOutput: string): Map<string, string> {
 			continue;
 		}
 
-		const relativePath = line.slice(RULE_DIRECTORY.length);
 		if (
 			currentCommit === undefined ||
 			!line.startsWith(RULE_DIRECTORY) ||
 			!line.endsWith(".ts") ||
-			relativePath.split("/").length > 2
+			!isRuleModulePath(line.slice(RULE_DIRECTORY.length))
 		) {
 			continue;
 		}

@@ -1,7 +1,7 @@
 import { describe } from "vitest";
 import { js } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/general/directive-no-aggregating-enable";
+import rule from "$oxc-rules/general/directive/directive-no-aggregating-enable";
 
 describe("directive-no-aggregating-enable", () => {
 	js.run("directive-no-aggregating-enable", rule, {

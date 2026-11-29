@@ -1,7 +1,7 @@
 import { describe } from "vitest";
 import { tsx } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/react/require-react-component-keys";
+import rule from "$oxc-rules/react/require/require-react-component-keys";
 
 describe("require-react-component-keys with custom configurations", () => {
 	tsx.run("require-react-component-keys - custom iterationMethods", rule, {

@@ -1,7 +1,7 @@
 import { describe } from "vitest";
 import { ts } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/roblox/prefer-native-collection-copy";
+import rule from "$oxc-rules/roblox/prefer/prefer-native-collection-copy";
 
 describe("prefer-native-collection-copy", () => {
 	ts.run("prefer-native-collection-copy", rule, {

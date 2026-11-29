@@ -1,7 +1,7 @@
 import { describe } from "vitest";
 import { ts } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/react/require-tsx-for-hooks";
+import rule from "$oxc-rules/react/require/require-tsx-for-hooks";
 
 const TS_FILE = "src/client/react/hooks/use-thing.ts";
 const DECLARATION_FILE = "src/client/react/hooks/use-thing.d.ts";

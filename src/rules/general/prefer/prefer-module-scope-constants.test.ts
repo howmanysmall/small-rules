@@ -2,7 +2,7 @@ import { describe } from "vitest";
 import { createRuleTester } from "@small-rules/rule-harness";
 import { js } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/general/prefer-module-scope-constants";
+import rule from "$oxc-rules/general/prefer/prefer-module-scope-constants";
 
 const script = createRuleTester({ language: "js", sourceType: "script" });
 

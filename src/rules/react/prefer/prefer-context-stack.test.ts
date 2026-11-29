@@ -2,9 +2,9 @@ import nodePath from "node:path";
 import { describe } from "vitest";
 import { tsx } from "@small-rules/rule-harness/rule-testers";
 
-import rule from "$oxc-rules/react/prefer-context-stack";
+import rule from "$oxc-rules/react/prefer/prefer-context-stack";
 
-const FIXTURES = nodePath.join(import.meta.dirname, "..", "..", "..", "test", "fixtures", "prefer-context-stack");
+const FIXTURES = nodePath.resolve("test", "fixtures", "prefer-context-stack");
 const WITH_CONTEXT_STACK = nodePath.join(FIXTURES, "with-context-stack");
 const WITHOUT_CONTEXT_STACK = nodePath.join(FIXTURES, "without-context-stack");
 const FIXTURE_ONLY_CONTEXT_STACK = nodePath.join(FIXTURES, "fixture-only");
