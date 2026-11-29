@@ -11,8 +11,7 @@
 
 import { compareWithLocale } from "@small-rules/string-utilities/compare-with-locale";
 
-import generatedRelations from "$data/generated/rule-relations.json";
-
+import generatedRelations from "../generated/rule-relations.json";
 import { ruleManifest } from "./rule-manifest";
 import { relationDenylist, relationPins } from "./rule-relations.overrides";
 
