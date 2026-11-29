@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
-import { beforeAll, describe, it } from "vitest";
+import { describe, it } from "vitest";
 import { isMaybeString, isString, isUndefined } from "@small-rules/arktype-utilities";
 import { type } from "arktype";
 import { parseYAML } from "confbox";
@@ -56,17 +56,11 @@ function collectChangedFiles(command: string): Buffer {
 	}
 }
 
+const changedFiles = collectChangedFiles(
+	isString.assert(checks.jobs?.check?.steps?.find((step) => step.name === "Collect changed files")?.run),
+);
+
 describe("changed file collection", () => {
-	let changedFiles: Buffer;
-
-	beforeAll(() => {
-		const command = isString.assert(
-			checks.jobs?.check?.steps?.find((step) => step.name === "Collect changed files")?.run,
-		);
-
-		changedFiles = collectChangedFiles(command);
-	});
-
 	it("selects only pull request changes after the base branch advances", ({ expect }) => {
 		expect.assertions(1);
 

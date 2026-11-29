@@ -240,8 +240,7 @@ describe("no-useless-default comparison helpers", () => {
 	describe("unsupported canonical values", () => {
 		ts.run(
 			"no-useless-default unsupported defaults",
-			// @ts-expect-error Unknown canonical type exercises the runtime
-			// fallback.
+			// @ts-expect-error Unknown type hits the runtime fallback.
 			createComparisonRule({ type: "unsupported", value: "x" }),
 			{
 				invalid: [{ code: "check('x');", errors: [{ messageId: "mismatch" }] }],
