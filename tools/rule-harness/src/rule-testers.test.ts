@@ -51,7 +51,10 @@ const createOnceRule = defineRule({
 			before(): void {
 				programs += 1;
 			},
-			Program(): void {},
+			Program(): void {
+				// oxlint-disable-next-line landmines/no-comments -- shut up dude
+				// Does nothing
+			},
 		};
 	},
 	meta: {
