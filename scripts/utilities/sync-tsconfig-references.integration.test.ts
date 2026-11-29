@@ -48,7 +48,7 @@ const SOLUTION_SYNCED = `{
 		{ "path": "./packages/beta" },
 		{ "path": "./scripts" },
 		{ "path": "./src" },
-		{ "path": "./tests" },
+		{ "path": "./test" },
 		{ "path": "./tsconfig.node.json" }
 	],
 	"files": [],
@@ -60,7 +60,7 @@ const SOLUTION_MISSING_BETA = `{
 		{ "path": "./packages/alpha" },
 		{ "path": "./scripts" },
 		{ "path": "./src" },
-		{ "path": "./tests" },
+		{ "path": "./test" },
 		{ "path": "./tsconfig.node.json" }
 	],
 	"files": [],
@@ -82,7 +82,7 @@ const SOLUTION_AFTER_SYNC = `{
 			"path": "./src"
 		},
 		{
-			"path": "./tests"
+			"path": "./test"
 		},
 		{
 			"path": "./tsconfig.node.json"
@@ -97,11 +97,11 @@ const EXPECTED_SOLUTION_REFERENCES = [
 	"./packages/beta",
 	"./scripts",
 	"./src",
-	"./tests",
+	"./test",
 	"./tsconfig.node.json",
 ];
 
-const SOLUTION_REFERENCES_WITHOUT_BETA = ["./packages/alpha", "./scripts", "./src", "./tests", "./tsconfig.node.json"];
+const SOLUTION_REFERENCES_WITHOUT_BETA = ["./packages/alpha", "./scripts", "./src", "./test", "./tsconfig.node.json"];
 
 interface FixtureOptions {
 	readonly illegalPackageReferences?: boolean;
@@ -135,7 +135,7 @@ async function createWorkspaceAsync(options: FixtureOptions = {}): Promise<strin
 
 	await writeAsync(rootDirectory, "src/tsconfig.json", ROOT_CONFIGURATION);
 
-	await writeAsync(rootDirectory, "tests/tsconfig.json", ROOT_CONFIGURATION);
+	await writeAsync(rootDirectory, "test/tsconfig.json", ROOT_CONFIGURATION);
 
 	await writeAsync(rootDirectory, "tsconfig.node.json", ROOT_CONFIGURATION);
 
