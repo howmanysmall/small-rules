@@ -4,11 +4,8 @@ import { tsx } from "@small-rules/rule-harness/rule-testers";
 import rule from "$oxc-rules/react/require-react-component-keys";
 
 describe("require-react-component-keys", () => {
-	// And this test file intentionally passes the rule as-is for runtime
-	// validation.
 	tsx.run("require-react-component-keys", rule, {
 		invalid: [
-			// Elements in fragment
 			{
 				code: `
 function Bad1() {
@@ -23,7 +20,6 @@ function Bad1() {
 				errors: 2,
 				documentation: { id: "fail", title: "Fragment children without keys" },
 			},
-			// Single element in fragment
 			{
 				code: `
 function Bad2() {
@@ -36,7 +32,6 @@ function Bad2() {
 `,
 				errors: 1,
 			},
-			// Nested elements
 			{
 				code: `
 function Bad3() {
@@ -50,7 +45,6 @@ function Bad3() {
 `,
 				errors: 2,
 			},
-			// Nested fragments
 			{
 				code: `
 function Bad4() {
@@ -65,7 +59,6 @@ function Bad4() {
 `,
 				errors: 2,
 			},
-			// Root component with key
 			{
 				code: `
 function Bad5() {
@@ -74,14 +67,12 @@ function Bad5() {
 `,
 				errors: [{ messageId: "rootComponentWithKey" }],
 			},
-			// Arrow function root component with key
 			{
 				code: `
 const Bad6 = () => <span key="bad" />;
 `,
 				errors: [{ messageId: "rootComponentWithKey" }],
 			},
-			// Map callback missing key
 			{
 				code: `
 function Bad7(items) {
@@ -90,7 +81,6 @@ function Bad7(items) {
 `,
 				errors: 1,
 			},
-			// Dynamic callee callback missing key
 			{
 				code: `
 function DynamicMapped(items, getMapper) {
@@ -99,7 +89,6 @@ function DynamicMapped(items, getMapper) {
 `,
 				errors: 1,
 			},
-			// Computed member callback missing key
 			{
 				code: `
 function ComputedMapped(items) {
@@ -108,7 +97,6 @@ function ComputedMapped(items) {
 `,
 				errors: 1,
 			},
-			// Map callback with block body missing key
 			{
 				code: `
 function Bad7Block(items) {
@@ -121,7 +109,6 @@ function Bad7Block(items) {
 `,
 				errors: 1,
 			},
-			// Map with spread operator missing key
 			{
 				code: `
 function HealthBar() {
@@ -144,7 +131,6 @@ function HealthBar() {
 `,
 				errors: 1,
 			},
-			// Named callback passed to map without keys
 			{
 				code: `
 const renderEnemy = (enemy) => <billboardgui />;
@@ -155,7 +141,6 @@ function EnemyList(enemies) {
 `,
 				errors: 1,
 			},
-			// Named callback reused by iteration and memoization without keys
 			{
 				code: `
 const renderEnemy = (enemy) => <billboardgui />;
@@ -167,7 +152,6 @@ function EnemyList(enemies) {
 `,
 				errors: 1,
 			},
-			// Array.from named fragment callback reused by memoization
 			{
 				code: `
 const renderEnemy = (enemy) => (
@@ -183,7 +167,6 @@ function EnemyList(enemies) {
 `,
 				errors: 2,
 			},
-			// Array.from named fragment callback without key
 			{
 				code: `
 const renderEnemy = (enemy) => (
@@ -198,7 +181,6 @@ function EnemyList(enemies) {
 `,
 				errors: 1,
 			},
-			// Array.from without key in mapping callback
 			{
 				code: `
 function FromList(iterable) {
@@ -207,7 +189,6 @@ function FromList(iterable) {
 `,
 				errors: 1,
 			},
-			// Array.prototype.map.call without key
 			{
 				code: `
 function CallMapped(items) {
@@ -216,7 +197,6 @@ function CallMapped(items) {
 `,
 				errors: 1,
 			},
-			// Array.prototype.map.call named fragment callback without key
 			{
 				code: `
 const renderEnemy = (enemy) => (
@@ -231,7 +211,6 @@ function EnemyList(enemies) {
 `,
 				errors: 1,
 			},
-			// Spread inline callback without key
 			{
 				code: `
 function SpreadMapped(items) {
@@ -240,7 +219,6 @@ function SpreadMapped(items) {
 `,
 				errors: 1,
 			},
-			// UseCallback missing key
 			{
 				code: `
 function Bad10() {
@@ -251,7 +229,6 @@ function Bad10() {
 `,
 				errors: 1,
 			},
-			// UseMemo missing key
 			{
 				code: `
 function Bad11() {
@@ -260,7 +237,6 @@ function Bad11() {
 `,
 				errors: 1,
 			},
-			// Expression container map missing key
 			{
 				code: `
 function Bad8(items) {
@@ -273,21 +249,18 @@ function Bad8(items) {
 `,
 				errors: 1,
 			},
-			// Array literal with single element without key
 			{
 				code: `
 const elements = [<div />];
 `,
 				errors: 1,
 			},
-			// Array literal without keys
 			{
 				code: `
 const elements = [<div />, <span />];
 `,
 				errors: 2,
 			},
-			// Expression container siblings without key
 			{
 				code: `
 function Bad9() {
@@ -301,7 +274,6 @@ function Bad9() {
 `,
 				errors: 2,
 			},
-			// ForwardRef children still need keys
 			{
 				code: `
 const Component = React.forwardRef((props, ref) => (
@@ -313,7 +285,6 @@ const Component = React.forwardRef((props, ref) => (
 `,
 				errors: 2,
 			},
-			// Memo children still need keys
 			{
 				code: `
 const Component = React.memo(() => (
@@ -324,7 +295,6 @@ const Component = React.memo(() => (
 `,
 				errors: 1,
 			},
-			// ForwardRef root element should not have key
 			{
 				code: `
 const Component = React.forwardRef((props, ref) => (
@@ -333,8 +303,6 @@ const Component = React.forwardRef((props, ref) => (
 `,
 				errors: [{ messageId: "rootComponentWithKey" }],
 			},
-			// Conditional element with siblings - needs key (user's original
-			// issue)
 			{
 				code: `
 function Page({ navigation, title, children }) {
@@ -351,7 +319,6 @@ function Page({ navigation, title, children }) {
 `,
 				errors: 1,
 			},
-			// Multiple conditional siblings without keys
 			{
 				code: `
 function MultipleConditionals({ showA, showB }) {
@@ -366,7 +333,6 @@ function MultipleConditionals({ showA, showB }) {
 `,
 				errors: 2,
 			},
-			// Logical expression as only child - needs key
 			{
 				code: `
 function OnlyChild({ show }) {
@@ -379,7 +345,6 @@ function OnlyChild({ show }) {
 `,
 				errors: 1,
 			},
-			// Logical expression (user's case) - needs key
 			{
 				code: `
 function Fade({ aspectRatio }) {
@@ -392,7 +357,6 @@ function Fade({ aspectRatio }) {
 `,
 				errors: 1,
 			},
-			// Map callback with logical fragment still needs key
 			{
 				code: `
 function BadLogicalFragment(items) {
@@ -406,7 +370,6 @@ function BadLogicalFragment(items) {
 `,
 				errors: 1,
 			},
-			// JSX element passed via holder children prop needs key
 			{
 				code: `
 function BadHolderChildren() {
@@ -415,7 +378,6 @@ function BadHolderChildren() {
 `,
 				errors: 1,
 			},
-			// Parenthesized JSX child is still not a ternary child
 			{
 				code: `
 function WrappedChild() {
@@ -428,7 +390,6 @@ function WrappedChild() {
 `,
 				errors: 1,
 			},
-			// Type-asserted JSX child is still not a ternary child
 			{
 				code: `
 function AssertedChild() {
@@ -441,7 +402,6 @@ function AssertedChild() {
 `,
 				errors: 1,
 			},
-			// Parenthesized fragment child still needs a key context
 			{
 				code: `
 function WrappedFragmentChild() {
@@ -458,8 +418,6 @@ function WrappedFragmentChild() {
 `,
 				errors: 1,
 			},
-			// Spread arguments before an inline callback still leave the
-			// callback JSX needing a key
 			{
 				code: `
 function CallWithSpread(items, render) {
@@ -470,7 +428,6 @@ function CallWithSpread(items, render) {
 			},
 		],
 		valid: [
-			// Top-level return
 			{
 				code: `
 function Good1() {
@@ -479,13 +436,11 @@ function Good1() {
 `,
 				documentation: { id: "pass", title: "Keyed fragment children" },
 			},
-			// Arrow function top-level return
 			{
 				code: `
 const Good2 = () => <span />;
 `,
 			},
-			// Arrow function with block body top-level return
 			{
 				code: `
 const Good2Block = () => {
@@ -493,7 +448,6 @@ const Good2Block = () => {
 };
 `,
 			},
-			// Proper keys
 			{
 				code: `
 function Good3() {
@@ -506,7 +460,6 @@ function Good3() {
 }
 `,
 			},
-			// Nested with keys
 			{
 				code: `
 function Good4() {
@@ -519,21 +472,18 @@ function Good4() {
 }
 `,
 			},
-			// ReactTree.mount doesn't require key
 			{
 				code: `
 const screenGui = screenGuiProvider.Get("ACTION_BAR");
 ReactTree.mount(<ActionBarApp />, screenGui, "action-bar");
 `,
 			},
-			// Custom ignored call expression
 			{
 				code: `
 Portal.render(<CustomComponent />);
 `,
 				options: [{ ignoreCallExpressions: ["Portal.render"] }],
 			},
-			// CreateReactStory with function argument (default ignore)
 			{
 				code: `
 import { CreateReactStory } from "@rbxts/ui-labs";
@@ -550,7 +500,6 @@ export = CreateReactStory(
 );
 `,
 			},
-			// Allow root keys when configured
 			{
 				code: `
 function Component() {
@@ -559,7 +508,6 @@ function Component() {
 `,
 				options: [{ allowRootKeys: true }],
 			},
-			// Map callback with keyed element
 			{
 				code: `
 function Good5(items) {
@@ -567,7 +515,6 @@ function Good5(items) {
 }
 `,
 			},
-			// Map callback with block body and keyed element
 			{
 				code: `
 function Good5Block(items) {
@@ -579,7 +526,6 @@ function Good5Block(items) {
 }
 `,
 			},
-			// Map with spread operator and keyed element (user's scenario)
 			{
 				code: `
 function HealthBar() {
@@ -601,7 +547,6 @@ function HealthBar() {
 }
 `,
 			},
-			// Named callback passed to map with keyed element
 			{
 				code: `
 const renderEnemy = (enemy) => <billboardgui key={enemy} />;
@@ -611,7 +556,6 @@ function EnemyList(enemies) {
 }
 `,
 			},
-			// Function-valued object property return is not an iteration callback
 			{
 				code: `
 const renderers = {
@@ -619,7 +563,6 @@ const renderers = {
 };
 `,
 			},
-			// Direct callback invocation is not an iteration callback
 			{
 				code: `
 const renderEnemy = (enemy) => <billboardgui />;
@@ -629,7 +572,6 @@ function EnemyList(enemy) {
 }
 `,
 			},
-			// Array.from callback with keyed element
 			{
 				code: `
 function FromList(iterable) {
@@ -637,8 +579,6 @@ function FromList(iterable) {
 }
 `,
 			},
-			// Callback assigned to an existing binding is not treated as a
-			// declared iterator callback
 			{
 				code: `
 let renderEnemy;
@@ -649,7 +589,6 @@ function EnemyList(enemy) {
 }
 `,
 			},
-			// Array.prototype.map.call with keyed element
 			{
 				code: `
 function CallMapped(items) {
@@ -657,7 +596,6 @@ function CallMapped(items) {
 }
 `,
 			},
-			// Map callback wrapped in a type assertion with keyed element
 			{
 				code: `
 function HealthBarWithAssertion() {
@@ -676,7 +614,6 @@ function HealthBarWithAssertion() {
 }
 `,
 			},
-			// UseCallback with keyed elements
 			{
 				code: `
 function Component() {
@@ -686,7 +623,6 @@ function Component() {
 }
 `,
 			},
-			// UseMemo with keyed elements
 			{
 				code: `
 function Component() {
@@ -694,7 +630,6 @@ function Component() {
 }
 `,
 			},
-			// React.useMemo root shorthand fragment cannot be keyed
 			{
 				code: `
 function Component() {
@@ -710,7 +645,6 @@ function Component() {
 }
 `,
 			},
-			// Expression container sibling with keys
 			{
 				code: `
 function Good6() {
@@ -723,7 +657,6 @@ function Good6() {
 }
 `,
 			},
-			// Ternary conditional return (both branches are root)
 			{
 				code: `
 function Good7({ condition }) {
@@ -731,7 +664,6 @@ function Good7({ condition }) {
 }
 `,
 			},
-			// Logical expression return
 			{
 				code: `
 function Good8({ show }) {
@@ -739,7 +671,6 @@ function Good8({ show }) {
 }
 `,
 			},
-			// Logical expression JSX child with fragment
 			{
 				code: `
 function GoodLogicalFragment({ show }) {
@@ -756,7 +687,6 @@ function GoodLogicalFragment({ show }) {
 }
 `,
 			},
-			// JSX fragment as prop value
 			{
 				code: `
 function Good9() {
@@ -764,7 +694,6 @@ function Good9() {
 }
 `,
 			},
-			// JSX element as prop value
 			{
 				code: `
 function Good10() {
@@ -772,7 +701,6 @@ function Good10() {
 }
 `,
 			},
-			// JSX element passed via holder children prop with key
 			{
 				code: `
 function GoodHolderChildren() {
@@ -780,7 +708,6 @@ function GoodHolderChildren() {
 }
 `,
 			},
-			// Namespaced JSX attributes are still prop values
 			{
 				code: `
 function GoodNamespacedAttribute() {
@@ -788,20 +715,17 @@ function GoodNamespacedAttribute() {
 }
 `,
 			},
-			// JSX assigned through a type assertion
 			{
 				code: `
 const cached = (<Child /> as React.ReactNode);
 `,
 			},
-			// JSX assigned after declaration
 			{
 				code: `
 let cached;
 cached = <Child />;
 `,
 			},
-			// Parenthesized keyed JSX child
 			{
 				code: `
 function GoodWrappedChild() {
@@ -813,7 +737,6 @@ function GoodWrappedChild() {
 }
 `,
 			},
-			// Type-asserted keyed JSX child
 			{
 				code: `
 function GoodAssertedChild() {
@@ -825,7 +748,6 @@ function GoodAssertedChild() {
 }
 `,
 			},
-			// Ternary with fragment in prop
 			{
 				code: `
 function Good11({ placeholder }) {
@@ -833,7 +755,6 @@ function Good11({ placeholder }) {
 }
 `,
 			},
-			// Nested ternary return
 			{
 				code: `
 function Good12({ a, b }) {
@@ -841,7 +762,6 @@ function Good12({ a, b }) {
 }
 `,
 			},
-			// Ternary JSX children are alternative single-child render paths
 			{
 				code: `
 function GoodTernaryChild({ show }) {
@@ -849,7 +769,6 @@ function GoodTernaryChild({ show }) {
 }
 `,
 			},
-			// Ternary JSX children are also allowed inside shorthand fragments
 			{
 				code: `
 function GoodTernaryChildInFragment({ show }) {
@@ -857,7 +776,6 @@ function GoodTernaryChildInFragment({ show }) {
 }
 `,
 			},
-			// Type-asserted logical JSX children still need keys when rendered
 			{
 				code: `
 function GoodAssertedLogicalChild({ show }) {
@@ -869,8 +787,6 @@ function GoodAssertedLogicalChild({ show }) {
 }
 `,
 			},
-			// Logical JSX children may wrap the rendered element before the
-			// logical parent
 			{
 				code: `
 function GoodWrappedLogicalOperand({ show }) {
@@ -882,8 +798,6 @@ function GoodWrappedLogicalOperand({ show }) {
 }
 `,
 			},
-			// Logical fragment children are allowed inside shorthand fragments
-			// too
 			{
 				code: `
 function GoodLogicalFragmentInFragment({ show }) {
@@ -899,7 +813,6 @@ function GoodLogicalFragmentInFragment({ show }) {
 }
 `,
 			},
-			// React.forwardRef - root return doesn't need key
 			{
 				code: `
 const Component = React.forwardRef((props, ref) => {
@@ -907,13 +820,11 @@ const Component = React.forwardRef((props, ref) => {
 });
 `,
 			},
-			// ForwardRef without React namespace
 			{
 				code: `
 const Component = forwardRef((props, ref) => <span ref={ref} />);
 `,
 			},
-			// React.memo - root return doesn't need key
 			{
 				code: `
 const Component = React.memo(() => {
@@ -921,13 +832,11 @@ const Component = React.memo(() => {
 });
 `,
 			},
-			// Memo without React namespace
 			{
 				code: `
 const Component = memo(() => <span />);
 `,
 			},
-			// ForwardRef with wrapper and children
 			{
 				code: `
 const Component = React.forwardRef((props, ref) => (
@@ -937,7 +846,6 @@ const Component = React.forwardRef((props, ref) => (
 ));
 `,
 			},
-			// Memo with wrapper and children
 			{
 				code: `
 const Component = React.memo(() => (
@@ -947,7 +855,6 @@ const Component = React.memo(() => (
 ));
 `,
 			},
-			// HOC pattern with forwardRef (user's case)
 			{
 				code: `
 function withErrorBoundary(Component) {
@@ -959,8 +866,6 @@ function withErrorBoundary(Component) {
 }
 `,
 			},
-			// Component registration with manager - top-level returns should not
-			// need keys
 			{
 				code: `
 interface DialogProperties {
@@ -1005,7 +910,6 @@ const dialog = manager.registerWindow("BasicDialog", SimpleDialog, {
 });
 `,
 			},
-			// Return inside if block should be recognized as root return
 			{
 				code: `
 function ItemImage({ imageType }) {
@@ -1016,7 +920,6 @@ function ItemImage({ imageType }) {
 }
 `,
 			},
-			// Return inside else block
 			{
 				code: `
 function Component({ condition }) {
@@ -1028,7 +931,6 @@ function Component({ condition }) {
 }
 `,
 			},
-			// Nested if statements
 			{
 				code: `
 function Component({ a, b }) {
@@ -1042,7 +944,6 @@ function Component({ a, b }) {
 }
 `,
 			},
-			// Return inside switch case
 			{
 				code: `
 function Component({ type }) {
@@ -1057,7 +958,6 @@ function Component({ type }) {
 }
 `,
 			},
-			// Return inside try block
 			{
 				code: `
 function Component() {
@@ -1069,7 +969,6 @@ function Component() {
 }
 `,
 			},
-			// Return inside for loop
 			{
 				code: `
 function Component({ items }) {
@@ -1082,7 +981,6 @@ function Component({ items }) {
 }
 `,
 			},
-			// Early return pattern
 			{
 				code: `
 function Component({ error, data }) {
@@ -1096,8 +994,6 @@ function Component({ error, data }) {
 }
 `,
 			},
-			// Fragments inside ternary as JSX child (mutually exclusive
-			// alternatives)
 			{
 				code: `
 function Frame({ hasGlow, children }) {
@@ -1118,7 +1014,6 @@ function Frame({ hasGlow, children }) {
 }
 `,
 			},
-			// Elements inside ternary as JSX child
 			{
 				code: `
 function Component({ condition }) {
@@ -1130,7 +1025,6 @@ function Component({ condition }) {
 }
 `,
 			},
-			// Exact frame.tsx pattern with spreads and extraChildren
 			{
 				code: `
 function Frame({ hasGlow, effectiveProperties, extraChildren, visualElements, children }) {

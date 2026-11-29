@@ -327,7 +327,6 @@ export function Child({ onChanged }: { onChanged: (text: string | undefined, cou
 				],
 			},
 			{
-				// An effect callback inside a custom hook reports the hook name.
 				code: `
 import { useEffect, useState } from "@rbxts/react";
 
@@ -368,7 +367,6 @@ export const useArrowHook = (onChanged: (text: string | undefined) => void): voi
 				],
 			},
 			{
-				// A memo-wrapped arrow reports the component's declared name.
 				code: `
 import React, { memo, useEffect, useState } from "@rbxts/react";
 
@@ -393,8 +391,6 @@ export const Child = memo(({ onTextChanged }: { onTextChanged: (text: string | u
 		],
 		valid: [
 			{
-				// A literal callback argument is not live state, so there is
-				// nothing to report.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -431,8 +427,6 @@ export function Parent(): React.Element {
 				documentation: { id: "pass", title: "Parent owns the state" },
 			},
 			{
-				// A setter passed as a callback argument is not a call, so there
-				// is nothing to report.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -450,9 +444,6 @@ export function Child({ onTextChanged }: { onTextChanged: (text: string | undefi
 `,
 			},
 			{
-				// An alias of a prop callback that is itself passed as an
-				// argument (not called) has a prop-call chain but no call
-				// expression.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -471,8 +462,6 @@ export function Child({ onChanged }: { onChanged: (text: string | undefined) => 
 `,
 			},
 			{
-				// A wrapper arrow invoked later defers the callback outside the
-				// synchronous effect body.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -493,9 +482,6 @@ export function Child({ onChanged }: { onChanged: (text: string | undefined) => 
 `,
 			},
 			{
-				// No idea why someone would do this, but maybe there's a less
-				// contrived pattern. Plus the rule's message and linked docs only
-				// mention state - obviously you can't "lift" a prop.
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -532,7 +518,6 @@ export function Form({ onClose }: { onClose: () => void }): React.Element {
 `,
 			},
 			{
-				// This might be an anti-pattern in the first place...
 				code: `
 import React, { useEffect } from "@rbxts/react";
 
@@ -626,7 +611,6 @@ export const wrapped = withRouter(MyComponent);
 `,
 			},
 			{
-				// https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect/issues/46
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 

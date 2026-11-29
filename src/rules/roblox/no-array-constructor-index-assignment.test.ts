@@ -122,7 +122,6 @@ describe("no-array-constructor-index-assignment", () => {
 				output: null,
 				errors: [{ messageId: "preferArrayLiteral" }],
 			},
-			// A function that runs at once reads the array before it exists.
 			{
 				code: "const values = new Array<number>();\nvalues[0] = (() => values.size())();",
 				output: null,

@@ -28,8 +28,6 @@ describe("prefer-modding-inspect", () => {
 				errors: [{ messageId: "preferModdingInspect" }],
 			},
 			{
-				// `Modding.inspect` cannot list the keys of `string`, so the fix
-				// would lose them: the report stays and the fix is withheld.
 				code: "const allowedCommands: Record<string, true> = { kick: true, ban: true };",
 				output: null,
 				errors: [{ data: { enumType: "string" }, messageId: "preferModdingInspect" }],
@@ -72,7 +70,6 @@ const handlers: Record<\`on\${string}\`, true> = { onOpen: true };
 				errors: [{ data: { enumType: '"alpha" | "beta"' }, messageId: "preferModdingInspect" }],
 			},
 			{
-				// The fix would delete the comment, so it is withheld.
 				code: "const x: Record<MyEnum, true> = {\n\ta: true, // red\n\tb: true,\n};",
 				output: null,
 				errors: [{ messageId: "preferModdingInspect" }],

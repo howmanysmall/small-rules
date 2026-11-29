@@ -108,8 +108,6 @@ describe("starts-with-verb", () => {
 				code: ["const configuration: { viteFinal(): void } = {", "\tviteFinal(): void {},", "};"].join("\n"),
 				errors: notVerbErrors,
 			},
-			// A leading sigil is not part of the first word, so the message
-			// names the real prefix.
 			{
 				code: "function _userProfile(): number { return 1; }",
 				errors: [{ data: { name: "_userProfile", prefix: "user" }, messageId: "notVerb" }],
@@ -118,8 +116,6 @@ describe("starts-with-verb", () => {
 				code: "const $nodeFactory = (): number => 1;",
 				errors: [{ data: { name: "$nodeFactory", prefix: "node" }, messageId: "notVerb" }],
 			},
-			// A name made only of sigils, or a sigil before a capital, keeps
-			// the sigil as its prefix.
 			{
 				code: "function _(): void {}",
 				errors: [{ data: { name: "_", prefix: "_" }, messageId: "notVerb" }],

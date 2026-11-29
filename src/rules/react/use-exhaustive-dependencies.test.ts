@@ -6,7 +6,6 @@ import rule from "$oxc-rules/react/use-exhaustive-dependencies";
 describe("use-exhaustive-dependencies", () => {
 	jsx.run("use-exhaustive-dependencies", rule, {
 		invalid: [
-			// A comment inside the dependency array withholds the fix
 			{
 				code: `
 function Component({ a, b }) {
@@ -113,7 +112,6 @@ function Component({ a, b }) {
 					},
 				],
 			},
-			// Missing dependency
 			{
 				code: `
 function Component() {
@@ -152,7 +150,6 @@ function Component() {
 				documentation: { id: "fail", title: "Missing effect dependency" },
 			},
 
-			// Missing multiple dependencies
 			{
 				code: `
 function Component() {
@@ -193,7 +190,6 @@ function Component() {
 				],
 			},
 
-			// Missing dependencies array
 			{
 				code: `
 function Component() {
@@ -231,7 +227,6 @@ function Component() {
 				],
 			},
 
-			// Unnecessary dependency
 			{
 				code: `
 function Component() {
@@ -297,7 +292,6 @@ function Component({ keep, value }: { keep: number; value: number }) {
 				language: "ts",
 			},
 
-			// Unstable dependency - inline function
 			{
 				code: `
 function Component() {
@@ -310,7 +304,6 @@ function Component() {
 				errors: [{ messageId: "unstableDependency" }],
 			},
 
-			// Unstable dependency - inline object
 			{
 				code: `
 function Component() {
@@ -323,7 +316,6 @@ function Component() {
 				errors: [{ messageId: "unstableDependency" }],
 			},
 
-			// Missing dependency in useCallback
 			{
 				code: `
 function Component() {
@@ -361,7 +353,6 @@ function Component() {
 				],
 			},
 
-			// Missing dependency in useMemo
 			{
 				code: `
 function Component() {
@@ -399,7 +390,6 @@ function Component() {
 				],
 			},
 
-			// Missing dependency in useLayoutEffect
 			{
 				code: `
 function Component() {
@@ -437,7 +427,6 @@ function Component() {
 				],
 			},
 
-			// Missing dependency with member expression
 			{
 				code: `
 function Component() {
@@ -475,7 +464,6 @@ function Component() {
 				],
 			},
 
-			// Member expression - dependency too specific
 			{
 				code: `
 function Component() {
@@ -513,7 +501,6 @@ function Component() {
 				],
 			},
 
-			// Missing dependency in useImperativeHandle (closure at index 1)
 			{
 				code: `
 function Component(ref) {
@@ -551,7 +538,6 @@ function Component(ref) {
 				],
 			},
 
-			// React Lua - useBinding with missing dependency
 			{
 				code: `
 function Component() {
@@ -592,7 +578,6 @@ function Component() {
 				],
 			},
 
-			// Multiple hooks with missing dependencies
 			{
 				code: `
 function Component() {
@@ -658,7 +643,6 @@ function Component() {
 				],
 			},
 
-			// Prop dependency missing
 			{
 				code: `
 function Component(props) {
@@ -693,7 +677,6 @@ function Component(props) {
 				],
 			},
 
-			// Optional chaining - missing dependency
 			{
 				code: `
 function Component() {
@@ -725,7 +708,6 @@ function Component() {
 				],
 			},
 
-			// Optional chaining - chained access missing
 			{
 				code: `
 function Component() {
@@ -757,8 +739,6 @@ function Component() {
 				],
 			},
 
-			// Non-null assertion - missing dependency (strips ! for dependency
-			// array)
 			{
 				code: `
 function Component({ foo }) {
@@ -788,7 +768,6 @@ function Component({ foo }) {
 				language: "ts",
 			},
 
-			// Shorthand property IS a capture - should detect missing dependency
 			{
 				code: `
 function Component() {
@@ -820,8 +799,6 @@ function Component() {
 				],
 			},
 
-			// Computed property key IS a capture - should detect missing
-			// dependency
 			{
 				code: `
 function Component() {
@@ -856,7 +833,6 @@ function Component() {
 				],
 			},
 
-			// Coverage: Non-const variable decl should not be stable
 			{
 				code: `
 function Component() {
@@ -893,8 +869,6 @@ function Component() {
 					},
 				],
 			},
-			// Sparse dependency arrays ignore empty slots while fixing missing
-			// dependencies
 			{
 				code: `
 function Component() {
@@ -1234,8 +1208,6 @@ function Component() {
 			},
 		],
 		valid: [
-			// Coverage: the first capture of a root identifier fixes the depth
-			// compared against dependencies
 			{
 				code: `
 function Component(props) {
@@ -1246,7 +1218,6 @@ function Component(props) {
 }
 `,
 			},
-			// Coverage: TSSatisfiesExpression and other TS nodes
 			{
 				code: `
 function Component() {
@@ -1259,7 +1230,6 @@ function Component() {
 `,
 				language: "ts",
 			},
-			// Coverage: Stable result as single number
 			{
 				code: `
 function Component() {
@@ -1275,7 +1245,6 @@ function Component() {
 					},
 				],
 			},
-			// Coverage: Stable result as object property names
 			{
 				code: `
 function Component() {
@@ -1291,8 +1260,6 @@ function Component() {
 					},
 				],
 			},
-			// Custom hook entries without closure indices only contribute stable
-			// results
 			{
 				code: `
 function Component() {
@@ -1336,7 +1303,6 @@ function Component() {
 }
 `,
 			},
-			// Correct dependencies
 			{
 				code: `
 function Component() {
@@ -1349,7 +1315,6 @@ function Component() {
 				documentation: { id: "pass", title: "Complete effect dependencies" },
 			},
 
-			// Multiple correct dependencies
 			`
 function Component() {
     const a = 1;
@@ -1360,7 +1325,6 @@ function Component() {
 }
 `,
 
-			// Spread element in dependency array
 			`
 function Component({ deps }) {
     useEffect(() => {
@@ -1369,7 +1333,6 @@ function Component({ deps }) {
 }
 `,
 
-			// Spread element with other dependencies
 			`
 function Component({ deps }) {
     const a = 1;
@@ -1379,7 +1342,6 @@ function Component({ deps }) {
 }
 `,
 
-			// No dependencies needed - no captures
 			`
 function Component() {
     useEffect(() => {
@@ -1388,7 +1350,6 @@ function Component() {
 }
 `,
 
-			// UseState setter is stable
 			`
 function Component() {
     const [state, setState] = useState(0);
@@ -1398,7 +1359,6 @@ function Component() {
 }
 `,
 
-			// UseState with state in deps
 			`
 function Component() {
     const [state, setState] = useState(0);
@@ -1409,7 +1369,6 @@ function Component() {
 }
 `,
 
-			// UseReducer dispatch is stable
 			`
 function Component() {
     const [state, dispatch] = useReducer(reducer, initial);
@@ -1419,7 +1378,6 @@ function Component() {
 }
 `,
 
-			// UseRef is stable
 			`
 function Component() {
     const ref = useRef(null);
@@ -1429,7 +1387,6 @@ function Component() {
 }
 `,
 
-			// React Lua - useBinding is fully stable
 			`
 function Component() {
     const [binding, setBinding] = useBinding(0);
@@ -1440,7 +1397,6 @@ function Component() {
 }
 `,
 
-			// Imported values don't need dependencies
 			`
 import { helper } from "./utils";
 function Component() {
@@ -1450,7 +1406,6 @@ function Component() {
 }
 `,
 
-			// Constants are stable
 			`
 const CONSTANT = 10;
 function Component() {
@@ -1460,7 +1415,6 @@ function Component() {
 }
 `,
 
-			// Member expression with correct dependency
 			`
 function Component() {
     const obj = { prop: 1 };
@@ -1470,7 +1424,6 @@ function Component() {
 }
 `,
 
-			// Member expression - exact match
 			`
 function Component() {
     const obj = { nested: { value: 1 } };
@@ -1480,7 +1433,6 @@ function Component() {
 }
 `,
 
-			// UseCallback with correct dependencies
 			`
 function Component() {
     const a = 1;
@@ -1490,7 +1442,6 @@ function Component() {
 }
 `,
 
-			// UseMemo with correct dependencies
 			`
 function Component() {
     const a = 1;
@@ -1500,7 +1451,6 @@ function Component() {
 }
 `,
 
-			// UseLayoutEffect with correct dependencies
 			`
 function Component() {
     const a = 1;
@@ -1510,7 +1460,6 @@ function Component() {
 }
 `,
 
-			// UseImperativeHandle with correct dependencies
 			`
 function Component(ref) {
     const value = 1;
@@ -1520,7 +1469,6 @@ function Component(ref) {
 }
 `,
 
-			// Destructured props
 			`
 function Component({ value }) {
     useEffect(() => {
@@ -1529,7 +1477,6 @@ function Component({ value }) {
 }
 `,
 
-			// Function parameter
 			`
 function Component(callback) {
     useEffect(() => {
@@ -1538,7 +1485,6 @@ function Component(callback) {
 }
 `,
 
-			// No dependencies array with no captures
 			`
 function Component() {
     useEffect(() => {
@@ -1547,7 +1493,6 @@ function Component() {
 }
 `,
 
-			// Conditional logic inside hook
 			`
 function Component() {
     const a = 1;
@@ -1559,7 +1504,6 @@ function Component() {
 }
 `,
 
-			// React namespace hook
 			`
 function Component() {
     const a = 1;
@@ -1569,7 +1513,6 @@ function Component() {
 }
 `,
 
-			// All standard hooks with correct deps
 			`
 function Component() {
     const a = 1;
@@ -1580,7 +1523,6 @@ function Component() {
 }
 `,
 
-			// UseTransition startTransition is stable
 			`
 function Component() {
     const [isPending, startTransition] = useTransition();
@@ -1592,7 +1534,6 @@ function Component() {
 }
 `,
 
-			// An effect event is not reactive, so it is never a dependency
 			`
 function Component({ status, onStatus }) {
     const onPolled = useEffectEvent((next) => {
@@ -1618,7 +1559,6 @@ function Component({ value, onChange }) {
 }
 `,
 
-			// Props with stable setter
 			`
 function Component(props) {
     const [state, setState] = useState(0);
@@ -1628,7 +1568,6 @@ function Component(props) {
 }
 `,
 
-			// Computed property access
 			`
 function Component() {
     const obj = { prop: 1 };
@@ -1639,7 +1578,6 @@ function Component() {
 }
 `,
 
-			// React Lua - multiple useBinding calls
 			`
 function Component() {
     const [binding1] = useBinding(0);
@@ -1650,7 +1588,6 @@ function Component() {
 }
 `,
 
-			// Global built-ins should not be reported as dependencies
 			`
 function Component() {
     useEffect(() => {
@@ -1659,8 +1596,6 @@ function Component() {
 }
 `,
 
-			// TypeScript type parameters should not be dependencies (simplified
-			// without generic syntax)
 			`
 function Component() {
     const setMemorySafeState = useCallback((newState) => {
@@ -1670,7 +1605,6 @@ function Component() {
 }
 `,
 
-			// React.joinBindings returns a stable binding
 			`
 function Component() {
     const joined = React.joinBindings({ a, b });
@@ -1680,7 +1614,6 @@ function Component() {
 }
 `,
 
-			// Binding.map() returns a stable binding
 			`
 function Component() {
     const binding = useBinding(0);
@@ -1691,7 +1624,6 @@ function Component() {
 }
 `,
 
-			// React.joinBindings().map() chained call is stable
 			`
 function Component() {
     const scaleBinding = React.joinBindings({ a, b }).map(({ a, b }) => a + b);
@@ -1701,7 +1633,6 @@ function Component() {
 }
 `,
 
-			// Module-level constants should not be dependencies
 			`
 const log = { Warning: () => {}, Info: () => {} };
 function Component() {
@@ -1712,7 +1643,6 @@ function Component() {
 }
 `,
 
-			// Outer function scope should not be dependencies
 			`
 function useOuter() {
     const helper = () => {};
@@ -1725,7 +1655,6 @@ function useOuter() {
 }
 `,
 
-			// Component-scope literal constant is stable
 			`
 function Component() {
     const x = 1;
@@ -1776,7 +1705,6 @@ function Component() {
     }, []);
 }
 `,
-			// Local loop variable in useMemo with shadowing
 			`
 function Component() {
     const i = 10;
@@ -1788,7 +1716,6 @@ function Component() {
     }, [items]);
 }
 `,
-			// Shadowing variable in nested block
 			`
 function Component() {
     const local = 10;
@@ -1801,7 +1728,6 @@ function Component() {
 }
 `,
 
-			// Optional chaining - basic
 			`
 function Component() {
     const obj = { prop: 1 };
@@ -1809,7 +1735,6 @@ function Component() {
 }
 `,
 
-			// Optional chaining - chained access
 			`
 function Component() {
     const obj = { nested: { value: 1 } };
@@ -1817,7 +1742,6 @@ function Component() {
 }
 `,
 
-			// Optional chaining - mixed (optional then regular)
 			`
 function Component() {
     const obj = { nested: { value: 1 } };
@@ -1825,7 +1749,6 @@ function Component() {
 }
 `,
 
-			// Optional chaining - mixed (regular then optional)
 			`
 function Component() {
     const obj = { nested: { value: 1 } };
@@ -1833,7 +1756,6 @@ function Component() {
 }
 `,
 
-			// Optional chaining - parent dependency covers optional access
 			`
 function Component() {
     const obj = { prop: 1 };
@@ -1841,42 +1763,36 @@ function Component() {
 }
 `,
 
-			// Optional chaining with method call
 			`
 function Component({ obj }) {
     useMemo(() => obj?.method(), [obj]);
 }
 `,
 
-			// Array.map() - should only require the array, not the method
 			`
 function Component({ items }) {
     useMemo(() => items.map(x => x * 2), [items]);
 }
 `,
 
-			// Chained method calls - should only require the root object
 			`
 function Component({ items }) {
     useMemo(() => items.filter(x => x > 1).map(x => x * 2), [items]);
 }
 `,
 
-			// Deep chained methods
 			`
 function Component({ data }) {
     useMemo(() => data.users.filter(x => x > 0).map(x => x * 2).slice(0, 2), [data.users]);
 }
 `,
 
-			// Method call on nested property
 			`
 function Component({ obj }) {
     useMemo(() => obj.nested.items.map(x => x * 2), [obj.nested.items]);
 }
 `,
 
-			// Non-null assertion - should require the root object
 			{
 				code: `
 function Component({ foo }) {
@@ -1886,7 +1802,6 @@ function Component({ foo }) {
 				language: "ts",
 			},
 
-			// Nested non-null assertions
 			{
 				code: `
 function Component({ foo }) {
@@ -1896,7 +1811,6 @@ function Component({ foo }) {
 				language: "ts",
 			},
 
-			// Mixed optional chaining and non-null assertion
 			{
 				code: `
 function Component({ foo }) {
@@ -1906,7 +1820,6 @@ function Component({ foo }) {
 				language: "ts",
 			},
 
-			// Non-null assertion with method call
 			{
 				code: `
 function Component({ obj }) {
@@ -1916,8 +1829,6 @@ function Component({ obj }) {
 				language: "ts",
 			},
 
-			// Object literal with property name same as outer variable - only
-			// value is a capture
 			`
 function Component() {
     const cellPadding = { x: 1 };
@@ -1926,7 +1837,6 @@ function Component() {
 }
 `,
 
-			// Object literal with multiple properties - only values are captures
 			`
 function Component() {
     const a = 1;
@@ -1935,7 +1845,6 @@ function Component() {
 }
 `,
 
-			// Computed property key IS a capture
 			`
 function Component() {
     const key = "prop";
@@ -1944,7 +1853,6 @@ function Component() {
 }
 `,
 
-			// Recursive useCallback - self-reference should NOT be a dependency
 			`
 function Component() {
     const toggle = useCallback((key) => {
@@ -1955,7 +1863,6 @@ function Component() {
 }
 `,
 
-			// Recursive useCallback with other dependencies
 			`
 function Component() {
     const [count] = useState(0);
@@ -1968,8 +1875,6 @@ function Component() {
 }
 `,
 
-			// UseMemo returning a function that references itself via closure
-			// variable
 			`
 function Component() {
     const factorial = useMemo(() => {
@@ -1979,7 +1884,6 @@ function Component() {
 }
 `,
 
-			// Multiple assigned variables - none should be dependencies
 			`
 function Component() {
     const [state, toggle] = useCustomHook(() => {
@@ -1992,7 +1896,6 @@ function Component() {
 
 	jsx.run("use-exhaustive-dependencies", rule, {
 		invalid: [
-			// Custom hook with missing dependency
 			{
 				code: `
 function Component() {
@@ -2040,8 +1943,6 @@ function Component() {
 					},
 				],
 			},
-			// Unlisted object properties from a stable custom hook are still
-			// required
 			{
 				code: `
 function Component() {
@@ -2090,7 +1991,6 @@ function Component() {
 			},
 		],
 		valid: [
-			// Disable reportUnnecessaryDependencies
 			{
 				code: `
 function Component() {
@@ -2105,7 +2005,6 @@ function Component() {
 				],
 			},
 
-			// Disable reportMissingDependenciesArray
 			{
 				code: `
 function Component() {
@@ -2122,7 +2021,6 @@ function Component() {
 				],
 			},
 
-			// Disable reportMissingDependenciesArray with a prop capture
 			{
 				code: `
 function Component({ a }) {
@@ -2138,7 +2036,6 @@ function Component({ a }) {
 				],
 			},
 
-			// Custom hook with correct dependencies
 			{
 				code: `
 function Component() {
@@ -2161,7 +2058,6 @@ function Component() {
 				],
 			},
 
-			// Custom hook with stable result
 			{
 				code: `
 function Component() {
@@ -2183,7 +2079,6 @@ function Component() {
 				],
 			},
 
-			// Custom hook with stable array index
 			{
 				code: `
 function Component() {
@@ -2205,7 +2100,6 @@ function Component() {
 				],
 			},
 
-			// Custom hook with stable object property
 			{
 				code: `
 function Component() {
@@ -2287,13 +2181,11 @@ function Component() {
 				],
 			},
 
-			// Coverage: React.useEffect
 			`
 function Component() {
     React.useEffect(() => {}, []);
 }
 `,
-			// Coverage: Computed property in dependency
 			`
 function Component() {
     const key = "prop";
@@ -2424,7 +2316,6 @@ function Component() {
     }, []);
 }
 `,
-			// Coverage: Stable unary expression
 			`
 function Component() {
     const a = -1;
@@ -2433,7 +2324,6 @@ function Component() {
     }, []);
 }
 `,
-			// Coverage: Function reference as hook argument
 			`
 function Component() {
     const handler = useCallback(() => {}, []);
@@ -2450,7 +2340,6 @@ function Component() {
     useEffect(handler, []);
 }
 `,
-			// Non-callback hook arguments are ignored
 			`
 function Component() {
     const handler = 1;
@@ -2462,7 +2351,6 @@ function Component() {
     useEffect(createHandler(), []);
 }
 `,
-			// Non-array dependency argument is ignored
 			`
 function Component() {
     const count = props.count;
@@ -2471,7 +2359,6 @@ function Component() {
     }, getDependencies());
 }
 `,
-			// Computed member hook names are ignored
 			`
 function Component() {
     const count = props.count;
@@ -2480,7 +2367,6 @@ function Component() {
     }, []);
 }
 `,
-			// Sparse stable result destructuring still counts concrete indexes
 			{
 				code: `
 function Component() {
@@ -2760,7 +2646,6 @@ function Component({ count }) {
 
 	jsx.run("use-exhaustive-dependencies - review fixes", rule, {
 		invalid: [
-			// Later member paths on the same root are still captures
 			{
 				code: `
 function Component({ obj }) {
@@ -2797,7 +2682,6 @@ function Component({ obj }) {
 					},
 				],
 			},
-			// A dependency on a sibling path does not cover the captured path
 			{
 				code: `
 function Component({ obj }) {
@@ -2846,7 +2730,6 @@ function Component({ obj }) {
 					},
 				],
 			},
-			// A missing array lists every captured path
 			{
 				code: `
 function Component({ obj }) {
@@ -2886,7 +2769,6 @@ function Component({ obj }) {
 					},
 				],
 			},
-			// Removing a dependency keeps spread elements
 			{
 				code: `
 function Component({ a, b, rest }) {
@@ -2917,7 +2799,6 @@ function Component({ a, b, rest }) {
 					},
 				],
 			},
-			// Adding a dependency keeps spread elements
 			{
 				code: `
 function Component({ a, b, rest }) {
@@ -2948,7 +2829,6 @@ function Component({ a, b, rest }) {
 					},
 				],
 			},
-			// Function expression closures are analyzed
 			{
 				code: `
 function Component({ a }) {
@@ -2982,7 +2862,6 @@ function Component({ a }) {
 					},
 				],
 			},
-			// Template literals with interpolation are not literals
 			{
 				code: `
 function Component({ name }) {

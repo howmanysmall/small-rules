@@ -6,7 +6,6 @@ import rule from "$oxc-rules/roblox/no-array-size-assignment";
 describe("no-array-size-assignment", () => {
 	js.run("no-array-size-assignment", rule, {
 		invalid: [
-			// .size() pattern (default roblox-ts)
 			{
 				code: "array[array.size()] = value;",
 				output: "array.push(value);",
@@ -92,7 +91,6 @@ describe("no-array-size-assignment", () => {
 				options: [{ allowAutofix: true }],
 				errors: [{ messageId: "usePush" }],
 			},
-			// .length pattern (standard)
 			{
 				code: "array[array.length] = value;",
 				output: "array.push(value);",
@@ -173,7 +171,6 @@ describe("no-array-size-assignment", () => {
 			},
 		],
 		valid: [
-			// .size() valid (default roblox-ts)
 			{
 				code: "array.push(value);",
 				documentation: { id: "pass", title: "append with push" },
@@ -194,9 +191,7 @@ describe("no-array-size-assignment", () => {
 			"class Store { #size() { return 0; } add(item) { this[this.#size()] = item; } }",
 			"[item][[item].size()] = item;",
 			"store[\"items\"][store['items'].size()] = item;",
-			// .length should NOT trigger in roblox-ts mode
 			"array[array.length] = value;",
-			// .length valid (standard)
 			{
 				code: "array[array.length - 1] = value;",
 				options: [{ environment: "standard" }],

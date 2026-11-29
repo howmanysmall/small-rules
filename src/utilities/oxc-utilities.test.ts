@@ -31,26 +31,20 @@ describe("oxc utilities", () => {
 		it("should return the identifier at the root of a wrapped member chain", ({ expect }) => {
 			expect.assertions(1);
 
-			// Arrange
 			const expression = getWrappedMemberFixture();
 
-			// Act
 			const result = getRootIdentifier(expression);
 
-			// Assert
 			expect(result?.name).toBe("store");
 		});
 
 		it("should return undefined when the member chain is not rooted at an identifier", ({ expect }) => {
 			expect.assertions(1);
 
-			// Arrange
 			const expression = getThisMemberFixture();
 
-			// Act
 			const result = getRootIdentifier(expression);
 
-			// Assert
 			expect(result).toBeUndefined();
 		});
 	});

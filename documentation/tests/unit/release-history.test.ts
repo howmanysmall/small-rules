@@ -3,8 +3,6 @@ import { describe, it } from "vitest";
 import { createReleaseHistory, getReleaseContentEntry } from "$data/release-history";
 
 describe("documentation release history", () => {
-	// Catches an empty release list rendering a blank page instead of an
-	// explanation that points at the GitHub releases page.
 	it("renders an explanatory empty state pointing at GitHub releases when no releases exist", ({ expect }) => {
 		expect.assertions(1);
 

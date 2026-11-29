@@ -6,8 +6,6 @@ import rule from "$oxc-rules/general/no-discarded-rejection";
 describe("no-discarded-rejection", () => {
 	ts.run("no-discarded-rejection", rule, {
 		invalid: [
-			// Catches an explicit Promise rejection handler that erases the
-			// failure.
 			{
 				code: "Promise.resolve(request()).catch(() => undefined);",
 				errors: [{ messageId: "noDiscardedRejection" }],

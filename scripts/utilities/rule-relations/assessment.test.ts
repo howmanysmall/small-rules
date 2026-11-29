@@ -4,12 +4,9 @@ import { resolvePairRelation } from "$script-utilities/rule-relations/resolve";
 
 import { createJudgments } from "./fixtures";
 
-// Fixed so the boundary cases below test the gate's logic, not the tuning
-// of the production thresholds, which change with the decision model.
-const judgmentThresholds = { accept: 0.8, relatedness: 0.8, review: 0.55 };
+const fixedThresholds = { accept: 0.8, relatedness: 0.8, review: 0.55 };
 
-// Relatedness differs from accept so the two gates cannot be confused.
-const splitThresholds = { accept: 0.8, relatedness: 0.6, review: 0.55 };
+const splitGateThresholds = { accept: 0.8, relatedness: 0.6, review: 0.55 };
 
 describe("relationship publication gate", () => {
 	it.for([
@@ -27,7 +24,7 @@ describe("relationship publication gate", () => {
 				judgments: createJudgments({ assessment: { probabilities, score, type: "score" } }),
 				left: "no-print",
 				right: "no-warn",
-				thresholds: judgmentThresholds,
+				thresholds: fixedThresholds,
 			});
 
 			expect(result.type).toBe(verdict);
@@ -44,7 +41,7 @@ describe("relationship publication gate", () => {
 					judgments: createJudgments(judgments),
 					left: "no-print",
 					right: "no-warn",
-					thresholds: judgmentThresholds,
+					thresholds: fixedThresholds,
 				}).type,
 			).toBe("review");
 		},
@@ -60,7 +57,7 @@ describe("relationship publication gate", () => {
 			}),
 			left: "no-print",
 			right: "no-warn",
-			thresholds: judgmentThresholds,
+			thresholds: fixedThresholds,
 		});
 
 		expect(result.type).toBe("none");
@@ -79,7 +76,7 @@ describe("relatedness gate", () => {
 			judgments: createJudgments({ assessment: { probabilities, score: 1, type: "score" } }),
 			left: "no-print",
 			right: "no-warn",
-			thresholds: splitThresholds,
+			thresholds: splitGateThresholds,
 		});
 
 		expect(result.type).toBe(verdict);
@@ -94,7 +91,7 @@ describe("duplicate evidence", () => {
 			judgments: createJudgments({ duplicates: 0.9, forwardReplaces: 0.7 }),
 			left: "no-print",
 			right: "no-warn",
-			thresholds: splitThresholds,
+			thresholds: splitGateThresholds,
 		});
 
 		expect(result).toStrictEqual({
@@ -111,7 +108,7 @@ describe("duplicate evidence", () => {
 			judgments: createJudgments({ backwardRequires: 0.7, duplicates: 0.5 }),
 			left: "no-print",
 			right: "no-warn",
-			thresholds: splitThresholds,
+			thresholds: splitGateThresholds,
 		});
 
 		expect(result).toStrictEqual({
@@ -128,7 +125,7 @@ describe("duplicate evidence", () => {
 			judgments: createJudgments({ backwardRequires: 0.85, duplicates: 0.95 }),
 			left: "no-print",
 			right: "no-warn",
-			thresholds: splitThresholds,
+			thresholds: splitGateThresholds,
 		});
 
 		expect(result).toStrictEqual({

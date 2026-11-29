@@ -6,8 +6,6 @@ import rule from "$oxc-rules/roblox/no-ianitor-in-function-body";
 describe("no-ianitor-in-function-body", () => {
 	ts.run("no-ianitor-in-function-body", rule, {
 		invalid: [
-			// Exact pattern from user's example: Ianitor.keyOf(ids)(value)
-			// inside function
 			{
 				code: `
 import { Ianitor } from "@packages/ianitor";
@@ -21,7 +19,6 @@ export function isPlacementVfxId(value: unknown) {
 				errors: [{ messageId: "hoistIanitorValidator" }],
 				documentation: { id: "fail", title: "Ianitor validator inside function" },
 			},
-			// Arrow function body
 			{
 				code: `
 import { Ianitor } from "@packages/ianitor";
@@ -32,7 +29,6 @@ const check = (value: unknown) => Ianitor.keyOf(ids)(value).success;
 `,
 				errors: [{ messageId: "hoistIanitorValidator" }],
 			},
-			// Nested function
 			{
 				code: `
 import { Ianitor } from "@packages/ianitor";
@@ -47,7 +43,6 @@ function outer() {
 `,
 				errors: [{ messageId: "hoistIanitorValidator" }],
 			},
-			// Method expression (e.g., Ianitor.string()())
 			{
 				code: `
 import { Ianitor } from "@packages/ianitor";
@@ -58,7 +53,6 @@ function validate(input: unknown) {
 `,
 				errors: [{ messageId: "hoistIanitorValidator" }],
 			},
-			// Ianitor.strictInterface inside function
 			{
 				code: `
 import { Ianitor } from "@packages/ianitor";
@@ -72,7 +66,6 @@ function validate(data: unknown) {
 			},
 		],
 		valid: [
-			// Module-root Ianitor call (hoisted)
 			{
 				code: `
 import { Ianitor } from "@packages/ianitor";
@@ -86,13 +79,11 @@ export function isPlacementVfxId(value: unknown) {
 `,
 				documentation: { id: "pass", title: "hoisted Ianitor validator" },
 			},
-			// Module-root Ianitor call with type annotation
 			`
 import { Ianitor } from "@packages/ianitor";
 
 const isString: Ianitor.Check<string> = Ianitor.string();
 `,
-			// Non-Ianitor member expression inside function
 			`
 import { Something } from "@packages/something";
 
@@ -100,13 +91,11 @@ function validate(value: unknown) {
 	return Something.keyOf(ids)(value).success;
 }
 `,
-			// Ianitor method call without immediate invocation
 			`
 import { Ianitor } from "@packages/ianitor";
 
 const validator = Ianitor.keyOf(ids);
 `,
-			// ianitorAssert wrapper (not immediate invocation)
 			`
 import { Ianitor } from "@packages/ianitor";
 
@@ -114,8 +103,6 @@ function validate(value: unknown) {
 	ianitorAssert(Ianitor.keyOf(ids), value);
 }
 `,
-			// Nested call where the inner callee is not an Ianitor member
-			// expression
 			`
 import { Ianitor } from "@packages/ianitor";
 

@@ -60,7 +60,6 @@ describe("prefer-membership-filter-in-jecs", () => {
 				output: 'import { world } from "@rbxts/jecs";\nconst gameWorld = world();\nfor (const [entity, visual] of gameWorld.query(Visual).with(Transform)) use(entity, visual);',
 				errors: [{ messageId: "preferMembershipFilter" }],
 			},
-			// Reports without a fix when the fix would delete a comment
 			{
 				code: 'import { world } from "@rbxts/jecs";\nconst gameWorld = world();\nfor (const [entity, /* keep */ visual, transform] of gameWorld.query(Visual, Transform)) { render(entity, visual); }',
 				output: null,
@@ -81,7 +80,6 @@ describe("prefer-membership-filter-in-jecs", () => {
 				output: null,
 				errors: [{ messageId: "preferMembershipFilter" }],
 			},
-			// Comments outside the replaced arguments survive the fix
 			{
 				code: 'import { world } from "@rbxts/jecs";\nconst gameWorld = world();\nfor (const [entity, visual] of gameWorld.query(/* first */ Visual, Transform /* last */)) use(entity, visual);',
 				output: 'import { world } from "@rbxts/jecs";\nconst gameWorld = world();\nfor (const [entity, visual] of gameWorld.query(/* first */ Visual /* last */).with(Transform)) use(entity, visual);',

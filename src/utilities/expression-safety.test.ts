@@ -42,7 +42,6 @@ describe("isExpressionSideEffectSafe", () => {
 	it("should treat private identifier property keys as safe parser keys", ({ expect }) => {
 		expect.assertions(1);
 
-		// Arrange
 		const expression: ESTree.Expression = fromPartial({
 			properties: [
 				{
@@ -57,10 +56,8 @@ describe("isExpressionSideEffectSafe", () => {
 			type: "ObjectExpression",
 		});
 
-		// Act
 		const result = isExpressionSideEffectSafe(expression);
 
-		// Assert
 		expect(result).toBe(true);
 	});
 

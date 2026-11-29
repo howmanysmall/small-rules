@@ -76,8 +76,7 @@ describe("getLexicalTypeParameterNames", () => {
 		const conditional = findConditionalType(source);
 		const names = getLexicalTypeParameterNames(conditional.trueType, source.visitorKeys);
 
-		// biome-ignore lint/suspicious/useArraySortCompare: no.
-		expect([...names].toSorted()).toStrictEqual(["Item", "Value"]);
+		expect([...names].toSorted((left, right) => left.localeCompare(right))).toStrictEqual(["Item", "Value"]);
 	});
 
 	it("collects mapped type key names from nested descendants", ({ expect }) => {
@@ -87,7 +86,6 @@ describe("getLexicalTypeParameterNames", () => {
 		const annotation = findMappedTypeAnnotation(source);
 		const names = getLexicalTypeParameterNames(annotation, source.visitorKeys);
 
-		// biome-ignore lint/suspicious/useArraySortCompare: no.
-		expect([...names].toSorted()).toStrictEqual(["Key", "Target"]);
+		expect([...names].toSorted((left, right) => left.localeCompare(right))).toStrictEqual(["Key", "Target"]);
 	});
 });

@@ -129,8 +129,6 @@ function doesReferenceResolveToUnknown(code: string, name: string, index = 0): b
 }
 
 describe("visibleTypeAlias", () => {
-	// Catches a module alias being unavailable at a lexical use site.
-	// The expected declaration follows TypeScript's module type namespace.
 	it("collects known module and nested aliases under their names", () => {
 		expect.assertions(3);
 

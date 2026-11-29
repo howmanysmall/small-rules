@@ -33,7 +33,6 @@ describe("no-multiple-cliffy-commands", () => {
 				].join("\n"),
 				errors: [{ data: { line: "2" }, line: 3, messageId: "multipleCommands" }],
 			},
-			// Catches a renamed import hiding the second command.
 			{
 				code: [
 					'import { Command as CliffyCommand } from "@cliffy/command";',
@@ -50,7 +49,6 @@ describe("no-multiple-cliffy-commands", () => {
 				].join("\n"),
 				errors: [{ line: 3, messageId: "multipleCommands" }],
 			},
-			// Catches a Deno script or a JSR-over-npm install escaping the rule.
 			{
 				code: [
 					'import { Command } from "jsr:@cliffy/command@^1.0.0";',
@@ -73,12 +71,10 @@ describe("no-multiple-cliffy-commands", () => {
 				].join("\n"),
 				errors: [{ messageId: "multipleCommands" }],
 			},
-			// Catches a subcommand hiding as an argument of its parent.
 			{
 				code: [IMPORT_COMMAND, "new Command()", '\t.command("list", new Command());'].join("\n"),
 				errors: [{ data: { line: "2" }, line: 3, messageId: "multipleCommands" }],
 			},
-			// Catches the fluent form: several commands from one `new Command()`.
 			{
 				code: [
 					IMPORT_COMMAND,
@@ -97,7 +93,6 @@ describe("no-multiple-cliffy-commands", () => {
 				code: [IMPORT_COMMAND, "new Command().command(`list`, `List things.`);"].join("\n"),
 				errors: [{ messageId: "multipleCommands" }],
 			},
-			// Catches the fluent form on a parent held in a variable.
 			{
 				code: [
 					IMPORT_COMMAND,
@@ -121,13 +116,11 @@ describe("no-multiple-cliffy-commands", () => {
 				),
 				errors: [{ data: { line: "2" }, line: 3, messageId: "multipleCommands" }],
 			},
-			// Catches a project whose factory isn't called createBaseCommand.
 			{
 				code: ['makeCommand("list");', 'makeCommand("get");'].join("\n"),
 				options: [{ factories: ["makeCommand"] }],
 				errors: [{ data: { line: "1" }, line: 2, messageId: "multipleCommands" }],
 			},
-			// Catches a file that mixes both ways of building a command.
 			{
 				code: [IMPORT_COMMAND, "new Command();", 'createBaseCommand("list", undefined, "List things.");'].join(
 					"\n",
@@ -153,7 +146,6 @@ describe("no-multiple-cliffy-commands", () => {
 				documentation: { id: "pass", title: "One command that loads its subcommands from their own files" },
 			},
 			[IMPORT_COMMAND, "export const command = new Command().action(() => {});"].join("\n"),
-			// Cliffy's built-in commands are registered, not defined here.
 			[
 				IMPORT_COMMAND,
 				'import { HelpCommand } from "@cliffy/command/help";',
@@ -164,7 +156,6 @@ describe("no-multiple-cliffy-commands", () => {
 				'import { listCommand } from "./list-command";',
 				'new Command().command("list", listCommand);',
 			].join("\n"),
-			// Another library's Command is not a Cliffy command.
 			['import { Command } from "commander";', "new Command();", "new Command();"].join("\n"),
 			["class Command {}", "new Command();", "new Command();"].join("\n"),
 			[
@@ -172,7 +163,6 @@ describe("no-multiple-cliffy-commands", () => {
 				"class First extends Command {}",
 				"class Second extends Command {}",
 			].join("\n"),
-			// Commander's `.command` looks alike; only a known receiver counts.
 			['program.command("list", "List things.");', 'program.command("get", "Get things.");'].join("\n"),
 			[
 				'import { Command } from "commander";',
@@ -182,9 +172,7 @@ describe("no-multiple-cliffy-commands", () => {
 			[IMPORT_COMMAND, "class Plain {}", "class Other extends Base {}", "new Command();"].join("\n"),
 			[IMPORT_COMMAND, "new Command();", 'getRoot().command("list", "List things.");'].join("\n"),
 			[IMPORT_COMMAND, "const root = new Command();", 'root?.command("list", "List things.");'].join("\n"),
-			// A reassignable variable isn't provably the command it started as.
 			[IMPORT_COMMAND, "let root = new Command();", 'root.command("list", "List things.");'].join("\n"),
-			// A self-referential initializer must not hang the rule.
 			['const root = root.name("x");', 'root.command("list", "List things.");'].join("\n"),
 			['createBaseCommand("list");', 'getFactories().createBaseCommand("get");', "factory()();"].join("\n"),
 			{

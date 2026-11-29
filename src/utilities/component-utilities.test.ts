@@ -28,13 +28,10 @@ describe("component utilities", () => {
 		it("should return the local name for namespaced JSX attributes", ({ expect }) => {
 			expect.assertions(1);
 
-			// Arrange
 			const attribute = getNamespacedAttributeFixture();
 
-			// Act
 			const result = getJSXAttributeName(attribute);
 
-			// Assert
 			expect(result).toBe("key");
 		});
 	});
@@ -43,13 +40,10 @@ describe("component utilities", () => {
 		it("should unwrap parenthesized expressions", ({ expect }) => {
 			expect.assertions(1);
 
-			// Arrange
 			const expression = getParenthesizedExpressionFixture();
 
-			// Act
 			const result = isSimpleExpression(expression);
 
-			// Assert
 			expect(result).toBe(true);
 		});
 	});

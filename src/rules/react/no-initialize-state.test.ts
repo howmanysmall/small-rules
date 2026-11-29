@@ -108,8 +108,6 @@ export function MyComponent(): React.Element {
 				errors: [{ data: { arguments: '"Hello"', state: "state" }, messageId: "avoidInitializingState" }],
 			},
 			{
-				// An alias-RHS setter inside the effect has no call expression;
-				// the aliased call still initializes state.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -173,9 +171,6 @@ export function MyComponent(): React.Element {
 				documentation: { id: "pass", title: "State initialized from an async source" },
 			},
 			{
-				// Don't know why someone would use a synchronous IIFE here,
-				// hence we don't make the effort to flag it, but just
-				// documenting this behavior.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -241,8 +236,6 @@ export function MyComponent(): React.Element {
 				options: [{ environment: "standard" }],
 			},
 			{
-				// We ignore this because `react-hooks/exhaustive-deps` will flag
-				// the unnecessary dependency
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -263,8 +256,6 @@ export function MyComponent(): React.Element {
 `,
 			},
 			{
-				// A state setter returned from the effect is not inside any call
-				// callee, so `getCallExpression` cannot resolve it.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -284,9 +275,6 @@ export function MyComponent(): React.Element {
 `,
 			},
 			{
-				// A setter bound to the name `useState` matches `isUseState`
-				// itself, so `getStateName` finds no destructured declaration and
-				// yields undefined.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 
@@ -310,8 +298,6 @@ export function MyComponent(): React.Element {
 `,
 			},
 			{
-				// An effect without a dependency array has no dependency
-				// references to analyze.
 				code: `
 import React, { useEffect, useState } from "@rbxts/react";
 

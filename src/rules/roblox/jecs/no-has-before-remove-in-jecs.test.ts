@@ -6,7 +6,6 @@ import rule from "$oxc-rules/roblox/jecs/no-has-before-remove-in-jecs";
 describe("no-has-before-remove-in-jecs", () => {
 	ts.run("no-has-before-remove-in-jecs", rule, {
 		invalid: [
-			// Catches a redundant presence check around Jecs component removal.
 			{
 				code: [
 					'import { world } from "@rbxts/jecs";',
@@ -32,7 +31,6 @@ describe("no-has-before-remove-in-jecs", () => {
 				output: null,
 				errors: [{ messageId: "removeWithoutHas" }],
 			},
-			// Reports without a fix when the fix would delete a comment
 			{
 				code: [
 					'import { world } from "@rbxts/jecs";',
@@ -54,7 +52,6 @@ describe("no-has-before-remove-in-jecs", () => {
 				output: null,
 				errors: [{ messageId: "removeWithoutHas" }],
 			},
-			// Comments outside the if statement survive the fix
 			{
 				code: [
 					'import { world } from "@rbxts/jecs";',

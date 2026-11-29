@@ -197,7 +197,6 @@ function Component() {
 				errors: preferConstantDispatchError,
 			},
 			{
-				// The constant lands after the module binding the action reads.
 				code: `
 import { useReducer } from "react";
 import { Workspace } from "@rbxts/services";
@@ -267,7 +266,6 @@ export function Counter() {
 				],
 			},
 			{
-				// A binding declared after the component still comes first.
 				code: `
 function Component() {
     const [state, dispatch] = useReducer(reducer, initialState);
@@ -308,7 +306,6 @@ export default Component;
 				],
 			},
 			{
-				// An enum member root is declared by the enum statement.
 				code: `
 enum Kind {
     Open = "open",
@@ -349,7 +346,6 @@ function Component() {
 				],
 			},
 			{
-				// Applying one suggestion and linting again picks a fresh name.
 				code: `
 const PREFER_CONSTANT_ACTION_0 = { type: "OPEN" };
 
@@ -388,7 +384,6 @@ function Component() {
 				],
 			},
 			{
-				// A local binding of the same name would capture the replacement.
 				code: `
 function Component() {
     const [state, dispatch] = useReducer(reducer, initialState);
@@ -423,7 +418,6 @@ function Component() {
 				],
 			},
 			{
-				// A literal-only action still goes after the leading imports.
 				code: `
 import { useReducer } from "react";
 import { reducer } from "./reducer";
@@ -462,7 +456,6 @@ function Component() {
 				],
 			},
 			{
-				// The constant goes after a directive prologue, not above it.
 				code: `
 "use client";
 
@@ -499,7 +492,6 @@ function Component() {
 				],
 			},
 			{
-				// A leading directive does not stop later imports from anchoring.
 				code: `
 "use client";
 import { useReducer } from "react";
@@ -540,7 +532,6 @@ function Component() {
 		],
 		valid: [
 			{
-				// A computed key is not a constant action shape.
 				code: `
 const KEY = "type";
 

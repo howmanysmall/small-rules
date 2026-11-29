@@ -10,7 +10,6 @@ const error = {
 describe("require-throw-error-capture", () => {
 	ts.run("require-throw-error-capture", rule, {
 		invalid: [
-			// Named function declaration
 			{
 				code: ["function foo() {", "	throw new Error('bad');", "}"].join("\n"),
 				output: [
@@ -23,8 +22,6 @@ describe("require-throw-error-capture", () => {
 				errors: [{ messageId: "missingCaptureStackTrace" }],
 				documentation: { id: "fail", title: "Missing stack trace capture" },
 			},
-			// Catches two fixes in one block both declaring `const error`, which
-			// no longer compiles. Shrunk from the fixes-settle property.
 			{
 				code: ["const anchor = () => {", "throw new Error();", "throw new Error();", "};"].join("\n"),
 				output: [
@@ -39,7 +36,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error, error],
 			},
-			// TypeError subclass
 			{
 				code: ["function bar() {", "	throw new TypeError('invalid');", "}"].join("\n"),
 				output: [
@@ -51,7 +47,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// NewExpression without arguments
 			{
 				code: ["function baz() {", "	throw new Error();", "}"].join("\n"),
 				output: [
@@ -63,7 +58,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// Method in a class
 			{
 				code: ["class Foo {", "	doThing() {", "		throw new Error('oops');", "	}", "}"].join("\n"),
 				output: [
@@ -77,7 +71,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// Private method in a class
 			{
 				code: ["class Foo {", "	#doThing() {", "		throw new Error('oops');", "	}", "}"].join("\n"),
 				output: [
@@ -91,7 +84,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// Arrow function assigned to class property
 			{
 				code: ["class Foo {", "	doThing = () => {", "		throw new Error('oops');", "	}", "}"].join(
 					"\n",
@@ -107,7 +99,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// Static method in a class
 			{
 				code: ["class Foo {", "	static doThing() {", "		throw new Error('oops');", "	}", "}"].join(
 					"\n",
@@ -123,7 +114,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// Arrow function assigned to variable
 			{
 				code: ["const myFn = () => {", "	throw new Error('oops');", "};"].join("\n"),
 				output: [
@@ -135,7 +125,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// Function expression assigned to variable
 			{
 				code: ["const myFn2 = function() {", "	throw new Error('nope');", "};"].join("\n"),
 				output: [
@@ -192,7 +181,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// Custom error class ending with Error
 			{
 				code: ["function handler() {", "	throw new CustomError('fail');", "}"].join("\n"),
 				output: [
@@ -204,7 +192,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// Single-line if body must be wrapped in braces
 			{
 				// oxlint-disable-next-line no-template-curly-in-string -- this is fine.
 				code: "function fetchModels() { if (!response.ok) throw new Error(`Failed to fetch models: ${response.status} ${response.statusText}`); }",
@@ -212,7 +199,6 @@ describe("require-throw-error-capture", () => {
 				output: "function fetchModels() { if (!response.ok) {\nconst error = new Error(`Failed to fetch models: ${response.status} ${response.statusText}`);\nError.captureStackTrace(error, fetchModels);\nthrow error;\n} }",
 				errors: [error],
 			},
-			// File specifier with path that does not match <input> still reports
 			{
 				code: ["function foo() {", "\tthrow new ValidationError('bad');", "}"].join("\n"),
 				output: [
@@ -225,7 +211,6 @@ describe("require-throw-error-capture", () => {
 				options: [{ allow: [{ name: "ValidationError", from: "file", path: "src/errors.ts" }] }],
 				errors: [error],
 			},
-			// Non-allowed error still reports when allow option is present
 			{
 				code: ["function foo() {", "\tthrow new Error('bad');", "}"].join("\n"),
 				output: [
@@ -251,7 +236,6 @@ describe("require-throw-error-capture", () => {
 				options: [{ allow: [{ name: "TypeError", from: "library" }] }],
 				errors: [error],
 			},
-			// Throw in catch block doesn't collide with catch param name
 			{
 				code: [
 					"async function runJsonAsync() {",
@@ -275,7 +259,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// A parameter that the thrown expression reads must stay visible
 			{
 				code: [
 					"export function parse(error: string) {",
@@ -295,7 +278,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// The function's own name goes into `captureStackTrace`
 			{
 				code: [
 					"export function error(message: string) {",
@@ -326,7 +308,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// A binding of the same scope, which a read in the argument could use
 			{
 				code: ["function parse() {", "\tconst error = 1;", "\tthrow new Error(String(error));", "}"].join("\n"),
 				output: [
@@ -339,7 +320,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// A property name is not a read of the variable
 			{
 				code: [
 					"function foo(res: Response) {",
@@ -359,7 +339,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// A computed member, a computed key and a shorthand key are reads
 			{
 				code: [
 					"function foo(res: Response, error: string) {",
@@ -417,7 +396,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// A getter or a setter cannot name itself without calling itself
 			{
 				code: [
 					"export class Box {",
@@ -440,8 +418,6 @@ describe("require-throw-error-capture", () => {
 				output: null,
 				errors: [error],
 			},
-			// An outer name read earlier in the block would fall into the new
-			// `const`'s temporal dead zone
 			{
 				code: [
 					"declare function report(value: unknown): void;",
@@ -488,7 +464,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// `this` is not usable before `super()` in a derived constructor
 			{
 				code: [
 					"declare class Base {}",
@@ -540,7 +515,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// Rebuilding the statement would drop a comment inside it
 			{
 				code: [
 					"export function check(value: number) {",
@@ -575,7 +549,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				errors: [error],
 			},
-			// Package-aware specifier does not match a different import source
 			{
 				code: [
 					"import { ValidationError } from 'other-package';",
@@ -644,7 +617,6 @@ describe("require-throw-error-capture", () => {
 			},
 		],
 		valid: [
-			// Already using `captureStackTrace` pattern
 			{
 				code: [
 					"function good() {",
@@ -655,26 +627,16 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				documentation: { id: "pass", title: "Captured stack trace before throw" },
 			},
-			// Throw with identifier (not a `NewExpression`)
 			["function rethrow(e: Error) {", "	throw e;", "}"].join("\n"),
-			// Throw with non-Error new expression
 			["function other() {", "	throw new Foo();", "}"].join("\n"),
-			// Throw with call expression
 			["function factory() {", "	throw createError();", "}"].join("\n"),
-			// Throw with string (not new Error)
 			["function legacy() {", "	throw 'bad';", "}"].join("\n"),
-			// Top-level throw has no enclosing function to capture
 			"throw new Error('top level');",
-			// Top-level throw in a script with a shebang
 			["#!/usr/bin/env bun", 'if (!Bun.which("opencode")) throw new Error("opencode is not installed");'].join(
 				"\n",
 			),
-			// Anonymous callback has no name to capture
 			"setTimeout(function() { throw new Error('async'); }, 100);",
-			// Anonymous function expression in object literal — property key is
-			// not a variable
 			["const handlers = {", "\tload: function() {", "\t\tthrow new Error('oops');", "\t},", "};"].join("\n"),
-			// Arrow function in object literal — same reason
 			[
 				"const x = {",
 				"\tvalidateAsync: async () => {",
@@ -682,12 +644,10 @@ describe("require-throw-error-capture", () => {
 				"\t},",
 				"};",
 			].join("\n"),
-			// String allowlist skips matching errors
 			{
 				code: ["function foo() {", "\tthrow new ValidationError('bad');", "}"].join("\n"),
 				options: [{ allow: ["ValidationError"] }],
 			},
-			// Package-aware allowlist skips matching imports
 			{
 				code: [
 					"import { ValidationError } from '@cliffy/command';",
@@ -697,7 +657,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				options: [{ allow: [{ name: "ValidationError", from: "package", package: "@cliffy/command" }] }],
 			},
-			// File-local allowlist skips locally declared errors
 			{
 				code: [
 					"class ValidationError extends Error {}",
@@ -717,7 +676,6 @@ describe("require-throw-error-capture", () => {
 				].join("\n"),
 				options: [{ allow: [{ name: "ValidationError", from: "file", path: "src/errors.ts" }] }],
 			},
-			// Library allowlist skips global errors
 			{
 				code: ["function foo() {", "\tthrow new TypeError('bad');", "}"].join("\n"),
 				options: [{ allow: [{ name: "TypeError", from: "library" }] }],
@@ -726,7 +684,6 @@ describe("require-throw-error-capture", () => {
 				code: ["function foo() {", "\tthrow new ValidationError('bad');", "}"].join("\n"),
 				options: [{ allow: [{ name: "ValidationError" }] }],
 			},
-			// Array of names in a single specifier
 			{
 				code: ["function foo() {", "\tthrow new ValidationError('bad');", "}"].join("\n"),
 				options: [{ allow: [{ name: ["ValidationError", "CommandError"] }] }],

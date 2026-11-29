@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
-import { describe, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { isMaybeString, isString, isUndefined } from "@small-rules/arktype-utilities";
 import { type } from "arktype";
 import { parseYAML } from "confbox";
@@ -57,15 +57,19 @@ function collectChangedFiles(command: string): Buffer {
 }
 
 describe("changed file collection", () => {
-	// Bug: an advancing base makes validation lint files absent from the merge.
-	// Oracle: a PR that only changes docs.txt must select exactly docs.txt.
-	it("selects only pull request changes after the base branch advances", ({ expect }) => {
-		expect.assertions(1);
+	let changedFiles: Buffer;
 
+	beforeAll(() => {
 		const command = isString.assert(
 			checks.jobs?.check?.steps?.find((step) => step.name === "Collect changed files")?.run,
 		);
 
-		expect(collectChangedFiles(command)).toStrictEqual(Buffer.from("docs.txt\0"));
+		changedFiles = collectChangedFiles(command);
+	});
+
+	it("selects only pull request changes after the base branch advances", () => {
+		expect.assertions(1);
+
+		expect(changedFiles).toStrictEqual(Buffer.from("docs.txt\0"));
 	});
 });

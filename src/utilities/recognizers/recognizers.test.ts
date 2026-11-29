@@ -54,7 +54,6 @@ describe("createContainsDetector utility", () => {
 
 			const detector = createContainsDetector(0.5, [""]);
 
-			// Empty patterns must not hang the scan or inflate counts.
 			expect(detector.scan("foo")).toBe(0);
 		});
 	});
@@ -416,9 +415,8 @@ describe("recognize (detector probability)", () => {
 		expect.assertions(1);
 
 		const detector = createKeywordsDetector(0.3, ["return"]);
+		const documentedCompoundedProbability = 0.657;
 
-		// 1 - (1 - 0.3)^3 from the Detector doc contract, written out as a
-		// literal.
-		expect(recognize(detector, "return return return")).toBeCloseTo(0.657, 10);
+		expect(recognize(detector, "return return return")).toBeCloseTo(documentedCompoundedProbability, 10);
 	});
 });

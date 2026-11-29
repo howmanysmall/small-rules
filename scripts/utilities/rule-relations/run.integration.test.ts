@@ -382,8 +382,7 @@ describe("regenerateRelations", () => {
 	it("surfaces near-threshold reviews and rejects ungrounded reasons", async ({ expect }) => {
 		expect.assertions(4);
 
-		// Fixed so the 0.6 fixture stays below the relatedness gate.
-		const thresholds = { accept: 0.8, relatedness: 0.8, review: 0.55 };
+		const thresholdsThatSurfacePointSixAsReview = { accept: 0.8, relatedness: 0.8, review: 0.55 };
 		const nearThresholdJudgments = new Map([
 			[
 				getPairKey("no-print", "no-warn"),
@@ -408,7 +407,7 @@ describe("regenerateRelations", () => {
 			reasonModel: "test-reason-model",
 			reasonPromptVersion: 1,
 			reasonWriter: createFakeReasonWriter((from, to) => `Both ${from} and ${to} matter.`),
-			thresholds,
+			thresholds: thresholdsThatSurfacePointSixAsReview,
 			transport: createFakeTransport(nearThresholdJudgments, new Array<string>()),
 		});
 		const rejected = await regenerateRelationsAsync({
@@ -426,7 +425,7 @@ describe("regenerateRelations", () => {
 			reasonModel: "test-reason-model",
 			reasonPromptVersion: 1,
 			reasonWriter: createFakeReasonWriter(() => "See no-error for details."),
-			thresholds,
+			thresholds: thresholdsThatSurfacePointSixAsReview,
 			transport: createFakeTransport(rejectedJudgments, new Array<string>()),
 		});
 

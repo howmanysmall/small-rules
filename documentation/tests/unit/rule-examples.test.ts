@@ -62,6 +62,16 @@ const repositoryRoot = nodePath.resolve(
 	nodePath.basename(workingDirectory) === "documentation" ? ".." : ".",
 );
 
+function runRegistrarInline(_label: string, callback: () => void): void {
+	callback();
+}
+
+// oxlint-disable-next-line landmines/no-imported-mutation -- `RuleTester.describe` is the registrar seam RuleTester documents for replacing the suite runner, which keeps one aggregated failure list instead of registering a nested vitest suite per documented example.
+RuleTester.describe = runRegistrarInline;
+
+// oxlint-disable-next-line landmines/no-imported-mutation -- The matching case seam, so each example's assertion runs inside this file's test rather than as a nested vitest test.
+RuleTester.it = runRegistrarInline;
+
 function isMissingRequiredExamples({ exemption, invalidCount, validCount }: RuleExampleCoverage): boolean {
 	return exemption === undefined && (invalidCount < 1 || validCount < 1);
 }
@@ -345,34 +355,19 @@ function collectOxlintOutcomeFailures(): ReadonlyArray<string> {
 		eslintCompat: true,
 	});
 	const failures = new Array<string>();
-	const originalDescribe = RuleTester.describe;
-	const originalIt = RuleTester.it;
 
-	RuleTester.describe = (_name, callback): void => {
-		callback();
-	};
+	for (const [ruleName, examples] of ruleExamples) {
+		const rule = smallRules.rules[ruleName];
+		if (!isOxlintRule(rule)) {
+			failures.push(`${ruleName}: exported rule does not match Oxlint Rule contract`);
+			continue;
+		}
 
-	RuleTester.it = (_name, callback): void => {
-		callback();
-	};
-
-	try {
-		for (const [ruleName, examples] of ruleExamples) {
-			const rule = smallRules.rules[ruleName];
-			if (!isOxlintRule(rule)) {
-				failures.push(`${ruleName}: exported rule does not match Oxlint Rule contract`);
-				continue;
-			}
-
-			for (const example of examples) {
-				for (const failure of verifyExampleOutcome(tester, ruleName, rule, example)) {
-					failures.push(failure);
-				}
+		for (const example of examples) {
+			for (const failure of verifyExampleOutcome(tester, ruleName, rule, example)) {
+				failures.push(failure);
 			}
 		}
-	} finally {
-		RuleTester.describe = originalDescribe;
-		RuleTester.it = originalIt;
 	}
 
 	return failures.toSorted((left, right) => collator.compare(left, right));

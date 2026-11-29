@@ -11,9 +11,6 @@ import noPassDataToParent from "$oxc-rules/react/no-pass-data-to-parent";
 import noPassLiveStateToParent from "$oxc-rules/react/no-pass-live-state-to-parent";
 import noResetAllStateOnPropChange from "$oxc-rules/react/no-reset-all-state-on-property-change";
 
-// Sanity check that runs the focused effect rules on common + valid real-world
-// code, as opposed to contrived test cases. Each snippet must pass all nine
-// rules.
 const realWorldSnippets: ReadonlyArray<{ readonly code: string; readonly name: string }> = [
 	{
 		name: "useLayoutEffect",
@@ -550,8 +547,7 @@ function Example(props) {
 	},
 ];
 
-describe("react effect rules on real-world code", () => {
-	// Each snippet must pass all nine focused rules.
+describe("no react effect rule reports real-world code", () => {
 	tsx.run("no-adjust-state-on-prop-change", noAdjustStateOnPropChange, {
 		invalid: [],
 		valid: realWorldSnippets.map(({ code }) => code),

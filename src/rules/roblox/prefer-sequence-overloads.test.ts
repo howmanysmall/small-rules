@@ -67,7 +67,6 @@ describe("prefer-sequence-overloads", () => {
 				output: null,
 				errors: [{ messageId: "preferSingleOverload" }],
 			},
-			// The rewrite would drop the comment.
 			{
 				code: "new NumberSequence(0.5 /* start */, 0.5);",
 				output: null,
@@ -125,7 +124,6 @@ describe("prefer-sequence-overloads", () => {
 			},
 		],
 		valid: [
-			// Non-endpoint keypoints should be untouched.
 			`
 new ColorSequence([
     new ColorSequenceKeypoint(0, Color3.fromRGB(255, 255, 255)),
@@ -134,7 +132,6 @@ new ColorSequence([
 ]);
 `,
 
-			// Wrong keypoint ordering
 			`
 new ColorSequence([
     new ColorSequenceKeypoint(1, Color3.fromRGB(255, 100, 200)),
@@ -142,7 +139,6 @@ new ColorSequence([
 ]);
 `,
 
-			// Unsupported overload with envelope
 			`
 new NumberSequence([
     new NumberSequenceKeypoint(0, 10, 0.2),
@@ -150,7 +146,6 @@ new NumberSequence([
 ]);
 			`,
 
-			// Already optimized constructors
 			{
 				code: "new ColorSequence(Color3.fromRGB(100, 200, 255));",
 				documentation: { id: "pass", title: "single-point ColorSequence overload" },
@@ -159,7 +154,6 @@ new NumberSequence([
 			"new NumberSequence(0);",
 			"new NumberSequence(0, 1);",
 
-			// Different two-argument constructors should be untouched
 			"new ColorSequence(new Color3(1, 0, 0), new Color3(0, 1, 0));",
 			"new NumberSequence(10, 20);",
 			"new ColorSequence(...parts);",
@@ -177,7 +171,6 @@ new NumberSequence([
 			"new ColorSequence([new React.ColorSequenceKeypoint(0, Color3.fromRGB(0, 0, 0)), new ColorSequenceKeypoint(1, Color3.fromRGB(255, 255, 255))]);",
 			"new NumberSequence([new NumberSequenceKeypoint(0, 1), new NumberSequenceKeypoint(0.5, 2)]);",
 
-			// Additional arguments or different constructors
 			"new SomethingElse([new ColorSequenceKeypoint(0, Color3.fromRGB(0, 0, 0)), new ColorSequenceKeypoint(1, Color3.fromRGB(255, 255, 255))]);",
 		],
 	});

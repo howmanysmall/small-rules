@@ -6,7 +6,6 @@ import rule from "$oxc-rules/general/require-paired-calls";
 describe("require-paired-calls", () => {
 	js.run("require-paired-calls", rule, {
 		invalid: [
-			// Basic unpaired opener
 			{
 				code: `
 function test() {
@@ -18,7 +17,6 @@ function test() {
 				documentation: { id: "fail", title: "Unpaired opener lacks closer" },
 			},
 
-			// A finally that does not close the opener does not excuse a return
 			{
 				code: `
 function test() {
@@ -32,7 +30,6 @@ function test() {
 `,
 				errors: [{ messageId: "unpairedOpener" }, { messageId: "unpairedOpener" }],
 			},
-			// A closer that only sits in a callback does not run in the finally
 			{
 				code: `
 function test() {
@@ -50,7 +47,6 @@ function test() {
 					{ messageId: "unpairedCloser" },
 				],
 			},
-			// A return in the finally itself gets no help from that finally
 			{
 				code: `
 function test(flag) {
@@ -69,7 +65,6 @@ function test(flag) {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Unpaired closer (no opener)
 			{
 				code: `
 function test() {
@@ -80,8 +75,6 @@ function test() {
 				errors: [{ messageId: "unpairedCloser" }],
 			},
 
-			// An escaped identifier spells the opener without its name
-			// appearing in the source text.
 			{
 				code: String.raw`
 function test() {
@@ -92,7 +85,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Missing closer on early return
 			{
 				code: `
 function test() {
@@ -104,7 +96,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Missing closer on throw
 			{
 				code: `
 function test() {
@@ -116,7 +107,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Missing closer in try block (exception path)
 			{
 				code: `
 function test() {
@@ -132,7 +122,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Break skips closer when opener lives inside loop
 			{
 				code: `
 function test() {
@@ -146,7 +135,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Continue skips closer when opener lives inside loop
 			{
 				code: `
 function test() {
@@ -161,7 +149,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Labeled continue skipping closer in outer loop
 			{
 				code: `
 function test(matrix) {
@@ -177,7 +164,6 @@ function test(matrix) {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Labeled break skipping closer in outer loop
 			{
 				code: `
     function test(matrix) {
@@ -193,7 +179,6 @@ function test(matrix) {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Alternative opener without closer
 			{
 				code: `
 function test() {
@@ -217,7 +202,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Wrong LIFO order
 			{
 				code: `
 function test() {
@@ -230,7 +214,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Multiple consecutive openers (when disallowed)
 			{
 				code: `
 function test() {
@@ -256,7 +239,6 @@ function test() {
 				errors: [{ messageId: "multipleOpeners" }],
 			},
 
-			// Too many closers
 			{
 				code: `
 function test() {
@@ -268,7 +250,6 @@ function test() {
 				errors: [{ messageId: "unpairedCloser" }],
 			},
 
-			// Contextual error: empty stack
 			{
 				code: `
 function test() {
@@ -291,7 +272,6 @@ function test() {
 				errors: [{ data: { closer: "Iris.End" }, messageId: "unpairedCloser" }],
 			},
 
-			// Contextual error: wrong closer when stack has opener
 			{
 				code: `
 function test() {
@@ -318,13 +298,11 @@ function test() {
 					},
 				],
 				errors: [
-					// Iris.CollapsingHeader never closed
 					{ messageId: "unpairedOpener" },
 					{ data: { closer: "debug.profileend", expected: "Iris.End" }, messageId: "unexpectedCloser" },
 				],
 			},
 
-			// Contextual error: multiple expected closers
 			{
 				code: `
 function test() {
@@ -359,7 +337,6 @@ function test() {
 				],
 			},
 
-			// Await with requireSync: true
 			{
 				code: `
 async function test() {
@@ -371,7 +348,6 @@ async function test() {
 				errors: [{ messageId: "asyncViolation" }],
 			},
 
-			// Yield with requireSync: true
 			{
 				code: `
 function* test() {
@@ -383,7 +359,6 @@ function* test() {
 				errors: [{ messageId: "asyncViolation" }],
 			},
 
-			// For-await-of with requireSync: true
 			{
 				code: `
 async function test() {
@@ -397,7 +372,6 @@ async function test() {
 				errors: [{ messageId: "asyncViolation" }],
 			},
 
-			// Roblox yielding function auto-closes profiles
 			{
 				code: `
 function test() {
@@ -409,7 +383,6 @@ function test() {
 				errors: [{ messageId: "robloxYieldViolation" }],
 			},
 
-			// Roblox wait() function
 			{
 				code: `
 function test() {
@@ -421,7 +394,6 @@ function test() {
 				errors: [{ messageId: "robloxYieldViolation" }],
 			},
 
-			// Roblox WaitForChild method
 			{
 				code: `
 function test() {
@@ -433,7 +405,6 @@ function test() {
 				errors: [{ messageId: "robloxYieldViolation" }],
 			},
 
-			// Nested profiles both auto-closed by yielding
 			{
 				code: `
 function test() {
@@ -447,7 +418,6 @@ function test() {
 				errors: [{ messageId: "robloxYieldViolation" }, { messageId: "unpairedCloser" }],
 			},
 
-			// Conditional opener without guaranteed closer
 			{
 				code: `
 function test() {
@@ -461,7 +431,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }, { messageId: "unpairedCloser" }],
 			},
 
-			// Switch without closer in all branches
 			{
 				code: `
 function test(val) {
@@ -479,7 +448,6 @@ function test(val) {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Max nesting depth exceeded
 			{
 				code: `
 function test() {
@@ -507,7 +475,6 @@ function test() {
 				errors: [{ messageId: "maxNestingExceeded" }],
 			},
 
-			// Missing closer in if branch
 			{
 				code: `
 function test() {
@@ -523,7 +490,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Async generator with yield
 			{
 				code: `
 async function* test() {
@@ -535,7 +501,6 @@ async function* test() {
 				errors: [{ messageId: "asyncViolation" }],
 			},
 
-			// Return in loop body with opener before loop
 			{
 				code: `
 function test() {
@@ -549,7 +514,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Throw in loop body with opener before loop
 			{
 				code: `
 function test() {
@@ -563,7 +527,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// BUG FIX: Single opener in if-block without else (no closer)
 			{
 				code: `
 function test() {
@@ -576,7 +539,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// BUG FIX: Multiple openers in if-block without else (no closers)
 			{
 				code: `
 function test() {
@@ -604,7 +566,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }, { messageId: "unpairedOpener" }],
 			},
 
-			// BUG FIX: Nested if-blocks with missing closers
 			{
 				code: `
 function test() {
@@ -632,7 +593,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }, { messageId: "unpairedOpener" }],
 			},
 
-			// BUG FIX: Multiple openers with partial closers in if-block
 			{
 				code: `
 function test() {
@@ -660,7 +620,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }, { messageId: "unpairedOpener" }],
 			},
 
-			// BUG FIX: Openers in both if and else branches without closers
 			{
 				code: `
 function test() {
@@ -687,7 +646,6 @@ function test() {
 				errors: [{ messageId: "unpairedOpener" }, { messageId: "unpairedOpener" }],
 			},
 
-			// Repeated wrong closers reuse the expected-closer cache
 			{
 				code: `
 function test() {
@@ -719,8 +677,6 @@ function test() {
 				],
 			},
 
-			// Duplicate closer candidates are de-duplicated in expected-closer
-			// messages
 			{
 				code: `
 function test() {
@@ -763,7 +719,6 @@ function test() {
 				],
 			},
 
-			// Unpaired openers report all configured closer names
 			{
 				code: `
 function test() {
@@ -789,7 +744,6 @@ function test() {
 				],
 			},
 
-			// Multiple closer labels are shown for async violations
 			{
 				code: `
 async function test() {
@@ -817,8 +771,6 @@ async function test() {
 				],
 			},
 
-			// Multiple closer labels are shown when a yielding Roblox call
-			// auto-closes profiles
 			{
 				code: `
 function test() {
@@ -849,7 +801,6 @@ function test() {
 				],
 			},
 
-			// Early exits report all configured closer names
 			{
 				code: `
 function test() {
@@ -881,7 +832,6 @@ function test() {
 				],
 			},
 
-			// Loop exits report all configured closer names
 			{
 				code: `
 function test(items) {
@@ -915,7 +865,6 @@ function test(items) {
 				],
 			},
 
-			// Closing an older opener before the top opener is out of order
 			{
 				code: `
 function test() {
@@ -971,8 +920,6 @@ function test() {
 				errors: [{ messageId: "wrongOrder" }],
 			},
 
-			// Closing an older opener before the top opener reports the actual
-			// still-open pair
 			{
 				code: `
 function test() {
@@ -1006,8 +953,6 @@ function test() {
 				],
 			},
 
-			// Complete switch branches must all close an opener that predates
-			// the switch
 			{
 				code: `
 function test(kind) {
@@ -1024,8 +969,6 @@ function test(kind) {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// Complete if branches must all close every opener that predates the
-			// branch
 			{
 				code: `
 function test(kind) {
@@ -1056,8 +999,6 @@ function test(kind) {
 				],
 				errors: [{ messageId: "unpairedOpener" }, { messageId: "unpairedOpener" }, { messageId: "wrongOrder" }],
 			},
-			// Complete switch branches with a default must all close an opener
-			// that predates the switch
 			{
 				code: `
 function test(kind) {
@@ -1074,8 +1015,6 @@ function test(kind) {
 `,
 				errors: [{ messageId: "unpairedOpener" }],
 			},
-			// Try/catch branches must all preserve an opener that predates the
-			// try
 			{
 				code: `
 function test(enabled) {
@@ -1102,7 +1041,6 @@ function test(enabled) {
 				],
 				errors: [{ messageId: "unpairedOpener" }],
 			},
-			// Do-while loop exits can bypass an opener created inside the loop
 			{
 				code: `
 function test(items) {
@@ -1118,7 +1056,6 @@ function test(items) {
 				errors: [{ messageId: "unpairedOpener" }],
 			},
 
-			// The default yielding patterns match Roblox *Async methods
 			{
 				code: `
 function load() {
@@ -1136,7 +1073,6 @@ function load() {
 				],
 			},
 
-			// Wildcards inside a yielding pattern match only the names they cover
 			{
 				code: `
 function test() {
@@ -1161,7 +1097,6 @@ function test() {
 				errors: [{ messageId: "robloxYieldViolation" }],
 			},
 
-			// Switch cases that stay separate branches keep their reports
 			{
 				code: `
 function test(kind) {
@@ -1225,7 +1160,6 @@ function test(kind) {
 			},
 		],
 		valid: [
-			// Calls without a nameable callee sit between a balanced pair
 			{
 				code: `
 function test() {
@@ -1239,7 +1173,6 @@ function test() {
 `,
 			},
 
-			// Basic pairing - valid
 			{
 				code: `
 function test() {
@@ -1250,7 +1183,6 @@ function test() {
 	`,
 				documentation: { id: "pass", title: "Paired opener and closer" },
 			},
-			// Dynamic callee calls are not paired-call names
 			{
 				code: `
 function test(makeCall) {
@@ -1259,8 +1191,6 @@ function test(makeCall) {
 `,
 			},
 
-			// An opener that stays open through both arms of a complete if/else
-			// survives the branch merge
 			{
 				code: `
 function test(condition) {
@@ -1275,7 +1205,6 @@ function test(condition) {
 `,
 			},
 
-			// Nested pairs - valid LIFO order
 			{
 				code: `
 function test() {
@@ -1287,7 +1216,6 @@ function test() {
 `,
 			},
 
-			// Try-finally - closer guaranteed
 			{
 				code: `
 function test() {
@@ -1300,7 +1228,6 @@ function test() {
 }
 `,
 			},
-			// An early exit inside the try is closed by the finally too
 			{
 				code: `
 function test() {
@@ -1328,8 +1255,6 @@ function test() {
 }
 `,
 			},
-			// Do-while loops are valid when the closer is reached before loop
-			// control exits
 			{
 				code: `
 function test(items) {
@@ -1343,7 +1268,6 @@ function test(items) {
 }
 `,
 			},
-			// Finally blocks may return after closing the active opener
 			{
 				code: `
 function test() {
@@ -1358,7 +1282,6 @@ function test() {
 `,
 			},
 
-			// Try-catch with closers in both branches
 			{
 				code: `
 function test() {
@@ -1374,7 +1297,6 @@ function test() {
 `,
 			},
 
-			// Conditional closer in both branches
 			{
 				code: `
 function test() {
@@ -1388,7 +1310,6 @@ function test() {
 `,
 			},
 
-			// Loop with pairs inside iteration
 			{
 				code: `
 function test() {
@@ -1401,7 +1322,6 @@ function test() {
 `,
 			},
 
-			// Normal loop completion (no breaks/continues)
 			{
 				code: `
 function test() {
@@ -1414,7 +1334,6 @@ function test() {
 `,
 			},
 
-			// Loop control statements that don't bypass outer closer
 			{
 				code: `
 function test(items) {
@@ -1429,7 +1348,6 @@ function test(items) {
 `,
 			},
 
-			// Break inside switch should not trigger
 			{
 				code: `
 function test(value) {
@@ -1448,7 +1366,6 @@ function test(value) {
 `,
 			},
 
-			// Labeled continue that keeps outer opener paired
 			{
 				code: `
 function test(matrix) {
@@ -1464,7 +1381,6 @@ function test(matrix) {
 `,
 			},
 
-			// Alternative opener with closer
 			{
 				code: `
 function test() {
@@ -1487,7 +1403,6 @@ function test() {
 				],
 			},
 
-			// Multiple Iris widgets sharing the same closer
 			{
 				code: `
 function test(state) {
@@ -1529,7 +1444,6 @@ function test(state) {
 				],
 			},
 
-			// Separate functions have their own scopes
 			{
 				code: `
 function outer() {
@@ -1546,7 +1460,6 @@ function inner() {
 `,
 			},
 
-			// Callbacks have separate scopes
 			{
 				code: `
 function test() {
@@ -1561,7 +1474,6 @@ function test() {
 `,
 			},
 
-			// Switch with closers in all branches
 			{
 				code: `
 function test(val) {
@@ -1585,8 +1497,6 @@ function test(val) {
 `,
 			},
 
-			// Grouped case labels run on into the next case, so they are not
-			// branches of their own
 			{
 				code: `
 function test(kind) {
@@ -1616,7 +1526,6 @@ function test(kind) {
 `,
 			},
 
-			// No paired calls at all
 			{
 				code: `
 function test() {
@@ -1626,7 +1535,6 @@ function test() {
 `,
 			},
 
-			// Member calls with non-identifier objects or properties are ignored
 			{
 				code: `
 function test() {
@@ -1638,7 +1546,6 @@ function test() {
 `,
 			},
 
-			// Await is allowed while a non-sync pair is open
 			{
 				code: `
 async function test() {
@@ -1660,7 +1567,6 @@ async function test() {
 				],
 			},
 
-			// For-await loops are allowed while a non-sync pair is open
 			{
 				code: `
 async function test(items) {
@@ -1684,7 +1590,6 @@ async function test(items) {
 				],
 			},
 
-			// Custom pair configuration
 			{
 				code: `
 function test() {
@@ -1712,7 +1617,6 @@ function test() {
 				],
 			},
 
-			// Array closers
 			{
 				code: `
 function test() {
@@ -1733,7 +1637,6 @@ function test() {
 					},
 				],
 			},
-			// Conditional closers can be intentionally optional
 			{
 				code: `
 function test() {
@@ -1760,7 +1663,6 @@ function test() {
 				],
 			},
 
-			// Computed member calls are ignored because static names are required
 			{
 				code: `
 function test() {
@@ -1772,8 +1674,6 @@ function test() {
 `,
 			},
 
-			// Literal computed members are also ignored because static names are
-			// required
 			{
 				code: `
 function test() {
@@ -1783,8 +1683,6 @@ function test() {
 `,
 			},
 
-			// Labeled breaks to non-loop blocks should not be treated as loop
-			// exits
 			{
 				code: `
 function test(ready) {
@@ -1798,8 +1696,6 @@ function test(ready) {
 `,
 			},
 
-			// Conditional closers can be intentionally optional in try/catch
-			// branches
 			{
 				code: `
 function test() {

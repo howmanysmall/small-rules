@@ -73,8 +73,6 @@ mapped;
 				output: "binding.map(x => x + 1)",
 				errors: [{ messageId: "identityBindingMap" }],
 			},
-			// Catches chained identity maps needing one fix pass per call: Oxlint
-			// gives up after 10 passes, so long chains were never fully fixed.
 			{
 				code: "items.map((first) => first).map((second) => second).map((third) => third)",
 				output: "items",
@@ -216,8 +214,6 @@ joined;
 				output: "const store = 1; store",
 				errors: [{ messageId: "identityArrayMap" }],
 			},
-			// A default parameter counts as identity unless the option says
-			// otherwise.
 			{
 				code: "scores.map((score = 0) => score)",
 				output: "scores",
@@ -241,7 +237,6 @@ joined;
 				options: [{ ignoreDefaultParameters: true }],
 				errors: [{ messageId: "identityArrayMap" }],
 			},
-			// A receiver that binds looser than `.` keeps its parentheses.
 			{
 				code: "const size = (flag ? first : second).map((item) => item).length;",
 				output: "const size = (flag ? first : second).length;",
@@ -317,7 +312,6 @@ joined;
 			"array.map(...callbacks)",
 			"items.map(identity)",
 			"items.map((value = 0) => value + 1)",
-			// The default replaces undefined items, so the map is not identity.
 			{
 				code: "scores.map((score = 0) => score)",
 				options: [{ ignoreDefaultParameters: true }],

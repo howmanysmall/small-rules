@@ -23,9 +23,9 @@ describe("directive-disable-enable-pair", () => {
 				code: "/* oxlint-disable */\nconst x = 1;",
 				errors: [{ messageId: "missingPair" }],
 			},
-			// A trailing comma names no extra rule
 			{
 				code: "/* eslint-disable no-console, */\nconst x = 1;",
+				documentation: { id: "fail-trailing-comma", title: "Trailing comma names no extra rule" },
 				errors: [{ data: { ruleId: "no-console" }, messageId: "missingRulePair" }],
 			},
 			{
@@ -39,9 +39,11 @@ describe("directive-disable-enable-pair", () => {
 				options: [{ allowWholeFile: true }],
 			},
 			{
-				// A file of comments has no first token, so its unclosed
-				// directive covers the whole file.
 				code: "/* oxlint-disable no-console */",
+				documentation: {
+					id: "pass-comment-only-file",
+					title: "Comment-only file has no first token, so the directive covers the whole file",
+				},
 				options: [{ allowWholeFile: true }],
 			},
 			{
@@ -62,9 +64,12 @@ describe("directive-disable-enable-pair", () => {
 			{
 				code: "const x = 1;\n// oxlint-disable-line no-console",
 			},
-			// A trailing comma names no extra rule to enable
 			{
 				code: "/* eslint-disable no-console, */\nconst x = 1;\n/* eslint-enable no-console */",
+				documentation: {
+					id: "pass-trailing-comma",
+					title: "Trailing comma names no extra rule to enable",
+				},
 			},
 			{
 				code: "/* eslint-disable */\nconst x = 1;\n/* eslint-enable */",

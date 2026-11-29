@@ -3,11 +3,6 @@ import nodePath from "node:path";
 import { describe, it } from "vitest";
 import { type } from "arktype";
 
-// Catches the docs deploy building with a tool the documentation site does not
-// own. A stray binary such as `tsdown` walks up the tree, picks up the root
-// library's config, and fails on an entry that does not exist here. The allowed
-// names come from documentation/package.json, so rewording the command is fine.
-
 const PackageManifest = type({
 	"dependencies?": "Record<string, string>",
 	"devDependencies?": "Record<string, string>",
@@ -47,7 +42,7 @@ function getOwnedNames(): ReadonlySet<string> {
 }
 
 describe("docs deploy build step", () => {
-	it("builds with a command the documentation package owns", ({ expect }) => {
+	it("builds with a tool documentation/package.json owns, so a stray root-level binary cannot walk up the tree", ({ expect }) => {
 		expect.assertions(1);
 
 		const command = findBuildCommand(readFileSync(workflowPath, "utf8"));

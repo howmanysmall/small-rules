@@ -1,10 +1,3 @@
-// !
-// Direct tests for the react-effect analysis utilities.
-//
-// Exercises internal analysis helpers end-to-end through the rule harness:
-// each rule runner builds a full analysis for its source, so these cases
-// reach the internal branch arms that the focused rule tests cannot.
-//
 import { describe } from "vitest";
 import { tsx } from "@small-rules/rule-harness/rule-testers";
 
@@ -14,13 +7,11 @@ import noExternalStoreSubscription from "$oxc-rules/react/no-external-store-subs
 import noPassDataToParent from "$oxc-rules/react/no-pass-data-to-parent";
 
 describe("react-effect utilities branch coverage", () => {
-	// A non-CallExpression init on a local alias (leaf) passed to a prop
-	// callback: the alias is a data leaf, and isRef's VariableDeclarator
-	// init is not a CallExpression.
-	tsx.run("no-pass-data-to-parent", noPassDataToParent, {
-		invalid: [
-			{
-				code: `
+	describe("passing a data leaf whose alias initializer is not a call expression", () => {
+		tsx.run("no-pass-data-to-parent", noPassDataToParent, {
+			invalid: [
+				{
+					code: `
 import { useEffect, useState } from "@rbxts/react";
 
 const Child = ({ onChanged }) => {
@@ -32,25 +23,24 @@ const Child = ({ onChanged }) => {
   }, [onChanged, ref]);
 }
 `,
-				errors: [
-					{
-						data: { name: '"Child"', data: '"instance"' },
-						messageId: "avoidPassingDataToParentInComponent",
-					},
-				],
-			},
-		],
-		valid: [],
+					errors: [
+						{
+							data: { name: '"Child"', data: '"instance"' },
+							messageId: "avoidPassingDataToParentInComponent",
+						},
+					],
+				},
+			],
+			valid: [],
+		});
 	});
 
-	// getStateName secondName fallback: a 2-element useState array whose
-	// second element is a RestElement, not an Identifier. The rest-setter
-	// call is not flagged, but the analysis walks it through getStateName.
-	tsx.run("no-chain-state-updates", noChainStateUpdates, {
-		invalid: [],
-		valid: [
-			{
-				code: `
+	describe("reading a rest-element setter as a state name", () => {
+		tsx.run("no-chain-state-updates", noChainStateUpdates, {
+			invalid: [],
+			valid: [
+				{
+					code: `
 import { useEffect, useState } from "@rbxts/react";
 
 function Game() {
@@ -61,9 +51,9 @@ function Game() {
   }, [round]);
 }
 `,
-			},
-			{
-				code: `
+				},
+				{
+					code: `
 import { useEffect, useState } from "@rbxts/react";
 
 function Game() {
@@ -75,17 +65,17 @@ function Game() {
   }, [round]);
 }
 `,
-			},
-		],
+				},
+			],
+		});
 	});
 
-	// The cleanup walker descends into call arguments, reaching a
-	// RestElement second useState element through getStateName.
-	tsx.run("no-external-store-subscription", noExternalStoreSubscription, {
-		invalid: [],
-		valid: [
-			{
-				code: `
+	describe("walking cleanup return arguments for a rest-element setter", () => {
+		tsx.run("no-external-store-subscription", noExternalStoreSubscription, {
+			invalid: [],
+			valid: [
+				{
+					code: `
 import { useEffect, useState } from "@rbxts/react";
 
 function Subscribe() {
@@ -97,17 +87,17 @@ function Subscribe() {
   }, [state]);
 }
 `,
-			},
-		],
+				},
+			],
+		});
 	});
 
-	// An HOC whose first argument is a FunctionExpression (not an arrow)
-	// exercises isWrappedInline's FunctionExpression arm.
-	tsx.run("no-pass-data-to-parent", noPassDataToParent, {
-		invalid: [],
-		valid: [
-			{
-				code: `
+	describe("unwrapping an HOC whose first argument is a function expression", () => {
+		tsx.run("no-pass-data-to-parent", noPassDataToParent, {
+			invalid: [],
+			valid: [
+				{
+					code: `
 import { useEffect, useState } from "@rbxts/react";
 import { withRouter } from 'react-router-dom';
 
@@ -119,17 +109,17 @@ const MyComponent = withRouter(function Component({ history }) {
   }, [option]);
 });
 `,
-			},
-		],
+				},
+			],
+		});
 	});
 
-	// Constant leaves of every literal shape passed to a prop callback
-	// exercise isConstant's TemplateLiteral/Array/Object arms.
-	tsx.run("no-pass-data-to-parent", noPassDataToParent, {
-		invalid: [],
-		valid: [
-			{
-				code: `
+	describe("treating template, array, and object literals as constant leaves", () => {
+		tsx.run("no-pass-data-to-parent", noPassDataToParent, {
+			invalid: [],
+			valid: [
+				{
+					code: `
 import { useEffect, useState } from "@rbxts/react";
 
 const Child = ({ onChanged }) => {
@@ -142,17 +132,17 @@ const Child = ({ onChanged }) => {
   }, [onChanged]);
 }
 `,
-			},
-		],
+				},
+			],
+		});
 	});
 
-	// A custom-hook parameter passed to a prop callback is not a prop and
-	// not a variable declaration, so isConstant's def-type guard fires.
-	tsx.run("no-pass-data-to-parent", noPassDataToParent, {
-		invalid: [],
-		valid: [
-			{
-				code: `
+	describe("passing a custom hook parameter to a prop callback", () => {
+		tsx.run("no-pass-data-to-parent", noPassDataToParent, {
+			invalid: [],
+			valid: [
+				{
+					code: `
 import { useEffect, useState } from "@rbxts/react";
 
 const useReporter = (onReport, value) => {
@@ -161,17 +151,17 @@ const useReporter = (onReport, value) => {
   }, [onReport, value]);
 };
 `,
-			},
-		],
+				},
+			],
+		});
 	});
 
-	// A component referenced as a value (not called) exercises
-	// isWrappedSeparately's non-call parent branch.
-	tsx.run("no-pass-data-to-parent", noPassDataToParent, {
-		invalid: [],
-		valid: [
-			{
-				code: `
+	describe("referencing a component as a value instead of calling it", () => {
+		tsx.run("no-pass-data-to-parent", noPassDataToParent, {
+			invalid: [],
+			valid: [
+				{
+					code: `
 import { useEffect, useState } from "@rbxts/react";
 
 const MyComponent = ({ onChanged }) => {
@@ -186,17 +176,17 @@ const MyComponent = ({ onChanged }) => {
 
 const copy = MyComponent;
 `,
-			},
-		],
+				},
+			],
+		});
 	});
 
-	// An upstream variable with a null initializer (let without init) is a
-	// definition without a value node, exercising ascend's guard.
-	tsx.run("no-derived-state", noDerivedState, {
-		invalid: [],
-		valid: [
-			{
-				code: `
+	describe("ascending past an upstream variable declared without an initializer", () => {
+		tsx.run("no-derived-state", noDerivedState, {
+			invalid: [],
+			valid: [
+				{
+					code: `
 import { useEffect, useState } from "@rbxts/react";
 
 function Form() {
@@ -209,17 +199,17 @@ function Form() {
   }, [prefix]);
 }
 `,
-			},
-		],
+				},
+			],
+		});
 	});
 
-	// isUseStateHook recognizes every spelling of the hook: a member call on
-	// `React`, a namespace import, and a renamed named import.
-	tsx.run("no-pass-data-to-parent", noPassDataToParent, {
-		invalid: [],
-		valid: [
-			{
-				code: `
+	describe("recognizing every spelling of the useState hook", () => {
+		tsx.run("no-pass-data-to-parent", noPassDataToParent, {
+			invalid: [],
+			valid: [
+				{
+					code: `
 import React, { useEffect } from "@rbxts/react";
 
 const Child = ({ onChanged }) => {
@@ -232,9 +222,9 @@ const Child = ({ onChanged }) => {
   return null;
 };
 `,
-			},
-			{
-				code: `
+				},
+				{
+					code: `
 import * as ReactNamespace from "@rbxts/react";
 
 const Child = ({ onChanged }) => {
@@ -247,9 +237,9 @@ const Child = ({ onChanged }) => {
   return null;
 };
 `,
-			},
-			{
-				code: `
+				},
+				{
+					code: `
 import { useEffect, useState as useLocal } from "@rbxts/react";
 
 const Child = ({ onChanged }) => {
@@ -262,17 +252,17 @@ const Child = ({ onChanged }) => {
   return null;
 };
 `,
-			},
-		],
+				},
+			],
+		});
 	});
 
-	// A named function expression is not a custom hook, even when its own
-	// name starts with "use".
-	tsx.run("no-derived-state", noDerivedState, {
-		invalid: [],
-		valid: [
-			{
-				code: `
+	describe("treating a named function expression as a plain function", () => {
+		tsx.run("no-derived-state", noDerivedState, {
+			invalid: [],
+			valid: [
+				{
+					code: `
 import { useEffect, useState } from "@rbxts/react";
 
 const helper = function useThing({ value }) {
@@ -285,7 +275,8 @@ const helper = function useThing({ value }) {
   return doubled;
 };
 `,
-			},
-		],
+				},
+			],
+		});
 	});
 });

@@ -6,7 +6,6 @@ import rule from "$oxc-rules/react/require-named-effect-functions";
 describe("require-named-effect-functions", () => {
 	tsx.run("require-named-effect-functions", rule, {
 		invalid: [
-			// Arrow functions
 			{
 				code: `
 useEffect(() => {
@@ -16,7 +15,6 @@ useEffect(() => {
 				errors: [{ messageId: "arrowFunction" }],
 				documentation: { id: "fail", title: "Anonymous effect callback" },
 			},
-			// Anonymous function expressions
 			{
 				code: `
 useEffect(function() {
@@ -25,7 +23,6 @@ useEffect(function() {
 `,
 				errors: [{ messageId: "anonymousFunction" }],
 			},
-			// Arrow function with dependencies
 			{
 				code: `
 useEffect(() => {
@@ -34,7 +31,6 @@ useEffect(() => {
 `,
 				errors: [{ messageId: "arrowFunction" }],
 			},
-			// UseLayoutEffect with arrow function
 			{
 				code: `
 useLayoutEffect(() => {
@@ -43,7 +39,6 @@ useLayoutEffect(() => {
 `,
 				errors: [{ messageId: "arrowFunction" }],
 			},
-			// UseInsertionEffect with arrow function
 			{
 				code: `
 useInsertionEffect(() => {
@@ -52,7 +47,6 @@ useInsertionEffect(() => {
 `,
 				errors: [{ messageId: "arrowFunction" }],
 			},
-			// Named function expression in roblox-ts mode (default)
 			{
 				code: `
 useEffect(function handleEffect() {
@@ -61,7 +55,6 @@ useEffect(function handleEffect() {
 `,
 				errors: [{ messageId: "functionExpression" }],
 			},
-			// Member expression hook with arrow function
 			{
 				code: `
 React.useEffect(() => {
@@ -70,8 +63,6 @@ React.useEffect(() => {
 `,
 				errors: [{ messageId: "arrowFunction" }],
 			},
-			// Member expression hook with anonymous function (for line 29
-			// coverage)
 			{
 				code: `
 React.useLayoutEffect(function() {
@@ -80,7 +71,6 @@ React.useLayoutEffect(function() {
 `,
 				errors: [{ messageId: "anonymousFunction" }],
 			},
-			// Anonymous function with return
 			{
 				code: `
 useEffect(function() {
@@ -91,8 +81,6 @@ useEffect(function() {
 `,
 				errors: [{ messageId: "anonymousFunction" }],
 			},
-			// Identifier referencing function expression with inferred name
-			// (roblox-ts mode)
 			{
 				code: `
 const anonymousFunc = function() {
@@ -102,8 +90,6 @@ useEffect(anonymousFunc, []);
 `,
 				errors: [{ messageId: "anonymousFunction" }],
 			},
-			// Arrow function assigned to variable is invalid (doesn't have a
-			// real name)
 			{
 				code: `
 const handleEffect = () => {
@@ -113,7 +99,6 @@ useEffect(handleEffect, []);
 `,
 				errors: [{ messageId: "identifierReferencesArrow" }],
 			},
-			// Arrow function assigned to const in more complex case
 			{
 				code: `
 const effect = () => {
@@ -123,7 +108,6 @@ useEffect(effect, []);
 `,
 				errors: [{ messageId: "identifierReferencesArrow" }],
 			},
-			// Named function expression via identifier in roblox-ts mode
 			{
 				code: `
 const effect = function handleEffect() {
@@ -133,7 +117,6 @@ useEffect(effect, []);
 `,
 				errors: [{ messageId: "functionExpression" }],
 			},
-			// Async arrow function inline
 			{
 				code: `
 useEffect(async () => {
@@ -142,7 +125,6 @@ useEffect(async () => {
 `,
 				errors: [{ messageId: "asyncArrowFunction" }],
 			},
-			// Async named function expression inline
 			{
 				code: `
 useEffect(async function handleEffect() {
@@ -151,7 +133,6 @@ useEffect(async function handleEffect() {
 `,
 				errors: [{ messageId: "asyncFunctionExpression" }],
 			},
-			// Async anonymous function expression inline
 			{
 				code: `
 useEffect(async function() {
@@ -160,7 +141,6 @@ useEffect(async function() {
 `,
 				errors: [{ messageId: "asyncAnonymousFunction" }],
 			},
-			// Async function declaration referenced via identifier
 			{
 				code: `
 async function handleEffect() {
@@ -170,7 +150,6 @@ useEffect(handleEffect, []);
 `,
 				errors: [{ messageId: "identifierReferencesAsyncFunction" }],
 			},
-			// Async arrow via identifier (not allowed by default)
 			{
 				code: `
 const effect = async () => {
@@ -180,7 +159,6 @@ useEffect(effect, []);
 `,
 				errors: [{ messageId: "identifierReferencesAsyncArrow" }],
 			},
-			// UseCallback result referenced via identifier
 			{
 				code: `
 const incorrectUsage = useCallback(() => {
@@ -190,7 +168,6 @@ useEffect(incorrectUsage, [someProperty]);
 `,
 				errors: [{ messageId: "identifierReferencesCallback" }],
 			},
-			// Async useCallback result referenced via identifier
 			{
 				code: `
 const asyncCallback = useCallback(async () => {
@@ -200,7 +177,6 @@ useEffect(asyncCallback, [dep]);
 `,
 				errors: [{ messageId: "identifierReferencesCallback" }],
 			},
-			// UseMemo result referenced via identifier
 			{
 				code: `
 const memoizedCallback = useMemo(() => () => {
@@ -210,7 +186,6 @@ useEffect(memoizedCallback, []);
 `,
 				errors: [{ messageId: "identifierReferencesCallback" }],
 			},
-			// React.useCallback result referenced via identifier
 			{
 				code: `
 const callback = React.useCallback(() => {
@@ -222,7 +197,6 @@ useEffect(callback, []);
 			},
 		],
 		valid: [
-			// Named function reference (function declaration)
 			{
 				code: `
 function handleEffect() {
@@ -232,7 +206,6 @@ useEffect(handleEffect, []);
 `,
 				documentation: { id: "pass", title: "Named effect callback" },
 			},
-			// Function declaration referenced with cleanup
 			{
 				code: `
 function myEffect() {
@@ -242,7 +215,6 @@ function myEffect() {
 useEffect(myEffect, []);
 `,
 			},
-			// UseLayoutEffect with named function reference
 			{
 				code: `
 function layoutHandler() {
@@ -251,7 +223,6 @@ function layoutHandler() {
 useLayoutEffect(layoutHandler, []);
 `,
 			},
-			// UseInsertionEffect with named function reference
 			{
 				code: `
 function insertionHandler() {
@@ -260,7 +231,6 @@ function insertionHandler() {
 useInsertionEffect(insertionHandler, []);
 `,
 			},
-			// Member expression hook with named function
 			{
 				code: `
 function handleEffect() {
@@ -269,7 +239,6 @@ function handleEffect() {
 React.useEffect(handleEffect, []);
 `,
 			},
-			// Without dependencies array
 			{
 				code: `
 function handleEffect() {
@@ -278,7 +247,6 @@ function handleEffect() {
 useEffect(handleEffect);
 `,
 			},
-			// Non-effect hooks should not be checked
 			{
 				code: `
 useCallback(() => {
@@ -286,7 +254,6 @@ useCallback(() => {
 }, []);
 `,
 			},
-			// Regular function calls shouldn't be checked
 			{
 				code: `
 myFunction(() => {
@@ -294,7 +261,6 @@ myFunction(() => {
 });
 `,
 			},
-			// Named function expression in standard mode
 			{
 				code: `
 useEffect(function handleEffect() {
@@ -312,7 +278,6 @@ useEffect(function handleEffect() {
 					},
 				],
 			},
-			// Named function expression via identifier in standard mode
 			{
 				code: `
 const effect = function handleEffect() {
@@ -331,42 +296,35 @@ useEffect(effect, []);
 					},
 				],
 			},
-			// Imported function reference (can't resolve, assume valid)
 			{
 				code: `
 import { handleEffect } from './effects';
 useEffect(handleEffect, []);
 `,
 			},
-			// Unresolved function reference (can't resolve, assume valid)
 			{
 				code: `
 useEffect(handleEffect, []);
 `,
 			},
-			// Declared variable without function initializer
 			{
 				code: `
 let handleEffect;
 useEffect(handleEffect, []);
 `,
 			},
-			// Non-callback call result referenced via identifier
 			{
 				code: `
 const handleEffect = createEffect();
 useEffect(handleEffect, []);
 `,
 			},
-			// Effect hook without a callback argument
 			{
 				code: "useEffect();",
 			},
-			// Non-function effect callback argument
 			{
 				code: "useEffect(123, []);",
 			},
-			// Async arrow via identifier with per-hook allowAsync enabled
 			{
 				code: `
 const effect = async () => {
@@ -384,7 +342,6 @@ useEffect(effect, []);
 					},
 				],
 			},
-			// Async function declaration with per-hook allowAsync enabled
 			{
 				code: `
 async function handleEffect() {
@@ -402,8 +359,6 @@ useEffect(handleEffect, []);
 					},
 				],
 			},
-			// Computed member access (getHookName returns undefined, rule
-			// doesn't check)
 			{
 				code: `
 const hooks = { useEffect };
@@ -412,7 +367,6 @@ hooks['useEffect'](() => {
 }, []);
 `,
 			},
-			// Outer scope function reference
 			{
 				code: `
 function makeComponent() {
@@ -429,7 +383,6 @@ function makeComponent() {
 	describe("configuration options", () => {
 		tsx.run("require-named-effect-functions-standard-mode", rule, {
 			invalid: [
-				// Arrow functions should still fail in standard mode
 				{
 					code: `
 useEffect(() => {
@@ -439,7 +392,6 @@ useEffect(() => {
 					options: [{ environment: "standard" }],
 					errors: [{ messageId: "arrowFunction" }],
 				},
-				// Anonymous functions should still fail in standard mode
 				{
 					code: `
 useEffect(function() {
@@ -451,7 +403,6 @@ useEffect(function() {
 				},
 			],
 			valid: [
-				// Named function expression is allowed in standard mode
 				{
 					code: `
 useEffect(function handleEffect() {
@@ -460,7 +411,6 @@ useEffect(function handleEffect() {
 `,
 					options: [{ environment: "standard" }],
 				},
-				// Named function reference still works
 				{
 					code: `
 function effect() {
@@ -475,7 +425,6 @@ useEffect(effect, []);
 
 		tsx.run("require-named-effect-functions-sloptor-mode", rule, {
 			invalid: [
-				// Arrow functions should still fail in sloptor mode
 				{
 					code: `
 useEffect(() => {
@@ -485,8 +434,6 @@ useEffect(() => {
 					options: [{ environment: "roblox-ts", sloptor: true }],
 					errors: [{ messageId: "arrowFunction" }],
 				},
-				// Anonymous function expressions should still fail in sloptor
-				// mode
 				{
 					code: `
 useEffect(function() {
@@ -496,7 +443,6 @@ useEffect(function() {
 					options: [{ environment: "roblox-ts", sloptor: true }],
 					errors: [{ messageId: "anonymousFunction" }],
 				},
-				// Named function expressions are reported in plain roblox-ts mode
 				{
 					code: `
 useEffect(function handleEffect() {
@@ -508,8 +454,6 @@ useEffect(function handleEffect() {
 				},
 			],
 			valid: [
-				// Named function expressions are allowed in sloptor mode
-				// (standard behavior)
 				{
 					code: `
 useEffect(function handleEffect() {
@@ -518,8 +462,6 @@ useEffect(function handleEffect() {
 `,
 					options: [{ environment: "roblox-ts", sloptor: true }],
 				},
-				// Named function expression via identifier is allowed in sloptor
-				// mode
 				{
 					code: `
 const effect = function handleEffect() {
@@ -529,7 +471,6 @@ useEffect(effect, []);
 `,
 					options: [{ environment: "roblox-ts", sloptor: true }],
 				},
-				// Function declaration references are allowed in sloptor mode
 				{
 					code: `
 function effect() {
@@ -544,9 +485,6 @@ useEffect(effect, []);
 
 		tsx.run("require-named-effect-functions-inline-function-declarations", rule, {
 			invalid: [
-				// Standard mode: declaration reference is converted to an inline
-				// named function expression and the now-unused single-reference
-				// declaration is removed
 				{
 					code: `
 function doSomething(): void {}
@@ -558,8 +496,6 @@ useEffect(function doSomething(): void {}, []);
 					options: [{ environment: "standard", inlineFunctionDeclarations: true }],
 					errors: [{ messageId: "identifierReferencesFunctionDeclaration" }],
 				},
-				// Sloptor mode: same conversion preserves parameters and
-				// annotations
 				{
 					code: `
 function doSomething(amount: number): void {}
@@ -571,9 +507,6 @@ useEffect(function doSomething(amount: number): void {}, []);
 					options: [{ environment: "roblox-ts", inlineFunctionDeclarations: true, sloptor: true }],
 					errors: [{ messageId: "identifierReferencesFunctionDeclaration" }],
 				},
-				// Multiple references keep the declaration (inlining each call
-				// site would be safe, but removing the declaration would break
-				// the other reference)
 				{
 					code: `
 function doSomething(): void {}
@@ -591,8 +524,6 @@ useEffect(function doSomething(): void {}, [a]);
 						{ messageId: "identifierReferencesFunctionDeclaration" },
 					],
 				},
-				// Exported declarations are kept (removing them would break the
-				// export)
 				{
 					code: `
 export function doSomething(): void {}
@@ -605,8 +536,6 @@ useEffect(function doSomething(): void {}, []);
 					options: [{ environment: "standard", inlineFunctionDeclarations: true }],
 					errors: [{ messageId: "identifierReferencesFunctionDeclaration" }],
 				},
-				// Declarations with attached comments are kept (removing them
-				// would orphan the comment)
 				{
 					code: `
 // Some business logic
@@ -621,8 +550,6 @@ useEffect(function doSomething(): void {}, []);
 					options: [{ environment: "standard", inlineFunctionDeclarations: true }],
 					errors: [{ messageId: "identifierReferencesFunctionDeclaration" }],
 				},
-				// Single-reference declarations in nested scopes are removed
-				// with their indentation
 				{
 					code: `
 function makeComponent() {
@@ -642,7 +569,6 @@ function makeComponent() {
 					options: [{ environment: "standard", inlineFunctionDeclarations: true }],
 					errors: [{ messageId: "identifierReferencesFunctionDeclaration" }],
 				},
-				// A function's own locals never block the inline fix
 				{
 					code: `
 function logValue() {
@@ -666,7 +592,6 @@ export function App() {
 					options: [{ environment: "standard", inlineFunctionDeclarations: true }],
 					errors: [{ messageId: "identifierReferencesFunctionDeclaration" }],
 				},
-				// Async declarations keep the async report without a fix
 				{
 					code: `
 async function handleEffect() {
@@ -677,8 +602,6 @@ useEffect(handleEffect, []);
 					options: [{ environment: "standard", inlineFunctionDeclarations: true }],
 					errors: [{ messageId: "identifierReferencesAsyncFunction" }],
 				},
-				// A name the call site shadows would bind to another variable
-				// once inlined, so the report stays without a fix
 				{
 					code: `
 const value = 1;
@@ -696,7 +619,6 @@ export function App() {
 					options: [{ environment: "standard", inlineFunctionDeclarations: true }],
 					errors: [{ messageId: "identifierReferencesFunctionDeclaration" }],
 				},
-				// A name read inside a nested function is a free reference too
 				{
 					code: `
 const value = 1;
@@ -714,7 +636,6 @@ export function App() {
 					options: [{ environment: "standard", inlineFunctionDeclarations: true }],
 					errors: [{ messageId: "identifierReferencesFunctionDeclaration" }],
 				},
-				// A parameter that shadows the name is a capture too
 				{
 					code: `
 const value = 1;
@@ -731,7 +652,6 @@ export function App(value) {
 					options: [{ environment: "standard", inlineFunctionDeclarations: true }],
 					errors: [{ messageId: "identifierReferencesFunctionDeclaration" }],
 				},
-				// A name the call site does not shadow is still inlined
 				{
 					code: `
 const value = 1;
@@ -756,7 +676,6 @@ export function App() {
 					options: [{ environment: "standard", inlineFunctionDeclarations: true }],
 					errors: [{ messageId: "identifierReferencesFunctionDeclaration" }],
 				},
-				// A recursive reference keeps its own name once inlined
 				{
 					code: `
 function tick() {
@@ -777,8 +696,6 @@ useEffect(function tick() {
 				},
 			],
 			valid: [
-				// Standard mode without the opt-in keeps declaration references
-				// allowed
 				{
 					code: `
 function effect() {
@@ -788,8 +705,6 @@ useEffect(effect, []);
 `,
 					options: [{ environment: "standard" }],
 				},
-				// Sloptor mode without the opt-in keeps declaration references
-				// allowed
 				{
 					code: `
 function effect() {
@@ -799,7 +714,6 @@ useEffect(effect, []);
 `,
 					options: [{ environment: "roblox-ts", sloptor: true }],
 				},
-				// Plain roblox-ts mode ignores the opt-in
 				{
 					code: `
 function effect() {
@@ -809,7 +723,6 @@ useEffect(effect, []);
 `,
 					options: [{ inlineFunctionDeclarations: true }],
 				},
-				// Ambient declarations have no body to inline
 				{
 					code: `
 declare function doSomething(): void;
@@ -822,7 +735,6 @@ useEffect(doSomething, []);
 
 		tsx.run("require-named-effect-functions-custom-hooks", rule, {
 			invalid: [
-				// Custom hook with arrow function
 				{
 					code: `
 useCustomHook(() => {
@@ -834,7 +746,6 @@ useCustomHook(() => {
 				},
 			],
 			valid: [
-				// Empty hook option entries fall back to the default hooks
 				{
 					code: `
 function handleEffect() {
@@ -844,7 +755,6 @@ useEffect(handleEffect, []);
 `,
 					options: [{ hooks: [] }],
 				},
-				// Custom hook with named function
 				{
 					code: `
 function handleCustom() {
@@ -854,8 +764,6 @@ useCustomHook(handleCustom, []);
 `,
 					options: [{ hooks: [{ name: "useCustomHook", allowAsync: false }] }],
 				},
-				// Default hooks should not be checked when custom hooks are
-				// specified
 				{
 					code: `
 useEffect(() => {

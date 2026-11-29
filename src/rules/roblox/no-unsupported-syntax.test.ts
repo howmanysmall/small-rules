@@ -6,76 +6,80 @@ import rule from "$oxc-rules/roblox/no-unsupported-syntax";
 describe("no-unsupported-syntax", () => {
 	ts.run("no-unsupported-syntax", rule, {
 		invalid: [
-			// globalThis identifier
 			{
 				code: "globalThis.foo;",
 				errors: [{ messageId: "globalThis" }],
+				documentation: { id: "fail", title: "globalThis identifier" },
 			},
 			{
 				code: "foo.globalThis;",
 				errors: [{ messageId: "globalThis" }],
+				documentation: { id: "fail", title: "globalThis as member name" },
 			},
 			{
 				code: "const value = globalThis;",
 				errors: [{ messageId: "globalThis" }],
+				documentation: { id: "fail", title: "globalThis as a value" },
 			},
-			// Object property key named globalThis (Identifier is visited)
 			{
 				code: "const x = { globalThis: 1 };",
 				errors: [{ messageId: "globalThis" }],
+				documentation: { id: "fail", title: "Object property key named globalThis" },
 			},
-			// Labeled statements
 			{
 				code: "outer: while (true) { break outer; }",
 				errors: [{ messageId: "label" }],
+				documentation: { id: "fail", title: "Labeled statement" },
 			},
-			// .prototype member access
 			{
 				code: "Foo.prototype;",
 				errors: [{ messageId: "prototype" }],
+				documentation: { id: "fail", title: ".prototype member access" },
 			},
 			{
 				code: "Foo.prototype.bar;",
 				errors: [{ messageId: "prototype" }],
+				documentation: { id: "fail", title: ".prototype member access, chained" },
 			},
-			// Regex literals
 			{
 				code: "const r = /abc/u;",
 				errors: [{ messageId: "regexLiteral" }],
+				documentation: { id: "fail", title: "Regex literal" },
 			},
-			// Spread destructuring - object pattern
 			{
 				code: "const { a, ...rest } = obj;",
 				errors: [{ messageId: "spreadDestructuring" }],
 				documentation: { id: "fail", title: "Rest element in object destructuring" },
 			},
-			// Spread destructuring - array pattern
 			{
 				code: "const [a, ...rest] = arr;",
 				errors: [{ messageId: "spreadDestructuring" }],
+				documentation: { id: "fail", title: "Rest element in array destructuring" },
 			},
-			// Spread destructuring - array pattern with elision
 			{
 				code: "const [a, , ...rest] = arr;",
 				errors: [{ messageId: "spreadDestructuring" }],
+				documentation: { id: "fail", title: "Rest element in array destructuring with elision" },
 			},
-			// Spread destructuring - multiple rest elements
 			{
 				code: "const { a, ...restA } = obj; const { b, ...restB } = obj2;",
 				errors: [{ messageId: "spreadDestructuring" }, { messageId: "spreadDestructuring" }],
+				documentation: { id: "fail", title: "Multiple rest elements" },
 			},
-			// Spread destructuring - assignment target
 			{
 				code: "[a, ...rest] = arr;",
 				errors: [{ messageId: "spreadDestructuring" }],
+				documentation: { id: "fail", title: "Rest element in destructuring assignment target" },
 			},
-			// Options - disabling one check leaves the others active
 			{
 				code: "globalThis.foo;",
 				options: [{ spreadDestructuring: false }],
 				errors: [{ messageId: "globalThis" }],
+				documentation: {
+					id: "fail",
+					title: "Disabling one check leaves the others active",
+				},
 			},
-			// Options - explicit true values take the defined branch
 			{
 				code: "globalThis.foo;",
 				options: [
@@ -88,57 +92,81 @@ describe("no-unsupported-syntax", () => {
 					},
 				],
 				errors: [{ messageId: "globalThis" }],
+				documentation: { id: "fail", title: "Explicit true option values take the defined branch" },
 			},
 		],
 		valid: [
-			// No unsupported syntax
-			"foo.bar;",
-			// Non-regex literals
-			"const value = 42;",
-			'const s = "abc";',
-			// Division, not a regex literal
-			"const q = a / b;",
-			// Computed member access is not .prototype
-			'Foo["prototype"];',
-			// Private identifier member access is not .prototype
-			"class C { #p = 0; read() { return this.#p; } }",
-			// Destructuring without rest elements
+			{
+				code: "foo.bar;",
+				documentation: { id: "pass", title: "No unsupported syntax" },
+			},
+			{
+				code: "const value = 42;",
+				documentation: { id: "pass", title: "Numeric literal is not a regex literal" },
+			},
+			{
+				code: 'const s = "abc";',
+				documentation: { id: "pass", title: "String literal is not a regex literal" },
+			},
+			{
+				code: "const q = a / b;",
+				documentation: { id: "pass", title: "Division, not a regex literal" },
+			},
+			{
+				code: 'Foo["prototype"];',
+				documentation: { id: "pass", title: "Computed member access is not .prototype" },
+			},
+			{
+				code: "class C { #p = 0; read() { return this.#p; } }",
+				documentation: { id: "pass", title: "Private identifier member access is not .prototype" },
+			},
 			{
 				code: "const { a, b } = obj;",
 				documentation: { id: "pass", title: "Explicit properties" },
 			},
-			"const [a, b] = arr;",
-			// Case labels are not labeled statements
-			"switch (x) { case 1: break; }",
-			// Options - spread destructuring disabled (object pattern)
+			{
+				code: "const [a, b] = arr;",
+				documentation: { id: "pass", title: "Array destructuring without rest elements" },
+			},
+			{
+				code: "switch (x) { case 1: break; }",
+				documentation: { id: "pass", title: "Case labels are not labeled statements" },
+			},
 			{
 				code: "const { a, ...rest } = obj;",
 				options: [{ spreadDestructuring: false }],
+				documentation: {
+					id: "pass",
+					title: "Spread destructuring disabled (object pattern)",
+				},
 			},
-			// Options - spread destructuring disabled (array pattern)
 			{
 				code: "const [a, ...rest] = arr;",
 				options: [{ spreadDestructuring: false }],
+				documentation: {
+					id: "pass",
+					title: "Spread destructuring disabled (array pattern)",
+				},
 			},
-			// Options - globalThis disabled
 			{
 				code: "globalThis.foo;",
 				options: [{ globalThis: false }],
+				documentation: { id: "pass", title: "globalThis disabled" },
 			},
-			// Options - labels disabled
 			{
 				code: "outer: while (true) { break outer; }",
 				options: [{ labels: false }],
+				documentation: { id: "pass", title: "Labels disabled" },
 			},
-			// Options - prototype disabled
 			{
 				code: "Foo.prototype;",
 				options: [{ prototype: false }],
+				documentation: { id: "pass", title: "Prototype check disabled" },
 			},
-			// Options - regex literals disabled
 			{
 				code: "const r = /abc/u;",
 				options: [{ regexLiterals: false }],
+				documentation: { id: "pass", title: "Regex literals disabled" },
 			},
 		],
 	});

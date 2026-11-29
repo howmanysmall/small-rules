@@ -1,6 +1,4 @@
-// oxlint-disable typescript/no-unsafe-type-assertion -- Unit tests bridge the
-// harness AST to the rule's ESTree SourceCode types for direct utility
-// coverage.
+// oxlint-disable typescript/no-unsafe-type-assertion -- Unit tests bridge the harness AST to the rule's ESTree SourceCode types.
 import { describe, it } from "vitest";
 import { traverseAst } from "@small-rules/rule-harness/ast";
 import { parseCase } from "@small-rules/rule-harness/parse";
@@ -70,8 +68,9 @@ function parseCode(code: string): HarnessSourceCode {
 }
 
 function isEffectCall(source: HarnessSourceCode, name: string): boolean {
-	// SAFETY: parseCase creates the contracts this utility reads.
-	return isReactImportedCall(source as never, findCall(source, name) as never, effectNames, reactSources);
+	const ruleSourceCode = source as never;
+	const ruleCall = findCall(source, name) as never;
+	return isReactImportedCall(ruleSourceCode, ruleCall, effectNames, reactSources);
 }
 
 describe("isReactImportedCall", () => {

@@ -4,20 +4,9 @@ import { describe, it, vi } from "vitest";
 
 import { RuleExample } from "$components/rule-example";
 
-const clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, "clipboard");
 const answerExample = "const answer = 42;";
 const basicExample = "example";
 const printExample = 'print("hello")';
-
-function restoreClipboardAndTimers(): void {
-	vi.useRealTimers();
-
-	if (clipboardDescriptor === undefined) {
-		Reflect.deleteProperty(navigator, "clipboard");
-	} else {
-		Object.defineProperty(navigator, "clipboard", clipboardDescriptor);
-	}
-}
 
 describe("rule-example", () => {
 	it.for([
@@ -72,7 +61,6 @@ describe("rule-example", () => {
 		expect.assertions(1);
 
 		const user = userEvent.setup();
-		const writeText = vi.spyOn(navigator.clipboard, "writeText");
 		render(
 			<RuleExample type="pass">
 				<pre>
@@ -83,7 +71,7 @@ describe("rule-example", () => {
 
 		await user.click(screen.getByRole("button", { name: "Copy example" }));
 
-		expect(writeText).toHaveBeenCalledWith(answerExample);
+		expect(await navigator.clipboard.readText()).toBe(answerExample);
 	});
 
 	it("announces the copied state", async ({ expect }) => {
@@ -106,12 +94,10 @@ describe("rule-example", () => {
 	it("resets the copied state after 1.5 seconds", async ({ expect, onTestFinished }) => {
 		expect.assertions(2);
 
+		userEvent.setup();
 		vi.useFakeTimers();
-		onTestFinished(restoreClipboardAndTimers);
-
-		Object.defineProperty(navigator, "clipboard", {
-			configurable: true,
-			value: { writeText: vi.fn<() => Promise<void>>().mockResolvedValue(undefined) },
+		onTestFinished(function restoreRealTimers(): void {
+			vi.useRealTimers();
 		});
 
 		render(

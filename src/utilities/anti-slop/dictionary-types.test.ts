@@ -262,9 +262,7 @@ describe("classifyUnsafeDictionary", () => {
 		},
 	);
 
-	// Catches a recursive alias hanging or silently exempting an
-	// unknown-valued dictionary. Completion proves termination.
-	it("classifies a dictionary whose value type is a self-referential union and terminates", ({ expect }) => {
+	it("classifies a dictionary whose value type is a self-referential union and terminates instead of hanging", ({ expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup("type Cycle = Cycle | unknown; type A = Record<string, Cycle>;");

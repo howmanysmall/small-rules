@@ -291,9 +291,7 @@ describe("getRuleNewnessWith", () => {
 	it("returns an empty map and warns when git is unavailable", ({ expect }) => {
 		expect.assertions(2);
 
-		const warn = vi.spyOn(console, "warn").mockImplementation(() => {
-			// purposefully empty
-		});
+		const warn = vi.spyOn(console, "warn");
 
 		const newness = getRuleNewnessWith(() => {
 			throw new Error("spawn git ENOENT");

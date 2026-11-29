@@ -10,6 +10,8 @@ import {
 
 const BANNER = renderBundleBanner();
 
+const REGENERATE_HINT = "Run `node --run generate:third-party-notices` to regenerate this file.";
+
 const COMMENT_PREFIX = /^ \* ?/u;
 const BANNER_TEXT = BANNER.split("\n")
 	.map((line) => line.replace(COMMENT_PREFIX, ""))
@@ -39,8 +41,7 @@ describe("third-party notices", () => {
 
 		const onDisk = await readFile("THIRD-PARTY-NOTICES.md", "utf8");
 
-		// Run `node --run generate:third-party-notices` when this fails.
-		expect(onDisk).toBe(renderNoticesMarkdown());
+		expect(onDisk, REGENERATE_HINT).toBe(renderNoticesMarkdown());
 	});
 
 	it("reproduces every copyright line and source in the bundle banner", ({ expect }) => {

@@ -143,13 +143,13 @@ describe("no-restricted-property-assignment", () => {
 				code: "x = 1;",
 				options: [{ restrictions: [{ object: "_G", properties: ["__DEV__"] }] }],
 			},
-			// allowFiles: should suppress reports on matching files
 			{
 				filename: "main.server.ts",
 				code: "_G.__DEV__ = true;",
 				options: [
 					{ allowFiles: ["main.server.ts"], restrictions: [{ object: "_G", properties: ["__DEV__"] }] },
 				],
+				documentation: { id: "pass-allow-files", title: "allowFiles suppresses reports on matching files" },
 			},
 			{
 				filename: "src/main.client.ts",

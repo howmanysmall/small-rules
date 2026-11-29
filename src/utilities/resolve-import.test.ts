@@ -6,14 +6,11 @@ describe("resolveRelativeImport", () => {
 	it("should not resolve package import specifiers", ({ expect }) => {
 		expect.assertions(1);
 
-		// Arrange
-		const importSource = "react";
+		const packageImportSource = "react";
 		const sourceFile = "/project/src/component.tsx";
 
-		// Act
-		const result = resolveRelativeImport(importSource, sourceFile);
+		const result = resolveRelativeImport(packageImportSource, sourceFile);
 
-		// Assert
 		expect(result).toStrictEqual({ found: false });
 	});
 });

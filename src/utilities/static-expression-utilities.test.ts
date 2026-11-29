@@ -137,8 +137,6 @@ describe("isStaticExpression checking", () => {
 				{ code: "const value = 42; check(value);", errors: [{ messageId: "static" }] },
 				{ code: "const value = 'hello'; check(value);", errors: [{ messageId: "static" }] },
 				{ code: "const first = 1; const second = first; check(second);", errors: [{ messageId: "static" }] },
-				// Catches a constant used twice being taken for a self-reference.
-				// Shrunk from the classification property.
 				{ code: "const first = 1; check(first ? first : '');", errors: [{ messageId: "static" }] },
 				{
 					code: "const first = 1; const second = first + first; check([second, second]);",
@@ -292,8 +290,6 @@ describe("negative cases — dynamic expressions", () => {
 	describe("objects with dynamic computed keys", () => {
 		tester.run("static-expression", testRule, {
 			invalid: [
-				// Catches a function-local key being treated as static, which let
-				// rules hoist the object out of the scope that defines the key.
 				{
 					code: "function run() { const key = 'a'; check({ [key]: 1 }); }",
 					errors: [{ messageId: "dynamic" }],
@@ -569,8 +565,6 @@ describe("dEFAULT_STATIC_GLOBAL_FACTORIES Array", () => {
 	});
 });
 
-// Every program declares these bindings, so generated leaves can refer to
-// module constants, an import, mutable module state, and a function local.
 const PRELUDE = [
 	'import { imported } from "mod";',
 	"const first = 1;",
@@ -639,7 +633,6 @@ const staticExpressionArbitrary = staticArbitraries.expression;
 
 type DynamicContextArbitraries = Record<"context" | "wrapped", string>;
 
-// Static trees with exactly one `HOLE` leaf, in any operand position.
 const dynamicContextArbitraries = fc.letrec<DynamicContextArbitraries>((tie) => ({
 	context: fc.oneof({ depthSize: "small", withCrossShrink: true }, fc.constant(HOLE), tie("wrapped")),
 	wrapped: fc.oneof(
@@ -685,54 +678,42 @@ describe("isStaticExpression properties", () => {
 	const classify = createRuleExecutor("static-expression", testRule);
 
 	it("should classify any tree of literals, module constants, and factory calls as static", ({ expect }) => {
-		// Catches a static expression being rejected because it is nested,
-		// combined, or reuses a module constant.
 		expect.hasAssertions();
 
 		const report = fc.defaultReportMessage(
 			fc.check(
 				fc.property(staticExpressionArbitrary, (expression) => {
-					// Act
 					const messageIds = classifyCheckedExpression(classify, expression);
 
-					// Assert
 					expect(messageIds).toStrictEqual(["static"]);
 				}),
 				{ numRuns: PROPERTY_RUNS },
 			),
 		);
 
-		// Assert
 		expect(report).toBeUndefined();
 	});
 
 	it("should classify a static tree as dynamic once any leaf is dynamic", ({ expect }) => {
-		// Catches one dynamic operand being overlooked inside an otherwise
-		// static expression, which would let rules hoist or inline it.
 		expect.hasAssertions();
 
 		const report = fc.defaultReportMessage(
 			fc.check(
 				fc.property(dynamicContextArbitrary, dynamicLeafArbitrary, (context, leaf) => {
-					// Act
 					const messageIds = classifyCheckedExpression(
 						classify,
 						context.replace(HOLE, () => leaf),
 					);
 
-					// Assert
 					expect(messageIds).toStrictEqual(["dynamic"]);
 				}),
 				{ numRuns: PROPERTY_RUNS },
 			),
 		);
 
-		// Assert
 		expect(report).toBeUndefined();
 	});
 });
-
-// Helpers
 
 function classifyCheckedExpression(
 	classify: ReturnType<typeof createRuleExecutor>,

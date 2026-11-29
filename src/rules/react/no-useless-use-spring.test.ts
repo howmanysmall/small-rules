@@ -6,7 +6,6 @@ import rule from "$oxc-rules/react/no-useless-use-spring";
 describe("no-useless-use-spring", () => {
 	ts.run("no-useless-use-spring", rule, {
 		invalid: [
-			// Only `from` without `to` is still useless
 			{
 				code: `
 const springs = useSpring({
@@ -16,7 +15,6 @@ const springs = useSpring({
 				errors: [{ messageId: "uselessSpring" }],
 				documentation: { id: "fail", title: "Spring with only initial value" },
 			},
-			// Only `to` without `from` is still useless
 			{
 				code: `
 const springs = useSpring({
@@ -204,7 +202,6 @@ const spring = useSpring(
 			},
 		],
 		valid: [
-			// Mount animations with from/to are valid
 			{
 				code: `
 const springs = useSpring({

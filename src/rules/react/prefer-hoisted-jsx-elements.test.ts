@@ -292,8 +292,6 @@ function View() {
 			},
 		],
 		valid: [
-			// Catches hoisting an element that reads a prop through a computed
-			// member, which would leave the prop undefined at module scope.
 			{
 				code: `
 const table = { a: 1 };

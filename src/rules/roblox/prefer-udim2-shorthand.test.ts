@@ -6,7 +6,6 @@ import rule from "$oxc-rules/roblox/prefer-udim2-shorthand";
 describe("prefer-udim2-shorthand", () => {
 	js.run("prefer-udim2-shorthand", rule, {
 		invalid: [
-			// FromScale pattern tests
 			{
 				code: "new UDim2(1, 0, 1, 0);",
 				output: "UDim2.fromScale(1, 1);",
@@ -29,7 +28,6 @@ describe("prefer-udim2-shorthand", () => {
 				errors: [{ messageId: "preferFromScale" }],
 			},
 
-			// FromOffset pattern tests
 			{
 				code: "new UDim2(0, 1, 0, 1);",
 				output: "UDim2.fromOffset(1, 1);",
@@ -51,7 +49,6 @@ describe("prefer-udim2-shorthand", () => {
 				errors: [{ messageId: "preferFromOffset" }],
 			},
 
-			// Math expressions - fromScale
 			{
 				code: "new UDim2(1 + 1, 0, 2 + 2, 0);",
 				output: "UDim2.fromScale(1 + 1, 2 + 2);",
@@ -63,7 +60,6 @@ describe("prefer-udim2-shorthand", () => {
 				errors: [{ messageId: "preferFromScale" }],
 			},
 			{
-				// A negated operand folds to zero, so the offset is still zero.
 				code: "new UDim2(1, -1 + 1, 1, 0);",
 				output: "UDim2.fromScale(1, 1);",
 				errors: [{ messageId: "preferFromScale" }],
@@ -79,7 +75,6 @@ describe("prefer-udim2-shorthand", () => {
 				errors: [{ messageId: "preferFromScale" }],
 			},
 
-			// Math expressions - fromOffset
 			{
 				code: "new UDim2(0, -1, 0, 5);",
 				output: "UDim2.fromOffset(-1, 5);",
@@ -106,7 +101,6 @@ describe("prefer-udim2-shorthand", () => {
 				errors: [{ messageId: "preferFromOffset" }],
 			},
 
-			// Variables as arguments
 			{
 				code: "new UDim2(x, 0, y, 0);",
 				output: "UDim2.fromScale(x, y);",
@@ -123,7 +117,6 @@ describe("prefer-udim2-shorthand", () => {
 				errors: [{ messageId: "preferFromOffset" }],
 			},
 
-			// Expressions with variables
 			{
 				code: "new UDim2(10 / x, 0, 10 % y, 0);",
 				output: "UDim2.fromScale(10 / x, 10 % y);",
@@ -140,7 +133,6 @@ describe("prefer-udim2-shorthand", () => {
 				errors: [{ messageId: "preferFromScale" }],
 			},
 
-			// Parentheses and unary signs are copied from the source
 			{
 				code: "new UDim2((a + b) * 2, 0, 1, 0);",
 				output: "UDim2.fromScale((a + b) * 2, 1);",
@@ -173,7 +165,6 @@ describe("prefer-udim2-shorthand", () => {
 			},
 		],
 		valid: [
-			// Mixed values - not simplifiable
 			{
 				code: "new UDim2(1, 2, 3, 4);",
 				documentation: { id: "pass", title: "mixed UDim2 components" },
@@ -188,39 +179,31 @@ describe("prefer-udim2-shorthand", () => {
 			"new UDim2(1 / 0, 0, 1, 2);",
 			"new UDim2(1, ...offsets, 1, 0);",
 
-			// All zeros - explicitly allowed
 			"new UDim2(0, 0, 0, 0);",
 
-			// Already using shorthands
 			"UDim2.fromScale(1, 1);",
 			"UDim2.fromOffset(5, 10);",
 			"const x = UDim2.fromScale(0.5, 0.75);",
 			"const y = UDim2.fromOffset(100, 50);",
 
-			// Different constructors
 			"new UDim(0);",
 			"new Vector2(1, 2);",
 			"new Color3(1, 1, 1);",
 
-			// Wrong argument counts
 			"new UDim2();",
 			"new UDim2(1);",
 			"new UDim2(1, 2);",
 			"new UDim2(1, 2, 3);",
 			"new UDim2(1, 2, 3, 4, 5);",
 
-			// Other constructors
 			"const c = someOtherConstructor(0, 0, 0, 0);",
 
-			// Unsupported operators (bitwise, logical, etc)
 			"new UDim2(1 & 2, 0, 1 | 2, 0);",
 			"new UDim2(1 ^ 2, 0, 1 << 2, 0);",
 			"new UDim2(1 >> 2, 0, 1 >>> 2, 0);",
 
-			// Non-literal values (booleans, null, etc in Literal nodes)
 			"new UDim2(true, 0, false, 0);",
 
-			// String literals (not supported)
 			"new UDim2('hello', 0, 'world', 0);",
 		],
 	});

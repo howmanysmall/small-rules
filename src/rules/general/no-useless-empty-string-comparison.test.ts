@@ -112,7 +112,6 @@ describe("no-useless-empty-string-comparison", () => {
 				errors: [{ messageId: "useLengthComparison" }],
 			},
 
-			// An optional chain would flip the nullish result, so no rewrite
 			{
 				code: "if (a?.b !== '') flag = true;",
 				errors: [{ messageId: "useLengthComparison", suggestions: [] }],
@@ -128,7 +127,6 @@ describe("no-useless-empty-string-comparison", () => {
 				errors: [{ messageId: "useLengthComparison" }],
 			},
 
-			// A rewrite would drop the comment inside the comparison
 			{
 				code: "if (value /* why */ === '') flag = true;",
 				errors: [{ messageId: "useLengthComparison", suggestions: [] }],

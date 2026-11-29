@@ -222,7 +222,6 @@ describe("prefer-expect-assertions", () => {
 				errors: [{ messageId: "preferAssertionsCount" }],
 			},
 
-			// An expect behind a short-circuit may not run: no fix
 			{
 				code: "test('works', () => { expect.hasAssertions(); expect(value).toBe(1); enabled && expect(value).toBeGreaterThan(0); });",
 				output: null,
@@ -282,7 +281,6 @@ describe("prefer-expect-assertions", () => {
 			{
 				code: "test('works', () => { expect.hasAssertions(); values.forEach(() => { expect(value).toBe(1); }); });",
 			},
-			// Vitest-style expectTypeOf not counted by default
 			{
 				code: "test('works', () => { expect.assertions(2); expectTypeOf(result).toBeString(); expect(value).toBe(1); });",
 				options: [{ additionalExpectCallNames: ["expectTypeOf"] }],

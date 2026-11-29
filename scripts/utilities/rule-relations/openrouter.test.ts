@@ -1,6 +1,6 @@
 import { describe, it, vi } from "vitest";
-import { OpenRouter } from "@openrouter/sdk";
-import { RequestAbortedError, TooManyRequestsResponseError } from "@openrouter/sdk/models/errors";
+import { HTTPClient, OpenRouter } from "@openrouter/sdk";
+import { ConnectionError, RequestAbortedError, TooManyRequestsResponseError } from "@openrouter/sdk/models/errors";
 
 import {
 	createOpenRouterClientOptions,
@@ -65,12 +65,27 @@ function createScriptedFetch(steps: ReadonlyArray<ScriptedStep>, seen: Array<Scr
 }
 
 function createScriptedClient(steps: ReadonlyArray<ScriptedStep>, seen: Array<ScriptedStep>): OpenRouter {
-	vi.stubGlobal("fetch", createScriptedFetch(steps, seen));
-	return new OpenRouter(createOpenRouterClientOptions("test-key"));
+	return new OpenRouter({
+		...createOpenRouterClientOptions("test-key"),
+		httpClient: new HTTPClient({ fetcher: createScriptedFetch(steps, seen) }),
+	});
+}
+
+function createHttpClient(): HTTPClient {
+	const { httpClient } = createOpenRouterClientOptions("test-key");
+	if (httpClient === undefined) {
+		throw new TypeError("Expected the client options to include an HTTP client.");
+	}
+
+	return httpClient;
 }
 
 function createTlsHandshakeError(): TypeError {
 	return Object.assign(new TypeError("EPROTO: The TLS handshake failed."), { code: "EPROTO" });
+}
+
+function createConnectionFailure(cause: Error): ConnectionError {
+	return new ConnectionError("Network request failed", { cause });
 }
 
 async function createDecisionAsync(client: OpenRouter): Promise<DecisionsResponse> {
@@ -87,7 +102,6 @@ describe("openRouter retry options", () => {
 		vi.useFakeTimers();
 		onTestFinished(() => {
 			vi.useRealTimers();
-			vi.unstubAllGlobals();
 		});
 		const seen = new Array<ScriptedStep>();
 		const pending = createDecisionAsync(createScriptedClient([429, 503, 429, 200], seen));
@@ -103,7 +117,6 @@ describe("openRouter retry options", () => {
 		vi.useFakeTimers();
 		onTestFinished(() => {
 			vi.useRealTimers();
-			vi.unstubAllGlobals();
 		});
 		const startedAt = Date.now();
 		const seen = new Array<ScriptedStep>();
@@ -122,7 +135,6 @@ describe("openRouter retry options", () => {
 		vi.useFakeTimers();
 		onTestFinished(() => {
 			vi.useRealTimers();
-			vi.unstubAllGlobals();
 		});
 		const seen = new Array<ScriptedStep>();
 		const pending = createDecisionAsync(createScriptedClient([400, 200], seen));
@@ -140,10 +152,13 @@ describe("openRouter retry options", () => {
 		vi.useFakeTimers();
 		onTestFinished(() => {
 			vi.useRealTimers();
-			vi.unstubAllGlobals();
 		});
 		const seen = new Array<ScriptedStep>();
-		const steps = [createTlsHandshakeError(), createTlsHandshakeError(), 200];
+		const steps = [
+			createConnectionFailure(createTlsHandshakeError()),
+			createConnectionFailure(createTlsHandshakeError()),
+			200,
+		];
 		const pending = createDecisionAsync(createScriptedClient(steps, seen));
 		await vi.runAllTimersAsync();
 
@@ -157,13 +172,12 @@ describe("openRouter retry options", () => {
 		vi.useFakeTimers();
 		onTestFinished(() => {
 			vi.useRealTimers();
-			vi.unstubAllGlobals();
 		});
 		const startedAt = Date.now();
-		const failure = createTlsHandshakeError();
+		const handshakeFailure = createTlsHandshakeError();
 		const seen = new Array<ScriptedStep>();
-		const pending = createDecisionAsync(createScriptedClient([failure], seen));
-		const causeRejection = expect(pending).rejects.toHaveProperty("cause.cause", failure);
+		const pending = createDecisionAsync(createScriptedClient([createConnectionFailure(handshakeFailure)], seen));
+		const causeRejection = expect(pending).rejects.toHaveProperty("cause.cause", handshakeFailure);
 		const messageRejection = expect(pending).rejects.toThrow("EPROTO: The TLS handshake failed.");
 		await vi.runAllTimersAsync();
 
@@ -180,7 +194,6 @@ describe("openRouter retry options", () => {
 		vi.useFakeTimers();
 		onTestFinished(() => {
 			vi.useRealTimers();
-			vi.unstubAllGlobals();
 		});
 		const seen = new Array<ScriptedStep>();
 		const abort = new DOMException("The operation was aborted.", "AbortError");
@@ -191,6 +204,27 @@ describe("openRouter retry options", () => {
 		await rejection;
 
 		expect(seen).toStrictEqual([abort]);
+	});
+});
+
+describe("openRouter connection failures", () => {
+	it("wraps a real fetch failure in a connection error that keeps it as the cause", async ({ expect }) => {
+		expect.assertions(2);
+
+		const httpClient = createHttpClient();
+
+		await expect(httpClient.request(new Request("http://127.0.0.1:1/decisions"))).rejects.toBeInstanceOf(
+			ConnectionError,
+		);
+		await expect(httpClient.request(new Request("http://127.0.0.1:1/decisions"))).rejects.toHaveProperty("cause");
+	});
+
+	it("passes an aborted request through without wrapping it", async ({ expect }) => {
+		expect.assertions(1);
+
+		const aborted = new Request("http://127.0.0.1:1/decisions", { signal: AbortSignal.abort() });
+
+		await expect(createHttpClient().request(aborted)).rejects.toHaveProperty("name", "AbortError");
 	});
 });
 

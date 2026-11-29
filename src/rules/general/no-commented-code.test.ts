@@ -191,7 +191,6 @@ let x = 0;`,
 					},
 				],
 			},
-			// Custom maxLines: three-line code block errors when maxLines is 2
 			{
 				code: `// foo();
 // bar();
@@ -204,7 +203,6 @@ let x = 0;`,
 					},
 				],
 			},
-			// Custom maxLines: two-line code block errors when maxLines is 1
 			{
 				code: `// foo();
 // bar();`,
@@ -216,7 +214,6 @@ let x = 0;`,
 					},
 				],
 			},
-			// Custom maxLines: four-line block comment errors when maxLines is 3
 			{
 				code: `/* foo();
 bar();
@@ -232,26 +229,22 @@ qux(); */`,
 			},
 		],
 		valid: [
-			// Custom maxLines: single-line code is OK when maxLines >= 1
 			{
 				code: "// if (something) {}",
 				options: [{ maxLines: 1 }],
 				documentation: { id: "pass", title: "Allow one commented code line" },
 			},
-			// Custom maxLines: two-line code block is OK when maxLines >= 2
 			{
 				code: `// foo();
 // bar();`,
 				options: [{ maxLines: 2 }],
 			},
-			// Custom maxLines: three-line block comment is OK when maxLines >= 3
 			{
 				code: `/* foo();
 bar();
 baz(); */`,
 				options: [{ maxLines: 3 }],
 			},
-			// Empty and whitespace comments
 			{
 				code: `
         //
@@ -345,19 +338,16 @@ baz(); */`,
         // }
         `,
 			},
-			// FN since 2-step implementation
 			{
 				code: `
             // return foo().bar()
         `,
 			},
-			// FN since 2-step implementation
 			{
 				code: `
             // throw foo().bar()
         `,
 			},
-			// FN since 2-step implementation
 			{
 				code: `
             // YUI().use('*'); // Comment following ';'
