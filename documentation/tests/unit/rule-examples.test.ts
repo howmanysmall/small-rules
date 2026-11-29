@@ -57,6 +57,7 @@ const EXPECTED_DIAGNOSTIC_ERROR_PATTERN = /Should have no errors but had [1-9]\d
 
 const collator = new Intl.Collator();
 const workingDirectory = cwd();
+
 const repositoryRoot = nodePath.resolve(
 	workingDirectory,
 	nodePath.basename(workingDirectory) === "documentation" ? ".." : ".",
@@ -80,6 +81,7 @@ function getRuleExampleCoverage(): ReadonlyArray<RuleExampleCoverage> {
 	return ruleManifest.categories.flatMap((category) =>
 		category.rules.map((entry): RuleExampleCoverage => {
 			const examples = ruleExamples.get(entry.name) ?? [];
+
 			return {
 				name: entry.name,
 				exemption: "exampleExemption" in entry ? entry.exampleExemption : undefined,
@@ -118,10 +120,13 @@ function resolveExampleSourceType({ sourceType }: RuleExample): ExampleSourceTyp
 
 function parseExampleProgram(code: string, language: ExampleParseLanguage): Program | undefined {
 	const primary = parse(code, { lang: language, sourceType: "module" });
+
 	if (primary.diagnostics.length === 0) return primary.program;
+
 	if (language === "tsx") return undefined;
 
 	const fallback = parse(code, { lang: "tsx", sourceType: "module" });
+
 	return fallback.diagnostics.length === 0 ? fallback.program : undefined;
 }
 
@@ -154,10 +159,13 @@ function isSquishedSingleLineSnippet(snippet: string, language: ExampleParseLang
 	if (snippet.includes("\n") || snippet.trim().length === 0) return false;
 
 	const program = parseExampleProgram(snippet, language);
+
 	if (program === undefined) return false;
+
 	if (isNonEmptyContainerNode(program)) return true;
 
 	let squished = false;
+
 	walk(program, {
 		enter(node) {
 			if (isNonEmptyContainerNode(node)) {
@@ -165,6 +173,7 @@ function isSquishedSingleLineSnippet(snippet: string, language: ExampleParseLang
 			}
 		},
 	});
+
 	return squished;
 }
 
@@ -178,10 +187,12 @@ function hasNonEmptyStringOutput(output: RuleExample["output"]): output is strin
 
 function getMalformedExampleLabels(): ReadonlyArray<string> {
 	const labels = new Array<string>();
+
 	for (const [ruleName, examples] of ruleExamples) {
 		for (const example of examples) {
 			const language = resolveExampleLanguage(example);
 			const baseLabel = `${ruleName}/${example.kind}/${example.id}`;
+
 			if (isMalformedExampleSnippet(example.code, language)) {
 				labels.push(baseLabel);
 			}
@@ -197,11 +208,13 @@ function getMalformedExampleLabels(): ReadonlyArray<string> {
 
 function collectSnippetFormatTargets(): ReadonlyArray<SnippetFormatTarget> {
 	const targets = new Array<SnippetFormatTarget>();
+
 	for (const [ruleName, examples] of ruleExamples) {
 		for (const example of examples) {
 			if (example.preserveFormatting === true) continue;
 
 			const baseLabel = `${ruleName}/${example.kind}/${example.id}`;
+
 			targets.push({ label: baseLabel, language: example.language, source: example.code });
 
 			if (hasNonEmptyStringOutput(example.output)) {
@@ -218,6 +231,7 @@ async function getFormattingIdempotencyMismatchesAsync(): Promise<ReadonlyArray<
 		collectSnippetFormatTargets().map(
 			async ({ label, language, source }): Promise<FormattingMismatch | undefined> => {
 				const formatted = await formatExampleSnippetAsync(source, language);
+
 				return formatted === source ? undefined : { actual: formatted, expected: source, label };
 			},
 		),
@@ -259,6 +273,7 @@ function isJsonPrimitive(value: StaticValue): value is boolean | null | number |
 
 function toMutableJsonValue(value: StaticValue): OxlintJsonValue {
 	if (isJsonPrimitive(value)) return value;
+
 	if (isStaticArray(value)) return value.map(toMutableJsonValue);
 
 	return toMutableJsonRecord(value);
@@ -266,11 +281,13 @@ function toMutableJsonValue(value: StaticValue): OxlintJsonValue {
 
 function toMutableOptions(options: RuleExample["options"]): OxlintOptions | undefined {
 	if (options === undefined || !isStaticArray(options)) return undefined;
+
 	return options.map(toMutableJsonValue);
 }
 
 function toMutableSettings(settings: RuleExample["settings"]): OxlintSettings | undefined {
 	if (settings === undefined || !isStaticRecord(settings)) return undefined;
+
 	return toMutableJsonRecord(settings);
 }
 
@@ -289,11 +306,13 @@ function createOxlintValidTestCase(example: RuleExample): OxlintValidTestCase {
 	}
 
 	const options = toMutableOptions(example.options);
+
 	if (options !== undefined) {
 		testCase.options = options;
 	}
 
 	const settings = toMutableSettings(example.settings);
+
 	if (settings !== undefined) {
 		testCase.settings = settings;
 	}
@@ -327,9 +346,11 @@ function verifyExampleOutcome(
 
 	try {
 		tester.run(ruleName, rule, { invalid: [], valid: [testCase] });
+
 		failures.push(`${label}: expected invalid example to report at least one diagnostic, but it passed`);
 	} catch (error) {
 		const message = formatThrownError(error);
+
 		if (!EXPECTED_DIAGNOSTIC_ERROR_PATTERN.test(message)) {
 			failures.push(`${label}: unexpected error: ${message}`);
 		}
@@ -354,12 +375,15 @@ function collectOxlintOutcomeFailures(): ReadonlyArray<string> {
 		cwd: repositoryRoot,
 		eslintCompat: true,
 	});
+
 	const failures = new Array<string>();
 
 	for (const [ruleName, examples] of ruleExamples) {
 		const rule = smallRules.rules[ruleName];
+
 		if (!isOxlintRule(rule)) {
 			failures.push(`${ruleName}: exported rule does not match Oxlint Rule contract`);
+
 			continue;
 		}
 

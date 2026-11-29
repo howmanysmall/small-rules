@@ -102,6 +102,7 @@ describe("directive-require-description", () => {
 		expect.assertions(1);
 
 		const lineComment = createLineComment();
+
 		Object.assign(lineComment, { value: null });
 
 		const stub = {
@@ -110,6 +111,7 @@ describe("directive-require-description", () => {
 
 		// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Test stub only provides getAllComments from SourceCode.
 		const stubSourceCode = stub as SourceCode;
+
 		const stubContext = {
 			options: [],
 			report: (): void => {

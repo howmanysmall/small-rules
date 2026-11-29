@@ -46,6 +46,7 @@ describe("createRule", () => {
 		expect.assertions(1);
 
 		const original = makeExampleRule();
+
 		createRule("example-rule", "general", original);
 
 		expect(original.meta?.docs?.url).toBeUndefined();

@@ -29,11 +29,13 @@ function parseCode(code: string): HarnessSourceCode {
 
 function getProgram(source: HarnessSourceCode): ESTree.Program {
 	if (isNode(source.ast) && source.ast.type === "Program") return source.ast;
+
 	throw new Error("Source AST is not a program node.");
 }
 
 function collectTypes(source: HarnessSourceCode): Array<ESTree.TSType> {
 	const collected = new Array<ESTree.TSType>();
+
 	traverseAst(source.ast, {
 		TSIntersectionType(node: HarnessNode) {
 			if (isNode(node) && node.type === "TSIntersectionType") {
@@ -61,6 +63,7 @@ function collectTypes(source: HarnessSourceCode): Array<ESTree.TSType> {
 			}
 		},
 	});
+
 	return collected;
 }
 
@@ -159,6 +162,7 @@ describe("classifyUnsafeDictionary", () => {
 		const empty = setup(
 			"interface Item { value: string } function run() { interface Item {} let value: Record<string, Item>; }",
 		);
+
 		const populated = setup(
 			"interface Item {} function run() { interface Item { value: string } let value: Record<string, Item>; }",
 		);
@@ -166,6 +170,7 @@ describe("classifyUnsafeDictionary", () => {
 		expect(
 			classifyUnsafeDictionary(findIdentifierReference(empty.source, "Record"), empty.environment)?.unsafeValue,
 		).toBe("empty-object");
+
 		expect(
 			classifyUnsafeDictionary(findIdentifierReference(populated.source, "Record"), populated.environment),
 		).toBeUndefined();
@@ -198,6 +203,7 @@ describe("classifyUnsafeDictionary", () => {
 		expect(
 			classifyUnsafeDictionary(getNthRecordReference(fixture.source, 0), fixture.environment)?.unsafeValue,
 		).toBe("empty-object");
+
 		expect(classifyUnsafeDictionary(getNthRecordReference(fixture.source, 1), fixture.environment)).toBeUndefined();
 	});
 
@@ -294,6 +300,7 @@ describe("classifyUnsafeDictionaryValue", () => {
 		const ownerIntersection = setup(
 			"interface Owner { readonly id: string } type A = Record<string, unknown & Owner>;",
 		);
+
 		const intersection = requireFirstOfType(collectTypes(ownerIntersection.source), "TSIntersectionType");
 
 		expect(classifyUnsafeDictionaryValue(intersection, ownerIntersection.environment)).toBeUndefined();
@@ -308,6 +315,7 @@ describe("classifyUnsafeDictionaryValue", () => {
 		const optionalNeverInterface = setup(
 			"interface Brand { readonly __brand?: never } type A = Record<string, Brand>;",
 		);
+
 		const brandReference = findIdentifierReference(optionalNeverInterface.source, "Brand");
 
 		expect(classifyUnsafeDictionaryValue(brandReference, optionalNeverInterface.environment)?.unsafeValue).toBe(
@@ -317,6 +325,7 @@ describe("classifyUnsafeDictionaryValue", () => {
 		const mergedInterfaces = setup(
 			"interface Escape {} interface Escape { readonly id: string } type A = Record<string, Escape>;",
 		);
+
 		const escapeReference = findIdentifierReference(mergedInterfaces.source, "Escape");
 
 		expect(classifyUnsafeDictionaryValue(escapeReference, mergedInterfaces.environment)).toBeUndefined();
@@ -349,6 +358,7 @@ function requireFirstOfType(types: ReadonlyArray<ESTree.TSType>, nodeType: strin
 
 function findIdentifierReference(source: HarnessSourceCode, name: string): ESTree.TSTypeReference {
 	let found: ESTree.TSTypeReference | undefined;
+
 	traverseAst(source.ast, {
 		TSTypeReference(node: HarnessNode) {
 			if (
@@ -371,6 +381,7 @@ function findIdentifierReference(source: HarnessSourceCode, name: string): ESTre
 
 function getSecondTypeReference(source: HarnessSourceCode): ESTree.TSTypeReference {
 	const references = new Array<ESTree.TSTypeReference>();
+
 	traverseAst(source.ast, {
 		TSTypeReference(node: HarnessNode) {
 			if (isNode(node) && node.type === "TSTypeReference") {
@@ -378,7 +389,9 @@ function getSecondTypeReference(source: HarnessSourceCode): ESTree.TSTypeReferen
 			}
 		},
 	});
+
 	const [, reference] = references;
+
 	if (reference === undefined) {
 		throw new Error("Second type reference not found.");
 	}
@@ -391,6 +404,7 @@ function findFirstClassifiable(
 	environment: TypeEnvironment,
 ): ReturnType<typeof classifyUnsafeDictionary> | undefined {
 	let result: ReturnType<typeof classifyUnsafeDictionary> | undefined;
+
 	traverseAst(source.ast, {
 		TSMappedType(node: HarnessNode) {
 			if (result === undefined && isNode(node) && node.type === "TSMappedType") {
@@ -408,11 +422,13 @@ function findFirstClassifiable(
 			}
 		},
 	});
+
 	return result;
 }
 
 function checkReportedInConcrete(source: HarnessSourceCode, environment: TypeEnvironment): boolean {
 	let reported = false;
+
 	traverseAst(source.ast, {
 		TSTypeLiteral(node: HarnessNode) {
 			if (
@@ -433,11 +449,13 @@ function checkReportedInConcrete(source: HarnessSourceCode, environment: TypeEnv
 			}
 		},
 	});
+
 	return reported;
 }
 
 function checkDictionaryReported(source: HarnessSourceCode, environment: TypeEnvironment): boolean {
 	let reported = false;
+
 	traverseAst(source.ast, {
 		TSMappedType(node: HarnessNode) {
 			if (
@@ -467,6 +485,7 @@ function checkDictionaryReported(source: HarnessSourceCode, environment: TypeEnv
 			}
 		},
 	});
+
 	return reported;
 }
 
@@ -477,11 +496,13 @@ interface TypeFixture {
 
 function setup(code: string): TypeFixture {
 	const source = parseCode(code);
+
 	return { environment: createTypeEnvironment(getProgram(source), source.visitorKeys), source };
 }
 
 function getFirstAnnotationTarget(source: HarnessSourceCode): ESTree.TSType {
 	let found: ESTree.TSType | undefined;
+
 	traverseAst(source.ast, {
 		TSTypeAnnotation(node: HarnessNode) {
 			if (isNode(node) && node.type === "TSTypeAnnotation") {
@@ -499,6 +520,7 @@ function getFirstAnnotationTarget(source: HarnessSourceCode): ESTree.TSType {
 
 function getFirstTypeLiteral(source: HarnessSourceCode): ESTree.TSTypeLiteral {
 	let found: ESTree.TSTypeLiteral | undefined;
+
 	traverseAst(source.ast, {
 		TSTypeLiteral(node: HarnessNode) {
 			if (isNode(node) && node.type === "TSTypeLiteral") {
@@ -655,9 +677,11 @@ describe("classifyWideningTarget", () => {
 
 		expect(classifyWideningTarget(getNthRecordReference(fixture.source, 0), fixture.environment)).toBeUndefined();
 		expect(classifyWideningTarget(getNthRecordReference(fixture.source, 1), fixture.environment)).toBeUndefined();
+
 		expect(classifyWideningTarget(getNthRecordReference(fixture.source, 2), fixture.environment)?.kind).toBe(
 			"open dictionary",
 		);
+
 		expect(classifyWideningTarget(getNthRecordReference(fixture.source, 3), fixture.environment)?.kind).toBe(
 			"open dictionary",
 		);
@@ -896,6 +920,7 @@ describe("classifyWideningTarget", () => {
 		const fixture = setup(
 			"type Index<Readonly> = Record<string, Readonly>; type Values = Index<unknown>; let values: Values;",
 		);
+
 		const values = findIdentifierReference(fixture.source, "Values");
 
 		expect(classifyUnsafeDictionary(values, fixture.environment)?.unsafeValue).toBe("unknown");
@@ -904,6 +929,7 @@ describe("classifyWideningTarget", () => {
 
 function getNthRecordReference(source: HarnessSourceCode, index: number): ESTree.TSTypeReference {
 	const references = new Array<ESTree.TSTypeReference>();
+
 	traverseAst(source.ast, {
 		TSTypeReference(node: HarnessNode) {
 			if (
@@ -918,6 +944,7 @@ function getNthRecordReference(source: HarnessSourceCode, index: number): ESTree
 	});
 
 	const reference = references[index];
+
 	if (reference !== undefined) return reference;
 
 	throw new Error(`Type reference "Record" at index ${index} not found.`);

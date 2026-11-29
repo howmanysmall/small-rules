@@ -174,6 +174,7 @@ describe("isValidIdentifier properties", () => {
 function canDeclareInStrictCode(name: string): boolean {
 	try {
 		compileFunction(`"use strict"; return async function probe() { let ${name}; };`);
+
 		return true;
 	} catch {
 		return false;

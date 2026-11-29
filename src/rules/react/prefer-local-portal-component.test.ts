@@ -13,9 +13,11 @@ const FIXTURES = nodePath.join(
 	"fixtures",
 	"prefer-local-portal-component",
 );
+
 const WITH_PORTAL = nodePath.join(FIXTURES, "with-portal");
 const AMBIGUOUS_PORTAL = nodePath.join(FIXTURES, "ambiguous-portal");
 const FIXTURE_ONLY_PORTAL = nodePath.join(FIXTURES, "fixture-only");
+
 const JSX_IN_JAVASCRIPT_FILE =
 	"Oxlint's RuleTester does not parse JSX in a `.js` file, though the `oxlint` binary does.";
 

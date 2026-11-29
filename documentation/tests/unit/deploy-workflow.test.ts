@@ -15,15 +15,18 @@ const workflowPath = nodePath.join(documentationDirectory, "..", ".github", "wor
 function findBuildCommand(workflowSource: string): string {
 	const lines = workflowSource.split("\n");
 	const stepStart = lines.findIndex((line) => /^\s*- name: Build documentation\s*$/u.test(line));
+
 	if (stepStart === -1) {
 		throw new Error("docs.yaml has no 'Build documentation' step");
 	}
 
 	const stepLines = lines.slice(stepStart + 1);
+
 	for (const line of stepLines) {
 		if (/^\s*- name:/u.test(line)) break;
 
 		const command = /^\s*run:\s*(?<command>.+?)\s*$/u.exec(line)?.groups?.command;
+
 		if (command !== undefined) return command;
 	}
 

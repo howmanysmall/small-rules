@@ -7,7 +7,9 @@ describe("relation generation usage", () => {
 		expect.assertions(1);
 
 		const tracker = createRelationUsageTracker();
+
 		tracker.record({ cost: 0.012, inputTokens: 100, outputTokens: 20, phase: "judgments", totalTokens: 120 });
+
 		tracker.record({ cost: 0.003, inputTokens: 40, outputTokens: 8, phase: "reasons", totalTokens: 48 });
 
 		expect(

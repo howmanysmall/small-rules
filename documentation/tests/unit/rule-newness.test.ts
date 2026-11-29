@@ -59,6 +59,7 @@ function createFakeRunner(responses: ReadonlyMap<string, string>): GitRunner {
 function createRecordingRunner(calls: Array<ReadonlyArray<string>>): GitRunner {
 	return (parameters) => {
 		calls.push(parameters);
+
 		return RESPONSES.get(parameters.join(" ")) ?? "";
 	};
 }
@@ -66,7 +67,9 @@ function createRecordingRunner(calls: Array<ReadonlyArray<string>>): GitRunner {
 function createManifestFilteredRunner(): GitRunner {
 	return (parameters) => {
 		if (parameters[0] === "tag" && parameters[1] === "--list") return "v2.14.0\n";
+
 		if (parameters[0] === "log") return "__COMMIT__dddd4444\nsrc/rules/not-a-real-rule.ts\n";
+
 		return "";
 	};
 }
@@ -147,12 +150,14 @@ describe("resolveNewness", () => {
 			isUpdated: false,
 			updatedIn: undefined,
 		});
+
 		expect(newness.get("latest")).toStrictEqual({
 			addedIn: "v2.14.0",
 			isNew: true,
 			isUpdated: false,
 			updatedIn: "v2.14.0",
 		});
+
 		expect(newness.get("older")).toStrictEqual({
 			addedIn: "v1.1.0",
 			isNew: false,
@@ -238,18 +243,21 @@ describe("createRuleNewness", () => {
 			isUpdated: true,
 			updatedIn: "v2.14.0",
 		});
+
 		expect(newness.get("no-chain-state-updates")).toStrictEqual({
 			addedIn: "v1.1.0",
 			isNew: false,
 			isUpdated: true,
 			updatedIn: undefined,
 		});
+
 		expect(newness.get("no-derived-state")).toStrictEqual({
 			addedIn: "v2.14.0",
 			isNew: true,
 			isUpdated: false,
 			updatedIn: "v2.14.0",
 		});
+
 		expect(newness.get("no-initialize-state")).toStrictEqual({
 			addedIn: undefined,
 			isNew: true,

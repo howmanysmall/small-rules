@@ -13,6 +13,7 @@ const BANNER = renderBundleBanner();
 const REGENERATE_HINT = "Run `node --run generate:third-party-notices` to regenerate this file.";
 
 const COMMENT_PREFIX = /^ \* ?/u;
+
 const BANNER_TEXT = BANNER.split("\n")
 	.map((line) => line.replace(COMMENT_PREFIX, ""))
 	.join("\n");
@@ -27,12 +28,14 @@ const componentsMissingPermission = VENDORED_COMPONENTS.filter(
 
 const componentsMissingCopyright = VENDORED_COMPONENTS.filter((component) => {
 	const text = renderLicenseText(component);
+
 	return text.includes("{{copyright}}") || !text.includes(component.copyright);
 });
 
 const vendoredPaths = VENDORED_COMPONENTS.flatMap(({ directory, files }) =>
 	files.map((file) => `${directory}${file.local}`),
 );
+
 const expectedReadStatuses = vendoredPaths.map(() => "fulfilled");
 
 describe("third-party notices", () => {

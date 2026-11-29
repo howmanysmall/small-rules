@@ -5,6 +5,7 @@ import rule from "$oxc-rules/react/no-giant-component";
 
 function buildComponentBody(innerLineCount: number): string {
 	const lines = Array.from<string>({ length: innerLineCount });
+
 	for (let index = 0; index < innerLineCount; index += 1) {
 		lines[index] = `  call${index}();`;
 	}

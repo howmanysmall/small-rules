@@ -19,11 +19,13 @@ const fixtureDirectory = nodePath.join(
 function extractFixture(fixtureName: string): ReturnType<typeof extractRuleExamples> {
 	const relativePath = `tests/fixtures/documentation-rule-extractor/${fixtureName}`;
 	const sourceText = readFileSync(nodePath.join(fixtureDirectory, fixtureName), "utf8");
+
 	return extractRuleExamples(sourceText, relativePath);
 }
 
 function getFixtureExamples(fixtureName: string): ReadonlyArray<RuleExample> | undefined {
 	const [extraction] = extractFixture(fixtureName);
+
 	return extraction?.examples;
 }
 

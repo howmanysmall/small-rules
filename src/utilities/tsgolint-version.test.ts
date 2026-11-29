@@ -107,6 +107,7 @@ describe("resolveTsgolintVersion", () => {
 		expect(
 			resolveTsgoLintVersion({ "small-rules": { tsgolintVersion: "7.0.2001" } }, getFixtureDirectory("v2002")),
 		).toBe("7.0.2001");
+
 		expect(resolveTsgoLintVersion({}, getFixtureDirectory("v2002"))).toBe("7.0.2002");
 	});
 });

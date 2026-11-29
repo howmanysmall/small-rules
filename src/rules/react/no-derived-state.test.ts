@@ -1965,6 +1965,7 @@ export function Form(): React.Element {
 
 function generateAliasChain(): string {
 	const links = new Array<string>();
+
 	for (let index = 0; index < 2048; index += 1) {
 		links.push(`const a${index} = a${index + 1};`);
 	}

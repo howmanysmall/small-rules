@@ -56,13 +56,16 @@ describe("countInlineNodeTypes", () => {
 
 function createProject(files: Readonly<Record<string, string>>, onTestFinished: TestContext["onTestFinished"]): string {
 	const directory = mkdtempSync(nodePath.join(tmpdir(), "local-rules-usage-"));
+
 	onTestFinished(() => {
 		rmSync(directory, { force: true, recursive: true });
 	});
 
 	for (const [relativePath, contents] of Object.entries(files)) {
 		const filePath = nodePath.join(directory, relativePath);
+
 		mkdirSync(nodePath.dirname(filePath), { recursive: true });
+
 		writeFileSync(filePath, contents);
 	}
 
@@ -84,14 +87,17 @@ describe("createProjectUsageCounter", () => {
 			},
 			onTestFinished,
 		);
+
 		const countUsage = createProjectUsageCounter({
 			directories: [nodePath.join(root, "src"), nodePath.join(root, "other")],
 			maxAgeMilliseconds: 0,
 		});
+
 		const linted = nodePath.join(root, "src/a.ts");
 
 		expect(countUsage("ContinueStatement", linted, new Map([["ContinueStatement", 1]]))).toBe(3);
 		expect(countUsage("ContinueStatement", linted, new Map())).toBe(2);
+
 		expect(
 			countUsage("ContinueStatement", nodePath.join(root, "src/unsaved.ts"), new Map([["ContinueStatement", 1]])),
 		).toBe(4);
@@ -102,6 +108,7 @@ describe("createProjectUsageCounter", () => {
 
 		const root = createProject({ "src/a.ts": 'if (node.type === "ContinueStatement") {}' }, onTestFinished);
 		let now = 0;
+
 		const countUsage = createProjectUsageCounter({
 			directories: [nodePath.join(root, "src")],
 			maxAgeMilliseconds: 1000,
@@ -111,6 +118,7 @@ describe("createProjectUsageCounter", () => {
 		expect(countUsage("ContinueStatement", "elsewhere.ts", new Map())).toBe(1);
 
 		writeFileSync(nodePath.join(root, "src/a.ts"), "export {};");
+
 		now = 500;
 
 		expect(countUsage("ContinueStatement", "elsewhere.ts", new Map())).toBe(1);

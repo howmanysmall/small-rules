@@ -975,12 +975,14 @@ describe("prevent-abbreviations", () => {
 				allowList: { ignored: "yes", kept: true },
 				ignore: [123, "test"],
 			});
+
 			const overlapOptions = prepareOptions({
 				extendDefaultReplacements: false,
 				replacements: {
 					txt: { textName: true },
 				},
 			});
+
 			const shorthandOptions = prepareOptions({
 				shorthands: {
 					"/^([A-Z])([A-Z]+)$/u": "$2$1",
@@ -991,6 +993,7 @@ describe("prevent-abbreviations", () => {
 			expect(
 				getMessage("res", { samples: ["response", "result"], total: 2 }, "variable").data.replacementsText,
 			).toBe("`response`, `result`");
+
 			expect(getMessage("res", { total: 1 }, "variable").data.replacement).toBe("");
 			expect(getNameReplacements("ERRValue", options)).toStrictEqual({ total: 0 });
 			expect(getShorthandReplacement("", shorthandOptions.shorthandConfiguration)).toBeUndefined();
@@ -1026,16 +1029,20 @@ describe("prevent-abbreviations", () => {
 				replacements: { res: { response: true, result: true } },
 				shorthands: { Props: "Properties" },
 			};
+
 			const firstOptions = prepareOptions(configuration);
 			const secondOptions = prepareOptions(configuration);
 			const firstShorthand = getShorthandReplacement("PanelProps", firstOptions.shorthandConfiguration);
 			const firstNameReplacements = getNameReplacements("res", firstOptions);
 
 			expect(firstShorthand?.replaced).toBe("PanelProperties");
+
 			expect(getShorthandReplacement("PanelProps", firstOptions.shorthandConfiguration)).toStrictEqual(
 				firstShorthand,
 			);
+
 			expect(getNameReplacements("res", firstOptions)).toStrictEqual(firstNameReplacements);
+
 			expect(getNameReplacements("res", secondOptions)).toStrictEqual({
 				samples: ["resource", "response", "result"],
 				total: 3,
@@ -1058,12 +1065,14 @@ describe("prevent-abbreviations", () => {
 
 			const options = prepareOptions({ shorthands: { Props: "Properties" } });
 			const nameCount = 40_000;
+
 			for (let index = 0; index < nameCount; index += 1) {
 				getNameReplacements(`value${index}Props`, options);
 			}
 
 			expect(options.nameReplacements.size).toBeLessThan(nameCount);
 			expect(options.shorthandConfiguration.replacementsByIdentifier.size).toBeLessThan(nameCount);
+
 			expect(getNameReplacements("value0Props", options)).toStrictEqual({
 				samples: ["value0Properties"],
 				total: 1,

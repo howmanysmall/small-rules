@@ -18,6 +18,7 @@ function createComparisonRule(
 					if (node.callee.type !== "Identifier" || node.callee.name !== "check") return;
 
 					const [argument] = node.arguments;
+
 					if (argument === undefined || argument.type === "SpreadElement") return;
 
 					context.report({

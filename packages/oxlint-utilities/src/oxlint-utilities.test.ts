@@ -174,6 +174,7 @@ function parseCode(code: string): HarnessSourceCode {
 
 function findNode(source: HarnessSourceCode, type: ESTree.Node["type"]): ESTree.Node {
 	let found: ESTree.Node | undefined;
+
 	traverseAst(source.ast, {
 		"*"(node: HarnessNode) {
 			if (isNode(node) && node.type === type) {
@@ -184,7 +185,9 @@ function findNode(source: HarnessSourceCode, type: ESTree.Node["type"]): ESTree.
 
 	if (found === undefined) {
 		const error = new Error(`Node of type "${type}" not found.`);
+
 		Error.captureStackTrace(error, findNode);
+
 		throw error;
 	}
 
@@ -193,6 +196,7 @@ function findNode(source: HarnessSourceCode, type: ESTree.Node["type"]): ESTree.
 
 function findNodes(source: HarnessSourceCode, type: ESTree.Node["type"]): ReadonlyArray<ESTree.Node> {
 	const found = new Array<ESTree.Node>();
+
 	traverseAst(source.ast, {
 		"*"(node: HarnessNode) {
 			if (isNode(node) && node.type === type) {
@@ -200,14 +204,18 @@ function findNodes(source: HarnessSourceCode, type: ESTree.Node["type"]): Readon
 			}
 		},
 	});
+
 	return found;
 }
 
 function findIdentifier(source: HarnessSourceCode, name: string): ESTree.Node {
 	const found = findNodes(source, "Identifier").find((node) => isIdentifierNamed(node, name));
+
 	if (found === undefined) {
 		const error = new Error(`Identifier "${name}" not found.`);
+
 		Error.captureStackTrace(error, findIdentifier);
+
 		throw error;
 	}
 
@@ -298,6 +306,7 @@ describe("getStatementList", () => {
 				"switch (kind) { case other: fifth(); }",
 			].join("\n"),
 		);
+
 		const caseTest = findIdentifier(source, "other");
 
 		expect(findNodes(source, "ExpressionStatement").map(isListed)).toStrictEqual([true, true, true, true, true]);

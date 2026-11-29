@@ -31,9 +31,11 @@ describe("rule-index", () => {
 		expect(search.getAttribute("placeholder")).toBe("Try no-print");
 		expect(category.tagName).toBe("SELECT");
 		expect(screen.getByRole("button", { name: "Reset filters" }).hasAttribute("disabled")).toBe(false);
+
 		expect(screen.getByText(`Showing ${catalogRuleCount} rules`).textContent).toBe(
 			`Showing ${catalogRuleCount} rules`,
 		);
+
 		expect(screen.getAllByRole("link")).toHaveLength(catalogRuleCount);
 	});
 
@@ -41,14 +43,17 @@ describe("rule-index", () => {
 		expect.assertions(3);
 
 		const user = userEvent.setup();
+
 		render(<RuleIndex categories={catalogCategories} mode="catalog" />);
 
 		await user.type(screen.getByRole("searchbox", { name: "Search rules" }), "no-print");
 
 		expect(screen.getByText("Showing 1 rule").textContent).toBe("Showing 1 rule");
+
 		expect(screen.getByRole("link", { name: noPrintPattern }).getAttribute("href")).toBe(
 			"/small-rules/rules/roblox/no-print/",
 		);
+
 		expect(screen.queryByRole("link", { name: banReactFcPattern })).toBeNull();
 	});
 
@@ -56,6 +61,7 @@ describe("rule-index", () => {
 		expect.assertions(3);
 
 		const user = userEvent.setup();
+
 		render(<RuleIndex categories={catalogCategories} mode="catalog" />);
 
 		await user.selectOptions(screen.getByRole("combobox", { name: "Category" }), "english");
@@ -63,9 +69,11 @@ describe("rule-index", () => {
 		expect(screen.getByText(getShowingRulesLabel(englishRuleCount)).textContent).toBe(
 			getShowingRulesLabel(englishRuleCount),
 		);
+
 		expect(screen.getByRole("link", { name: preventAbbreviationsPattern }).getAttribute("href")).toContain(
 			"/rules/english/prevent-abbreviations/",
 		);
+
 		expect(screen.queryByRole("link", { name: noPrintPattern })).toBeNull();
 	});
 
@@ -73,6 +81,7 @@ describe("rule-index", () => {
 		expect.assertions(3);
 
 		const user = userEvent.setup();
+
 		render(<RuleIndex categories={catalogCategories} mode="catalog" />);
 
 		await user.type(screen.getByRole("searchbox", { name: "Search rules" }), "not-a-real-rule-name");
@@ -86,16 +95,21 @@ describe("rule-index", () => {
 		expect.assertions(3);
 
 		const user = userEvent.setup();
+
 		render(<RuleIndex categories={catalogCategories} mode="catalog" />);
+
 		const search = screen.getByRole("searchbox", { name: "Search rules" });
 		const category = screen.getByRole("combobox", { name: "Category" });
+
 		await user.type(search, "use");
+
 		await user.selectOptions(category, "react");
 
 		await user.click(screen.getByRole("button", { name: "Reset filters" }));
 
 		expect(search).toHaveProperty("value", "");
 		expect(category).toHaveProperty("value", "");
+
 		expect(screen.getByText(`Showing ${catalogRuleCount} rules`).textContent).toBe(
 			`Showing ${catalogRuleCount} rules`,
 		);
@@ -110,9 +124,11 @@ describe("rule-index", () => {
 
 		expect(screen.queryByRole("searchbox", { name: "Search rules" })).toBeNull();
 		expect(screen.queryByRole("combobox", { name: "Category" })).toBeNull();
+
 		expect(screen.getByText(getShowingRulesLabel(robloxRuleCount)).textContent).toBe(
 			getShowingRulesLabel(robloxRuleCount),
 		);
+
 		expect(document.querySelector(".rule-index-card-category")).toBeNull();
 	});
 
@@ -145,6 +161,7 @@ describe("rule-index freshness", () => {
 			ruleFactCategories.values(),
 			new Map([["no-print", { addedIn: "v3.0.2", isNew: true, isUpdated: false, updatedIn: "v3.0.2" }]]),
 		);
+
 		const noPrint = categories.flatMap((category) => category.rules).find((rule) => rule.name === "no-print");
 
 		expect(noPrint?.isNew).toBe(true);
@@ -158,6 +175,7 @@ describe("rule-index freshness", () => {
 			ruleFactCategories.values(),
 			new Map([["no-print", { addedIn: "v1.1.0", isNew: false, isUpdated: true, updatedIn: "v3.0.2" }]]),
 		);
+
 		const noPrint = categories.flatMap((category) => category.rules).find((rule) => rule.name === "no-print");
 
 		expect(noPrint?.isUpdated).toBe(true);
@@ -171,6 +189,7 @@ describe("rule-index freshness", () => {
 			ruleFactCategories.values(),
 			new Map([["no-print", { addedIn: "v3.0.2", isNew: true, isUpdated: true, updatedIn: "v3.0.2" }]]),
 		);
+
 		const noPrint = categories.flatMap((category) => category.rules).find((rule) => rule.name === "no-print");
 
 		expect(noPrint?.isNew).toBe(true);

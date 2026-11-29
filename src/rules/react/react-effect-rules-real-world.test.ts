@@ -552,34 +552,42 @@ describe("no react effect rule reports real-world code", () => {
 		invalid: [],
 		valid: realWorldSnippets.map(({ code }) => code),
 	});
+
 	tsx.run("no-chain-state-updates", noChainStateUpdates, {
 		invalid: [],
 		valid: realWorldSnippets.map(({ code }) => code),
 	});
+
 	tsx.run("no-derived-state", noDerivedState, {
 		invalid: [],
 		valid: realWorldSnippets.map(({ code }) => code),
 	});
+
 	tsx.run("no-event-handler", noEventHandler, {
 		invalid: [],
 		valid: realWorldSnippets.map(({ code }) => code),
 	});
+
 	tsx.run("no-external-store-subscription", noExternalStoreSubscription, {
 		invalid: [],
 		valid: realWorldSnippets.map(({ code }) => code),
 	});
+
 	tsx.run("no-initialize-state", noInitializeState, {
 		invalid: [],
 		valid: realWorldSnippets.map(({ code }) => code),
 	});
+
 	tsx.run("no-pass-data-to-parent", noPassDataToParent, {
 		invalid: [],
 		valid: realWorldSnippets.map(({ code }) => code),
 	});
+
 	tsx.run("no-pass-live-state-to-parent", noPassLiveStateToParent, {
 		invalid: [],
 		valid: realWorldSnippets.map(({ code }) => code),
 	});
+
 	tsx.run("no-reset-all-state-on-prop-change", noResetAllStateOnPropChange, {
 		invalid: [],
 		valid: realWorldSnippets.map(({ code }) => code),

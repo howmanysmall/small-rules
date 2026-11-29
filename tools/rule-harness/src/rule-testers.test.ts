@@ -21,6 +21,7 @@ const reportProgramRule = defineRule({
 		type: "problem",
 	},
 });
+
 const sourceTypeRule = defineRule({
 	create(context) {
 		return {
@@ -40,6 +41,7 @@ const sourceTypeRule = defineRule({
 const createOnceRule = defineRule({
 	createOnce(context) {
 		let programs = 0;
+
 		return {
 			after(): void {
 				if (programs === 2) {
@@ -70,7 +72,9 @@ const scopeRule = defineRule({
 			},
 			Identifier(node): void {
 				if (node.name !== "useMemo" && node.name !== "value") return;
+
 				const variable = context.sourceCode.getScope(node).set.get(node.name);
+
 				if (variable?.defs[0]?.type === "ImportBinding") {
 					context.report({ data: { name: node.name }, messageId: "importBinding", node });
 				}
@@ -96,6 +100,7 @@ const sourceCodeRule = defineRule({
 		return {
 			"Program:exit"(node): void {
 				const [statement] = node.body;
+
 				if (
 					statement === undefined ||
 					context.sourceCode.getAllComments().length !== 2 ||
@@ -108,11 +113,13 @@ const sourceCodeRule = defineRule({
 			},
 			VariableDeclarator(node): void {
 				context.report({ messageId: "comments", node });
+
 				context.report({
 					data: { text: context.sourceCode.getText(node.id) },
 					messageId: "text",
 					node: node.id,
 				});
+
 				context.report({
 					data: { token: context.sourceCode.getTokenAfter(node.id)?.value ?? "" },
 					messageId: "tokenAfter",
@@ -136,6 +143,7 @@ const fixRule = defineRule({
 		return {
 			Identifier(node): void {
 				if (node.name !== "oldName") return;
+
 				context.report({
 					fix(fixer): Fix {
 						return fixer.replaceText(node, "newName");
@@ -205,6 +213,7 @@ describe("rule-testers documentation metadata", () => {
 		id: "invalid-script",
 		title: "Invalid script source type",
 	};
+
 	const validDocumentation: RuleCaseDocumentation = {
 		id: "valid-module",
 		title: "Valid module source type",
@@ -310,6 +319,7 @@ describe("rule-testers configuration validation", () => {
 
 		const legacyLanguageOptionsKey = ["language", "Options"].join("");
 		const legacyParserKey = ["pars", "er"].join("");
+
 		const parserCase = {
 			code: "const value = 1;",
 			errors: [{ messageId: "program" }],

@@ -14,6 +14,7 @@ const traversalRule = defineRule({
 		return {
 			"Program:exit"(node): void {
 				let callCount = 0;
+
 				forEachNode(node, (current) => {
 					if (current.type === "FunctionDeclaration") return false;
 
@@ -64,6 +65,7 @@ const resolutionRule = defineRule({
 		return {
 			Identifier(node): void {
 				const variable = getResolvedVariable(context.sourceCode, node);
+
 				if (variable === undefined) {
 					context.report({ messageId: "unresolved", node });
 				} else {

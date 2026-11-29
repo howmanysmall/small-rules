@@ -57,11 +57,14 @@ describe("harmless changes", () => {
 			fc.assert(
 				fc.property(program, fc.array(lineSeparatorArbitrary, { minLength: 1 }), (code, separators) => {
 					const original = createCase(code);
+
 					fc.pre(isValidProgram(original));
 
 					const separatedCode = separateLines(code, separators);
 					const separated = execute(createCase(separatedCode));
+
 					runs += 1;
+
 					altered += Number(separatedCode !== code);
 
 					expect(getMessageIds(separated)).toStrictEqual(getMessageIds(execute(original)));
@@ -85,11 +88,14 @@ describe("harmless changes", () => {
 			fc.assert(
 				fc.property(program, renameSuffixArbitrary, (code, suffix) => {
 					const original = createCase(code);
+
 					fc.pre(isValidProgram(original));
 
 					const renamedCode = renameGeneratedIdentifiers(original, suffix);
 					const renamed = execute(createCase(renamedCode));
+
 					runs += 1;
+
 					altered += Number(renamedCode !== code);
 
 					expect(getMessageIds(renamed)).toStrictEqual(getMessageIds(execute(original)));

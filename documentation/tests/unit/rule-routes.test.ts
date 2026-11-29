@@ -27,6 +27,7 @@ function formatRulePageMismatch(name: string | undefined, path: string): string 
 
 function getExpectedRulePagePaths(): ReadonlyMap<string, string> {
 	const paths = new Map<string, string>();
+
 	for (const category of ruleManifest.categories) {
 		for (const entry of category.rules) {
 			paths.set(nodePath.join(docsContentDirectory, `${getRulePath(category, entry.name)}.mdx`), entry.name);
@@ -42,9 +43,11 @@ function getRulePageSources(): ReadonlyArray<RulePageSource> {
 
 	for (const relativePath of relativePaths) {
 		if (!relativePath.endsWith(".mdx") || nodePath.basename(relativePath) === "index.mdx") continue;
+
 		const path = nodePath.join(rulePagesDirectory, relativePath);
 		const source = readFileSync(path, "utf8");
 		const props = [...source.matchAll(RULE_PAGE_PROPS)];
+
 		pages.push({ name: props[0]?.groups?.name, path, propCount: props.length });
 	}
 
@@ -77,6 +80,7 @@ describe("rule page routes", () => {
 		const mismatches = getRulePageSources().filter((source) => isRulePageMismatch(source, expectedRulePagePaths));
 
 		expect(mismatches.filter(({ propCount }) => propCount !== 1).map(({ path }) => path)).toStrictEqual([]);
+
 		expect(
 			mismatches
 				.filter(({ propCount }) => propCount === 1)

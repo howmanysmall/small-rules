@@ -36,6 +36,7 @@ function createCollectorRule(inspection: LocalComponentInspection): CreateRule<r
 			return {
 				ImportDeclaration(node): void {
 					const identifiers = new Set<string>();
+
 					addLocalComponentImportIdentifiers(node, inspection, COMPONENT_NAME, identifiers);
 
 					if (identifiers.size > 0) {
@@ -89,9 +90,9 @@ describe("addLocalComponentImportIdentifiers accumulation", () => {
 	const accumulatedIdentifiers = new Set<string>(["ExistingComponent"]);
 
 	const accumulatorRule = defineRule({
-		create(context): Visitor {
+		create(context) {
 			return {
-				ImportDeclaration(node): void {
+				ImportDeclaration(node) {
 					addLocalComponentImportIdentifiers(
 						node,
 						MATCHING_INSPECTION,
@@ -121,6 +122,7 @@ describe("addLocalComponentImportIdentifiers Oxc IdentifierName behavior", () =>
 		expect.assertions(3);
 
 		const identifiers = new Set<string>();
+
 		const node = {
 			source: { type: "StringLiteral", value: "./components" },
 			specifiers: [
@@ -152,6 +154,7 @@ describe("addLocalComponentImportIdentifiers", () => {
 		expect.assertions(1);
 
 		const identifiers = new Set<string>();
+
 		const node = {
 			source: { type: "Literal", value: "./button" },
 			specifiers: [
@@ -175,9 +178,11 @@ describe("inspectRelativeLocalComponentImport", () => {
 		expect.assertions(1);
 
 		const project = createProjectFixture("unresolved-import");
+
 		onTestFinished(() => {
 			cleanupProjectFixture(project);
 		});
+
 		const filename = nodePath.join(project, "src", "screen.tsx");
 
 		const node = {
@@ -442,6 +447,7 @@ describe("inspectRelativeLocalComponentImport", () => {
 			...createComponentDefinition(),
 			markers: ["frame"],
 		};
+
 		const missingMarkerDefinition = {
 			...createComponentDefinition(),
 			markers: ["imagelabel"],
@@ -453,6 +459,7 @@ describe("inspectRelativeLocalComponentImport", () => {
 			nodePath.join(project, "src", "screen.tsx"),
 			definition,
 		);
+
 		const nonMatchingInspection = inspectRelativeLocalComponentImport(
 			// @ts-expect-error -- minimal ESTree shape for this utility
 			node,
@@ -481,6 +488,7 @@ describe("inspectRelativeLocalComponentImport", () => {
 			specifiers: [],
 			type: "ImportDeclaration",
 		};
+
 		const filename = nodePath.join(project, "src", "screen.tsx");
 
 		for (let index = 0; index < MAX_REGEX_CACHE_SIZE + 6; index += 1) {
@@ -579,6 +587,7 @@ describe("discoverLocalComponent", () => {
 		onTestFinished(() => {
 			cleanupProjectFixture(project);
 		});
+
 		const sourceFile = nodePath.join(project, "src", "screen.tsx");
 
 		const firstDiscovery = discoverLocalComponent(sourceFile, createComponentDefinition());
@@ -687,6 +696,7 @@ describe("discoverLocalComponent", () => {
 		onTestFinished(() => {
 			cleanupProjectFixture(project);
 		});
+
 		symlinkSync(nodePath.join(project, "src", "button.tsx"), nodePath.join(project, "src", "alias.tsx"));
 
 		const discovery = discoverLocalComponent(nodePath.join(project, "src", "screen.tsx"), {
@@ -707,10 +717,14 @@ describe("discoverLocalComponent", () => {
 				"src/button.tsx": "export default function Button() { return null; }\n",
 				"src/screen.tsx": "export function Screen() { return null; }\n",
 			});
+
 			const lockedDirectory = nodePath.join(project, "locked");
+
 			chmodSync(lockedDirectory, 0o000);
+
 			onTestFinished(() => {
 				chmodSync(lockedDirectory, 0o755);
+
 				cleanupProjectFixture(project);
 			});
 
@@ -762,12 +776,16 @@ function createComponentDefinition(): LocalComponentDefinition {
 
 function createProjectFixture(name: string, files?: Record<string, string>): string {
 	const project = mkdtempSync(nodePath.join(tmpdir(), `small-rules-local-component-${name}-`));
+
 	writeFileSync(nodePath.join(project, "package.json"), '{"name":"fixture","type":"module"}\n');
 
 	const entries = Object.entries(files ?? { "src/screen.tsx": "export {};\n" });
+
 	for (const [relativePath, contents] of entries) {
 		const absolutePath = nodePath.join(project, relativePath);
+
 		mkdirSync(nodePath.dirname(absolutePath), { recursive: true });
+
 		writeFileSync(absolutePath, contents);
 	}
 

@@ -61,6 +61,7 @@ describe("rule-example", () => {
 		expect.assertions(1);
 
 		const user = userEvent.setup();
+
 		render(
 			<RuleExample type="pass">
 				<pre>
@@ -78,11 +79,13 @@ describe("rule-example", () => {
 		expect.assertions(2);
 
 		const user = userEvent.setup();
+
 		render(
 			<RuleExample type="pass">
 				<code>{basicExample}</code>
 			</RuleExample>,
 		);
+
 		const copyButton = screen.getByRole("button", { name: "Copy example" });
 
 		await user.click(copyButton);
@@ -95,7 +98,9 @@ describe("rule-example", () => {
 		expect.assertions(2);
 
 		userEvent.setup();
+
 		vi.useFakeTimers();
+
 		onTestFinished(function restoreRealTimers(): void {
 			vi.useRealTimers();
 		});
@@ -105,8 +110,11 @@ describe("rule-example", () => {
 				<code>{basicExample}</code>
 			</RuleExample>,
 		);
+
 		const copyButton = screen.getByRole("button", { name: "Copy example" });
+
 		fireEvent.click(copyButton);
+
 		await act(async () => {
 			await Promise.resolve();
 		});

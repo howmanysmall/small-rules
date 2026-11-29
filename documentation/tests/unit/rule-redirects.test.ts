@@ -52,9 +52,11 @@ describe("ruleRedirects", () => {
 		expect(ruleRedirects["/rules/naming/consistent-compound-words"]).toBe(
 			"/small-rules/rules/english/consistent-compound-words/",
 		);
+
 		expect(ruleRedirects["/rules/naming/prefer-singular-enums"]).toBe(
 			"/small-rules/rules/english/prefer-singular-enums/",
 		);
+
 		expect(ruleRedirects["/rules/naming/prevent-abbreviations"]).toBe(
 			"/small-rules/rules/english/prevent-abbreviations/",
 		);

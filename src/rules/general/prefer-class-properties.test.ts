@@ -9,6 +9,7 @@ const classPropertyErrors = [
 			"Class property declarations are disabled by rule configuration (mode: 'never'). Move initialization into the constructor: this.propertyName = value; inside constructor().",
 	},
 ];
+
 const assignErrors = [
 	{
 		message:

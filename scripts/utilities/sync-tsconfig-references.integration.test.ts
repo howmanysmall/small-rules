@@ -110,7 +110,9 @@ interface FixtureOptions {
 
 async function writeAsync(rootDirectory: string, relativePath: string, contents: string): Promise<void> {
 	const filePath = nodePath.join(rootDirectory, relativePath);
+
 	await mkdir(nodePath.dirname(filePath), { recursive: true });
+
 	await writeFile(filePath, `${contents}\n`, "utf8");
 }
 
@@ -128,22 +130,35 @@ async function createWorkspaceAsync(options: FixtureOptions = {}): Promise<strin
 		TSCONFIG_JSON,
 		options.omitBetaFromSolution === true ? SOLUTION_MISSING_BETA : SOLUTION_SYNCED,
 	);
+
 	await writeAsync(rootDirectory, "scripts/tsconfig.json", ROOT_CONFIGURATION);
+
 	await writeAsync(rootDirectory, "src/tsconfig.json", ROOT_CONFIGURATION);
+
 	await writeAsync(rootDirectory, "tests/tsconfig.json", ROOT_CONFIGURATION);
+
 	await writeAsync(rootDirectory, "tsconfig.node.json", ROOT_CONFIGURATION);
+
 	await writeAsync(rootDirectory, "packages/alpha/package.json", getManifestFor("@small-rules/alpha"));
+
 	await writeAsync(
 		rootDirectory,
 		"packages/alpha/tsconfig.json",
 		options.illegalPackageReferences === true ? PACKAGE_TSCONFIG_WITH_ILLEGAL_REFERENCES : PACKAGE_TSCONFIG,
 	);
+
 	await writeAsync(rootDirectory, "packages/beta/package.json", getManifestFor("@small-rules/beta"));
+
 	await writeAsync(rootDirectory, "packages/beta/tsconfig.json", PACKAGE_TSCONFIG);
+
 	await writeAsync(rootDirectory, "packages/not-a-project/tsconfig.json", PACKAGE_TSCONFIG);
+
 	await writeAsync(rootDirectory, "documentation/package.json", getManifestFor("@small-rules/documentation"));
+
 	await writeAsync(rootDirectory, "documentation/tsconfig.json", PACKAGE_TSCONFIG);
+
 	await writeAsync(rootDirectory, "scripts/package.json", getManifestFor("@small-rules/scripts"));
+
 	await writeAsync(rootDirectory, "scripts/tsconfig.json", PACKAGE_TSCONFIG);
 
 	return rootDirectory;
@@ -155,6 +170,7 @@ describe("sync-tsconfig-references", () => {
 			expect.assertions(1);
 
 			const rootDirectory = await createWorkspaceAsync();
+
 			onTestFinished(async () => rm(rootDirectory, { force: true, recursive: true }));
 
 			const staleReferences = await findStaleReferencesAsync(rootDirectory);
@@ -169,6 +185,7 @@ describe("sync-tsconfig-references", () => {
 			expect.assertions(1);
 
 			const rootDirectory = await createWorkspaceAsync({ omitBetaFromSolution: true });
+
 			onTestFinished(async () => rm(rootDirectory, { force: true, recursive: true }));
 
 			const staleReferences = await findStaleReferencesAsync(rootDirectory);
@@ -186,6 +203,7 @@ describe("sync-tsconfig-references", () => {
 			expect.assertions(1);
 
 			const rootDirectory = await createWorkspaceAsync({ illegalPackageReferences: true });
+
 			onTestFinished(async () => rm(rootDirectory, { force: true, recursive: true }));
 
 			const staleReferences = await findStaleReferencesAsync(rootDirectory);
@@ -208,15 +226,20 @@ describe("sync-tsconfig-references", () => {
 			});
 
 			onTestFinished(async () => rm(rootDirectory, { force: true, recursive: true }));
+
 			const solutionPath = nodePath.join(rootDirectory, TSCONFIG_JSON);
 			const alphaPath = nodePath.join(rootDirectory, "packages/alpha/tsconfig.json");
 
 			const solutionBefore = await readFile(solutionPath, "utf8");
+
 			const alphaBefore = await readFile(alphaPath, "utf8");
+
 			const staleReferences = await findStaleReferencesAsync(rootDirectory);
 
 			expect(staleReferences).toHaveLength(2);
+
 			await expect(readFile(solutionPath, "utf8")).resolves.toBe(solutionBefore);
+
 			await expect(readFile(alphaPath, "utf8")).resolves.toBe(alphaBefore);
 		});
 	});
@@ -226,11 +249,13 @@ describe("sync-tsconfig-references", () => {
 			expect.assertions(2);
 
 			const rootDirectory = await createWorkspaceAsync({ omitBetaFromSolution: true });
+
 			onTestFinished(async () => rm(rootDirectory, { force: true, recursive: true }));
 
 			const staleReferences = await syncTsconfigReferencesAsync(rootDirectory);
 
 			expect(staleReferences.map(({ path }) => path)).toStrictEqual([TSCONFIG_JSON]);
+
 			await expect(readFile(nodePath.join(rootDirectory, TSCONFIG_JSON), "utf8")).resolves.toBe(
 				`${SOLUTION_AFTER_SYNC}\n`,
 			);
@@ -243,11 +268,13 @@ describe("sync-tsconfig-references", () => {
 			expect.assertions(2);
 
 			const rootDirectory = await createWorkspaceAsync({ illegalPackageReferences: true });
+
 			onTestFinished(async () => rm(rootDirectory, { force: true, recursive: true }));
 
 			const staleReferences = await syncTsconfigReferencesAsync(rootDirectory);
 
 			expect(staleReferences.map(({ path }) => path)).toStrictEqual(["packages/alpha/tsconfig.json"]);
+
 			await expect(readFile(nodePath.join(rootDirectory, "packages/alpha/tsconfig.json"), "utf8")).resolves.toBe(
 				`${PACKAGE_TSCONFIG_AFTER_SYNC}\n`,
 			);

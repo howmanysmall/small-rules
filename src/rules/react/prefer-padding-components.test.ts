@@ -8,6 +8,7 @@ const FIXTURES = nodePath.join(import.meta.dirname, "..", "..", "..", "tests", "
 const WITH_COMPONENTS = nodePath.join(FIXTURES, "with-components");
 const WITHOUT_COMPONENTS = nodePath.join(FIXTURES, "without-components");
 const FIXTURE_ONLY_COMPONENTS = nodePath.join(FIXTURES, "fixture-only");
+
 const JSX_IN_JAVASCRIPT_FILE =
 	"Oxlint's RuleTester does not parse JSX in a `.js` file, though the `oxlint` binary does.";
 

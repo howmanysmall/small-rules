@@ -54,6 +54,7 @@ type ScriptedStep = Error | number;
 function createScriptedFetch(steps: ReadonlyArray<ScriptedStep>, seen: Array<ScriptedStep>): () => Promise<Response> {
 	return async function fetchScriptedAsync(): Promise<Response> {
 		const step = steps[Math.min(seen.length, steps.length - 1)] ?? 200;
+
 		seen.push(step);
 
 		if (step instanceof Error) {
@@ -73,6 +74,7 @@ function createScriptedClient(steps: ReadonlyArray<ScriptedStep>, seen: Array<Sc
 
 function createHttpClient(): HTTPClient {
 	const { httpClient } = createOpenRouterClientOptions("test-key");
+
 	if (httpClient === undefined) {
 		throw new TypeError("Expected the client options to include an HTTP client.");
 	}
@@ -100,14 +102,18 @@ describe("openRouter retry options", () => {
 		expect.assertions(2);
 
 		vi.useFakeTimers();
+
 		onTestFinished(() => {
 			vi.useRealTimers();
 		});
+
 		const seen = new Array<ScriptedStep>();
 		const pending = createDecisionAsync(createScriptedClient([429, 503, 429, 200], seen));
+
 		await vi.runAllTimersAsync();
 
 		await expect(pending).resolves.toMatchObject({ model: "test-model" });
+
 		expect(seen).toStrictEqual([429, 503, 429, 200]);
 	});
 
@@ -115,13 +121,16 @@ describe("openRouter retry options", () => {
 		expect.assertions(2);
 
 		vi.useFakeTimers();
+
 		onTestFinished(() => {
 			vi.useRealTimers();
 		});
+
 		const startedAt = Date.now();
 		const seen = new Array<ScriptedStep>();
 		const pending = createDecisionAsync(createScriptedClient([429], seen));
 		const rejection = expect(pending).rejects.toBeInstanceOf(TooManyRequestsResponseError);
+
 		await vi.runAllTimersAsync();
 
 		await rejection;
@@ -133,12 +142,15 @@ describe("openRouter retry options", () => {
 		expect.assertions(2);
 
 		vi.useFakeTimers();
+
 		onTestFinished(() => {
 			vi.useRealTimers();
 		});
+
 		const seen = new Array<ScriptedStep>();
 		const pending = createDecisionAsync(createScriptedClient([400, 200], seen));
 		const rejection = expect(pending).rejects.toThrow("HTTP 400");
+
 		await vi.runAllTimersAsync();
 
 		await rejection;
@@ -150,19 +162,25 @@ describe("openRouter retry options", () => {
 		expect.assertions(2);
 
 		vi.useFakeTimers();
+
 		onTestFinished(() => {
 			vi.useRealTimers();
 		});
+
 		const seen = new Array<ScriptedStep>();
+
 		const steps = [
 			createConnectionFailure(createTlsHandshakeError()),
 			createConnectionFailure(createTlsHandshakeError()),
 			200,
 		];
+
 		const pending = createDecisionAsync(createScriptedClient(steps, seen));
+
 		await vi.runAllTimersAsync();
 
 		await expect(pending).resolves.toMatchObject({ model: "test-model" });
+
 		expect(seen).toStrictEqual(steps);
 	});
 
@@ -170,18 +188,22 @@ describe("openRouter retry options", () => {
 		expect.assertions(4);
 
 		vi.useFakeTimers();
+
 		onTestFinished(() => {
 			vi.useRealTimers();
 		});
+
 		const startedAt = Date.now();
 		const handshakeFailure = createTlsHandshakeError();
 		const seen = new Array<ScriptedStep>();
 		const pending = createDecisionAsync(createScriptedClient([createConnectionFailure(handshakeFailure)], seen));
 		const causeRejection = expect(pending).rejects.toHaveProperty("cause.cause", handshakeFailure);
 		const messageRejection = expect(pending).rejects.toThrow("EPROTO: The TLS handshake failed.");
+
 		await vi.runAllTimersAsync();
 
 		await causeRejection;
+
 		await messageRejection;
 
 		expect(seen.length).toBeGreaterThan(2);
@@ -192,13 +214,16 @@ describe("openRouter retry options", () => {
 		expect.assertions(2);
 
 		vi.useFakeTimers();
+
 		onTestFinished(() => {
 			vi.useRealTimers();
 		});
+
 		const seen = new Array<ScriptedStep>();
 		const abort = new DOMException("The operation was aborted.", "AbortError");
 		const pending = createDecisionAsync(createScriptedClient([abort, 200], seen));
 		const rejection = expect(pending).rejects.toBeInstanceOf(RequestAbortedError);
+
 		await vi.runAllTimersAsync();
 
 		await rejection;
@@ -216,6 +241,7 @@ describe("openRouter connection failures", () => {
 		await expect(httpClient.request(new Request("http://127.0.0.1:1/decisions"))).rejects.toBeInstanceOf(
 			ConnectionError,
 		);
+
 		await expect(httpClient.request(new Request("http://127.0.0.1:1/decisions"))).rejects.toHaveProperty("cause");
 	});
 
@@ -238,6 +264,7 @@ describe("openRouter relation adapters", () => {
 		const transport = createOpenRouterDecisionTransport(async () => ({
 			answers: { assessment: { probabilities, score: 0.08, type: "score" } },
 		}));
+
 		const answers = await transport.decide({ model: "test", questions: {}, state: noPrintCard });
 
 		expect(answers.assessment).toMatchObject({ probabilities });
@@ -262,9 +289,11 @@ describe("openRouter relation adapters", () => {
 
 		let requestedModel: string | undefined;
 		const usage = new Array<RelationUsage>();
+
 		const transport = createOpenRouterDecisionTransport(
 			async (request) => {
 				requestedModel = request.decisionsRequest.model;
+
 				return {
 					answers: {
 						assessment: { probabilities: { "0": 0.02, "1": 0.08, "2": 0.9 }, score: 1.88, type: "score" },
@@ -277,6 +306,7 @@ describe("openRouter relation adapters", () => {
 				usage.push(update);
 			},
 		);
+
 		const answers = await transport.decide({
 			model: "~typesafe/jev-latest",
 			questions: {
@@ -295,10 +325,12 @@ describe("openRouter relation adapters", () => {
 		});
 
 		expect(requestedModel).toBe("~typesafe/jev-latest");
+
 		expect(answers).toMatchObject({
 			assessment: { probabilities: { "0": 0.02, "1": 0.08, "2": 0.9 }, score: 1.88 },
 			overlaps: { noul: 0.1 },
 		});
+
 		expect(usage).toStrictEqual([
 			{ cost: 0.012, inputTokens: 100, outputTokens: 20, phase: "judgments", totalTokens: 120 },
 		]);
@@ -319,10 +351,12 @@ describe("openRouter relation adapters", () => {
 
 		let requestedModel = "";
 		const usage = new Array<RelationUsage>();
+
 		const writer = createOpenRouterReasonWriter(
 			"anthropic/claude-sonnet-5",
 			async (request) => {
 				requestedModel = request.chatRequest.model;
+
 				return {
 					choices: [{ message: { content: "  Both rules replace Roblox logging globals.  " } }],
 					usage: { completionTokens: 8, cost: 0.003, promptTokens: 40, totalTokens: 48 },
@@ -332,6 +366,7 @@ describe("openRouter relation adapters", () => {
 				usage.push(update);
 			},
 		);
+
 		const reason = await writer.writeReason({
 			left: noPrintCard,
 			relation: {
@@ -344,6 +379,7 @@ describe("openRouter relation adapters", () => {
 
 		expect(requestedModel).toBe("anthropic/claude-sonnet-5");
 		expect(reason).toBe("Both rules replace Roblox logging globals.");
+
 		expect(usage).toStrictEqual([
 			{ cost: 0.003, inputTokens: 40, outputTokens: 8, phase: "reasons", totalTokens: 48 },
 		]);
@@ -353,8 +389,10 @@ describe("openRouter relation adapters", () => {
 		expect.assertions(1);
 
 		let prompt = "";
+
 		const writer = createOpenRouterReasonWriter("test-reason-model", async (request) => {
 			prompt = JSON.stringify(request.chatRequest.messages);
+
 			return { choices: [{ message: { content: "Shorter." } }] };
 		});
 

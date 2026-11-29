@@ -57,6 +57,7 @@ describe("category-card", () => {
 		expect(link.getAttribute("href")).toBe("/small-rules/rules/react/");
 		expect(within(link).getByRole("heading", { name: "React" }).textContent).toBe("React");
 		expect(within(link).getByText("18").textContent).toBe("18");
+
 		expect(within(link).getByText("Rules for React components and hooks.").textContent).toBe(
 			"Rules for React components and hooks.",
 		);
@@ -105,18 +106,23 @@ describe("hero-splash", () => {
 		render(<HeroSplash subtitle="Focused rules for strict projects." title="Small rules, big impact." />);
 
 		expect(screen.getByText("Oxlint plugin for roblox-ts").textContent).toBe("Oxlint plugin for roblox-ts");
+
 		expect(screen.getByRole("heading", { name: "Small rules, big impact.", level: 1 }).textContent).toBe(
 			"Small rules, big impact.",
 		);
+
 		expect(screen.getByText("Focused rules for strict projects.").textContent).toBe(
 			"Focused rules for strict projects.",
 		);
+
 		expect(screen.getByRole("link", { name: "Get started" }).getAttribute("href")).toBe(
 			"/small-rules/quick-start/",
 		);
+
 		expect(screen.getByRole("link", { name: "View on GitHub" }).getAttribute("href")).toBe(
 			"https://github.com/howmanysmall/small-rules",
 		);
+
 		expect(screen.getByLabelText("Code preview").textContent).toContain('"small-rules/no-print": "error"');
 	});
 

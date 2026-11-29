@@ -25,24 +25,38 @@ function git(repository: string, ...arguments_: ReadonlyArray<string>): string {
 
 function collectChangedFiles(command: string): Buffer {
 	const repository = mkdtempSync(nodePath.join(tmpdir(), "small-rules-changed-files-"));
+
 	try {
 		git(repository, "init", "--initial-branch=main");
+
 		git(repository, "config", "user.name", "CI Test");
+
 		git(repository, "config", "user.email", "ci@example.com");
+
 		git(repository, "config", "commit.gpgsign", "false");
+
 		writeFileSync(nodePath.join(repository, "example.txt"), "base\n");
+
 		git(repository, "add", "example.txt");
+
 		git(repository, "commit", "-m", "base");
 
 		git(repository, "checkout", "-b", "feature");
+
 		writeFileSync(nodePath.join(repository, "docs.txt"), "pull request\n");
+
 		git(repository, "add", "docs.txt");
+
 		git(repository, "commit", "-m", "pull request");
+
 		const head = git(repository, "rev-parse", "HEAD");
 
 		git(repository, "checkout", "main");
+
 		git(repository, "mv", "example.txt", "renamed.txt");
+
 		git(repository, "commit", "-m", "advance base");
+
 		const base = git(repository, "rev-parse", "HEAD");
 
 		execFileSync("bash", ["--noprofile", "--norc", "-e", "-c", command], {

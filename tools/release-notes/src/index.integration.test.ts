@@ -81,9 +81,11 @@ describe("release-notes-utilities", () => {
 			expect.assertions(1);
 
 			const directory = await mkdtemp(nodePath.join(tmpdir(), "release-notes-"));
+
 			onTestFinished(async () => rm(directory, { force: true, recursive: true }));
 
 			const files = ["v2.9.0.md", "v2.10.0.md", "notes.txt", "v1.1.0.md", "index.mdx"];
+
 			await Promise.all(files.map(async (file) => writeFile(nodePath.join(directory, file), "# notes\n")));
 
 			await expect(listReleaseTagsAsync(directory)).resolves.toStrictEqual(["v2.10.0", "v2.9.0", "v1.1.0"]);
@@ -118,6 +120,7 @@ describe("release-notes-utilities", () => {
 			expect(() => readCommuniqueDefaults('[defaults]\nrepo = "a/b"\n')).toThrow(
 				"communique.toml: defaults.model",
 			);
+
 			expect(() => readCommuniqueDefaults('[defaults]\nmodel = "m"\n')).toThrow("communique.toml: defaults.repo");
 			expect(() => readCommuniqueDefaults('model = "m"\nrepo = "a/b"\n')).toThrow("communique.toml: defaults");
 		});

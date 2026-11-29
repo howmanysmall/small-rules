@@ -114,6 +114,7 @@ describe("parseDirectiveComment", () => {
 		expect.assertions(2);
 
 		const directive = getComment("oxlint-disable no-console");
+
 		Object.assign(directive, { value: null });
 
 		expect(parseDirectiveComment(directive)).toBeUndefined();
@@ -191,6 +192,7 @@ describe("directive locations", () => {
 			end: getLineColumn(1, 27),
 			start: getLineColumn(1, 0),
 		});
+
 		expect(toRuleIdLocation(directive, "no-alert")).toStrictEqual({
 			end: getLineColumn(1, 27),
 			start: getLineColumn(1, 0),
@@ -218,6 +220,7 @@ describe("computeDisabledArea", () => {
 		const disable = getComment("oxlint-disable no-console", {
 			loc: { end: getLineColumn(1, 30), start: getLineColumn(1, 0) },
 		});
+
 		const enable = getComment("oxlint-enable no-console", {
 			loc: { end: getLineColumn(3, 29), start: getLineColumn(3, 0) },
 		});
@@ -240,6 +243,7 @@ describe("computeDisabledArea", () => {
 			loc: { end: getLineColumn(2, 35), start: getLineColumn(2, 12) },
 			type: "Line",
 		});
+
 		const disableNextLine = getComment("oxlint-disable-next-line no-alert", {
 			loc: { end: getLineColumn(4, 33), start: getLineColumn(4, 0) },
 			type: "Line",
@@ -267,9 +271,11 @@ describe("computeDisabledArea", () => {
 		expect.assertions(1);
 
 		const first = getComment("oxlint-disable", { loc: { end: getLineColumn(1, 18), start: getLineColumn(1, 0) } });
+
 		const second = getComment("oxlint-disable no-console", {
 			loc: { end: getLineColumn(2, 29), start: getLineColumn(2, 0) },
 		});
+
 		const third = getComment("oxlint-disable no-console", {
 			loc: { end: getLineColumn(3, 29), start: getLineColumn(3, 0) },
 		});
@@ -299,6 +305,7 @@ describe("computeDisabledArea", () => {
 		const wholeEnable = getComment("oxlint-enable", {
 			loc: { end: getLineColumn(1, 16), start: getLineColumn(1, 0) },
 		});
+
 		const ruleEnable = getComment("oxlint-enable no-console", {
 			loc: { end: getLineColumn(2, 27), start: getLineColumn(2, 0) },
 		});
@@ -317,9 +324,11 @@ describe("computeDisabledArea", () => {
 		const firstDisable = getComment("oxlint-disable no-console", {
 			loc: { end: getLineColumn(1, 29), start: getLineColumn(1, 0) },
 		});
+
 		const secondDisable = getComment("oxlint-disable no-alert", {
 			loc: { end: getLineColumn(2, 27), start: getLineColumn(2, 0) },
 		});
+
 		const enable = getComment("oxlint-enable no-console, no-alert", {
 			loc: { end: getLineColumn(4, 38), start: getLineColumn(4, 0) },
 		});
@@ -338,6 +347,7 @@ describe("computeDisabledArea", () => {
 			loc: { end: getLineColumn(2, 35), start: getLineColumn(2, 12) },
 			type: "Line",
 		});
+
 		const disableNextLine = getComment("eslint-disable-next-line no-alert", {
 			loc: { end: getLineColumn(4, 33), start: getLineColumn(4, 0) },
 			type: "Line",
@@ -361,6 +371,7 @@ describe("computeDisabledArea", () => {
 				start: getLineColumn(5, 0),
 			},
 		]);
+
 		expect(result.numberOfRelatedDisableDirectives.size).toBe(2);
 	});
 
@@ -370,12 +381,15 @@ describe("computeDisabledArea", () => {
 		const disableAll = getComment("eslint-disable", {
 			loc: { end: getLineColumn(1, 16), start: getLineColumn(1, 0) },
 		});
+
 		const disableRule = getComment("eslint-disable no-console", {
 			loc: { end: getLineColumn(2, 24), start: getLineColumn(2, 0) },
 		});
+
 		const enableRule = getComment("eslint-enable no-alert", {
 			loc: { end: getLineColumn(3, 23), start: getLineColumn(3, 0) },
 		});
+
 		const enableAll = getComment("eslint-enable", {
 			loc: { end: getLineColumn(4, 15), start: getLineColumn(4, 0) },
 		});
@@ -383,6 +397,7 @@ describe("computeDisabledArea", () => {
 		const result = computeDisabledArea(getSourceCodeWithComments([disableAll, disableRule, enableRule, enableAll]));
 
 		expect(result.unusedEnableDirectives).toStrictEqual([{ comment: enableRule, ruleId: "no-alert" }]);
+
 		expect(result.areas).toStrictEqual([
 			{
 				comment: disableAll,
@@ -407,7 +422,9 @@ describe("computeDisabledArea", () => {
 		const unsupported = getComment("istanbul ignore next", {
 			loc: { end: getLineColumn(1, 21), start: getLineColumn(1, 0) },
 		});
+
 		const env = getComment("eslint-env node", { loc: { end: getLineColumn(1, 15), start: getLineColumn(1, 0) } });
+
 		const disable = getComment("oxlint-disable no-console", {
 			loc: { end: getLineColumn(2, 29), start: getLineColumn(2, 0) },
 		});

@@ -41,6 +41,7 @@ describe("getHookName utility", () => {
 			return {
 				CallExpression(node): void {
 					const name = getHookName(node);
+
 					if (name !== undefined && isHookNameMessage(name)) {
 						context.report({ messageId: name, node });
 					} else {
@@ -124,9 +125,11 @@ describe("getEffectCallback utility", () => {
 			return {
 				CallExpression(node): void {
 					const name = getHookName(node);
+
 					if (name !== "useEffect") return;
 
 					const callback = getEffectCallback(node);
+
 					context.report({ messageId: callback === undefined ? "none" : "found", node });
 				},
 			} satisfies Visitor;
@@ -185,6 +188,7 @@ describe("countSetStateCalls behavior", () => {
 				ArrowFunctionExpression(node): void {
 					const count = countSetStateCalls(node);
 					const key = String(count);
+
 					if (isCountMessage(key)) {
 						context.report({ messageId: key, node });
 					}
@@ -235,16 +239,20 @@ describe("walkAst utility", () => {
 			return {
 				ArrowFunctionExpression(node): void {
 					const types = new Array<string>();
+
 					walkAst(node, (child): void => {
 						types.push(child.type);
 					});
+
 					const key = String(types.length);
+
 					if (isWalkerMessage(key)) {
 						context.report({ messageId: key, node });
 					}
 				},
 				FunctionDeclaration(node): void {
 					const types = new Set<string>();
+
 					walkAst(node, (child): void => {
 						types.add(child.type);
 					});
@@ -288,6 +296,7 @@ describe("walkAstSlop utility", () => {
 			return {
 				FunctionDeclaration(node): void {
 					const types = new Set<string>();
+
 					walkAstSlop(node, (child): void => {
 						types.add(child.type);
 					});
@@ -328,18 +337,22 @@ describe("binding property utilities", () => {
 
 						const keyName = getBindingPropertyKeyName(property);
 						const valueIdentifier = getBindingPropertyValueIdentifier(property);
+
 						if (keyName === "renamed" && valueIdentifier?.name === "local") {
 							context.report({ messageId: "identifier", node: property });
+
 							continue;
 						}
 
 						if (keyName === "literal" && valueIdentifier?.name === "literal") {
 							context.report({ messageId: "literal", node: property });
+
 							continue;
 						}
 
 						if (keyName === "assigned" && valueIdentifier?.name === "assigned") {
 							context.report({ messageId: "assigned", node: property });
+
 							continue;
 						}
 
@@ -385,6 +398,7 @@ describe("classifyDependencies utility", () => {
 			return {
 				CallExpression(node): void {
 					const name = getHookName(node);
+
 					if (name !== "useEffect") return;
 
 					const kind = classifyDependencies(
@@ -457,6 +471,7 @@ describe("classifyDependencies utility", () => {
 				return {
 					CallExpression(node): void {
 						const name = getHookName(node);
+
 						if (name !== "useEffect") return;
 
 						const kind = classifyDependencies(

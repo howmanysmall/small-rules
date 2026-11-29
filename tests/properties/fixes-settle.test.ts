@@ -36,9 +36,13 @@ describe("fixable rules", () => {
 			fc.assert(
 				fc.property(program, (code) => {
 					const testCase = createCase(code);
+
 					fc.pre(isValidProgram(testCase));
+
 					const { output, passes, status } = runFixLoop(execute, testCase);
+
 					runs += 1;
+
 					triggered += Math.min(passes, 1);
 
 					expect({ output, status }).toStrictEqual({ output, status: "settled" });

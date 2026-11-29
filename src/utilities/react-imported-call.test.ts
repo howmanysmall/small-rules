@@ -14,6 +14,7 @@ const effectNames = new Set(["useEffect"]);
 
 function findCall(source: HarnessSourceCode, name: string): HarnessNode {
 	let found: HarnessNode | undefined;
+
 	traverseAst(source.ast, {
 		CallExpression(node: HarnessNode) {
 			if (found !== undefined) return;
@@ -36,20 +37,25 @@ function extractStringProperty<TObject extends Record<string, unknown>>(
 	key: keyof TObject,
 ): string | undefined {
 	const value = object[key];
+
 	return Predicate.isString(value) ? value : undefined;
 }
 
 function getCalleeName(callee: HarnessValue): string | undefined {
 	if (!Predicate.isObject(callee)) return undefined;
+
 	const { type } = callee;
 
 	if (type === "Identifier") return extractStringProperty(callee, "name");
+
 	if (type !== "MemberExpression") return undefined;
 
 	const { property } = callee;
+
 	if (!Predicate.isObject(property)) return undefined;
 
 	if (property.type === "Identifier") return extractStringProperty(property, "name");
+
 	if (property.type === "Literal") return extractStringProperty(property, "value");
 
 	return undefined;

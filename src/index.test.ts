@@ -4,6 +4,7 @@ import smallRules from "$small-rules";
 
 const DOCS_URL_PATTERN =
 	/^https:\/\/docs\.howmanysmall\.com\/small-rules\/rules\/[a-z-]+(?:\/[a-z-]+)?\/[a-z0-9-]+\/$/u;
+
 const KEBAB_CASE_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
 
 interface RuleLike {

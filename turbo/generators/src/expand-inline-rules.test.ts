@@ -7,6 +7,7 @@ describe("expandInlineRules", () => {
 		expect.assertions(1);
 
 		const lines = ['\t\t\tkey: "cliffy",', '\t\t\trules: [{ name: "first" }, { name: "second" }],', "\t\t},"];
+
 		expandInlineRules(lines, 0);
 
 		expect(lines).toStrictEqual([
@@ -23,6 +24,7 @@ describe("expandInlineRules", () => {
 		expect.assertions(1);
 
 		const lines = ['\t\t\trules: [{ name: "first", movedFrom: ["general", "naming"] }],'];
+
 		expandInlineRules(lines, 0);
 
 		expect(lines).toStrictEqual([
@@ -36,6 +38,7 @@ describe("expandInlineRules", () => {
 		expect.assertions(1);
 
 		const lines = ["\t\t\trules: [", '\t\t\t\t{ name: "first" },', "\t\t\t],"];
+
 		expandInlineRules(lines, 0);
 
 		expect(lines).toStrictEqual(["\t\t\trules: [", '\t\t\t\t{ name: "first" },', "\t\t\t],"]);
@@ -52,7 +55,9 @@ describe("expandInlineRules", () => {
 			"\t\t\t],",
 			'\t\t\trules: [{ name: "after" }],',
 		];
+
 		const expected = [...lines];
+
 		expandInlineRules(lines, 1);
 
 		expect(lines).toStrictEqual(expected);
@@ -62,6 +67,7 @@ describe("expandInlineRules", () => {
 		expect.assertions(1);
 
 		const lines = ['\t\t\tkey: "cliffy",'];
+
 		expandInlineRules(lines, 0);
 
 		expect(lines).toStrictEqual(['\t\t\tkey: "cliffy",']);

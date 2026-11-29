@@ -27,6 +27,7 @@ function parseCode(code: string): HarnessSourceCode {
 
 function findFirstFunction(source: HarnessSourceCode): ESTree.Function {
 	let found: ESTree.Function | undefined;
+
 	traverseAst(source.ast, {
 		FunctionDeclaration(node: HarnessNode) {
 			if (isNode(node) && node.type === "FunctionDeclaration") {
@@ -44,6 +45,7 @@ function findFirstFunction(source: HarnessSourceCode): ESTree.Function {
 
 function findFirstArrow(source: HarnessSourceCode): ESTree.ArrowFunctionExpression {
 	let found: ESTree.ArrowFunctionExpression | undefined;
+
 	traverseAst(source.ast, {
 		ArrowFunctionExpression(node: HarnessNode) {
 			if (isNode(node) && node.type === "ArrowFunctionExpression") {
@@ -61,6 +63,7 @@ function findFirstArrow(source: HarnessSourceCode): ESTree.ArrowFunctionExpressi
 
 function findFirstTSFunctionType(source: HarnessSourceCode): ESTree.TSFunctionType {
 	let found: ESTree.TSFunctionType | undefined;
+
 	traverseAst(source.ast, {
 		TSFunctionType(node: HarnessNode) {
 			if (isNode(node) && node.type === "TSFunctionType") {
@@ -78,6 +81,7 @@ function findFirstTSFunctionType(source: HarnessSourceCode): ESTree.TSFunctionTy
 
 function findFirstParameterProperty(source: HarnessSourceCode): ESTree.TSParameterProperty {
 	let found: ESTree.TSParameterProperty | undefined;
+
 	traverseAst(source.ast, {
 		TSParameterProperty(node: HarnessNode) {
 			if (isNode(node) && node.type === "TSParameterProperty") {
@@ -96,6 +100,7 @@ function findFirstParameterProperty(source: HarnessSourceCode): ESTree.TSParamet
 function findFirstTypeAnnotation(code: string): ESTree.TSType {
 	const source = parseCode(code);
 	let found: ESTree.TSTypeAnnotation | undefined;
+
 	traverseAst(source.ast, {
 		TSTypeAnnotation(node: HarnessNode) {
 			if (isNode(node) && node.type === "TSTypeAnnotation") {
@@ -117,6 +122,7 @@ interface HasParameters {
 
 function requireFirstParameter(owner: HasParameters): ESTree.ParamPattern {
 	const [parameter] = owner.params;
+
 	if (parameter === undefined) {
 		throw new Error("Expected a first parameter.");
 	}

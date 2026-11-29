@@ -62,6 +62,7 @@ function readPackageManifest(archivePath: string): string {
 	const archive = gunzipSync(readFileSync(archivePath));
 
 	let offset = 0;
+
 	while (offset < archive.length) {
 		const header = archive.subarray(offset, offset + TAR_BLOCK_SIZE);
 		const path = header.subarray(0, 100).toString("utf8").replaceAll("\0", "");
@@ -76,20 +77,27 @@ function readPackageManifest(archivePath: string): string {
 	}
 
 	const error = new Error("Packed archive does not contain package/package.json");
+
 	Error.captureStackTrace(error, readPackageManifest);
+
 	throw error;
 }
 
 async function packManifestAsync(): Promise<string> {
 	const destination = mkdtempSync(nodePath.join(tmpdir(), "small-rules-pack-"));
+
 	// oxlint-disable-next-line flawless/prefer-vitest-local-context -- no lol
 	onTestFinished(async () => rm(destination, { force: true, recursive: true }));
 
 	await $`pnpm pack --pack-destination ${destination}`;
+
 	const archives = readdirSync(destination).filter((name) => name.endsWith(".tgz"));
+
 	if (archives.length !== 1) {
 		const error = new Error(`Expected one packed archive, found ${archives.length}`);
+
 		Error.captureStackTrace(error, packManifestAsync);
+
 		throw error;
 	}
 
@@ -98,11 +106,13 @@ async function packManifestAsync(): Promise<string> {
 
 function getRuntimeDependencyNames(manifest: string): ReadonlyArray<string> {
 	const { dependencies, optionalDependencies, peerDependencies } = isRuntimeDependencies.assert(JSON.parse(manifest));
+
 	return [dependencies, optionalDependencies, peerDependencies].flatMap((map) => Object.keys(map ?? {}));
 }
 
 async function getWorkspacePackageNamesAsync(): Promise<ReadonlySet<string>> {
 	const { stdout } = await $`pnpm --recursive list --depth -1 --json`;
+
 	return new Set(isWorkspacePackages.assert(JSON.parse(stdout)).map(({ name }) => name));
 }
 
@@ -120,6 +130,7 @@ describe("release workflow", () => {
 		expect.assertions(2);
 
 		const workflow = isWorkflow.assert(parseYAML(RELEASE_YAML));
+
 		const publishStep = workflow.jobs?.publish?.steps?.find(
 			({ name }) => name === "Publish to NPM (Trusted Publishing)",
 		);

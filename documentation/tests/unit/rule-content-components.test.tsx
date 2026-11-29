@@ -26,6 +26,7 @@ describe("related-rules", () => {
 
 		expect(link.getAttribute("href")).toBe("/small-rules/rules/roblox/no-warn/");
 		expect(within(link).getByText("Related")).toBeInstanceOf(HTMLElement);
+
 		expect(
 			within(link).getByText(
 				"Same banned-global factory: raw print/warn output should become structured Log calls.",
@@ -42,6 +43,7 @@ describe("related-rules", () => {
 
 		expect(link.textContent).not.toContain("`");
 		expect(within(link).getByText("directive-no-use", { selector: "code" })).toBeInstanceOf(HTMLElement);
+
 		expect(within(link).getByText("directive-no-unlimited-disable", { selector: "code" })).toBeInstanceOf(
 			HTMLElement,
 		);
@@ -55,9 +57,11 @@ describe("related-rules", () => {
 		);
 
 		expect(link.textContent).not.toContain("`");
+
 		expect(within(link).getByText("directive-no-restricted-disable", { selector: "code" })).toBeInstanceOf(
 			HTMLElement,
 		);
+
 		expect(within(link).getByText("directive-no-use", { selector: "code" })).toBeInstanceOf(HTMLElement);
 	});
 
@@ -118,6 +122,7 @@ describe("rule-category-page", () => {
 		expect(
 			screen.getByText("Rules for code quality, control flow, and common pitfalls.", { exact: false }),
 		).toBeInstanceOf(HTMLElement);
+
 		expect(screen.getByText(categorySummaryPattern)).toBeInstanceOf(HTMLElement);
 		expect(screen.getByText(ruleIndexCountPattern)).toBeInstanceOf(HTMLElement);
 	});
@@ -138,9 +143,11 @@ describe("rule-summary", () => {
 
 		const user = userEvent.setup();
 		const writeText = vi.spyOn(navigator.clipboard, "writeText");
+
 		render(<RuleSummary description="Use Log instead of print()." rule="no-print" />);
 
 		const copyButton = screen.getByRole("button", { name: "Copy rule name" });
+
 		await user.click(copyButton);
 
 		expect(writeText).toHaveBeenCalledExactlyOnceWith("small-rules/no-print");

@@ -22,20 +22,26 @@ describe("formatExampleSnippetAsync", () => {
 			"class Foo { constructor() { this.foo = 123; } }",
 			"js",
 		);
+
 		const propertyClass = await formatExampleSnippetAsync('class Foo { foo = "bar"; }', "js");
+
 		const enumDeclaration = await formatExampleSnippetAsync(
 			"enum SORTORDER {MostRecent, LeastRecent, Newest, Oldest}",
 			"ts",
 		);
+
 		const interfaceDeclaration = await formatExampleSnippetAsync("interface UserShape { id: string }", "tsx");
 
 		expect(constructorClass).toBe(
 			["class Foo {", "  constructor() {", "    this.foo = 123;", "  }", "}"].join("\n"),
 		);
+
 		expect(propertyClass).toBe(["class Foo {", '  foo = "bar";', "}"].join("\n"));
+
 		expect(enumDeclaration).toBe(
 			["enum SORTORDER {", "  MostRecent,", "  LeastRecent,", "  Newest,", "  Oldest,", "}"].join("\n"),
 		);
+
 		expect(interfaceDeclaration).toBe(["interface UserShape {", "  id: string;", "}"].join("\n"));
 	});
 
@@ -43,7 +49,9 @@ describe("formatExampleSnippetAsync", () => {
 		expect.assertions(3);
 
 		const jsxResult = await formatExampleSnippetAsync("\n\nfunction Component() { return <frame />; }\n\n", "jsx");
+
 		const dtsResult = await formatExampleSnippetAsync("declare function read(path: string): string;", "dts");
+
 		const defaultResult = await formatExampleSnippetAsync("function f() { return 1; }");
 
 		expect(jsxResult).toBe(["function Component() {", "  return <frame />;", "}"].join("\n"));
@@ -84,6 +92,7 @@ describe("formatRuleExampleAsync", () => {
 		expect.assertions(2);
 
 		const emptyOutput = await formatRuleExampleAsync(createExample({ kind: "invalid", output: "" }));
+
 		const missingOutput = await formatRuleExampleAsync(createExample({ kind: "valid" }));
 
 		expect(emptyOutput.output).toBe("");
@@ -106,6 +115,7 @@ describe("formatRuleExampleAsync", () => {
 				preserveFormatting: true,
 			}),
 		);
+
 		const preservedWithoutOutput = await formatRuleExampleAsync(
 			createExample({
 				code: codeWithBlankEdges,

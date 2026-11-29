@@ -131,6 +131,7 @@ function loadDocs(): Docs {
 	}
 
 	const docsRaw = readFileSync(DOCS_WORKFLOW_PATH, "utf8");
+
 	return isDocs.assert(parseYAML(docsRaw));
 }
 
@@ -177,6 +178,7 @@ function isSelectedByCi(file: string): boolean {
 
 function getSampleSourceFile(directory: string): string | undefined {
 	const [sourceFile] = globSync(`${directory}/**/*.{ts,tsx,astro}`, { exclude: isExcludedFromSample });
+
 	return sourceFile;
 }
 
@@ -186,9 +188,11 @@ function getWorkspacesRunByCi(): ReadonlyArray<string> {
 
 	return directories.filter((directory) => {
 		const manifestPath = `${directory}/package.json`;
+
 		if (!existsSync(manifestPath)) return false;
 
 		const { scripts = {} } = isManifestScripts.assert(JSON.parse(readFileSync(manifestPath, "utf8")));
+
 		return CI_TASKS.some((task) => task in scripts);
 	});
 }
@@ -196,12 +200,14 @@ function getWorkspacesRunByCi(): ReadonlyArray<string> {
 function getUnselectedWorkspaces(): ReadonlyArray<string> {
 	return getWorkspacesRunByCi().filter((directory) => {
 		const sourceFile = getSampleSourceFile(directory);
+
 		return sourceFile === undefined || !isSelectedByCi(sourceFile);
 	});
 }
 
 function getDeployNeeds(): ReadonlyArray<string> {
 	const needs = release.jobs?.["deploy-documentation"]?.needs;
+
 	if (needs === undefined) {
 		return [];
 	}
@@ -215,16 +221,19 @@ function getDeployCondition(): string {
 
 function getCiJobsCallingDocs(): ReadonlyArray<string> {
 	const target = normalizeLocalRef(DOCS_WORKFLOW_PATH);
+
 	return Object.keys(ci.jobs ?? {}).filter((name) => normalizeLocalRef(ci.jobs?.[name]?.uses ?? "") === target);
 }
 
 function getDocsTriggers(): DocsTriggers {
 	const docs = loadDocs();
+
 	return { call: docs.on?.workflow_call, pullRequest: docs.on?.pull_request, push: docs.on?.push };
 }
 
 function getDeployEffectivePermissions(): Permissions {
 	const docs = loadDocs();
+
 	return getEffectivePermissions({ job: docs.jobs?.deploy?.permissions, top: docs.permissions });
 }
 
@@ -235,6 +244,7 @@ interface AuditCandidate extends CheckoutFinding {
 function getLeaking(candidates: ReadonlyArray<AuditCandidate>): ReadonlyArray<CheckoutFinding> {
 	const leaking = new Array<CheckoutFinding>();
 	let size = 0;
+
 	for (const { persist, ...candidate } of candidates) {
 		if (persist !== false) {
 			leaking[size++] = candidate;
@@ -264,10 +274,12 @@ function collectChecksJobs(collect: Collect): void {
 
 function collectDocsJobs(collect: Collect): void {
 	const docs = loadDocs();
+
 	if (docs.jobs === undefined) return;
 
 	for (const [job, definition] of Object.entries(docs.jobs)) {
 		if (definition === undefined) continue;
+
 		collect("docs", job, definition.steps);
 	}
 }
@@ -281,6 +293,7 @@ function checkoutAudit(): CheckoutAudit {
 
 		for (const step of steps) {
 			if (step.uses?.startsWith("actions/checkout") !== true) continue;
+
 			candidates[total++] = {
 				job,
 				persist: step.with?.["persist-credentials"],
@@ -291,10 +304,13 @@ function checkoutAudit(): CheckoutAudit {
 	};
 
 	collectCiJobs(collect);
+
 	collectChecksJobs(collect);
+
 	collectDocsJobs(collect);
 
 	const publish = release.jobs?.publish;
+
 	if (publish !== undefined) {
 		collect("release", "publish", publish.steps);
 	}
@@ -318,25 +334,30 @@ function writeViolations(): ReadonlyArray<WriteViolation> {
 	function collect(workflow: string, job: string, effective: Permissions): void {
 		const allowed = ALLOWED_WRITE_SCOPES.get(`${workflow}/${job}`) ?? NO_WRITE_SCOPES;
 		const scopes = writeScopes(effective).filter((scope) => !allowed.has(scope));
+
 		if (scopes.length > 0) {
 			violations.push({ job, scopes, workflow });
 		}
 	}
 
 	const ciJobs = Object.entries(ci.jobs ?? {});
+
 	for (const [job, definition] of ciJobs) {
 		collect("ci", job, getEffectivePermissions({ job: definition.permissions, top: ci.permissions }));
 	}
 
 	const checksJobs = Object.entries(checks.jobs ?? {});
+
 	for (const [job, definition] of checksJobs) {
 		collect("checks", job, getEffectivePermissions({ job: definition.permissions, top: checks.permissions }));
 	}
 
 	const docs = loadDocs();
 	const docsJobs = Object.entries(docs.jobs ?? {});
+
 	for (const [job, definition] of docsJobs) {
 		if (definition === undefined) continue;
+
 		collect("docs", job, getEffectivePermissions({ job: definition.permissions, top: docs.permissions }));
 	}
 

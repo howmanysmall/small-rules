@@ -56,9 +56,11 @@ describe("interpretJudgmentAnswers", () => {
 			"forwardReplaces__no-warn": { noul: 0.1, type: "noul" },
 			"forwardRequires__no-warn": { noul: 0.2, type: "noul" },
 		} satisfies Record<string, DecisionAnswer>;
+
 		const judgments = interpretJudgmentAnswers(answers, [noWarnCard]);
 
 		expect(judgments.size).toBe(1);
+
 		expect(judgments.get("no-warn")).toStrictEqual(
 			createJudgments({
 				backwardReplaces: 0.3,
@@ -90,6 +92,7 @@ describe("resolvePairRelation", () => {
 			right,
 			thresholds: judgmentThresholds,
 		});
+
 		const dependsOn = resolvePairRelation({
 			judgments: createJudgments({ backwardRequires: 0.85 }),
 			left,
@@ -102,6 +105,7 @@ describe("resolvePairRelation", () => {
 			strength: 0.9,
 			type: "relation",
 		});
+
 		expect(dependsOn).toStrictEqual({
 			relation: { from: right, kind: "depends-on", to: left },
 			strength: 0.9,
@@ -144,12 +148,14 @@ describe("resolvePairRelation", () => {
 			right,
 			thresholds: judgmentThresholds,
 		});
+
 		const directedBeatsOverlaps = resolvePairRelation({
 			judgments: createJudgments({ duplicates: 0.95, forwardReplaces: 0.9 }),
 			left,
 			right,
 			thresholds: judgmentThresholds,
 		});
+
 		const related = resolvePairRelation({
 			judgments: createJudgments(),
 			left,
@@ -162,11 +168,13 @@ describe("resolvePairRelation", () => {
 			strength: 0.9,
 			type: "relation",
 		});
+
 		expect(directedBeatsOverlaps).toStrictEqual({
 			relation: { from: left, kind: "supersedes", to: right },
 			strength: 0.9,
 			type: "relation",
 		});
+
 		expect(related).toStrictEqual({
 			relation: { from: left, kind: "related", to: right },
 			strength: 0.9,
@@ -178,6 +186,7 @@ describe("resolvePairRelation", () => {
 		expect.assertions(2);
 
 		const thresholdsKeepingFixtureInReview = { accept: 0.8, relatedness: 0.8, review: 0.55 };
+
 		const nearThreshold = resolvePairRelation({
 			judgments: createJudgments({
 				assessment: { probabilities: { "0": 0.1, "1": 0.3, "2": 0.6 }, score: 1.5, type: "score" },
@@ -186,6 +195,7 @@ describe("resolvePairRelation", () => {
 			right,
 			thresholds: thresholdsKeepingFixtureInReview,
 		});
+
 		const weak = resolvePairRelation({
 			judgments: createJudgments({
 				assessment: { probabilities: { "0": 0.9, "1": 0.1, "2": 0 }, score: 0.1, type: "score" },
@@ -209,6 +219,7 @@ describe("applyRelationCap", () => {
 			createScoredRelation("no-print", "no-error", 0.8),
 			createScoredRelation("no-print", "prefer-idiv", 0.7),
 		];
+
 		const capped = applyRelationCap(relations, 2);
 
 		expect(capped.map((scored) => scored.relation.to)).toStrictEqual(["no-warn", "no-error"]);
@@ -222,6 +233,7 @@ describe("applyRelationCap", () => {
 			createScoredRelation("no-warn", "no-error", 0.8),
 			createScoredRelation("no-print", "no-error", 0.7),
 		];
+
 		const capped = applyRelationCap(relations, 1);
 
 		expect(capped).toStrictEqual([relations[0]]);
@@ -234,6 +246,7 @@ describe("applyRelationCap", () => {
 			createScoredRelation("no-print", "no-warn", 0.9),
 			createScoredRelation("no-print", "no-error", 0.9),
 		];
+
 		const capped = applyRelationCap(relations, 1);
 
 		expect(capped.map((scored) => scored.relation.to)).toStrictEqual(["no-error"]);

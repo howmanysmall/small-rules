@@ -132,6 +132,7 @@ describe("mergeRelations", () => {
 			reason: "Extra.",
 			to: "prefer-idiv",
 		} satisfies RuleRelation;
+
 		const merged = mergeRelations([generatedFixture], [extraPin], []);
 
 		expect(merged).toHaveLength(2);

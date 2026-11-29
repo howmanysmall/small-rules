@@ -170,6 +170,7 @@ describe("startsWithVerb", () => {
 			false,
 			"foo",
 		]);
+
 		expect(startsWithVerb("fileName", { extraAllowList: ["file"] })).toStrictEqual([false, "file"]);
 	});
 

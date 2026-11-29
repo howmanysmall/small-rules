@@ -70,6 +70,7 @@ describe("rule-options-table", () => {
 
 		const user = userEvent.setup();
 		const writeText = vi.spyOn(navigator.clipboard, "writeText");
+
 		render(<RuleOptionsTable options={[complexOption]} />);
 
 		await user.click(screen.getByRole("button", { name: "Copy default JSON: hooks" }));

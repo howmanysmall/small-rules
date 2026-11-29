@@ -28,9 +28,11 @@ const testRule = defineRule({
 				if (node.callee.type !== "Identifier" || node.callee.name !== "check") return;
 
 				const [argument] = node.arguments;
+
 				if (argument === undefined || argument.type === "SpreadElement") return;
 
 				const seen = new Set<ESTree.Node>();
+
 				if (isStaticExpression(context.sourceCode, argument, seen, DEFAULT_OPTIONS)) {
 					context.report({ messageId: "static", node: argument });
 				} else {
@@ -58,6 +60,7 @@ const moduleConstInitializerRule = defineRule({
 				if (node.callee.type !== "Identifier" || node.callee.name !== "check") return;
 
 				const [argument] = node.arguments;
+
 				if (argument?.type !== "Identifier") return;
 
 				context.report({
@@ -85,6 +88,7 @@ const explicitUndefinedRule = defineRule({
 				if (node.callee.type !== "Identifier" || node.callee.name !== "check") return;
 
 				const [argument] = node.arguments;
+
 				if (argument === undefined || argument.type === "SpreadElement") return;
 
 				context.report({
@@ -647,7 +651,9 @@ const dynamicContextArbitraries = fc.letrec<DynamicContextArbitraries>((tie) => 
 			.tuple(tie("context"), staticExpressionArbitrary, staticExpressionArbitrary, fc.nat({ max: 2 }))
 			.map(([inner, other, another, position]) => {
 				const operands = [other, another];
+
 				operands.splice(position, 0, inner);
+
 				return `(${operands[0]} ? ${operands[1]} : ${operands[2]})`;
 			}),
 		fc.tuple(staticExpressionArbitrary, tie("context")).map(([head, inner]) => `(${head}, ${inner})`),
@@ -720,6 +726,7 @@ function classifyCheckedExpression(
 	expression: string,
 ): ReadonlyArray<string | undefined> {
 	const code = `${PRELUDE}\ncheck(${expression});\n}`;
+
 	const { diagnostics } = classify({
 		code,
 		filename: "case.js",

@@ -12,6 +12,7 @@ const case3Input = [
 	"    break;",
 	"}",
 ].join("\n");
+
 const case3Output = [
 	"switch (value) {",
 	"  case 1:",
@@ -37,6 +38,7 @@ const caseAndDefaultInput = [
 	"    break;",
 	"}",
 ].join("\n");
+
 const caseAndDefaultOutput = [
 	"switch (value) {",
 	"  case 1:",
@@ -60,6 +62,7 @@ const multilineSingleInput = [
 	"      .end();",
 	"}",
 ].join("\n");
+
 const multilineSingleOutput = [
 	"switch (value) {",
 	"  case 1:",
@@ -82,6 +85,7 @@ const statementsMode3Input = [
 	"    third();",
 	"}",
 ].join("\n");
+
 const statementsMode3Output = [
 	"switch (value) {",
 	"  case 1:",
@@ -102,6 +106,7 @@ const fallthroughInput = [
 	"    break;",
 	"}",
 ].join("\n");
+
 const fallthroughOutput = [
 	"switch (value) {",
 	"  case 1:",
