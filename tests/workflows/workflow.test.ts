@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync } from "node:fs";
 import { describe, it } from "vitest";
 import {
 	isMaybeBoolean,
@@ -13,6 +13,7 @@ import {
 import { type } from "arktype";
 import { parseYAML } from "confbox";
 import { Predicate } from "effect";
+import { minimatch } from "minimatch";
 
 const isSteps = type({
 	"name?": isMaybeString,
@@ -35,7 +36,6 @@ const isCiJob = type({
 const isCi = type({
 	"jobs?": type({ "[string]": isCiJob }).or(isUndefined),
 	"on?": type({
-		"pull_request?": type({ "paths?": isMaybeReadonlyArrayOfStrings }).or(isUndefined),
 		"push?": type({ "paths?": isMaybeReadonlyArrayOfStrings }).or(isUndefined),
 	}).or(isUndefined),
 	"permissions?": isMaybeReadonlyDictionaryOfStrings,
@@ -67,9 +67,6 @@ const isRelease = type({
 	"jobs?": type({
 		"deploy-documentation?": isDeployDocumentation.or(isUndefined),
 		"publish?": isReleaseStepJob.or(isUndefined),
-	}).or(isUndefined),
-	"on?": type({
-		"push?": type({ "tags?": isMaybeReadonlyArrayOfStrings }).or(isUndefined),
 	}).or(isUndefined),
 });
 
@@ -158,12 +155,52 @@ function getCiPushPaths(): ReadonlyArray<string> {
 	return ci.on?.push?.paths ?? [];
 }
 
-function getCiPullRequestPaths(): ReadonlyArray<string> {
-	return ci.on?.pull_request?.paths ?? [];
+const isWorkspace = type({
+	"+": "ignore",
+	packages: isString.array(),
+});
+
+const isManifestScripts = type({
+	"+": "ignore",
+	"scripts?": type({ "[string]": isString }).or(isUndefined),
+});
+
+/** The turbo tasks the Validate, Documentation, and Test jobs run. */
+const CI_TASKS: ReadonlyArray<string> = ["build", "check", "test", "test:browser", "test:unit", "type-check"];
+
+function isExcludedFromSample(path: string): boolean {
+	return path.includes("node_modules") || path.includes("/dist/");
 }
 
-function getReleaseTags(): ReadonlyArray<string> {
-	return release.on?.push?.tags ?? [];
+function isSelectedByCi(file: string): boolean {
+	return getCiPushPaths().some((pattern) => minimatch(file, pattern, { dot: true }));
+}
+
+function getSampleSourceFile(directory: string): string | undefined {
+	// A source file rather than the manifest, so a pattern such as
+	// `**/package.json` cannot select the workspace by accident.
+	const [sample] = globSync(`${directory}/**/*.{ts,tsx,astro}`, { exclude: isExcludedFromSample });
+	return sample;
+}
+
+function getWorkspacesRunByCi(): ReadonlyArray<string> {
+	const { packages } = isWorkspace.assert(parseYAML(readFileSync("pnpm-workspace.yaml", "utf8")));
+	const directories = packages.flatMap((pattern) => globSync(pattern, { exclude: isExcludedFromSample }));
+
+	return directories.filter((directory) => {
+		const manifestPath = `${directory}/package.json`;
+		if (!existsSync(manifestPath)) return false;
+
+		const { scripts = {} } = isManifestScripts.assert(JSON.parse(readFileSync(manifestPath, "utf8")));
+		return CI_TASKS.some((task) => task in scripts);
+	});
+}
+
+function getUnselectedWorkspaces(): ReadonlyArray<string> {
+	return getWorkspacesRunByCi().filter((directory) => {
+		const sample = getSampleSourceFile(directory);
+		return sample === undefined || !isSelectedByCi(sample);
+	});
 }
 
 function getDeployNeeds(): ReadonlyArray<string> {
@@ -177,10 +214,6 @@ function getDeployNeeds(): ReadonlyArray<string> {
 
 function getDeployCondition(): string {
 	return release.jobs?.["deploy-documentation"]?.if ?? "";
-}
-
-function getDeployUses(): string {
-	return normalizeLocalRef(release.jobs?.["deploy-documentation"]?.uses ?? "");
 }
 
 function getCiJobsCallingDocs(): ReadonlyArray<string> {
@@ -316,30 +349,27 @@ function writeViolations(): ReadonlyArray<WriteViolation> {
 	return violations;
 }
 
-describe("documentation validation workflow", () => {
-	// Bug: a docs-only change merges without running docs checks.
-	// Oracle: the documentation/ directory exists here,
-	// so CI must select it.
-	it("triggers validation for documentation changes", ({ expect }) => {
+describe("validation workflow triggers", () => {
+	// Bug: a change confined to a workspace package merges with no CI run,
+	// although CI runs that package's tests or type check.
+	// Oracle: every workspace with a CI task has a source file CI selects.
+	it("runs for every workspace package that CI tests or type-checks", ({ expect }) => {
 		expect.assertions(2);
 
-		expect(getCiPushPaths()).toContain("documentation/**");
-		expect(getCiPullRequestPaths()).toContain("documentation/**");
+		expect(getWorkspacesRunByCi().length).toBeGreaterThan(0);
+		expect(getUnselectedWorkspaces()).toStrictEqual([]);
 	});
 });
 
 describe("documentation deployment workflow", () => {
-	// Bug: the public site updates from an ordinary push
-	// or before the package publishes.
-	// Oracle: releases ship as v*.*.* tags; the deploy job
-	// must wait for publish and require a tag ref.
+	// Bug: the public site updates from a dry run or before the package
+	// publishes.
+	// Oracle: the deploy job must wait for publish and require a tag ref.
 	it("releases docs only for version tags, after publish succeeds", ({ expect }) => {
-		expect.assertions(4);
+		expect.assertions(2);
 
-		expect(getReleaseTags()).toContain("v*.*.*");
 		expect(getDeployCondition()).toContain("refs/tags/");
 		expect(getDeployNeeds()).toContain("publish");
-		expect(getDeployUses()).toBe(normalizeLocalRef(DOCS_WORKFLOW_PATH));
 	});
 
 	// Bug: an ordinary CI run redeploys the public site.

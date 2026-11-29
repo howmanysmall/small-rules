@@ -10,24 +10,21 @@ on:
       - "**/*.mdx"
       - "**/turbo.json"
       - "*.config.ts"
-      - ".github/actions/**"
-      - .github/jactionlint.yaml
-      - .github/workflows/bundle-size.yaml
-      - .github/workflows/checks.yaml
-      - .github/workflows/ci.yaml
-      - .github/workflows/deep-tests.yaml
-      - .github/workflows/dependencies.yaml
-      - .github/workflows/docs.yaml
-      - .github/workflows/release.yaml
+      # Every workflow and action, so jactionlint and pinact see each edit.
+      - ".github/**"
       - ".ox*trc.json"
       - .vale.ini
+      - ".vale/**"
       - biome.jsonc
       - codecov.yaml
       - "documentation/**"
+      - fallow.toml
+      - "fallow-baselines/**"
       - hk.pkl
       - mise.lock
       - mise.toml
       - package.json
+      - "packages/**"
       - "patches/**"
       - pnpm-lock.yaml
       - pnpm-workspace.yaml
@@ -36,6 +33,7 @@ on:
       - "src/**/*.ts"
       - "src/**/*.tsx"
       - "tests/**"
+      - "tools/**"
       - "tsconfig*.json"
       - "turbo/**"
   pull_request:
@@ -114,7 +112,6 @@ jobs:
     timeout-minutes: 15
 
   workflow-security:
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
     name: Workflow Security
     permissions:
       contents: read
@@ -126,17 +123,13 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - id: changes
+      - env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        id: changes
         name: Check if .github/ changed
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            BASE="${{ github.event.pull_request.base.sha }}"
-            HEAD="${{ github.event.pull_request.head.sha }}"
-          else
-            BASE="${{ github.event.before }}"
-            HEAD="${{ github.sha }}"
-          fi
-          if git diff --name-only "$BASE" "$HEAD" 2>/dev/null | grep -q '^\.github/'; then
+          if git diff --name-only "$BASE_SHA" "$HEAD_SHA" 2>/dev/null | grep -q '^\.github/'; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
