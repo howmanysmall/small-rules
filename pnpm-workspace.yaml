@@ -231,6 +231,7 @@ catalogs:
     jest-extended: 7.0.0
     jsdom: 31.0.1
     vitest: 5.1.2
+    vitest-pool-fastforks: 0.1.5
     vitiate: 0.3.1
   tooling:
     "@isentinel/hooks": 1.7.0

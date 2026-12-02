@@ -507,6 +507,9 @@ catalogs:
     vitest:
       specifier: 5.1.2
       version: 5.1.2
+    vitest-pool-fastforks:
+      specifier: 0.1.5
+      version: 0.1.5
     vitiate:
       specifier: 0.3.1
       version: 0.3.1
@@ -1326,6 +1329,9 @@ importers:
       vitest:
         specifier: catalog:test
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(jsdom@31.0.1)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      vitest-pool-fastforks:
+        specifier: catalog:test
+        version: 0.1.5(vitest@5.1.2)
     devDependencies:
       '@types/node':
         specifier: catalog:types
@@ -9992,6 +9998,12 @@ packages:
     peerDependenciesMeta:
       vite:
         optional: true
+
+  vitest-pool-fastforks@0.1.5:
+    resolution: {integrity: sha512-F2rHmAbXSbrHUJiTU20VcKcx86b+wpqsGyARTD7ry4ExdkBX4UvnYWJtDE72hCq7ug9NTd7AW8to/64p14cS/A==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      vitest: '>=4.0.10 <6.0.0'
 
   vitest@5.1.2:
     resolution: {integrity: sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==}
@@ -19672,6 +19684,10 @@ snapshots:
     optionalDependencies:
       vite: 8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
+  vitest-pool-fastforks@0.1.5(vitest@5.1.2):
+    dependencies:
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(jsdom@31.0.1)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
   vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(jsdom@31.0.1)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
@@ -20147,6 +20163,7 @@ time:
   turbo@2.11.13: '2026-11-18T15:28:52.490Z'
   type-fest@6.0.3: '2026-11-19T07:47:40.570Z'
   verb-corpus@3.5.0: '2022-07-22T06:19:45.834Z'
+  vitest-pool-fastforks@0.1.5: '2026-11-28T04:50:28.422Z'
   vitest@5.1.2: '2026-11-25T11:52:10.118Z'
   vitiate@0.3.1: '2026-06-22T02:01:18.701Z'
   yuku@0.29.0: '2026-11-24T10:59:32.431Z'

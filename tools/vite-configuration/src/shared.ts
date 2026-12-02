@@ -1,5 +1,6 @@
 import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
+import { fastForks } from "vitest-pool-fastforks";
 import { defineConfig, mergeConfig } from "vitest/config";
 
 import type { ViteUserConfig } from "vitest/config";
@@ -17,7 +18,8 @@ export const sharedConfiguration = defineConfig({
 		isolate: false,
 		maxWorkers: workerCount,
 		passWithNoTests: true,
-		pool: "forks",
+		// Config-file projects do not inherit the root pool.
+		pool: fastForks(),
 		setupFiles: [fileURLToPath(new URL("setup.ts", import.meta.url))],
 		testTimeout: 30_000,
 	},

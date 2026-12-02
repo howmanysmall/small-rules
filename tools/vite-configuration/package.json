@@ -17,7 +17,8 @@
 	"dependencies": {
 		"@vitiate/core": "catalog:test",
 		"jest-extended": "catalog:test",
-		"vitest": "catalog:test"
+		"vitest": "catalog:test",
+		"vitest-pool-fastforks": "catalog:test"
 	},
 	"devDependencies": {
 		"@types/node": "catalog:types",
