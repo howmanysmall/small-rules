@@ -1,5 +1,10 @@
 audit:
   ignore:
+    # minimatch <=11.0.7 escape() literal matching. The vulnerable 10.x range
+    # is pulled by eslint's typescript-estree chain with no 10.x patch; the fix
+    # is 11.0.8+. eslint runs on this repo's own globs, never on untrusted
+    # patterns. Drop once the eslint chain resolves to >=11.0.8.
+    - GHSA-c859-jr93-m5j4
     # picomatch <=4.0.7 extglob ReDoS. No patched release exists yet; every path
     # is docs/lint/test tooling (astro, vite, vitest, cspell) matching this
     # repo's own globs, and the published plugin does not depend on it.
@@ -109,6 +114,9 @@ overrides:
   "@isentinel/eslint-config>eslint-plugin-unicorn": catalog:lint
   "@isentinel/eslint-config>eslint-plugin-unused-imports": catalog:lint
   "@vitiate/core>@swc/core": 1.15.41
+  # cross-spawn 7.0.x: Windows command injection (GHSA-ghv9-86vm-4v8m). Pulled
+  # by eslint toolchain; patched in 7.1.0.
+  cross-spawn: ^7.1.2
   vite: ^8
 
 patchedDependencies:
