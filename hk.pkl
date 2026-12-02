@@ -465,10 +465,9 @@ hooks {
         }
       }
       ["dependency-audit"] {
-        profiles = List("dependency-audit")
         check = new CommandSpec {
           command = new Command {
-            argv = List("pnpm", "audit", "--prod")
+            argv = List("pnpm", "audit", "--prod", "--audit-level", "moderate")
           }
           effect = "read"
         }

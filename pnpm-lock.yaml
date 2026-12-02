@@ -507,6 +507,9 @@ catalogs:
     vitest:
       specifier: 5.1.2
       version: 5.1.2
+    vitest-pool-fastforks:
+      specifier: 0.1.5
+      version: 0.1.5
     vitiate:
       specifier: 0.3.1
       version: 0.3.1
@@ -571,6 +574,7 @@ catalogs:
       version: 6.0.3
 
 overrides:
+  cross-spawn: ^7.1.2
   '@emnapi/core': 1.11.3
   '@emnapi/runtime': 1.11.3
   '@isentinel/eslint-config>@e18e/eslint-plugin': 0.8.1
@@ -1326,6 +1330,9 @@ importers:
       vitest:
         specifier: catalog:test
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(jsdom@31.0.1)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      vitest-pool-fastforks:
+        specifier: catalog:test
+        version: 0.1.5(vitest@5.1.2)
     devDependencies:
       '@types/node':
         specifier: catalog:types
@@ -6637,8 +6644,8 @@ packages:
       typescript:
         optional: true
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   crossws@0.3.5:
@@ -9993,6 +10000,12 @@ packages:
       vite:
         optional: true
 
+  vitest-pool-fastforks@0.1.5:
+    resolution: {integrity: sha512-F2rHmAbXSbrHUJiTU20VcKcx86b+wpqsGyARTD7ry4ExdkBX4UvnYWJtDE72hCq7ug9NTd7AW8to/64p14cS/A==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      vitest: '>=4.0.10 <6.0.0'
+
   vitest@5.1.2:
     resolution: {integrity: sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==}
     engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
@@ -13121,7 +13134,7 @@ snapshots:
       '@opentelemetry/sdk-metrics': 2.8.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/sdk-trace-base': 2.8.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/sdk-trace-node': 2.8.0(@opentelemetry/api@1.9.0)
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       effect: 4.1.0
       glob: 13.0.5
       mime-types: 3.0.2
@@ -13153,7 +13166,7 @@ snapshots:
       '@opentelemetry/sdk-metrics': 2.8.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/sdk-trace-base': 2.8.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/sdk-trace-node': 2.8.0(@opentelemetry/api@1.9.0)
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       effect: 4.1.0
       glob: 13.0.5
       mime-types: 3.0.2
@@ -15564,7 +15577,7 @@ snapshots:
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -16412,7 +16425,7 @@ snapshots:
       '@humanwhocodes/retry': 0.4.3
       '@types/estree': 1.0.11
       ajv: 6.15.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@10.2.2)
       escape-string-regexp: 4.0.0
       eslint-scope: 9.1.2
@@ -16485,7 +16498,7 @@ snapshots:
   execa@9.6.1:
     dependencies:
       '@sindresorhus/merge-streams': 4.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       figures: 6.1.0
       get-stream: 9.0.1
       human-signals: 8.0.1
@@ -16622,7 +16635,7 @@ snapshots:
 
   foreground-child@3.3.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       signal-exit: 4.1.0
 
   format@0.2.2: {}
@@ -19672,6 +19685,10 @@ snapshots:
     optionalDependencies:
       vite: 8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
+  vitest-pool-fastforks@0.1.5(vitest@5.1.2):
+    dependencies:
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(jsdom@31.0.1)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
   vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(jsdom@31.0.1)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
@@ -20147,6 +20164,7 @@ time:
   turbo@2.11.13: '2026-11-18T15:28:52.490Z'
   type-fest@6.0.3: '2026-11-19T07:47:40.570Z'
   verb-corpus@3.5.0: '2022-07-22T06:19:45.834Z'
+  vitest-pool-fastforks@0.1.5: '2026-11-28T04:50:28.422Z'
   vitest@5.1.2: '2026-11-25T11:52:10.118Z'
   vitiate@0.3.1: '2026-06-22T02:01:18.701Z'
   yuku@0.29.0: '2026-11-24T10:59:32.431Z'
