@@ -1,3 +1,4 @@
+import { precompile } from "@ark/aot/unplugin";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
@@ -102,6 +103,7 @@ export default defineConfig({
 	vite: {
 		build: {
 			rolldownOptions: {
+				external: [/\.node$/u],
 				output: {
 					assetFileNames: "_astro/[name].[hash][extname]",
 					chunkFileNames: "_astro/[name].[hash].js",
@@ -112,6 +114,7 @@ export default defineConfig({
 		css: {
 			transformer: "lightningcss",
 		},
+		plugins: [precompile.vite()],
 		resolve: {
 			tsconfigPaths: true,
 		},

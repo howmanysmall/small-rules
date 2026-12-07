@@ -358,6 +358,7 @@ describe("require-safety-comment-for-type-assertion", () => {
 			{
 				code: "// SAFETY: this namespace is fine\nnamespace Scope {\n\twhile (other as boolean) {}\n}",
 				errors: [missingSafetyComment],
+				harnessOnly: "Oxlint 1.97 RuleTester crashes resolving nodes inside a namespace declaration.",
 			},
 			{
 				code: "// SAFETY: this switch is fine\nswitch (kind) {\n\tcase 1:\n\t\twhile (other as boolean) {}\n}",

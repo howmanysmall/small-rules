@@ -84,6 +84,10 @@ interface ReasonOutcome {
 	readonly reason: string;
 }
 
+function getRelationDraft(outcome: ReasonOutcome): RelationDraft {
+	return outcome.fresh.relation;
+}
+
 interface CappedRelations {
 	readonly edges: Array<GeneratedEdge>;
 	readonly freshRelations: Array<FreshRelation>;
@@ -481,7 +485,7 @@ export async function regenerateRelationsAsync(options: RegenerateOptions): Prom
 	const totalReasons = freshRelations.length;
 	options.onProgress?.({ cached: cachedReasons, completed: completedReasons, phase: "reasons", total: totalReasons });
 
-	const outcomes = await mapWithConcurrencyAsync(
+	const outcomes = await mapWithConcurrencyAsync<FreshRelation, ReasonOutcome>(
 		freshRelations,
 		options.concurrency,
 		async (fresh): Promise<ReasonOutcome> => {
@@ -503,11 +507,12 @@ export async function regenerateRelationsAsync(options: RegenerateOptions): Prom
 	);
 
 	for (const outcome of outcomes) {
+		const relation = getRelationDraft(outcome);
 		if (outcome.problems.length > 0) {
 			reviews.push({
 				concern: `reason rejected: ${outcome.problems.join(" ")}`,
-				left: outcome.fresh.relation.from,
-				right: outcome.fresh.relation.to,
+				left: relation.from,
+				right: relation.to,
 				strength: outcome.fresh.strength,
 			});
 			continue;
@@ -515,10 +520,10 @@ export async function regenerateRelationsAsync(options: RegenerateOptions): Prom
 
 		edges.push({
 			evidence: outcome.fresh.evidence,
-			from: outcome.fresh.relation.from,
-			kind: outcome.fresh.relation.kind,
+			from: relation.from,
+			kind: relation.kind,
 			reason: outcome.reason,
-			to: outcome.fresh.relation.to,
+			to: relation.to,
 		});
 	}
 
@@ -531,7 +536,8 @@ export function readGeneratedEdges(relativePath: string): ReadonlyArray<Generate
 		throw new Error(`Missing relation document "${relativePath}".`);
 	}
 
-	const parsed = JSON.parse(sourceText);
+	// SAFETY: JSON.parse returns any; a validator narrows it before use.
+	const parsed = JSON.parse(sourceText) as unknown;
 	const document = isRelationDocumentInput(parsed);
 	if (document instanceof type.errors) {
 		throw new TypeError(`Relation document "${relativePath}" has no edge list.`);

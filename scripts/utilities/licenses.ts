@@ -65,12 +65,13 @@ const isPnpmLicenseReport = type
  * @returns Every package version with its license string.
  */
 export function parseLicenseReport(stdout: string): ReadonlyArray<LicensedPackage> {
-	const report = isPnpmLicenseReport(JSON.parse(stdout));
-	if (report instanceof type.errors) {
-		throw new TypeError(`pnpm licenses list returned an unexpected shape: ${report.summary}`);
+	// SAFETY: JSON.parse returns any; a validator narrows it before use.
+	const parsed = JSON.parse(stdout) as unknown;
+	if (!isPnpmLicenseReport.allows(parsed)) {
+		throw new TypeError("pnpm licenses list returned an unexpected shape.");
 	}
 
-	return Object.values(report).flatMap((entries) =>
+	return Object.values(parsed).flatMap((entries) =>
 		entries.flatMap(({ name, license = "", versions }) => versions.map((version) => ({ name, license, version }))),
 	);
 }

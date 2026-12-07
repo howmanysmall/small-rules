@@ -34,6 +34,7 @@
 		"yuku": "catalog:runtime"
 	},
 	"devDependencies": {
+		"@ark/aot": "catalog:build",
 		"@astrojs/check": "catalog:frontend",
 		"@playwright/test": "catalog:test",
 		"@small-rules/string-utilities": "workspace:*",

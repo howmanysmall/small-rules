@@ -17,6 +17,7 @@ describe("no-unused-imports", () => {
 				].join("\n"),
 				output: null,
 				errors: [{ data: { identifierName: "Shared" }, messageId: "unusedImport" }],
+				harnessOnly: "Oxlint 1.97 RuleTester crashes resolving nodes inside a declare module block.",
 			},
 			{
 				code: [
@@ -34,6 +35,7 @@ describe("no-unused-imports", () => {
 				code: ['declare module "./augmented" {', '\timport { Inner } from "./inner";', "}"].join("\n"),
 				output: null,
 				errors: [{ data: { identifierName: "Inner" }, messageId: "unusedImport" }],
+				harnessOnly: "Oxlint 1.97 RuleTester crashes resolving nodes inside a declare module block.",
 			},
 			{
 				code: "import UnusedDefault from './module';",

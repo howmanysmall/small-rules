@@ -15,6 +15,7 @@
 		"type-check": "tsrs --build"
 	},
 	"dependencies": {
+		"@ark/aot": "catalog:build",
 		"@vitiate/core": "catalog:test",
 		"jest-extended": "catalog:test",
 		"vitest": "catalog:test",

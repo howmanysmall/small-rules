@@ -36,6 +36,7 @@ import type {
 	RelationProgress,
 	RuleCard,
 	UnorderedRulePair,
+	WriterOptions,
 } from "$script-utilities/rule-relations/types";
 
 const cardFixtures: ReadonlyMap<RuleName, RuleCard> = new Map<RuleName, RuleCard>([
@@ -111,7 +112,11 @@ function createFakeTransport(desired: ReadonlyMap<string, PairJudgments>, calls:
 }
 
 function createFakeReasonWriter(reason: (from: RuleName, to: RuleName) => string): ReasonWriter {
-	return { writeReason: async ({ relation }) => reason(relation.from, relation.to) };
+	async function writeReasonAsync({ relation }: WriterOptions): Promise<string> {
+		return reason(relation.from, relation.to);
+	}
+
+	return { writeReason: writeReasonAsync };
 }
 
 interface ConcurrencyProbe {
@@ -171,17 +176,17 @@ function createFailingTransport(options: FailingTransportOptions): DecisionTrans
 }
 
 function createFailingReasonWriter(failure: Error, failingFrom: RuleName, failingTo: RuleName): ReasonWriter {
-	return {
-		writeReason: async ({ relation }): Promise<string> => {
-			if (relation.from === failingFrom && relation.to === failingTo) {
-				throw failure;
-			}
+	async function writeReasonAsync({ relation }: WriterOptions): Promise<string> {
+		if (relation.from === failingFrom && relation.to === failingTo) {
+			throw failure;
+		}
 
-			await delay(20);
+		await delay(20);
 
-			return `Both ${relation.from} and ${relation.to} matter.`;
-		},
-	};
+		return `Both ${relation.from} and ${relation.to} matter.`;
+	}
+
+	return { writeReason: writeReasonAsync };
 }
 
 const everyPairRelated = new Map([
