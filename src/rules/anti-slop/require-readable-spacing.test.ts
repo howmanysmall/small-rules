@@ -258,6 +258,7 @@ describe("require-readable-spacing", () => {
 					{ messageId: "expectedBlankLine" },
 					{ messageId: "expectedBlankLine" },
 				],
+				harnessOnly: "Oxlint 1.97 RuleTester crashes resolving nodes inside a namespace declaration.",
 			},
 			{
 				code: "class A {\nstatic {\nconst a = 1;\nif (a) go();\n}\n}",
