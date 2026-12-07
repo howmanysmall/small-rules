@@ -89,7 +89,8 @@ async function findProjectsAsync(rootDirectory: string): Promise<ReadonlyArray<s
 }
 
 async function readReferencesAsync(filePath: string): Promise<ReadonlyArray<string>> {
-	const parsed = JSON.parse(await readFile(filePath, "utf8"));
+	// SAFETY: JSON.parse returns any; a validator narrows it before use.
+	const parsed = JSON.parse(await readFile(filePath, "utf8")) as unknown;
 	if (!isTsConfig.allows(parsed)) {
 		return [];
 	}
@@ -101,7 +102,8 @@ async function readReferencesAsync(filePath: string): Promise<ReadonlyArray<stri
 async function writeReferencesAsync(filePath: string, referencePaths: ReadonlyArray<string>): Promise<void> {
 	const references = referencePaths.map((path) => ({ path }));
 
-	const parsed = JSON.parse(await readFile(filePath, "utf8"));
+	// SAFETY: JSON.parse returns any; a validator narrows it before use.
+	const parsed = JSON.parse(await readFile(filePath, "utf8")) as unknown;
 	if (!isReadonlyDictionaryOfUnknowns.allows(parsed)) {
 		throw new TypeError("Invalid tsconfig: expected an object.");
 	}

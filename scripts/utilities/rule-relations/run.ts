@@ -536,7 +536,8 @@ export function readGeneratedEdges(relativePath: string): ReadonlyArray<Generate
 		throw new Error(`Missing relation document "${relativePath}".`);
 	}
 
-	const parsed = JSON.parse(sourceText);
+	// SAFETY: JSON.parse returns any; a validator narrows it before use.
+	const parsed = JSON.parse(sourceText) as unknown;
 	const document = isRelationDocumentInput(parsed);
 	if (document instanceof type.errors) {
 		throw new TypeError(`Relation document "${relativePath}" has no edge list.`);
