@@ -1,5 +1,6 @@
 import { cp, mkdir } from "node:fs/promises";
 import nodePath from "node:path";
+import { precompile } from "@ark/aot/unplugin";
 import { defineConfig } from "tsdown";
 
 import { renderBundleBanner } from "./scripts/utilities/vendored-notices.ts";
@@ -8,7 +9,9 @@ import type { UserConfig } from "tsdown";
 import type { Arrayable } from "type-fest";
 
 // Private workspace packages are unpublished, so inline them into dist.
-const ALWAYS_BUNDLE = [/^@small-rules\//u];
+// ArkType is inlined too: a precompiled validator imports arktype/runtime, and
+// the program must share one copy with the code checking `type.errors`.
+const ALWAYS_BUNDLE = [/^@small-rules\//u, /^arktype(?:\/|$)/u];
 const NATIVE_NEVER_BUNDLE = ["oxc-resolver", /^@oxc-resolver\//u, "yuku", /^@yuku-toolchain\//u] as const;
 
 const MATCH_ANYTHING = /.*/u;
@@ -48,7 +51,7 @@ const configuration = defineConfig((inlineConfiguration): Arrayable<UserConfig> 
 					neverBundle: [...NATIVE_NEVER_BUNDLE],
 					onlyBundle: false,
 				}
-			: { alwaysBundle: ALWAYS_BUNDLE },
+			: { alwaysBundle: ALWAYS_BUNDLE, onlyBundle: false },
 		dts: {
 			generator: "tsrs",
 			resolver: "oxc",
@@ -61,6 +64,7 @@ const configuration = defineConfig((inlineConfiguration): Arrayable<UserConfig> 
 		outDir: "dist",
 		outputOptions: { comments: !minifying, postBanner: VENDORED_NOTICE },
 		platform: "node",
+		plugins: [precompile.rolldown()],
 		publint: {
 			enabled: true,
 			level: "error",

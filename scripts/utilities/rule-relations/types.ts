@@ -138,7 +138,7 @@ export interface ReasonAttempt {
 	readonly reason: string;
 }
 
-interface WriterOptions {
+export interface WriterOptions {
 	readonly left: RuleCard;
 	readonly previous?: ReasonAttempt | undefined;
 	readonly relation: RelationDraft;

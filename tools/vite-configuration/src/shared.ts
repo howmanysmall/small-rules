@@ -1,5 +1,6 @@
 import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
+import { precompile } from "@ark/aot/unplugin";
 import { fastForks } from "vitest-pool-fastforks";
 import { defineConfig, mergeConfig } from "vitest/config";
 
@@ -9,6 +10,7 @@ const cpuCount = availableParallelism();
 const workerCount = Math.max(2, Math.min(cpuCount - 1, 12));
 
 export const sharedConfiguration = defineConfig({
+	plugins: [precompile.vite()],
 	resolve: { tsconfigPaths: true },
 	test: {
 		environment: "node",

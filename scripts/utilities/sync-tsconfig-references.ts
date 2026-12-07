@@ -102,7 +102,11 @@ async function writeReferencesAsync(filePath: string, referencePaths: ReadonlyAr
 	const references = referencePaths.map((path) => ({ path }));
 
 	const parsed = JSON.parse(await readFile(filePath, "utf8"));
-	const tsconfig = isReadonlyDictionaryOfUnknowns.assert(parsed);
+	if (!isReadonlyDictionaryOfUnknowns.allows(parsed)) {
+		throw new TypeError("Invalid tsconfig: expected an object.");
+	}
+
+	const tsconfig = parsed;
 
 	const ordered: DictionaryOfUnknowns = {};
 	if ("extends" in tsconfig) {
