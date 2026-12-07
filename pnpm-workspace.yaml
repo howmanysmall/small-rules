@@ -216,7 +216,7 @@ catalogs:
     "@opencode/schema": 2.4.2
     effect: 4.1.0
   runtime:
-    arktype: 2.2.10
+    arktype: 3.0.4
     # eslint-disable-next-line pnpm/yaml-no-duplicate-catalog-item -- different versions.
     effect: 4.1.7
     ignore: 7.0.17
