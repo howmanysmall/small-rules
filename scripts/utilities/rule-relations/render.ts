@@ -19,7 +19,7 @@ const isLegacyEvidence = type({
 const isRuleNameArkType = isString
 	.narrow((data, context) => {
 		if (isRuleName(data)) return true;
-		return context.reject(`Invalid rule name: ${data}`);
+		return context.reject({ message: `Invalid rule name: ${data}` });
 	})
 	.as<RuleName>();
 

@@ -83,7 +83,11 @@ for (let index = 0; index < length; index += 1) {
 	}
 }
 
-const isRecord = type("Record<string, unknown>");
+// A Record accepts arrays and functions, so reject them to compare against
+// Effect's Predicate.isObject, which only accepts non-null, non-array objects.
+const isRecord = type("Record<string, unknown>").narrow(
+	(value, context) => (typeof value === "object" && !Array.isArray(value)) || context.mustBe("an object"),
+);
 
 for (const data of anyData) {
 	const arktype = isRecord.allows(data);
