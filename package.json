@@ -104,6 +104,7 @@
 	},
 	"devDependencies": {
 		"@arethetypeswrong/core": "catalog:build",
+		"@ark/aot": "catalog:build",
 		"@biomejs/biome": "catalog:lint",
 		"@commitlint/cli": "catalog:commitlint",
 		"@commitlint/config-conventional": "catalog:commitlint",
