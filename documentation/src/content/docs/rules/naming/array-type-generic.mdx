@@ -7,14 +7,16 @@ import RulePage from "$components/rule-page.astro";
 <RulePage rule="array-type-generic">
 	<Fragment slot="rationale">
 		<p>
-			`Array&lt;T&gt;` and `ReadonlyArray&lt;T&gt;` read like every other generic type in the codebase. The
-			bracket form doesn't, because you have to stop and work out what `readonly string[][]` means, and as soon as
-			the element type is a union or a function you need parentheses. Forget them and `A | B[]` means something
-			else.
+			`Array<T>` and `ReadonlyArray<T>` read like every other generic type in the codebase. The bracket form
+			doesn't. In `readonly string[][]` the `readonly` applies only to the outer array, so it means
+			`ReadonlyArray<Array<string>>` and the inner array stays mutable. Once the element type is a union or a
+			function the brackets need parentheses: drop them from `(A | B)[]` and you get `A | B[]`, which is
+			`A | (B[])` and still compiles, so the mistake is silent.
 		</p>
 		<p>
-			The fix rewrites nested arrays from the outside in, so `readonly string[][]` becomes{" "}
-			`ReadonlyArray&lt;Array&lt;string&gt;&gt;`. The rule leaves arrays written inside a tuple type alone.
+			The fix rewrites nested arrays from the outside in, so `readonly string[][]` becomes
+			`ReadonlyArray<Array<string>>`. The rule leaves arrays written inside a tuple type alone, like the rest
+			element in `[unknown, ...unknown[]]`.
 		</p>
 	</Fragment>
 </RulePage>
