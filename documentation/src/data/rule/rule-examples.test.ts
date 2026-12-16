@@ -7,8 +7,8 @@ import { parse, walk } from "yuku";
 
 import { ruleExamples } from "$documentation/data/rule/rule-examples";
 import { ruleManifest } from "$documentation/data/rule/rule-manifest";
-import smallRules from "$small-rules";
 import { formatExampleSnippetAsync } from "$documentation/utilities/format-rule-example";
+import smallRules from "$small-rules";
 
 import type { Node, Program } from "yuku";
 

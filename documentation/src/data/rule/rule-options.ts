@@ -1,7 +1,7 @@
 import { Predicate } from "effect";
 
-import smallRules from "$small-rules";
 import { isJsonValue } from "$documentation/utilities/oxlint-config";
+import smallRules from "$small-rules";
 
 import type { RuleName } from "./rule-manifest";
 
