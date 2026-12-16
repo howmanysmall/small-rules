@@ -125,7 +125,7 @@
 			"attributePosition": "auto",
 			"bracketSameLine": false,
 			"bracketSpacing": true,
-			"enabled": true,
+			"enabled": false,
 			"expand": "auto",
 			"indentStyle": "tab",
 			"indentWidth": 4,
