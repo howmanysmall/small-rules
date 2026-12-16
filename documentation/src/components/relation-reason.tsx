@@ -1,5 +1,5 @@
-import { ruleManifest } from "$data/rule/rule-manifest";
-import { parseInlineMarkdown } from "$utilities/inline-markdown";
+import { ruleManifest } from "$documentation/data/rule/rule-manifest";
+import { parseInlineMarkdown } from "$documentation/utilities/inline-markdown";
 
 import type { ReactNode } from "react";
 

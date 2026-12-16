@@ -43,6 +43,8 @@ ignoreDependencies = [
 	"sharp",
 ]
 ignoreExportsUsedInFile = true
+# fallow cannot resolve a wildcard alias to a Markdown file.
+ignoreUnresolvedImports = ["$repository/CHANGELOG.md"]
 overrides = []
 
 [[ignoreDependencyOverrides]]

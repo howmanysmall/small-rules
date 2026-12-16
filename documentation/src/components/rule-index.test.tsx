@@ -2,9 +2,9 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it } from "vitest";
 
-import { RuleIndex } from "$components/rule-index";
-import { createRuleIndexCategories } from "$components/rule-index-data";
-import { ruleFactCategories } from "$data/rule/rule-facts";
+import { RuleIndex } from "$documentation/components/rule-index";
+import { createRuleIndexCategories } from "$documentation/components/rule-index-data";
+import { ruleFactCategories } from "$documentation/data/rule/rule-facts";
 
 const catalogCategories = createRuleIndexCategories(ruleFactCategories.values());
 const catalogRuleCount = catalogCategories.flatMap((category) => category.rules).length;

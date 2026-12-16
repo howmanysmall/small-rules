@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import nodePath from "node:path";
 import { describe, it } from "vitest";
 
-import { getRulePath, ruleManifest } from "$data/rule/rule-manifest";
+import { getRulePath, ruleManifest } from "$documentation/data/rule/rule-manifest";
 
 const docsContentDirectory = nodePath.join(import.meta.dirname, "..", "..", "content", "docs");
 const rulePagesDirectory = nodePath.join(docsContentDirectory, "rules");

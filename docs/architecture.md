@@ -35,7 +35,7 @@ Ambient declarations only: a module augmentation for `oxlint-plugin-utilities` a
 | `src/` | `$oxc-generated/*`, `$oxc-rules/*`, `$oxc-utilities/*`, `$small-rules` | |
 | `test/` | `$oxc-rules/*`, `$oxc-utilities/*`, `$small-rules` | `src` |
 | `scripts/` | `$script-*/*`, `$documentation/*`, `$oxc-generated/*`, `$small-rules` | `src` |
-| `documentation/` | `$classes/*`, `$components/*`, `$data/*`, `$utilities/*`, `$small-rules` | `src` |
+| `documentation/` | `$documentation/*`, `$repository/*`, `$small-rules` | `src` |
 
 `src/tsconfig.json` is the only composite project; `src/tsconfig.build.json` narrows it to shipped files for `tsdown`. Vite and Bun resolve the same aliases from the nearest `tsconfig.json` (`resolve.tsconfigPaths`).
 

@@ -1,8 +1,8 @@
 import { describe, it } from "vitest";
 
-import { formatExampleSnippetAsync, formatRuleExampleAsync } from "$utilities/format-rule-example";
+import { formatExampleSnippetAsync, formatRuleExampleAsync } from "$documentation/utilities/format-rule-example";
 
-import type { RuleExample } from "$utilities/extract-rule-examples";
+import type { RuleExample } from "$documentation/utilities/extract-rule-examples";
 
 function createExample(overrides: Partial<RuleExample>): RuleExample {
 	return {

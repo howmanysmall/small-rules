@@ -2,14 +2,14 @@
 title: "Prefer Single World Query In Jecs"
 ---
 
-import RulePage from "$components/rule-page.astro";
+import RulePage from "$documentation/components/rule-page.astro";
 
 <RulePage rule="prefer-single-world-query-in-jecs">
 	<Fragment slot="rationale">
 		<p>
 			Jecs lets you ask `world` for multiple components in one `get()` or `has()` call. Writing one query per
-			component against the same entity is just leaving performance on the table, and it reads like a shopping
-			list instead of one coherent request.
+			component against the same entity leaves performance on the table and reads like a shopping list instead of
+			one coherent request.
 		</p>
 		<p>
 			This rule finds consecutive queries on the same world and entity and collapses them into one call. I'd turn

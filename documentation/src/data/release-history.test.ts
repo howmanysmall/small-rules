@@ -1,6 +1,6 @@
 import { describe, it } from "vitest";
 
-import { createReleaseHistory, getReleaseContentEntry } from "$data/release-history";
+import { createReleaseHistory, getReleaseContentEntry } from "$documentation/data/release-history";
 
 describe("documentation release history", () => {
 	it("renders an explanatory empty state pointing at GitHub releases when no releases exist", ({ expect }) => {

@@ -2,10 +2,10 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, vi } from "vitest";
 
-import { RelatedRules } from "$components/related-rules";
-import { RelationReason } from "$components/relation-reason";
-import { RuleCategoryPage } from "$components/rule-category-page";
-import { RuleSummary } from "$components/rule-summary";
+import { RelatedRules } from "$documentation/components/related-rules";
+import { RelationReason } from "$documentation/components/relation-reason";
+import { RuleCategoryPage } from "$documentation/components/rule-category-page";
+import { RuleSummary } from "$documentation/components/rule-summary";
 
 const categorySummaryPattern = /Browse all \d+ rules in this category\./u;
 const directiveDisableEnablePairNamePattern = /Directive Disable Enable Pair/u;

@@ -1,9 +1,9 @@
-import { findRuleFactsByPath, getRuleFacts } from "$data/rule/rule-facts";
-import { getRelatedRules } from "$data/rule/rule-relations";
+import { findRuleFactsByPath, getRuleFacts } from "$documentation/data/rule/rule-facts";
+import { getRelatedRules } from "$documentation/data/rule/rule-relations";
 
 import type { StarlightRouteData } from "@astrojs/starlight/route-data";
 
-import type { RuleName } from "$data/rule/rule-manifest";
+import type { RuleName } from "$documentation/data/rule/rule-manifest";
 
 type TableOfContentsItem = NonNullable<StarlightRouteData["toc"]>["items"][number];
 

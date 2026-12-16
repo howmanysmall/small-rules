@@ -5,9 +5,9 @@ description: "Get small-rules running in your project in minutes."
 
 import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-import PackageManagerTabs from "$components/package-manager-tabs.astro";
-import OxlintConfigTabs from "$components/oxlint-config-tabs.astro";
-import { PageHeader } from "$components/page-header";
+import PackageManagerTabs from "$documentation/components/package-manager-tabs.astro";
+import OxlintConfigTabs from "$documentation/components/oxlint-config-tabs.astro";
+import { PageHeader } from "$documentation/components/page-header";
 
 <PageHeader
 	title="Quick start"
@@ -39,8 +39,8 @@ Register the plugin in your Oxlint configuration file, then enable the rules you
 />
 
 <Aside type="note">
-	Start with a few rules, run them against the codebase, and add more once the noise level is clear. `error` fails the
-	lint check. `warn` reports a problem without failing it.
+	Start with three or four rules, run them against the codebase, and add more once the noise level is clear. `error`
+	fails the lint check. `warn` reports a problem without failing it.
 </Aside>
 
 ## Run

@@ -2,7 +2,7 @@ import { RuleOption } from "./rule-option";
 
 import type { ReactNode } from "react";
 
-import type { ObjectOption } from "$data/rule/rule-options";
+import type { ObjectOption } from "$documentation/data/rule/rule-options";
 
 interface RuleOptionsTableProperties {
 	/** Build-time TypeScript syntax-highlighted HTML per option name. */

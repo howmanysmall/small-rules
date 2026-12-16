@@ -2,7 +2,7 @@
 title: "No Event Handler"
 ---
 
-import RulePage from "$components/rule-page.astro";
+import RulePage from "$documentation/components/rule-page.astro";
 
 <RulePage rule="no-event-handler">
 	<Fragment slot="rationale">
@@ -11,7 +11,7 @@ import RulePage from "$components/rule-page.astro";
 			[`eslint-plugin-react-you-might-not-need-an-effect/no-event-handler`](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect/blob/2fc3560bbd24898b883e6e8fa31e8c5429b02753/src/rules/no-event-handler.ts).
 			The upstream rule points at the ["Sharing logic between event
 			handlers"](https://react.dev/learn/you-might-not-need-an-effect#sharing-logic-between-event-handlers)
-			section of the React docs, so that's where the intent comes from.
+			section of the React docs, and the rule's intent comes from there.
 		</p>
 		<p>
 			This flags effects whose body is an if-guard around logic that reads state or props. That's an event handler

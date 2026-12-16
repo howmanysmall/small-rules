@@ -5,8 +5,8 @@ description: "What's small-rules and why should you use it?"
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-import { PageHeader } from "$components/page-header";
-import { ruleFactCategories, ruleFactCounts } from "$data/rule/rule-facts";
+import { PageHeader } from "$documentation/components/page-header";
+import { ruleFactCategories, ruleFactCounts } from "$documentation/data/rule/rule-facts";
 
 <PageHeader
 	title="Introduction"
@@ -39,7 +39,7 @@ The rules fall into {ruleFactCounts.totalCategories} categories:
 - **Small configuration:** most rules should work without options. Add configuration when a project needs a choice, not to make every rule look flexible.
 - **Fix the boring parts:** where a fix is safe, let `oxlint --fix` handle it instead of making someone rewrite the same cleanup by hand.
 
-This project overlaps with general Oxlint rules in a few places. It covers the roblox-ts and React Luau cases those rules can't reasonably know about.
+This project overlaps with general Oxlint rules in places. It covers the roblox-ts and React Luau cases those rules can't reasonably know about.
 
 ## Compatibility
 

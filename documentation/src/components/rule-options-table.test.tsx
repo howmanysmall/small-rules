@@ -2,9 +2,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, vi } from "vitest";
 
-import { RuleOptionsTable } from "$components/rule-options-table";
+import { RuleOptionsTable } from "$documentation/components/rule-options-table";
 
-import type { ObjectOption } from "$data/rule/rule-options";
+import type { ObjectOption } from "$documentation/data/rule/rule-options";
 
 const inlineOption = {
 	name: "environment",

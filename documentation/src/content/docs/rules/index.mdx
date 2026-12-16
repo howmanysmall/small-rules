@@ -3,9 +3,9 @@ title: "All Rules"
 description: "Search and filter every small-rules lint rule."
 ---
 
-import { createRuleIndexCategories } from "$components/rule-index-data";
-import { RuleIndex } from "$components/rule-index";
-import { ruleFactCategories } from "$data/rule/rule-facts";
+import { createRuleIndexCategories } from "$documentation/components/rule-index-data";
+import { RuleIndex } from "$documentation/components/rule-index";
+import { ruleFactCategories } from "$documentation/data/rule/rule-facts";
 
 export const ruleIndexCategories = createRuleIndexCategories(ruleFactCategories.values());
 

@@ -2,13 +2,13 @@
 title: "No `warn`"
 ---
 
-import RulePage from "$components/rule-page.astro";
+import RulePage from "$documentation/components/rule-page.astro";
 
 <RulePage rule="no-warn">
 	<Fragment slot="rationale">
 		<p>
-			Same reasoning as `print()`. `warn()` is just `print()` with a different output channel. Levels and
-			filtering are absent, and it's useless in production.
+			Same reasoning as `print()`. `warn()` is `print()` with a different output channel. Levels and filtering are
+			absent, and it's useless in production.
 		</p>
 		<p>
 			Use{" "}

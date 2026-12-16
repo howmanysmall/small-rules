@@ -1,8 +1,8 @@
-import { tokenizeJson } from "$utilities/json-highlighter";
+import { tokenizeJson } from "$documentation/utilities/json-highlighter";
 
 import type { ReactNode } from "react";
 
-import type { DefaultValueDocumentation } from "$data/rule/rule-options";
+import type { DefaultValueDocumentation } from "$documentation/data/rule/rule-options";
 
 interface RuleOptionDefaultDetailProperties {
 	defaultValue: DefaultValueDocumentation;

@@ -1,14 +1,14 @@
-import { getRuleFacts } from "$data/rule/rule-facts";
-import { getRelatedRules, isDirectedKind } from "$data/rule/rule-relations";
-import { siteBasePath } from "$utilities/site-base-path";
+import { getRuleFacts } from "$documentation/data/rule/rule-facts";
+import { getRelatedRules, isDirectedKind } from "$documentation/data/rule/rule-relations";
+import { siteBasePath } from "$documentation/utilities/site-base-path";
 
 import { RelationReason } from "./relation-reason";
 
 import type { ReactNode } from "react";
 
-import type { RuleFacts } from "$data/rule/rule-facts";
-import type { RuleName } from "$data/rule/rule-manifest";
-import type { DirectedRuleRelationKind, RuleRelation, RuleRelationKind } from "$data/rule/rule-relations";
+import type { RuleFacts } from "$documentation/data/rule/rule-facts";
+import type { RuleName } from "$documentation/data/rule/rule-manifest";
+import type { DirectedRuleRelationKind, RuleRelation, RuleRelationKind } from "$documentation/data/rule/rule-relations";
 
 interface RelatedRulesProperties {
 	rule: RuleName;
