@@ -3,7 +3,7 @@ import { describe, it } from "vitest";
 import { ruleManifest } from "$documentation/data/rule/rule-manifest";
 import { buildRuleCards } from "$script-utilities/rule-relations/rule-cards";
 
-describe("buildRuleCards", () => {
+describe(buildRuleCards, () => {
 	it("keeps the configuration that makes a documented example invalid", ({ expect }) => {
 		expect.assertions(1);
 

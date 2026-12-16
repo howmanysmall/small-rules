@@ -7,7 +7,7 @@ import { countInlineNodeTypes, createProjectUsageCounter } from "./project-usage
 
 import type { TestContext } from "vitest";
 
-describe("countInlineNodeTypes", () => {
+describe(countInlineNodeTypes, () => {
 	it("counts node type strings in type comparisons, type switches, and node type arrays", ({ expect }) => {
 		expect.assertions(1);
 
@@ -72,7 +72,7 @@ function createProject(files: Readonly<Record<string, string>>, onTestFinished: 
 	return directory;
 }
 
-describe("createProjectUsageCounter", () => {
+describe(createProjectUsageCounter, () => {
 	it("totals bundled source files, using live counts for the file being linted", ({ expect, onTestFinished }) => {
 		expect.assertions(3);
 

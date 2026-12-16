@@ -16,7 +16,7 @@ function makeExampleRule(): CreateRule {
 	};
 }
 
-describe("createRule", () => {
+describe(createRule, () => {
 	it("publishes the documented docs URL for a registered rule", ({ expect }) => {
 		expect.assertions(1);
 

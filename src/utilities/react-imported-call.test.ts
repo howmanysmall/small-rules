@@ -78,7 +78,7 @@ function isEffectCall(source: HarnessSourceCode, name: string): boolean {
 	return isReactImportedCall(source as never, findCall(source, name) as never, effectNames, reactSources);
 }
 
-describe("isReactImportedCall", () => {
+describe(isReactImportedCall, () => {
 	it("matches a named import by its imported name", ({ expect }) => {
 		expect.assertions(1);
 

@@ -4,7 +4,7 @@ import { insertSorted } from "./insert-sorted";
 
 const ENTRY_REGEXP = /^\t"(?<key>[^"]+)",$/u;
 
-describe("insertSorted", () => {
+describe(insertSorted, () => {
 	it("inserts before the first entry that sorts after it", ({ expect }) => {
 		expect.assertions(1);
 

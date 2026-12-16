@@ -22,7 +22,7 @@ const fixtureManifest = {
 	],
 } satisfies RuleManifest;
 
-describe("createRuleRedirects", () => {
+describe(createRuleRedirects, () => {
 	it("redirects every previous category path to the current rule path", ({ expect }) => {
 		expect.assertions(1);
 

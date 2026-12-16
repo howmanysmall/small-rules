@@ -74,7 +74,7 @@ function createManifestFilteredRunner(): GitRunner {
 	};
 }
 
-describe("parseAddCommits", () => {
+describe(parseAddCommits, () => {
 	it("maps each rule to its first add commit", ({ expect }) => {
 		expect.assertions(4);
 
@@ -142,7 +142,7 @@ describe("parseLastModCommits", () => {
 	});
 });
 
-describe("resolveNewness", () => {
+describe(resolveNewness, () => {
 	it("marks rules new only when added in the latest release or unreleased", ({ expect }) => {
 		expect.assertions(3);
 
@@ -247,7 +247,7 @@ describe("resolveNewness", () => {
 	});
 });
 
-describe("createRuleNewness", () => {
+describe(createRuleNewness, () => {
 	it("classifies rules against the latest release", ({ expect }) => {
 		expect.assertions(4);
 
@@ -311,7 +311,7 @@ describe("createRuleNewness", () => {
 	});
 });
 
-describe("getRuleNewnessWith", () => {
+describe(getRuleNewnessWith, () => {
 	it("returns an empty map and warns when git is unavailable", ({ expect }) => {
 		expect.assertions(2);
 

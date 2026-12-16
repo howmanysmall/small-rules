@@ -45,7 +45,7 @@ const UTILITIES_SOURCE = [
 	"export { isPrivate };",
 ].join("\n");
 
-describe("indexUtilities", () => {
+describe(indexUtilities, () => {
 	it("indexes exported string constants by value, skipping node types", ({ expect }) => {
 		expect.assertions(1);
 
@@ -147,7 +147,7 @@ function createDirectory(
 	return directory;
 }
 
-describe("createUtilitiesIndexLoader", () => {
+describe(createUtilitiesIndexLoader, () => {
 	it("reads source files and names each module by its import specifier", ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 

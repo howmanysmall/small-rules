@@ -24,7 +24,7 @@ const policy: LicensePolicy = {
 
 const withoutExceptions: LicensePolicy = { ...policy, exceptions: [] };
 
-describe("evaluateLicenses", () => {
+describe(evaluateLicenses, () => {
 	it("passes an OR expression when one side is allowed", ({ expect }) => {
 		expect.assertions(1);
 
@@ -160,7 +160,7 @@ describe("evaluateLicenses", () => {
 	});
 });
 
-describe("parseLicenseReport", () => {
+describe(parseLicenseReport, () => {
 	it("lists every installed version of each package", ({ expect }) => {
 		expect.assertions(1);
 

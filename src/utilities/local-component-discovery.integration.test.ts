@@ -149,7 +149,7 @@ describe("addLocalComponentImportIdentifiers Oxc IdentifierName behavior", () =>
 	});
 });
 
-describe("addLocalComponentImportIdentifiers", () => {
+describe(addLocalComponentImportIdentifiers, () => {
 	it("should ignore namespace imports when collecting identifiers", ({ expect }) => {
 		expect.assertions(1);
 
@@ -173,7 +173,7 @@ describe("addLocalComponentImportIdentifiers", () => {
 	});
 });
 
-describe("inspectRelativeLocalComponentImport", () => {
+describe(inspectRelativeLocalComponentImport, () => {
 	it("should ignore unresolved relative imports", ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 

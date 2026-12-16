@@ -657,7 +657,7 @@ describe("reason retries", () => {
 	});
 });
 
-describe("createAllRulePairs", () => {
+describe(createAllRulePairs, () => {
 	it("creates each unordered pair exactly once", ({ expect }) => {
 		expect.assertions(1);
 
@@ -669,7 +669,7 @@ describe("createAllRulePairs", () => {
 	});
 });
 
-describe("readGeneratedEdges", () => {
+describe(readGeneratedEdges, () => {
 	it("reads relation identities and reasons from a document", ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
@@ -709,7 +709,7 @@ describe("readGeneratedEdges", () => {
 	});
 });
 
-describe("compareRelationBaseline", () => {
+describe(compareRelationBaseline, () => {
 	it("explains what changed from the previous generated relation file", ({ expect }) => {
 		expect.assertions(1);
 

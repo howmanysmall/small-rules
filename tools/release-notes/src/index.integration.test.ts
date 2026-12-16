@@ -13,7 +13,7 @@ import {
 } from "./index.ts";
 
 describe("release-notes-utilities", () => {
-	describe("getReleaseTag", () => {
+	describe(getReleaseTag, () => {
 		it("returns the tag for a release note file", ({ expect }) => {
 			expect.assertions(2);
 
@@ -31,7 +31,7 @@ describe("release-notes-utilities", () => {
 		});
 	});
 
-	describe("compareReleaseTagsDescending", () => {
+	describe(compareReleaseTagsDescending, () => {
 		it("orders numerically, newest first", ({ expect }) => {
 			expect.assertions(1);
 
@@ -76,7 +76,7 @@ describe("release-notes-utilities", () => {
 		});
 	});
 
-	describe("listReleaseTagsAsync", () => {
+	describe(listReleaseTagsAsync, () => {
 		it("lists only release note tags, newest first", async ({ expect, onTestFinished }) => {
 			expect.assertions(1);
 
@@ -92,7 +92,7 @@ describe("release-notes-utilities", () => {
 		});
 	});
 
-	describe("readCommuniqueDefaults", () => {
+	describe(readCommuniqueDefaults, () => {
 		it("reads the default model and repository", ({ expect }) => {
 			expect.assertions(1);
 
@@ -134,7 +134,7 @@ describe("release-notes-utilities", () => {
 		});
 	});
 
-	describe("getReleaseTitle", () => {
+	describe(getReleaseTitle, () => {
 		it("returns the first level-one heading", ({ expect }) => {
 			expect.assertions(1);
 
@@ -150,7 +150,7 @@ describe("release-notes-utilities", () => {
 		});
 	});
 
-	describe("countChangedLines", () => {
+	describe(countChangedLines, () => {
 		it("counts lines added and removed", ({ expect }) => {
 			expect.assertions(1);
 

@@ -10,7 +10,7 @@ const existingFilePath = fileURLToPath(new URL("../package.json", import.meta.ur
 
 const pathThroughFileAnswersEnotdir = fileURLToPath(new URL("../package.json/child", import.meta.url));
 
-describe("existsAsync", () => {
+describe(existsAsync, () => {
 	it("returns true for an existing file", async ({ expect }) => {
 		expect.assertions(1);
 
@@ -36,7 +36,7 @@ describe("existsAsync", () => {
 	});
 });
 
-describe("isFileAccessibleAsync", () => {
+describe(isFileAccessibleAsync, () => {
 	it("returns true for an existing file", async ({ expect }) => {
 		expect.assertions(1);
 

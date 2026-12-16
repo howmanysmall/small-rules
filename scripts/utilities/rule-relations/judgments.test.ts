@@ -30,7 +30,7 @@ function createScoredRelation(from: RuleName, to: RuleName, strength: number): S
 	return { relation: { from, kind: "related", to }, strength };
 }
 
-describe("createPairJudgmentQuestions", () => {
+describe(createPairJudgmentQuestions, () => {
 	it("supplies evidence to an overall assessment and both directions in the same request", ({ expect }) => {
 		expect.assertions(5);
 
@@ -44,7 +44,7 @@ describe("createPairJudgmentQuestions", () => {
 	});
 });
 
-describe("interpretJudgmentAnswers", () => {
+describe(interpretJudgmentAnswers, () => {
 	it("maps answers back to per-candidate judgment scores", ({ expect }) => {
 		expect.assertions(2);
 
@@ -79,7 +79,7 @@ describe("interpretJudgmentAnswers", () => {
 	});
 });
 
-describe("resolvePairRelation", () => {
+describe(resolvePairRelation, () => {
 	const left = "no-print";
 	const right = "no-warn";
 
@@ -210,7 +210,7 @@ describe("resolvePairRelation", () => {
 	});
 });
 
-describe("applyRelationCap", () => {
+describe(applyRelationCap, () => {
 	it("keeps the strongest relations up to the per-rule cap", ({ expect }) => {
 		expect.assertions(1);
 

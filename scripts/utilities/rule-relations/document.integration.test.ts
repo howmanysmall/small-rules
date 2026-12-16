@@ -162,7 +162,7 @@ describe("file caches", () => {
 	});
 });
 
-describe("createReasonMessages", () => {
+describe(createReasonMessages, () => {
 	it("asks for one sentence grounded in both rule cards", ({ expect }) => {
 		expect.assertions(4);
 
@@ -211,7 +211,7 @@ describe("createReasonMessages", () => {
 	});
 });
 
-describe("validateReason", () => {
+describe(validateReason, () => {
 	const allNames = ["directive-disable-enable-pair", "directive-no-use", "no-error", "no-print", "no-warn"];
 
 	it("accepts a grounded one-liner", ({ expect }) => {
@@ -251,7 +251,7 @@ describe("validateReason", () => {
 	});
 });
 
-describe("createRelationDocument", () => {
+describe(createRelationDocument, () => {
 	it("sorts edges deterministically regardless of input order", ({ expect }) => {
 		expect.assertions(1);
 
@@ -272,7 +272,7 @@ describe("createRelationDocument", () => {
 	});
 });
 
-describe("renderRelationDocument", () => {
+describe(renderRelationDocument, () => {
 	it("serializes the document with a trailing newline", ({ expect }) => {
 		expect.assertions(2);
 
@@ -286,7 +286,7 @@ describe("renderRelationDocument", () => {
 	});
 });
 
-describe("checkRelationsDocument", () => {
+describe(checkRelationsDocument, () => {
 	it("accepts a well-formed document", ({ expect }) => {
 		expect.assertions(1);
 

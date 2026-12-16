@@ -38,7 +38,7 @@ const UTILITIES = {
 	NOT_A_NODE_TYPE: "Banana",
 };
 
-describe("createNodeTypeCatalog", () => {
+describe(createNodeTypeCatalog, () => {
 	it("maps each node type to the exported constant holding it", ({ expect }) => {
 		expect.assertions(4);
 

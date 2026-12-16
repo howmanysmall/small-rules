@@ -40,7 +40,7 @@ const traversalRule = defineRule({
 	meta: { messages, schema: [], type: "problem" },
 });
 
-describe("forEachNode", () => {
+describe(forEachNode, () => {
 	js.run("for-each-node", traversalRule, {
 		invalid: [
 			{
@@ -81,7 +81,7 @@ const resolutionRule = defineRule({
 	meta: { messages: resolutionMessages, schema: [], type: "problem" },
 });
 
-describe("getResolvedVariable", () => {
+describe(getResolvedVariable, () => {
 	js.run("get-resolved-variable", resolutionRule, {
 		invalid: [
 			{

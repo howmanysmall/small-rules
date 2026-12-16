@@ -2,7 +2,7 @@ import { describe, it } from "vitest";
 
 import { parseInlineMarkdown } from "$documentation/utilities/inline-markdown";
 
-describe("parseInlineMarkdown", () => {
+describe(parseInlineMarkdown, () => {
 	it("returns an empty array for an empty string", ({ expect }) => {
 		expect.assertions(1);
 

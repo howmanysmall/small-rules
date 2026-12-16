@@ -32,7 +32,7 @@ describe("getTsgolintVersionFromSettings", () => {
 	});
 });
 
-describe("isLintSettings", () => {
+describe(isLintSettings, () => {
 	it("should reject settings that are not a small-rules version object", ({ expect }) => {
 		expect.assertions(3);
 

@@ -2,7 +2,7 @@ import { describe, it } from "vitest";
 
 import { toOxlintParityCases } from "./oxlint-parity";
 
-describe("toOxlintParityCases", () => {
+describe(toOxlintParityCases, () => {
 	it("leaves out cases that carry a harnessOnly reason and counts them", ({ expect }) => {
 		expect.assertions(1);
 

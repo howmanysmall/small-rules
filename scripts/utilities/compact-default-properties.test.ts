@@ -16,7 +16,7 @@ const canonical = {
 	},
 };
 
-describe("compactDefaultProperties", () => {
+describe(compactDefaultProperties, () => {
 	it("sorts properties and deduplicates shared encoded values", ({ expect }) => {
 		expect.assertions(1);
 

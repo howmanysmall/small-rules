@@ -29,7 +29,7 @@ function getFixtureExamples(fixtureName: string): ReadonlyArray<RuleExample> | u
 	return extraction?.examples;
 }
 
-describe("extractRuleExamples", () => {
+describe(extractRuleExamples, () => {
 	it("extracts every supported static expression and orders examples by kind then ID", ({ expect }) => {
 		expect.assertions(1);
 

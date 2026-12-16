@@ -64,7 +64,7 @@ function findMappedTypeAnnotation(source: HarnessSourceCode): ESTree.TSType {
 	return found;
 }
 
-describe("getLexicalTypeParameterNames", () => {
+describe(getLexicalTypeParameterNames, () => {
 	it("stops descending when the node type has no visitor keys", ({ expect }) => {
 		expect.assertions(1);
 

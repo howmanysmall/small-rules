@@ -165,7 +165,7 @@ async function createWorkspaceAsync(options: FixtureOptions = {}): Promise<strin
 }
 
 describe("sync-tsconfig-references", () => {
-	describe("findStaleReferencesAsync", () => {
+	describe(findStaleReferencesAsync, () => {
 		it("reports no drift on a synced workspace", async ({ expect, onTestFinished }) => {
 			expect.assertions(1);
 
@@ -244,7 +244,7 @@ describe("sync-tsconfig-references", () => {
 		});
 	});
 
-	describe("syncTsconfigReferencesAsync", () => {
+	describe(syncTsconfigReferencesAsync, () => {
 		it("adds a missing workspace project to the solution", async ({ expect, onTestFinished }) => {
 			expect.assertions(2);
 

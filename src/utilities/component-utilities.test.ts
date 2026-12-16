@@ -24,7 +24,7 @@ function getParenthesizedExpressionFixture(): ESTree.ParenthesizedExpression {
 }
 
 describe("component utilities", () => {
-	describe("getJSXAttributeName", () => {
+	describe(getJSXAttributeName, () => {
 		it("should return the local name for namespaced JSX attributes", ({ expect }) => {
 			expect.assertions(1);
 
@@ -36,7 +36,7 @@ describe("component utilities", () => {
 		});
 	});
 
-	describe("isSimpleExpression", () => {
+	describe(isSimpleExpression, () => {
 		it("should unwrap parenthesized expressions", ({ expect }) => {
 			expect.assertions(1);
 

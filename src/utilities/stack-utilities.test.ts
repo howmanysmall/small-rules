@@ -2,7 +2,7 @@ import { describe, it } from "vitest";
 
 import { mergeIntoStackTop } from "$oxc-utilities/stack-utilities";
 
-describe("mergeIntoStackTop", () => {
+describe(mergeIntoStackTop, () => {
 	it("should merge updates into the top entry only", ({ expect }) => {
 		expect.assertions(1);
 

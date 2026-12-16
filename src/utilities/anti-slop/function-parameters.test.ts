@@ -130,7 +130,7 @@ function requireFirstParameter(owner: HasParameters): ESTree.ParamPattern {
 	return parameter;
 }
 
-describe("getFunctionParameterTypeAnnotation", () => {
+describe(getFunctionParameterTypeAnnotation, () => {
 	it.for([
 		["identifier", "function f(value: string): void {}", "TSStringKeyword"],
 		["rest element", "function f(...values: string[]): void {}", "TSArrayType"],
@@ -186,7 +186,7 @@ describe("getFunctionParameterTypeAnnotation", () => {
 	});
 });
 
-describe("unwrapFunctionParameter", () => {
+describe(unwrapFunctionParameter, () => {
 	it.for([
 		["identifier", "function f(value: string): void {}", "Identifier"],
 		["default-value", 'function f(value: string = "default"): void {}', "Identifier"],
@@ -211,7 +211,7 @@ describe("unwrapFunctionParameter", () => {
 	});
 });
 
-describe("getFunctionParameterBindingName", () => {
+describe(getFunctionParameterBindingName, () => {
 	it.for([
 		["simple parameter", "function f(value: string): void {}", "value"],
 		["default-value parameter", 'function f(value: string = "default"): void {}', "value"],
@@ -238,7 +238,7 @@ describe("getFunctionParameterBindingName", () => {
 	});
 });
 
-describe("containsUnknownType", () => {
+describe(containsUnknownType, () => {
 	it.for([
 		["bare unknown", "let _v: unknown;", "TSUnknownKeyword", true],
 		["union with unknown", "let _v: string | unknown;", "TSUnionType", true],

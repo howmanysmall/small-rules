@@ -2,7 +2,7 @@ import { describe, it } from "vitest";
 
 import { startsWithVerb } from "$oxc-utilities/english-utilities";
 
-describe("startsWithVerb", () => {
+describe(startsWithVerb, () => {
 	it("should accept names that start with a programming verb", ({ expect }) => {
 		expect.assertions(2);
 

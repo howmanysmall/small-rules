@@ -67,7 +67,7 @@ function collectTypes(source: HarnessSourceCode): Array<ESTree.TSType> {
 	return collected;
 }
 
-describe("classifyUnsafeDictionary", () => {
+describe(classifyUnsafeDictionary, () => {
 	it.for([
 		[
 			"caller and callee parameters with the same name",
@@ -283,7 +283,7 @@ describe("classifyUnsafeDictionary", () => {
 	});
 });
 
-describe("classifyUnsafeDictionaryValue", () => {
+describe(classifyUnsafeDictionaryValue, () => {
 	it("classifies direct value types including intersections and wrappers", ({ expect }) => {
 		expect.assertions(6);
 
@@ -546,7 +546,7 @@ function clearIndexTypeAnnotations(literal: ESTree.TSTypeLiteral): ESTree.TSType
 	return literal;
 }
 
-describe("classifyWideningTarget", () => {
+describe(classifyWideningTarget, () => {
 	it.for([
 		[
 			"a transparent generic key alias",

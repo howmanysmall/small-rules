@@ -2,7 +2,7 @@ import { describe, it } from "vitest";
 
 import { formatJsonSource, toTsConfigSource } from "$documentation/utilities/oxlint-config";
 
-describe("formatJsonSource", () => {
+describe(formatJsonSource, () => {
 	it("restores tab indentation when MDX strips it", ({ expect }) => {
 		expect.assertions(1);
 
@@ -24,7 +24,7 @@ describe("formatJsonSource", () => {
 	});
 });
 
-describe("toTsConfigSource", () => {
+describe(toTsConfigSource, () => {
 	it("converts a plugin registration block to a defineConfig module", ({ expect }) => {
 		expect.assertions(1);
 

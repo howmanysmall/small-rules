@@ -2,7 +2,7 @@ import { describe, it } from "vitest";
 
 import { isStringArray, isStringRecord } from "$oxc-utilities/type-utilities";
 
-describe("isStringArray", () => {
+describe(isStringArray, () => {
 	it("should reject arrays containing non-string items", ({ expect }) => {
 		expect.assertions(1);
 
@@ -12,7 +12,7 @@ describe("isStringArray", () => {
 	});
 });
 
-describe("isStringRecord", () => {
+describe(isStringRecord, () => {
 	it("should reject records containing non-string values", ({ expect }) => {
 		expect.assertions(1);
 

@@ -26,7 +26,7 @@ const pinnedFixture = {
 
 const denyFixture = { from: "no-warn", to: "no-print" } satisfies RuleRelationPair;
 
-describe("parseGeneratedRelations", () => {
+describe(parseGeneratedRelations, () => {
 	it("parses the committed generated relation document", ({ expect }) => {
 		expect.assertions(1);
 
@@ -92,7 +92,7 @@ describe("parseGeneratedRelations", () => {
 	});
 });
 
-describe("isDirectedKind", () => {
+describe(isDirectedKind, () => {
 	it("knows which relation kinds carry direction", ({ expect }) => {
 		expect.assertions(4);
 
@@ -103,7 +103,7 @@ describe("isDirectedKind", () => {
 	});
 });
 
-describe("mergeRelations", () => {
+describe(mergeRelations, () => {
 	it("returns generated relations when no overrides apply", ({ expect }) => {
 		expect.assertions(1);
 
@@ -145,7 +145,7 @@ describe("mergeRelations", () => {
 	});
 });
 
-describe("getRelatedRules", () => {
+describe(getRelatedRules, () => {
 	it("returns the same relation from both endpoints", ({ expect }) => {
 		expect.assertions(2);
 

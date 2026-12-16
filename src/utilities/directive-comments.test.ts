@@ -44,7 +44,7 @@ function getSourceCodeWithComments(comments: Array<Comment>): SourceCode {
 	return sourceCode as SourceCode;
 }
 
-describe("getOptionalStringArrayProperty", () => {
+describe(getOptionalStringArrayProperty, () => {
 	it("should return a string array property copy", ({ expect }) => {
 		expect.assertions(1);
 
@@ -63,7 +63,7 @@ describe("getOptionalStringArrayProperty", () => {
 	});
 });
 
-describe("isDisableDirectiveKind", () => {
+describe(isDisableDirectiveKind, () => {
 	it("should distinguish disable directives from enable directives", ({ expect }) => {
 		expect.assertions(2);
 
@@ -72,7 +72,7 @@ describe("isDisableDirectiveKind", () => {
 	});
 });
 
-describe("parseDirectiveComment", () => {
+describe(parseDirectiveComment, () => {
 	it("should parse directive kind, value, and description", ({ expect }) => {
 		expect.assertions(1);
 
@@ -213,7 +213,7 @@ describe("directive locations", () => {
 	});
 });
 
-describe("computeDisabledArea", () => {
+describe(computeDisabledArea, () => {
 	it("should track block disable and enable ranges", ({ expect }) => {
 		expect.assertions(1);
 

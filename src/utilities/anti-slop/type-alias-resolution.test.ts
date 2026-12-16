@@ -1034,7 +1034,7 @@ function resolveNext(
 	return resolution === undefined ? undefined : resolveTypeReference(resolution, environment);
 }
 
-describe("createTypeAliasEnvironment", () => {
+describe(createTypeAliasEnvironment, () => {
 	it("returns the same immutable environment for repeated requests on one program", () => {
 		expect.assertions(1);
 

@@ -6,7 +6,7 @@ import {
 	getRulePageSections,
 } from "$documentation/data/rule/rule-page-sections";
 
-describe("getRulePageSections", () => {
+describe(getRulePageSections, () => {
 	it("lists every section a rule page renders, in page order", ({ expect }) => {
 		expect.assertions(1);
 
@@ -36,7 +36,7 @@ describe("getRulePageSections", () => {
 	});
 });
 
-describe("findRuleNameByPath", () => {
+describe(findRuleNameByPath, () => {
 	it("finds the rule a docs entry documents", ({ expect }) => {
 		expect.assertions(1);
 
@@ -50,7 +50,7 @@ describe("findRuleNameByPath", () => {
 	});
 });
 
-describe("appendRulePageSections", () => {
+describe(appendRulePageSections, () => {
 	it("adds the sections after the overview as top-level entries", ({ expect }) => {
 		expect.assertions(1);
 

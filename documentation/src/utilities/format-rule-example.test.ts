@@ -14,7 +14,7 @@ function createExample(overrides: Partial<RuleExample>): RuleExample {
 	};
 }
 
-describe("formatExampleSnippetAsync", () => {
+describe(formatExampleSnippetAsync, () => {
 	it("expands single-line classes, enums, interfaces, and blocks across multiple lines", async ({ expect }) => {
 		expect.assertions(4);
 
@@ -68,7 +68,7 @@ describe("formatExampleSnippetAsync", () => {
 	});
 });
 
-describe("formatRuleExampleAsync", () => {
+describe(formatRuleExampleAsync, () => {
 	it("formats both code and non-empty string output using language rather than extensionless filename", async ({
 		expect,
 	}) => {

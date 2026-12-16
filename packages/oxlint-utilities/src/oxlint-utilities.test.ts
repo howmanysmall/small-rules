@@ -247,7 +247,7 @@ describe("ast node guards", () => {
 	});
 });
 
-describe("isTsTypeAssertion", () => {
+describe(isTsTypeAssertion, () => {
 	it("should recognize TypeScript type assertion nodes", ({ expect }) => {
 		expect.assertions(1);
 
@@ -267,7 +267,7 @@ describe("isTsTypeAssertion", () => {
 	});
 });
 
-describe("getTypeAnnotationFromBinding", () => {
+describe(getTypeAnnotationFromBinding, () => {
 	it("returns the annotation of an annotated binding and nothing for a bare one", ({ expect }) => {
 		expect.assertions(1);
 
@@ -281,7 +281,7 @@ describe("getTypeAnnotationFromBinding", () => {
 	});
 });
 
-describe("isUnbracedControlBody", () => {
+describe(isUnbracedControlBody, () => {
 	it("is true only for a statement that is itself a control-flow body", ({ expect }) => {
 		expect.assertions(2);
 
@@ -293,7 +293,7 @@ describe("isUnbracedControlBody", () => {
 	});
 });
 
-describe("getStatementList", () => {
+describe(getStatementList, () => {
 	it("lists the statements a node sits among, and nothing for other parents", ({ expect }) => {
 		expect.assertions(7);
 
@@ -319,7 +319,7 @@ describe("getStatementList", () => {
 	});
 });
 
-describe("isConstAssertion", () => {
+describe(isConstAssertion, () => {
 	it("is true only for an `as const` assertion", ({ expect }) => {
 		expect.assertions(1);
 
