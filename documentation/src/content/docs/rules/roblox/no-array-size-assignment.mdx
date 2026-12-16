@@ -7,8 +7,8 @@ import RulePage from "$components/rule-page.astro";
 <RulePage rule="no-array-size-assignment">
 	<Fragment slot="rationale">
 		<p>
-			`array[array.size()] = value` works but it's goofy. Use `array.push(value)`. Clearer, faster, and it
-			matches what every JS dev expects. Better still, use `array[size++] = value` like what was mentioned in the
+			`array[array.size()] = value` works but it's goofy. Use `array.push(value)`. Clearer, faster, and it matches
+			what every JS dev expects. Better still, use `array[size++] = value` like what was mentioned in the
 			rationale for `no-increment-decrement`.
 		</p>
 		<p>

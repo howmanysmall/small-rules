@@ -7,8 +7,8 @@ import RulePage from "$components/rule-page.astro";
 <RulePage rule="no-restricted-property-assignment">
 	<Fragment slot="rationale">
 		<p>
-			Sometimes you need to ban writes to a global's property. `this.foo = bar` is fine, but `globalThis.foo
-			= bar` or `_G.__DEV__`? Maybe not.
+			Sometimes you need to ban writes to a global's property. `this.foo = bar` is fine, but `globalThis.foo =
+			bar` or `_G.__DEV__`? Maybe not.
 		</p>
 		<p>
 			This blocks assignment and update expressions such as `x.prop = y` and `x.prop++` on matched objects. Reads
