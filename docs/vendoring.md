@@ -17,10 +17,10 @@ That module is the only place a component is described. Do not hand-edit either 
     // SPDX-License-Identifier: MIT
     ```
 
-    For vendored `*.md` files, use `<!--` / `-->` instead of `//`.
+   For vendored `*.md` files, use `<!--` / `-->` instead of `//`.
 
-    This header is for people reading the source tree. It is not what satisfies the
-    upstream license — minification strips it — so it is a courtesy, not the obligation.
+   This header is for people reading the source tree. It is not what satisfies the
+   upstream license — minification strips it — so it is a courtesy, not the obligation.
 
 2. **Add one entry** to `VENDORED_COMPONENTS`:
 
