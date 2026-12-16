@@ -87,6 +87,7 @@ export async function getOxlintAsync({
 			},
 			componentExts: ["astro"],
 			eslintPlugin: false,
+			formatter: "standalone",
 			formatters: { oxfmtOptions },
 			ignores: [
 				...baseIgnores,

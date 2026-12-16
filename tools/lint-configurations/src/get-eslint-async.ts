@@ -28,6 +28,7 @@ export async function getEslintAsync(tsconfigPath: string): Promise<LintConfigur
 				performanceImprovements: true,
 			},
 			eslintPlugin: true,
+			formatter: "standalone",
 			formatters: {
 				css: true,
 				graphql: true,
