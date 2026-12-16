@@ -30,6 +30,7 @@
 		"yuku": "catalog:runtime"
 	},
 	"devDependencies": {
+		"@small-rules/ts-reset": "workspace:*",
 		"@small-rules/vite-configuration": "workspace:*",
 		"@total-typescript/ts-reset": "catalog:types",
 		"@types/node": "catalog:types",

@@ -173,6 +173,7 @@ export async function getOxlintAsync({
 							"**/*.scss",
 							"**/*.less",
 							"**/*.sass",
+							"@small-rules/ts-reset",
 							"@total-typescript/ts-reset",
 							"$configure-arktype",
 							"$polyfill",
