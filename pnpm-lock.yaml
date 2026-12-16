@@ -197,8 +197,8 @@ catalogs:
       specifier: 0.18.5
       version: 0.18.5
     '@ark/aot':
-      specifier: 3.0.7
-      version: 3.0.7
+      specifier: 3.0.10
+      version: 3.0.10
     publint:
       specifier: 0.3.25
       version: 0.3.25
@@ -318,8 +318,8 @@ catalogs:
       specifier: 18.6.0
       version: 18.6.0
     eslint-plugin-oxfmt:
-      specifier: 0.36.0
-      version: 0.36.0
+      specifier: 0.37.0
+      version: 0.37.0
     eslint-plugin-perfectionist:
       specifier: 5.14.0
       version: 5.14.0
@@ -377,14 +377,14 @@ catalogs:
       version: 4.1.0
   runtime:
     arktype:
-      specifier: 3.0.7
-      version: 3.0.7
+      specifier: 3.0.10
+      version: 3.0.10
     effect:
       specifier: 4.2.1
       version: 4.2.1
     ignore:
-      specifier: 7.0.17
-      version: 7.0.17
+      specifier: 7.0.18
+      version: 7.0.18
     minimatch:
       specifier: 11.0.13
       version: 11.0.13
@@ -408,8 +408,8 @@ catalogs:
       specifier: 22.0.1
       version: 22.0.1
     '@openrouter/sdk':
-      specifier: 1.5.228
-      version: 1.5.228
+      specifier: 1.5.237
+      version: 1.5.237
     '@std/msgpack':
       specifier: npm:@jsr/std__msgpack@1.0.3
       version: 1.0.3
@@ -518,11 +518,11 @@ catalogs:
       specifier: 1.7.0
       version: 1.7.0
     '@mdx-js/language-server':
-      specifier: 0.6.4
-      version: 0.6.4
+      specifier: 0.7.0
+      version: 0.7.0
     '@turbo/gen':
-      specifier: 2.11.14
-      version: 2.11.14
+      specifier: 2.11.15
+      version: 2.11.15
     bumpp:
       specifier: 12.3.0
       version: 12.3.0
@@ -545,8 +545,8 @@ catalogs:
       specifier: 7.1.0-rc.5
       version: 7.1.0-rc.5
     turbo:
-      specifier: 2.11.14
-      version: 2.11.14
+      specifier: 2.11.15
+      version: 2.11.15
     typescript:
       specifier: npm:@typescript/typescript6@^6.0.2
       version: 6.0.2
@@ -584,7 +584,7 @@ overrides:
   '@isentinel/eslint-config>eslint-plugin-jest-extended': 3.0.1
   '@isentinel/eslint-config>eslint-plugin-jsdoc': 65.8.3
   '@isentinel/eslint-config>eslint-plugin-n': 18.6.0
-  '@isentinel/eslint-config>eslint-plugin-oxfmt': 0.36.0
+  '@isentinel/eslint-config>eslint-plugin-oxfmt': 0.37.0
   '@isentinel/eslint-config>eslint-plugin-perfectionist': 5.14.0
   '@isentinel/eslint-config>eslint-plugin-pnpm': 1.9.1
   '@isentinel/eslint-config>eslint-plugin-react-jsx': 5.30.9
@@ -609,13 +609,13 @@ importers:
     dependencies:
       arktype:
         specifier: catalog:runtime
-        version: 3.0.7
+        version: 3.0.10
       effect:
         specifier: catalog:runtime
         version: 4.2.1
       ignore:
         specifier: catalog:runtime
-        version: 7.0.17
+        version: 7.0.18
       minimatch:
         specifier: catalog:runtime
         version: 11.0.13
@@ -634,7 +634,7 @@ importers:
         version: 0.18.5
       '@ark/aot':
         specifier: catalog:build
-        version: 3.0.7(@typescript/typescript6@6.0.2)(arktype@3.0.7)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.5.0)(tsrs@7.1.0-rc.5)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 3.0.10(@typescript/typescript6@6.0.2)(arktype@3.0.10)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.5.0)(tsrs@7.1.0-rc.5)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@biomejs/biome':
         specifier: catalog:lint
         version: 2.6.11
@@ -664,7 +664,7 @@ importers:
         version: 1.7.0(@typescript/typescript6@6.0.2)(jiti@2.7.0)(supports-color@10.2.2)(tsrs@7.1.0-rc.5)
       '@mdx-js/language-server':
         specifier: catalog:tooling
-        version: 0.6.4(@typescript/typescript6@6.0.2)(@volar/language-service@2.4.28(@typescript/typescript6@6.0.2))(supports-color@10.2.2)
+        version: 0.7.0(supports-color@10.2.2)
       '@small-rules/arktype-utilities':
         specifier: workspace:*
         version: link:packages/arktype-utilities
@@ -760,7 +760,7 @@ importers:
         version: 18.6.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
       eslint-plugin-oxfmt:
         specifier: catalog:lint
-        version: 0.36.0(@astrojs/compiler-rs@0.5.3)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(oxfmt@0.83.0(@astrojs/compiler-rs@0.5.3))
+        version: 0.37.0(@astrojs/compiler-rs@0.5.3)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(oxfmt@0.83.0(@astrojs/compiler-rs@0.5.3))
       eslint-plugin-perfectionist:
         specifier: catalog:lint
         version: 5.14.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(tsrs@7.1.0-rc.5)
@@ -832,7 +832,7 @@ importers:
         version: 7.1.0-rc.5
       turbo:
         specifier: catalog:tooling
-        version: 2.11.14
+        version: 2.11.15
       type-fest:
         specifier: catalog:types
         version: 6.0.3
@@ -853,7 +853,7 @@ importers:
     dependencies:
       arktype:
         specifier: catalog:runtime
-        version: 3.0.7
+        version: 3.0.10
       effect:
         specifier: catalog:runtime
         version: 4.2.1
@@ -875,7 +875,7 @@ importers:
         version: link:../packages/arktype-utilities
       arktype:
         specifier: catalog:runtime
-        version: 3.0.7
+        version: 3.0.10
 
   .opencode/packages/plugins/env-protection:
     dependencies:
@@ -941,7 +941,7 @@ importers:
         version: 5.3.2
       arktype:
         specifier: catalog:runtime
-        version: 3.0.7
+        version: 3.0.10
       astro:
         specifier: catalog:frontend
         version: 7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -975,7 +975,7 @@ importers:
     devDependencies:
       '@ark/aot':
         specifier: catalog:build
-        version: 3.0.7(@typescript/typescript6@6.0.2)(arktype@3.0.7)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rolldown@1.5.0)(tsrs@7.1.0-rc.5)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 3.0.10(@typescript/typescript6@6.0.2)(arktype@3.0.10)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rolldown@1.5.0)(tsrs@7.1.0-rc.5)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@astrojs/check':
         specifier: catalog:frontend
         version: 0.9.12(@emnapi/runtime@1.11.3)(@typescript/typescript6@6.0.2)(prettier@3.10.1)
@@ -1023,7 +1023,7 @@ importers:
     dependencies:
       arktype:
         specifier: catalog:runtime
-        version: 3.0.7
+        version: 3.0.10
     devDependencies:
       '@small-rules/vite-configuration':
         specifier: workspace:*
@@ -1036,7 +1036,7 @@ importers:
     dependencies:
       arktype:
         specifier: catalog:runtime
-        version: 3.0.7
+        version: 3.0.10
     devDependencies:
       '@small-rules/arktype-utilities':
         specifier: workspace:*
@@ -1091,7 +1091,7 @@ importers:
         version: 22.0.1
       '@openrouter/sdk':
         specifier: catalog:scripts
-        version: 1.5.228
+        version: 1.5.237
       '@small-rules/arktype-utilities':
         specifier: workspace:*
         version: link:../packages/arktype-utilities
@@ -1115,7 +1115,7 @@ importers:
         version: 4.5.1
       arktype:
         specifier: catalog:runtime
-        version: 3.0.7
+        version: 3.0.10
       boxen:
         specifier: catalog:scripts
         version: 9.0.0
@@ -1247,7 +1247,7 @@ importers:
         version: link:../../packages/arktype-utilities
       arktype:
         specifier: catalog:runtime
-        version: 3.0.7
+        version: 3.0.10
       smol-toml:
         specifier: catalog:scripts
         version: 1.9.1
@@ -1263,7 +1263,7 @@ importers:
     dependencies:
       arktype:
         specifier: catalog:runtime
-        version: 3.0.7
+        version: 3.0.10
       effect:
         specifier: catalog:runtime
         version: 4.2.1
@@ -1297,7 +1297,7 @@ importers:
     dependencies:
       '@ark/aot':
         specifier: catalog:build
-        version: 3.0.7(@typescript/typescript6@6.0.2)(arktype@3.0.7)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rolldown@1.5.0)(tsrs@7.1.0-rc.5)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 3.0.10(@typescript/typescript6@6.0.2)(arktype@3.0.10)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rolldown@1.5.0)(tsrs@7.1.0-rc.5)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@vitiate/core':
         specifier: catalog:test
         version: 0.3.1(@typescript/typescript6@6.0.2)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
@@ -1325,7 +1325,7 @@ importers:
         version: link:../../packages/string-utilities
       arktype:
         specifier: catalog:runtime
-        version: 3.0.7
+        version: 3.0.10
       tinyexec:
         specifier: catalog:scripts
         version: 1.5.1
@@ -1335,7 +1335,7 @@ importers:
         version: link:../../tools/vite-configuration
       '@turbo/gen':
         specifier: catalog:tooling
-        version: 2.11.14(@types/node@26.6.12)
+        version: 2.11.15(@types/node@26.6.12)
       '@types/node':
         specifier: catalog:types
         version: 26.6.12
@@ -1365,11 +1365,11 @@ packages:
     resolution: {integrity: sha512-9ytjzGwxjm9Uz7I9avfbt5vlQt6uk9uRRESzJjqrznl6WKvI6dwYTo+vJ3U02Wrq/mR3iql/PzhvHhKdJIAjDQ==}
     engines: {node: '>=20'}
 
-  '@ark/aot@3.0.7':
-    resolution: {integrity: sha512-4b+2F5DHYCkBrFFJH2iMA2VePEh37DQzVv/Ybc3FYOIrCGCTc1RlFrFX7dBSiIBCfFllYTyVW/wCZFfoq2Ry+w==}
+  '@ark/aot@3.0.10':
+    resolution: {integrity: sha512-IG2HbDT5Uny1b6LVQ58Gw8dfs+n8lrUwJu5BU4PPyVaepiLs4kuYQpKzhKkS2S6p1xX7w8yojOjyRR6l/RRL/w==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
-      arktype: 3.0.7
+      arktype: 3.0.10
       eslint: '>=9'
       tsrs: '*'
       typescript: '>=5.5'
@@ -3712,12 +3712,12 @@ packages:
   '@loaderkit/resolve@1.0.6':
     resolution: {integrity: sha512-G8FdIoF5CypfwmD9rl8BXod5HDn8JqB0CCNBXDTaRZ+yRYhARrrSToX1zg1zy9jX3zLqigsELwhT4gNtkdQAUg==}
 
-  '@mdx-js/language-server@0.6.4':
-    resolution: {integrity: sha512-FuHTy1Uvs2/I0ULSsGK+F+gja/1jvGhx6Mtnqw93jIIPh+3oQEtX4fpCh5wpdQPK9aaef+DKwGXttOTKZV/DBw==}
+  '@mdx-js/language-server@0.7.0':
+    resolution: {integrity: sha512-u+8j5Qp6bW0rAwR/fAwb94iYe3d0PzMXvPLvJjqRAzX3kJLVwr1nZf8B8JAe88N42alTFfQGGbgJVfvfT7+8dQ==}
     hasBin: true
 
-  '@mdx-js/language-service@0.7.4':
-    resolution: {integrity: sha512-HwiY245uxVCeEzANOOCX0fbRGsVItjVv9guNCBQPWWrTEcy71KhPZ28MNEQy82fiSUUfIpMxzgUUCdQGGCh3uA==}
+  '@mdx-js/language-service@0.8.0':
+    resolution: {integrity: sha512-uf1zl5G/+SgZbgSCsl1GI/SKx+zAW8mLkxsfB3aR66z4eDYteVC0YwoOtKlNV1hAYQ4nH1bvftvuPTPg+9pEEQ==}
 
   '@mitata/counters@0.0.8':
     resolution: {integrity: sha512-f11w0Y1ETFlarDP7CePj8Z+y8Gv5Ax4gMxWsEwrqh0kH/YIY030Ezx5SUJeQg0YPTZ2OHKGcLG1oGJbIqHzaJA==}
@@ -3915,8 +3915,8 @@ packages:
   '@opencode/util@2.5.1':
     resolution: {integrity: sha512-r05IRg3Dkjxis/SQ6lVMat5uQhPNQiXOWtqPfI3sLf88VcweOV9NwcUMZ9etOpyCPKRd5cWMZC8f1F47zqG6sA==}
 
-  '@openrouter/sdk@1.5.228':
-    resolution: {integrity: sha512-1wAvfMHhHndNItcB6H7VywigRu6KriSk9/SHV1T9fWYjftikd+DXMyrUWuzcSxq2RnSk+M3ZOBrLV42mlqokrg==}
+  '@openrouter/sdk@1.5.237':
+    resolution: {integrity: sha512-I8vHGC3C2Y0snP8Grg6rBHHR2iZiYtXeg+L+urgu/knhOSuRaJM8Y4NuZlQxwalSUYP4GSloO6OXdpk0NcxuZQ==}
 
   '@opentelemetry/api-logs@0.220.0':
     resolution: {integrity: sha512-CmVa4ImJ+ynfrPMNaAXHET6Bhb44SwzmfyVJFq9ni2jgXJR/l7C6gfVFddNmHP+ZOkP9cf4f9DBe68qVLTHc9w==}
@@ -5933,37 +5933,37 @@ packages:
     resolution: {integrity: sha512-Y8cK9aggNRsqJVaKUlEYs4s7CvQ1b1ta2DVPyAimb0I2qhzjNk+A+mxvll/klL0RlfuIUei8BF7YWiua4kQqww==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  '@turbo/darwin-64@2.11.14':
-    resolution: {integrity: sha512-ti7YYdhZf2RemBVwDAl1fp3GfpnmSX/mT6tfMzAroFhg6r/b4fB+bTUGLCH8sHDe4Bg2uy91mM4ASsrc84NDRg==}
+  '@turbo/darwin-64@2.11.15':
+    resolution: {integrity: sha512-blAnL9PI8FSDBWSRd29nj4ejSfNPC+jYN2cdJClvj+lS4DXESbwBdddelcykhVQ+W+KOctYFR7SoKCqB1hHwvw==}
     cpu: [x64]
     os: [darwin]
 
-  '@turbo/darwin-arm64@2.11.14':
-    resolution: {integrity: sha512-4kT3JrXkyn9DHvBmwkFJBxN1uz83cXoHl/JSlwyi2QADpVhb63Wj8ItRFNssOQcIl5siU44EL0eiXz7JIBQrng==}
+  '@turbo/darwin-arm64@2.11.15':
+    resolution: {integrity: sha512-LRTLVdZ9uW52yc7fSQnsvVM9Ka0eCM+BVjYoKzO2u0Z0lGKQUhgT6P4rKODKb+coMzv2Pw7IJbGOCM7CRfLYag==}
     cpu: [arm64]
     os: [darwin]
 
-  '@turbo/gen@2.11.14':
-    resolution: {integrity: sha512-AARR5MHeAwk+LmfzMWCzR3Tb1pA55Zx8e1GirO6fwJUFqhDQhhTbrSMmUBqABVgJ/JWjsIxZUW91DlewEzFlLg==}
+  '@turbo/gen@2.11.15':
+    resolution: {integrity: sha512-FVJlJ5/yLSxAgaylHZHGp0cCA53sLUcm2p6115x0eSu0yXAf+jeD/0xv5yZJuPSMup9UClkBk9KIqOH1vJ5O3A==}
     hasBin: true
 
-  '@turbo/linux-64@2.11.14':
-    resolution: {integrity: sha512-AqmDeAQy8w4ABe4PQ9letFbE6OW/2VZu+O6yG9mxTPoXtc4kMR3sG6k4oJnzrt01bc7S5csVgxL80zqbp8NMOA==}
+  '@turbo/linux-64@2.11.15':
+    resolution: {integrity: sha512-SK5v/91F8fJ6ovOgprL8Fpxop4G9q4lobNrSDO4xxso5OnM1XG0GXqgH72o2rqQFOwKSkDhlwGcUY7NpvKfVNw==}
     cpu: [x64]
     os: [android, linux]
 
-  '@turbo/linux-arm64@2.11.14':
-    resolution: {integrity: sha512-iOWbqKASlqtE0hvOAgvdxZkAeC/oeZIzkGNpwjXFHZh+VpGo83PkB5e+LHY04f0/0xxOfCTD75fQ4QCKjGk6Mw==}
+  '@turbo/linux-arm64@2.11.15':
+    resolution: {integrity: sha512-ATzLQZg++jxMs4XUw1ogaYLtwodXOQRzEUif7xd69DakvfNo6lYJEgDwgcaVtLIGAXqLRt4eNIOtlhoeajzRww==}
     cpu: [arm64]
     os: [android, linux]
 
-  '@turbo/windows-64@2.11.14':
-    resolution: {integrity: sha512-Yg1b0RZLzcahJiaJKkYdPkFzZjrNBoffe+3moSXsXlHQQD5SW7hrn6xLhwtRdUCjK3wmQbaM9Dt/vKoNun2O5Q==}
+  '@turbo/windows-64@2.11.15':
+    resolution: {integrity: sha512-LgFkFZyL4rDuZ57EvRlnvTilvtel87yrlOmb/hhJzzeE4zxuFjzEWWB68jQ1K/pk0RgvLKI6lRl15hMiwSpDyg==}
     cpu: [x64]
     os: [win32]
 
-  '@turbo/windows-arm64@2.11.14':
-    resolution: {integrity: sha512-jPN+YTn5XkP7OY8Wh2qhdbF4XuBCFjIJDAwse2Vp3hHVCxGnosnKYr4bf7Mm1qECxWdeipFObb9WMhA3fvhEAA==}
+  '@turbo/windows-arm64@2.11.15':
+    resolution: {integrity: sha512-KV0AexqRhvcfoqTIf/ajlgshMa6pBNUENruU7rcU8ZBBmSsoiCpKYHOKKC1CykE7qTbyjVzX5tVpFn8NwNNOEg==}
     cpu: [arm64]
     os: [win32]
 
@@ -6436,10 +6436,6 @@ packages:
     peerDependencies:
       acorn: ^6.0.0 || ^7.0.0 || ^8.0.0
 
-  acorn-loose@8.5.2:
-    resolution: {integrity: sha512-PPvV6g8UGMGgjrMu+n/f9E/tCSkNQ2Y97eFvuVdJfG11+xdIeDcLyNdC8SHcrHbRqkfwLASdplyR6B6sKM1U4A==}
-    engines: {node: '>=0.4.0'}
-
   acorn@8.19.2:
     resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
@@ -6559,8 +6555,8 @@ packages:
   arktype@3.0.0-beta.1:
     resolution: {integrity: sha512-JNBPjXOyFT+vlkKTVaWj5X4SzG549cSNzvJ7qkD6D7VzSsYReBv4AATYRkRBzFjg/wBwMoEFvOtKXY1JQ08f8g==}
 
-  arktype@3.0.7:
-    resolution: {integrity: sha512-IEVnYOc2NbEVUktQ6TfIhZL7zzHhl5vZnSQDCjjsZrqZ4BEuHwXLf9wlAjAbPqgRotNE9u3rh6er1+bJ0iCsLA==}
+  arktype@3.0.10:
+    resolution: {integrity: sha512-PLhv5s5u3eOzejotzP3m8z0s09BL6bui0jPZdB6UcM4tTUSIa4BdelXoCM8L+fElTzqExMw9XHSQniPSUQ6meg==}
     hasBin: true
 
   array-timsort@1.0.3:
@@ -6976,9 +6972,6 @@ packages:
     peerDependencies:
       '@cspell/cspell-types': 10.7.0
 
-  css-select@5.2.2:
-    resolution: {integrity: sha512-TizTzUddG/xYLA3NXodFM0fSbNizXjOKhqiQQwvhlspadZokn1KDy0NZFS0wuEubIYAV5/c1/lAr0TaaFXEXzw==}
-
   css-select@6.0.0:
     resolution: {integrity: sha512-rZZVSLle8v0+EY8QAkDWrKhpgt6SA5OtHsgBnsj6ZaLb5dmDVOWUDtQitd9ydxxvEjhewNudS6eTVU7uOyzvXw==}
 
@@ -6992,10 +6985,6 @@ packages:
   css-tree@3.2.1:
     resolution: {integrity: sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0}
-
-  css-what@6.2.2:
-    resolution: {integrity: sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==}
-    engines: {node: '>= 6'}
 
   css-what@7.0.0:
     resolution: {integrity: sha512-wD5oz5xibMOPHzy13CyGmogB3phdvcDaB5t0W/Nr5Z2O/agcB8YwOz6e2Lsp10pNDzBoDO9nVa3RGs/2BttpHQ==}
@@ -7460,13 +7449,13 @@ packages:
       typescript:
         optional: true
 
-  eslint-plugin-oxfmt@0.36.0:
-    resolution: {integrity: sha512-dJlOhgnPKIf4rtwY1Wr8vX25WdLjoK33zpbfTkJmPLCs27hxd/T8KnETWYttKCZIwKymzZTNYV2fcepYU/sh4Q==}
+  eslint-plugin-oxfmt@0.37.0:
+    resolution: {integrity: sha512-A64PioutxhqLGA8SUBdMOa117abmVgXPYrj1jniR0YmzBEmcg39VImXrKas3NgS2S6Ca2E0LXdVXBe/HFoaYTQ==}
     engines: {node: ^22.13.0 || >=24}
     peerDependencies:
-      '@astrojs/compiler-rs': ^0.5.0
+      '@astrojs/compiler-rs': ^0.5.0 || ^0.6.0
       eslint: ^9.5.0 || ^10.0.0
-      oxfmt: '>=0.82.0'
+      oxfmt: '>=0.83.0'
       svelte: '*'
     peerDependenciesMeta:
       '@astrojs/compiler-rs':
@@ -7640,9 +7629,6 @@ packages:
 
   estree-util-is-identifier-name@3.0.0:
     resolution: {integrity: sha512-hFtqIDZTIUZ9BXLb8y4pYGyk6+wekIivNVTcmvk8NoOh+VeRn5y6cEHzbURrWbfp1fIqdVipilzj+lfaadNZmg==}
-
-  estree-util-scope@1.0.1:
-    resolution: {integrity: sha512-B0np3dcdxqILX5e9nEi5/Fr4K7gL4oYFVPV1zRa2e9wRCbQoZZNWOZFYyoInvXUPJXBXjss+QXlWLJChDEHDkA==}
 
   estree-util-visit@2.0.0:
     resolution: {integrity: sha512-m5KgiH85xAhhW8Wta0vShLcUvOsh3LLPI2YVwcbio1l7E09NTLL1EyMZFM1OyWowoH0skScNbhOPl4kcBgzTww==}
@@ -7965,10 +7951,6 @@ packages:
   hastscript@9.0.3:
     resolution: {integrity: sha512-1ALZXSmCGmW3h8AMz4R4+QKSKFi7sNgXLVwmwB8FYVtl1CwQ3WDkSAEY/d5tp1g/vbQgq2s1WlHgfO3jbw1TsA==}
 
-  he@1.2.0:
-    resolution: {integrity: sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==}
-    hasBin: true
-
   hermes-estree@0.25.1:
     resolution: {integrity: sha512-0wUoCcLp+5Ev5pDW2OriHC2MJCbwLwuRx+gAqMTOkGKJJiBCLjtrvy4PWUGn6MIVefecRpzoOZ/UV6iGdOr+Cw==}
 
@@ -8047,8 +8029,8 @@ packages:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
     engines: {node: '>= 4'}
 
-  ignore@7.0.17:
-    resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
+  ignore@7.0.18:
+    resolution: {integrity: sha512-bI/oTzsM5+A0ZoAToYlhqkGAsbmxf8P2umUxhZXW12h2OzBYmy5BqRITFzd7FIzbS7fK15X4t6JmyzXgzdel+g==}
     engines: {node: '>= 4'}
 
   import-fresh@3.3.1:
@@ -8431,14 +8413,11 @@ packages:
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
 
-  linkify-it@5.0.2:
-    resolution: {integrity: sha512-ONTm2jCMAVZjgQa/Fy1kScXsuOoF5NPTsoFBdE1KVIZ2vAh/r9+Bqo+0jINCBYnavTPQZz38QzFTme79ENoN3Q==}
-
-  load-oxfmt-config@0.36.0:
-    resolution: {integrity: sha512-syE9MPXO5HcEppzeSBhnc4x1BxuzO0XZBQUOtmtlgzQ0tdyHigt/IEt/TTjVm+ZWo3QBYw1+7PPTa92LIgebNQ==}
+  load-oxfmt-config@0.37.0:
+    resolution: {integrity: sha512-916UyKsijKfDM4ojs4VSUEjIejY8HNq1OwY5l6O1q7LXhlQJmZK6+4IwtMGI+Mv/lIyfb2renL0ciq5xeuomMA==}
     engines: {node: ^22.13.0 || >=24}
     peerDependencies:
-      oxfmt: '>=0.82.0'
+      oxfmt: '>=0.83.0'
 
   locate-path@6.0.0:
     resolution: {integrity: sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==}
@@ -8492,8 +8471,8 @@ packages:
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
-  magic-string@1.4.5:
-    resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
+  magic-string@1.5.0:
+    resolution: {integrity: sha512-BwC5l3uC6a3G0/UsDKnicfm5ZMaXbvHxwxqMuAlJ4mhdEMgkYA/+1MhKTXEbhFYfbXfiaBUHHnf0Ye0r7mTXaw==}
 
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
@@ -8501,10 +8480,6 @@ packages:
   make-fetch-happen@15.0.6:
     resolution: {integrity: sha512-Je0fLJ0F5atA7F+eIlLzk+Wkcl57JDf4kf+EW8xiP5E31xOQxkIxTbgf1Oi1Lw9tRI9UEMRdI5Vz2xTzoNU1Jw==}
     engines: {node: ^20.17.0 || >=22.9.0}
-
-  markdown-it@14.3.3:
-    resolution: {integrity: sha512-L//tDAkjTjJCU6pBUSBTgs3Kg4InVaZuUZog/b6V12UKhcDQ7S78877ibbCanRExwPuYP1CZD7Gd2dxSy1GXRg==}
-    hasBin: true
 
   markdown-table@3.1.0:
     resolution: {integrity: sha512-xpeSCdM+B+6P3ncfgaB7FoDbtJ30xAe6Z18TGT7AgXJsHqCElCICZovQqdRMm7kHgpTyYv36EupqewoFFSB8vw==}
@@ -8516,8 +8491,8 @@ packages:
   mdast-util-directive@3.2.1:
     resolution: {integrity: sha512-KAzmHyiPBxPEgX9dh+uk6a9xivmiQIqAvRnQSMm3xkk+iX/EsXEXHT1CTGsMc3jerKDCbQbOgLEejfrUjRTnaw==}
 
-  mdast-util-find-and-replace@3.0.4:
-    resolution: {integrity: sha512-z4B5c6jrnJ1ltOQemhWYPBSAo6y42Z8Gt2yEgfgNTMcLSU59B8bfj8Z8AnAlJrBGLnqkdAUZ7jdDEqQw3KuipQ==}
+  mdast-util-find-and-replace@3.0.5:
+    resolution: {integrity: sha512-of3wZLEBWpK8mSYy8wmKnwyxfUKjhCkXxGLz45DVBqfcahTP37LscCK+0oAZh+ReZ5OunPDkB2zdGMIxrojLhw==}
 
   mdast-util-from-markdown@2.1.0:
     resolution: {integrity: sha512-KRLgmPaP2H1ul2bpoJkOS+9pAcDAAj9Nu1mqLnh8NLeJG5tlvj42TH80PIGBpROWlRXLk0lDrWNuZCFy/tsB4A==}
@@ -8525,8 +8500,8 @@ packages:
   mdast-util-frontmatter@2.0.1:
     resolution: {integrity: sha512-LRqI9+wdgC25P0URIJY9vwocIzCcksduHQ9OF2joxQoyTNVduwLAFUzjoopuRJbJAReaKrNQKAZKL3uCMugWJA==}
 
-  mdast-util-gfm-autolink-literal@2.1.0:
-    resolution: {integrity: sha512-Jx6QSK8wDo558Bcf7q+1pe0v81g2PVs09Hlvu9xJHmCFRF3sAPW7vXFVIAwBncs3sde92WbsVqNxwdqViA2XnQ==}
+  mdast-util-gfm-autolink-literal@2.1.2:
+    resolution: {integrity: sha512-rAlbZBGZfv2YRr6lSFGHTN305KkNawOYRRlbldFyPHnTlHJZwlGdzVwyIDvr3fxbhRbmJOSZc06c8H5Fgfu8Ng==}
 
   mdast-util-gfm-footnote@2.1.0:
     resolution: {integrity: sha512-sqpDWlsHn7Ac9GNZQMeUzPQSMzR6Wv0WKRNvQRg0KqHh02fpTz69Qc1QSseNX29bhz1ROIyNyxExfawVKTm1GQ==}
@@ -8546,26 +8521,11 @@ packages:
   mdast-util-math@3.0.0:
     resolution: {integrity: sha512-Tl9GBNeG/AhJnQM221bJR2HPvLOSnLE/T9cJI9tlc6zwQk2nPk/4f0cHkOdEixQPC/j8UtKDdITswvLAy1OZ1w==}
 
-  mdast-util-mdx-expression@2.0.1:
-    resolution: {integrity: sha512-J6f+9hUp+ldTZqKRSg7Vw5V6MqjATc+3E4gf3CFNcuZNWD8XdyI6zQ8GqH7f8169MM6P7hMBRDVGnn7oHB9kXQ==}
-
-  mdast-util-mdx-jsx@3.2.0:
-    resolution: {integrity: sha512-lj/z8v0r6ZtsN/cGNNtemmmfoLAFZnjMbNyLzBafjzikOM+glrjNHPlf6lQDOTccj9n5b0PPihEBbhneMyGs1Q==}
-
-  mdast-util-mdx@3.0.0:
-    resolution: {integrity: sha512-JfbYLAW7XnYTTbUsmpu0kdBUVe+yKVJZBItEjwyYJiDJuZ9w4eeaqks4HQO+R7objWgS2ymV60GYpI14Ug554w==}
-
-  mdast-util-mdxjs-esm@2.0.1:
-    resolution: {integrity: sha512-EcmOpxsZ96CvlP03NghtH1EsLtr0n9Tm4lPUJUBccV9RwUOneqSycg19n5HGzCf+10LozMRSObtVr3ee1WoHtg==}
-
   mdast-util-phrasing@4.1.0:
     resolution: {integrity: sha512-TqICwyvJJpBwvGAMZjj4J2n0X8QWp21b9l0o7eXyVJ25YNWYbJDVIyD1bZXE6WtV6RmKJVYmQAKWa0zWOABz2w==}
 
   mdast-util-to-hast@13.2.2:
     resolution: {integrity: sha512-l2pnmOuqs+SGLVpTVXnRLQu5v1AzvDe181404fbXzzqObVxrAnnVxapAP27pUwzLBL/ABIkgUhGlPVU7QSvIFg==}
-
-  mdast-util-to-markdown@2.2.4:
-    resolution: {integrity: sha512-aCsogoZ2Oz1EItAlC12A+/uGuzp+CWlDU0xZ3o5jbJaepLsOu2tlxpvHslnX5dRhspD1gxNVkBtYG0yMiIpXoQ==}
 
   mdast-util-to-markdown@2.2.6:
     resolution: {integrity: sha512-GDbyC4afP2aT/HEji0xCZw2EC3rx38tYMXPPM9nMPEVd9VF1876GjqxxIgne6IwrmywDRbMv4p1+uBNrmmAROA==}
@@ -8581,9 +8541,6 @@ packages:
 
   mdn-data@2.38.1:
     resolution: {integrity: sha512-Szm3orFLXzfE0+i+lTqxl37von6JY7Du5PRj7Lw6ScS4NiLVK5565eWJ9JkpImJ26OWkXXgX6r4Q51SZYcLHCw==}
-
-  mdurl@2.1.0:
-    resolution: {integrity: sha512-1+HBaOx0zi/dQWht8rNv9MYf9qqpqL/kxI0hXImU6Y547zM6Sni8BQibt7ifgMcYtQg41ao3Ivd6cnSM86inpg==}
 
   micromark-core-commonmark@2.0.4:
     resolution: {integrity: sha512-wxEeE8v8XVvOrxn1TZj74qYhAtTQsSqufHVS3uNVyT1MupXxhyaHk8/9xDNPh9BmL77QNDgWTkZ3RsYHB2ry7w==}
@@ -8629,9 +8586,6 @@ packages:
 
   micromark-extension-mdxjs-esm@3.0.0:
     resolution: {integrity: sha512-DJFl4ZqkErRpq/dAPyeWp15tGrcrrJho1hKK5uBS70BCtfrIFg81sqcTVu3Ta+KD1Tk5vAtBNElWxtAa+m8K9A==}
-
-  micromark-extension-mdxjs@3.0.0:
-    resolution: {integrity: sha512-A873fJfhnJ2siZyUrJ31l34Uqwy4xIFmvPY1oj+Ean5PHcPBYzEsvqvWGaWcfEIr11O5Dlw3p2y0tZWpKHDejQ==}
 
   micromark-factory-destination@2.0.1:
     resolution: {integrity: sha512-Xe6rDdJlkmbFRExpTOmRj9N3MaWmbAgdpSrBQvCFqhezUn4AHqJHbaEnfbVYYiexVSs//tqOdY/DxhjdCiJnIA==}
@@ -8875,9 +8829,6 @@ packages:
     resolution: {integrity: sha512-OMcPNvqTCFUnNaBlmdgq+lfNqY7gTiSmNRDjY3uAXRyudeKZEZxu3CLtjMQrx4zZxCX2b/mpNqTtwuCJgXhHkw==}
     engines: {node: ^20.17.0 || >=22.9.0}
     hasBin: true
-
-  node-html-parser@6.1.13:
-    resolution: {integrity: sha512-qIsTMOY4C/dAa5Q5vsobRpOOvPfC4pB61UVW2uSwZNUp0QU/jCekTal1vMmbO0DgdHeLUJpv/ARmDqErVxA3Sg==}
 
   node-mock-http@1.0.5:
     resolution: {integrity: sha512-KQyt/wLjG3TAc7DOUhpqWzgd4ERxR80JOlTK5VE5R1S12IaPVN5qkj4klBce9HPG1Njuup4Sb5bljaT34lIyjw==}
@@ -9336,10 +9287,6 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  punycode.js@2.3.1:
-    resolution: {integrity: sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==}
-    engines: {node: '>=6'}
-
   punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
@@ -9437,21 +9384,6 @@ packages:
 
   remark-directive@4.0.0:
     resolution: {integrity: sha512-7sxn4RfF1o3izevPV1DheyGDD6X4c9hrGpfdUpm7uC++dqrnJxIZVkk7CoKqcLm0VUMAuOol7Mno3m6g8cfMuA==}
-
-  remark-frontmatter@5.0.0:
-    resolution: {integrity: sha512-XTFYvNASMe5iPN0719nPrdItC9aU0ssC4v14mH1BCi1u0n1gAocqcujWUrByftZTbLhRtiKRyjYTSIOcr69UVQ==}
-
-  remark-gfm@4.0.1:
-    resolution: {integrity: sha512-1quofZ2RQ9EWdeN34S79+KExV1764+wCUGop5CPL1WGdD0ocPpu91lzPGbwWMECpEpd42kJGQwzRfyov9j4yNg==}
-
-  remark-mdx@3.1.1:
-    resolution: {integrity: sha512-Pjj2IYlUY3+D8x00UJsIOg5BEvfMyeI+2uLPn9VO9Wg4MEtN/VTIq2NEJQfde9PnX15KgtHyl9S0BcTnWrIuWg==}
-
-  remark-parse@11.0.0:
-    resolution: {integrity: sha512-FCxlKLNGknS5ba/1lmpYijMUzX2esxW5xQqjWxw2eHFfS2MSdaHVINFmhjo+qN1WhZhNimq0dZATN9pH0IDrpA==}
-
-  remark-stringify@11.0.0:
-    resolution: {integrity: sha512-1OSmLd3awB/t8qdoEOMazZkNsfVTeY4fTsgzcQFdXNq8ToTN4ZGwrMnlda4K6smTFKD+GRV6O48i6Z4iKgPPpw==}
 
   remeda@2.52.0:
     resolution: {integrity: sha512-PReYy2iQJbKq7t/4grlsew2rUKRgZYMRQOVjlxsl9+j8yQWfEdyuzJFPSF4kDmO11KoHSanilyHnG4xSBA21nQ==}
@@ -9996,8 +9928,8 @@ packages:
     resolution: {integrity: sha512-1h/Lnq9yajKY2PEbBadPXj3VxsDDu844OnaAo52UVmIzIvwwtBPIuNvkjuzBlTWpfJyUbG3ez0KSBibQkj4ojg==}
     engines: {node: '>=0.6.11 <=0.7.0 || >=0.7.3'}
 
-  turbo@2.11.14:
-    resolution: {integrity: sha512-Gbr1JioMrSQDTDOsDiyTslb5SHtmsoG51U9N10umeX/in6wvQL0Ph978WyMR1e4nc6L9j/xPFLdq/wMJRuEHbw==}
+  turbo@2.11.15:
+    resolution: {integrity: sha512-2nDMgdKFMaNHm7nqmtk7JDFXLOSG9EzAbSjdT1v1f9CZYAFg9l0tLtopDVpsZaOYPktJV5/ELqMJUjoUT3AGBQ==}
     hasBin: true
 
   type-check@0.4.0:
@@ -10044,9 +9976,6 @@ packages:
     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
     engines: {node: '>=14.17'}
     hasBin: true
-
-  uc.micro@2.1.0:
-    resolution: {integrity: sha512-ARDJmphmdvUk6Glw7y9DQ2bFkKBHwQHLi2lsaH6PPmz/Ka9sFOBsBluozhDltWmnv9u/cF6Rt87znRTPV+yp/A==}
 
   ufo@1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
@@ -10097,9 +10026,6 @@ packages:
   unist-util-is@6.0.1:
     resolution: {integrity: sha512-LsiILbtBETkDz8I9p1dQ0uyRUWuaQzd/cuEeS1hoRSyW5E5XGmTzlwY1OrNzzakGowI9Dr/I8HVaw4hTtnxy8g==}
 
-  unist-util-lsp@2.1.0:
-    resolution: {integrity: sha512-ICI1PWbalSfOrsdosGk+WXdZBvdjhZVjbkgHOzKFdkCdzBpVEi8GjsVTAG6NR3VLGcwTOGLj/+k4L0HwGQYvEQ==}
-
   unist-util-position-from-estree@2.0.0:
     resolution: {integrity: sha512-KaFVRjoqLyF6YXCbVLNad/eS4+OfPQQn2yOd7zF/h5T/CSL2v8NpN6a5TPvtbXthAGw5nG+PuTtq+DdIZr+cRQ==}
 
@@ -10121,8 +10047,8 @@ packages:
   universal-user-agent@7.0.3:
     resolution: {integrity: sha512-TmnEAEAsBJVZM/AADELsK76llnwcf9vMKuPz8JflO1frO8Lchitr0fNaN9d+Ap0BjKtqWqd/J17qeDnXh8CL2A==}
 
-  unplugin@3.4.0:
-    resolution: {integrity: sha512-9skdIFlCsPdFV7wUfZxNsFInlW+7nJmGu2gkTu0OUhF56aXGsHab9x52/QhdJ4lC7ZDPWTxbiC4ANqVlsuaW3w==}
+  unplugin@3.7.0:
+    resolution: {integrity: sha512-GrM2uq3DQo3hvLU2FjeYhooJ8BY9N6j1Fbzgx7Pta3VVJevsD3VP4dPjZkZOS0mLvN8w9zzr9OlP+31bSMyuLw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@farmfe/core': '*'
@@ -10398,14 +10324,6 @@ packages:
       '@volar/language-service':
         optional: true
 
-  volar-service-markdown@0.0.65:
-    resolution: {integrity: sha512-uEcDR7KXoippfc6cEC/Mnd120w1NpM2JwwvsSAiitPUnO8X5m9XdjxfX3GWlmKZUVN6A7TTcVxAmvSlJQKDs1g==}
-    peerDependencies:
-      '@volar/language-service': ~2.4.0
-    peerDependenciesMeta:
-      '@volar/language-service':
-        optional: true
-
   volar-service-prettier@0.0.71:
     resolution: {integrity: sha512-Rz7JVH3qD108UCdmIEiZvOBNljMt2nLFdbN8AXcDfn7xD9F5I2aCIsDVqBbXw21PsnxG0b7MfwtNF+zPS/NKUg==}
     peerDependencies:
@@ -10419,17 +10337,6 @@ packages:
 
   volar-service-typescript-twoslash-queries@0.0.71:
     resolution: {integrity: sha512-9K2k72s4n7rV9s4bX0MyjbX9iBribvKZbBJKuEmTCZfeWJXs6Yh7bGpY4eoc7UufAjvpheBqwyZCOIPBvxCv0A==}
-    peerDependencies:
-      '@volar/language-service': ~2.4.0
-      typescript: '*'
-    peerDependenciesMeta:
-      '@volar/language-service':
-        optional: true
-      typescript:
-        optional: true
-
-  volar-service-typescript@0.0.65:
-    resolution: {integrity: sha512-zPJuLIMs7lkQCvL+Rza8+3/EIoXEIkX8+DL7bNNfPgnbalbvRDhqWLVMJ6Zk3pINjLJafDqyhSbw8srfkUv97w==}
     peerDependencies:
       '@volar/language-service': ~2.4.0
       typescript: '*'
@@ -10468,16 +10375,19 @@ packages:
     resolution: {integrity: sha512-0vSpg6Xd9hfV+eZAaYN63xVVMOTmJ4GgHxXnkLCh+9RsQBkWKIghzLhW2B9ebfG+LQQg8uLtsQ2aUKjTgE+QOg==}
     engines: {npm: '>=7.0.0'}
 
+  vscode-jsonrpc@10.0.2:
+    resolution: {integrity: sha512-U6K7wa1t8jTZf7eoHJLKSNdHE0oi9r/+/4TSXWPSLQ2FSQVMYLR5TvzQHrYjwW/lLjq0eTm+pi8vWz4jSV7o4w==}
+    engines: {node: '>=14.17.0'}
+
   vscode-jsonrpc@8.2.0:
     resolution: {integrity: sha512-C+r0eKJUIfiDIfwJhria30+TYWPtuHJXHtI7J0YlOmKAo7ogxP20T0zxB7HZQIFhIyvoBPwWskjxrvAtfjyZfA==}
     engines: {node: '>=14.0.0'}
 
-  vscode-jsonrpc@8.2.1:
-    resolution: {integrity: sha512-kdjOSJ2lLIn7r1rtrMbbNCHjyMPfRnowdKjBQ+mGq6NAW5QY2bEZC/khaC5OR8svbbjvLEaIXkOq45e2X9BIbQ==}
-    engines: {node: '>=14.0.0'}
-
   vscode-languageserver-protocol@3.17.5:
     resolution: {integrity: sha512-mb1bvRJN8SVznADSGWM9u/b07H7Ecg0I3OgXDuLdn307rl/J3A9YD6/eYOssqhecL27hK1IPZAsaqh00i/Jljg==}
+
+  vscode-languageserver-protocol@3.18.7:
+    resolution: {integrity: sha512-5oItSZDTTehe0zXzwJCFUMso6RfUb2FWVTFfQxAesV3nTbkY1hjW3O6q8872M9TACEXFcALaU5xU37sGudYI8g==}
 
   vscode-languageserver-textdocument@1.0.16:
     resolution: {integrity: sha512-qeNEuOi9a3qkqRf7Gfez2WL2VwlBTLCNekHBGO9kxPVUp9XuY15yfTJ9jwvOwKI0I2MhUUfZq95NSp+LK1CLQg==}
@@ -10488,13 +10398,16 @@ packages:
   vscode-languageserver-types@3.18.3:
     resolution: {integrity: sha512-XIlzJ7Qp/jzSI1ds7/FwPAWrPeTZA7pAtlW4hdJ1J6xXWJL6dR9QYnDhJOdLzdKhUQ5Mm6mvUMw+3DcOQQasPw==}
 
+  vscode-languageserver-types@3.18.6:
+    resolution: {integrity: sha512-DEDtik4YupS+nOg4JxqJ2H5ec/m4tTD9a5mGcBVGYkQKZQo1AIF3ZToiP8+A0kUzyhyqX5dMnPDEnhtmzts7GA==}
+
+  vscode-languageserver@11.0.2:
+    resolution: {integrity: sha512-H9kpIzliLfhF+zWpixEQErHqcLzu2dC4iWL4Wdvls0WVWRfsEABntsAInZvJ8eikmftjIeQiASWgR9Gt/2eGuQ==}
+    hasBin: true
+
   vscode-languageserver@9.0.1:
     resolution: {integrity: sha512-woByF3PDpkHFUreUa7Hos7+pUWdeWMXRd26+ZX2A8cFx6v/JPTtd4/uN0/jB6XQHYaOlHbio03NTHCqrgG5n7g==}
     hasBin: true
-
-  vscode-markdown-languageservice@0.5.0:
-    resolution: {integrity: sha512-+DDXukKWtIHvJtj6tXeLqj8iREnylDQw4yRjY3ldv2J66/oiKRJyLLUy4YhMhfBm9Edjci6VhOSpE84AU3ZFXA==}
-    engines: {node: '>=22'}
 
   vscode-nls@5.2.0:
     resolution: {integrity: sha512-RAaHx7B14ZU04EU31pT+rKz2/zSl7xMsfIZuo8pd+KZO6PXtQmpevpq3vxvWNcrGbdmhM/rr5Uw5Mz+NBfhVng==}
@@ -10729,14 +10642,14 @@ snapshots:
       typescript: 5.6.1-rc
       validate-npm-package-name: 5.0.1
 
-  '@ark/aot@3.0.7(@typescript/typescript6@6.0.2)(arktype@3.0.7)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.5.0)(tsrs@7.1.0-rc.5)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@ark/aot@3.0.10(@typescript/typescript6@6.0.2)(arktype@3.0.10)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.5.0)(tsrs@7.1.0-rc.5)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
-      arktype: 3.0.7
+      arktype: 3.0.10
       magic-string: 0.30.19
       oxc-parser: 0.153.0
       oxc-resolver: 11.24.2
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.5.0)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.5.0)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
       tsrs: 7.1.0-rc.5
@@ -10753,14 +10666,14 @@ snapshots:
       - vite
       - webpack
 
-  '@ark/aot@3.0.7(@typescript/typescript6@6.0.2)(arktype@3.0.7)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rolldown@1.5.0)(tsrs@7.1.0-rc.5)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@ark/aot@3.0.10(@typescript/typescript6@6.0.2)(arktype@3.0.10)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rolldown@1.5.0)(tsrs@7.1.0-rc.5)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
-      arktype: 3.0.7
+      arktype: 3.0.10
       magic-string: 0.30.19
       oxc-parser: 0.153.0
       oxc-resolver: 11.24.2
-      unplugin: 3.4.0(esbuild@0.28.2)(rolldown@1.5.0)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.5.0)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@11.0.0)
       tsrs: 7.1.0-rc.5
@@ -11049,7 +10962,7 @@ snapshots:
       hastscript: 9.0.3
       i18next: 27.2.12(@typescript/typescript6@6.0.2)
       klona: 2.0.6
-      magic-string: 1.4.5
+      magic-string: 1.5.0
       mdast-util-directive: 3.2.1(supports-color@11.0.0)
       mdast-util-to-markdown: 2.2.6
       mdast-util-to-string: 4.0.0
@@ -11078,7 +10991,7 @@ snapshots:
       '@astrojs/runtime': 0.1.4
       common-ancestor-path: 2.0.0
       devalue: 6.0.4
-      magic-string: 1.4.5
+      magic-string: 1.5.0
       rolldown: 1.4.0
       smol-toml: 1.9.1
       vite: 8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -12330,7 +12243,7 @@ snapshots:
     dependencies:
       escape-string-regexp: 4.0.0
       eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
-      ignore: 7.0.17
+      ignore: 7.0.18
 
   '@eslint-community/eslint-utils@4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))':
     dependencies:
@@ -12984,7 +12897,7 @@ snapshots:
       eslint-plugin-import-lite: 0.6.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
       eslint-plugin-jsdoc: 65.8.3(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(tsrs@7.1.0-rc.5)
       eslint-plugin-jsonc: 3.4.2(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
-      eslint-plugin-oxfmt: 0.36.0(@astrojs/compiler-rs@0.5.3)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(oxfmt@0.81.0(@astrojs/compiler-rs@0.5.3))
+      eslint-plugin-oxfmt: 0.37.0(@astrojs/compiler-rs@0.5.3)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(oxfmt@0.81.0(@astrojs/compiler-rs@0.5.3))
       eslint-plugin-package-json: 1.14.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
       eslint-plugin-perfectionist: 5.14.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(tsrs@7.1.0-rc.5)
       eslint-plugin-pnpm: 1.9.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
@@ -13220,44 +13133,39 @@ snapshots:
     dependencies:
       '@braidai/lang': 1.1.2
 
-  '@mdx-js/language-server@0.6.4(@typescript/typescript6@6.0.2)(@volar/language-service@2.4.28(@typescript/typescript6@6.0.2))(supports-color@10.2.2)':
+  '@mdx-js/language-server@0.7.0(supports-color@10.2.2)':
     dependencies:
-      '@mdx-js/language-service': 0.7.4(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
-      '@volar/language-server': 2.4.28(@typescript/typescript6@6.0.2)
-      remark-frontmatter: 5.0.0(supports-color@10.2.2)
-      remark-gfm: 4.0.1(supports-color@10.2.2)
-      volar-service-markdown: 0.0.65(@volar/language-service@2.4.28(@typescript/typescript6@6.0.2))
-      volar-service-typescript: 0.0.65(@typescript/typescript6@6.0.2)(@volar/language-service@2.4.28(@typescript/typescript6@6.0.2))
-      vscode-languageserver-protocol: 3.17.5
-      vscode-languageserver-types: 3.17.5
+      '@mdx-js/language-service': 0.8.0(supports-color@10.2.2)
+      micromark-extension-directive: 4.0.0
+      micromark-extension-frontmatter: 2.0.0
+      micromark-extension-gfm-autolink-literal: 2.1.0
+      micromark-extension-gfm-footnote: 2.1.0
+      micromark-extension-gfm-strikethrough: 2.1.0
+      micromark-extension-gfm-table: 2.1.2
+      micromark-extension-gfm-task-list-item: 2.1.0
+      micromark-extension-math: 3.1.0
+      vscode-languageserver: 11.0.2
+      vscode-languageserver-textdocument: 1.0.16
     transitivePeerDependencies:
-      - '@volar/language-service'
       - supports-color
-      - typescript
 
-  '@mdx-js/language-service@0.7.4(@typescript/typescript6@6.0.2)(supports-color@10.2.2)':
+  '@mdx-js/language-service@0.8.0(supports-color@10.2.2)':
     dependencies:
-      '@types/estree': 1.0.11
-      '@types/mdast': 4.0.4
-      '@types/unist': 3.0.3
-      '@volar/language-service': 2.4.28(@typescript/typescript6@6.0.2)
       acorn: 8.19.2
       acorn-jsx: 5.3.2(acorn@8.19.2)
-      acorn-loose: 8.5.2
-      estree-util-scope: 1.0.1
-      estree-walker: 3.0.3
-      mdast-util-mdxjs-esm: 2.0.1(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
-      remark-mdx: 3.1.1(supports-color@10.2.2)
-      remark-parse: 11.0.0(supports-color@10.2.2)
-      unified: 11.0.5
-      unist-util-lsp: 2.1.0
-      unist-util-visit-parents: 6.1.0
-      vfile-message: 4.0.4
-      vscode-uri: 3.2.0
+      github-slugger: 2.0.0
+      mdast-util-gfm: 3.1.0(supports-color@10.2.2)
+      mdast-util-to-markdown: 2.2.6
+      micromark: 4.0.3(supports-color@10.2.2)
+      micromark-extension-mdx-expression: 3.0.1
+      micromark-extension-mdx-jsx: 3.0.2
+      micromark-extension-mdx-md: 2.0.0
+      micromark-extension-mdxjs-esm: 3.0.0
+      micromark-util-types: 2.0.3
+      vscode-languageserver-textdocument: 1.0.16
+      vscode-languageserver-types: 3.18.6
     transitivePeerDependencies:
       - supports-color
-      - typescript
 
   '@mitata/counters@0.0.8': {}
 
@@ -13546,7 +13454,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@openrouter/sdk@1.5.228':
+  '@openrouter/sdk@1.5.237':
     dependencies:
       zod: 4.6.7
 
@@ -14801,29 +14709,29 @@ snapshots:
       '@tufjs/canonical-json': 2.0.0
       minimatch: 10.2.5
 
-  '@turbo/darwin-64@2.11.14':
+  '@turbo/darwin-64@2.11.15':
     optional: true
 
-  '@turbo/darwin-arm64@2.11.14':
+  '@turbo/darwin-arm64@2.11.15':
     optional: true
 
-  '@turbo/gen@2.11.14(@types/node@26.6.12)':
+  '@turbo/gen@2.11.15(@types/node@26.6.12)':
     dependencies:
       '@inquirer/prompts': 7.10.1(@types/node@26.6.12)
       esbuild: 0.28.2
     transitivePeerDependencies:
       - '@types/node'
 
-  '@turbo/linux-64@2.11.14':
+  '@turbo/linux-64@2.11.15':
     optional: true
 
-  '@turbo/linux-arm64@2.11.14':
+  '@turbo/linux-arm64@2.11.15':
     optional: true
 
-  '@turbo/windows-64@2.11.14':
+  '@turbo/windows-64@2.11.15':
     optional: true
 
-  '@turbo/windows-arm64@2.11.14':
+  '@turbo/windows-arm64@2.11.15':
     optional: true
 
   '@tybys/wasm-util@0.10.5':
@@ -14910,7 +14818,7 @@ snapshots:
       '@typescript-eslint/utils': 8.74.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)
       '@typescript-eslint/visitor-keys': 8.74.0
       eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
-      ignore: 7.0.17
+      ignore: 7.0.18
       natural-compare: 1.4.0
       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
       typescript: '@typescript/typescript6@6.0.2'
@@ -15202,7 +15110,7 @@ snapshots:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/istanbul-lib-coverage': 2.1.1
-      magic-string: 1.4.5
+      magic-string: 1.5.0
       rolldown: 1.5.0
 
   '@vitest/istanbul-lib-report@2.1.1':
@@ -15220,7 +15128,7 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
-      magic-string: 1.4.5
+      magic-string: 1.5.0
     optionalDependencies:
       vite: 8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
@@ -15391,10 +15299,6 @@ snapshots:
     dependencies:
       acorn: 8.19.2
 
-  acorn-loose@8.5.2:
-    dependencies:
-      acorn: 8.19.2
-
   acorn@8.19.2: {}
 
   agent-base@7.1.4: {}
@@ -15497,7 +15401,7 @@ snapshots:
       arkregex: 0.0.16-beta.1
       arksets: 0.0.1-beta.1
 
-  arktype@3.0.7: {}
+  arktype@3.0.10: {}
 
   array-timsort@1.0.3: {}
 
@@ -15558,7 +15462,7 @@ snapshots:
       html-escaper: 3.0.3
       http-cache-semantics: 4.3.0
       jsonc-parser: 3.3.1
-      magic-string: 1.4.5
+      magic-string: 1.5.0
       magicast: 0.5.5
       mri: 1.2.0
       mrmime: 2.0.1
@@ -16007,14 +15911,6 @@ snapshots:
     dependencies:
       '@cspell/cspell-types': 10.7.0
 
-  css-select@5.2.2:
-    dependencies:
-      boolbase: 1.0.0
-      css-what: 6.2.2
-      domhandler: 5.0.3
-      domutils: 3.2.2
-      nth-check: 2.1.1
-
   css-select@6.0.0:
     dependencies:
       boolbase: 1.0.0
@@ -16034,8 +15930,6 @@ snapshots:
     dependencies:
       mdn-data: 2.27.1
       source-map-js: 1.3.0
-
-  css-what@6.2.2: {}
 
   css-what@7.0.0: {}
 
@@ -16549,24 +16443,24 @@ snapshots:
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
-  eslint-plugin-oxfmt@0.36.0(@astrojs/compiler-rs@0.5.3)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(oxfmt@0.81.0(@astrojs/compiler-rs@0.5.3)):
+  eslint-plugin-oxfmt@0.37.0(@astrojs/compiler-rs@0.5.3)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(oxfmt@0.81.0(@astrojs/compiler-rs@0.5.3)):
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
       generate-differences: 0.1.1
-      ignore: 7.0.17
-      load-oxfmt-config: 0.36.0(oxfmt@0.81.0(@astrojs/compiler-rs@0.5.3))
+      ignore: 7.0.18
+      load-oxfmt-config: 0.37.0(oxfmt@0.81.0(@astrojs/compiler-rs@0.5.3))
       oxfmt: 0.81.0(@astrojs/compiler-rs@0.5.3)
       picomatch: 4.0.7
       synckit: 0.12.3
     optionalDependencies:
       '@astrojs/compiler-rs': 0.5.3
 
-  eslint-plugin-oxfmt@0.36.0(@astrojs/compiler-rs@0.5.3)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(oxfmt@0.83.0(@astrojs/compiler-rs@0.5.3)):
+  eslint-plugin-oxfmt@0.37.0(@astrojs/compiler-rs@0.5.3)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(oxfmt@0.83.0(@astrojs/compiler-rs@0.5.3)):
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
       generate-differences: 0.1.1
-      ignore: 7.0.17
-      load-oxfmt-config: 0.36.0(oxfmt@0.83.0(@astrojs/compiler-rs@0.5.3))
+      ignore: 7.0.18
+      load-oxfmt-config: 0.37.0(oxfmt@0.83.0(@astrojs/compiler-rs@0.5.3))
       oxfmt: 0.83.0(@astrojs/compiler-rs@0.5.3)
       picomatch: 4.0.7
       synckit: 0.12.3
@@ -16885,11 +16779,6 @@ snapshots:
   estraverse@5.3.0: {}
 
   estree-util-is-identifier-name@3.0.0: {}
-
-  estree-util-scope@1.0.1:
-    dependencies:
-      '@types/estree': 1.0.11
-      devlop: 1.1.0
 
   estree-util-visit@2.0.0:
     dependencies:
@@ -17291,8 +17180,6 @@ snapshots:
       property-information: 7.2.0
       space-separated-tokens: 2.0.2
 
-  he@1.2.0: {}
-
   hermes-estree@0.25.1: {}
 
   hermes-parser@0.25.1:
@@ -17361,7 +17248,7 @@ snapshots:
 
   ignore@5.3.2: {}
 
-  ignore@7.0.17: {}
+  ignore@7.0.18: {}
 
   import-fresh@3.3.1:
     dependencies:
@@ -17673,23 +17560,19 @@ snapshots:
 
   lines-and-columns@1.2.4: {}
 
-  linkify-it@5.0.2:
-    dependencies:
-      uc.micro: 2.1.0
-
-  load-oxfmt-config@0.36.0(oxfmt@0.81.0(@astrojs/compiler-rs@0.5.3)):
+  load-oxfmt-config@0.37.0(oxfmt@0.81.0(@astrojs/compiler-rs@0.5.3)):
     dependencies:
       editorconfig: 4.0.3
-      ignore: 7.0.17
+      ignore: 7.0.18
       jiti: 2.7.0
       jsonc-parser: 3.3.1
       minimatch: 11.0.13
       oxfmt: 0.81.0(@astrojs/compiler-rs@0.5.3)
 
-  load-oxfmt-config@0.36.0(oxfmt@0.83.0(@astrojs/compiler-rs@0.5.3)):
+  load-oxfmt-config@0.37.0(oxfmt@0.83.0(@astrojs/compiler-rs@0.5.3)):
     dependencies:
       editorconfig: 4.0.3
-      ignore: 7.0.17
+      ignore: 7.0.18
       jiti: 2.7.0
       jsonc-parser: 3.3.1
       minimatch: 11.0.13
@@ -17753,7 +17636,7 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  magic-string@1.4.5:
+  magic-string@1.5.0:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
@@ -17780,15 +17663,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  markdown-it@14.3.3:
-    dependencies:
-      argparse: 2.0.1
-      entities: 4.5.0
-      linkify-it: 5.0.2
-      mdurl: 2.1.0
-      punycode.js: 2.3.1
-      uc.micro: 2.1.0
-
   markdown-table@3.1.0: {}
 
   math-intrinsics@1.1.0: {}
@@ -17807,7 +17681,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-find-and-replace@3.0.4:
+  mdast-util-find-and-replace@3.0.5:
     dependencies:
       '@types/mdast': 4.0.4
       escape-string-regexp: 5.0.0
@@ -17854,17 +17728,17 @@ snapshots:
       devlop: 1.1.0
       escape-string-regexp: 5.0.0
       mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
+      mdast-util-to-markdown: 2.2.6
       micromark-extension-frontmatter: 2.0.0
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-gfm-autolink-literal@2.1.0:
+  mdast-util-gfm-autolink-literal@2.1.2:
     dependencies:
       '@types/mdast': 4.0.4
       ccount: 2.0.1
       devlop: 1.1.0
-      mdast-util-find-and-replace: 3.0.4
+      mdast-util-find-and-replace: 3.0.5
       micromark-util-character: 2.1.1
 
   mdast-util-gfm-footnote@2.1.0(supports-color@10.2.2):
@@ -17872,7 +17746,7 @@ snapshots:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
+      mdast-util-to-markdown: 2.2.6
       micromark-util-normalize-identifier: 2.0.1
     transitivePeerDependencies:
       - supports-color
@@ -17881,7 +17755,7 @@ snapshots:
     dependencies:
       '@types/mdast': 4.0.4
       mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -17891,7 +17765,7 @@ snapshots:
       devlop: 1.1.0
       markdown-table: 3.1.0
       mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
+      mdast-util-to-markdown: 2.2.6
       mdast-util-to-string: 4.0.0
       unist-util-visit: 5.2.0
     transitivePeerDependencies:
@@ -17902,19 +17776,19 @@ snapshots:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
   mdast-util-gfm@3.1.0(supports-color@10.2.2):
     dependencies:
       mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      mdast-util-gfm-autolink-literal: 2.1.0
+      mdast-util-gfm-autolink-literal: 2.1.2
       mdast-util-gfm-footnote: 2.1.0(supports-color@10.2.2)
       mdast-util-gfm-strikethrough: 2.0.1(supports-color@10.2.2)
       mdast-util-gfm-table: 2.0.1(supports-color@10.2.2)
       mdast-util-gfm-task-list-item: 2.0.1(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -17925,57 +17799,8 @@ snapshots:
       devlop: 1.1.0
       longest-streak: 3.1.0
       mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
+      mdast-util-to-markdown: 2.2.6
       unist-util-remove-position: 5.0.0
-    transitivePeerDependencies:
-      - supports-color
-
-  mdast-util-mdx-expression@2.0.1(supports-color@10.2.2):
-    dependencies:
-      '@types/estree-jsx': 1.0.5
-      '@types/hast': 3.0.5
-      '@types/mdast': 4.0.4
-      devlop: 1.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
-    transitivePeerDependencies:
-      - supports-color
-
-  mdast-util-mdx-jsx@3.2.0(supports-color@10.2.2):
-    dependencies:
-      '@types/estree-jsx': 1.0.5
-      '@types/hast': 3.0.5
-      '@types/mdast': 4.0.4
-      '@types/unist': 3.0.3
-      ccount: 2.0.1
-      devlop: 1.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
-      parse-entities: 4.0.2
-      stringify-entities: 4.0.5
-      unist-util-stringify-position: 4.0.0
-      vfile-message: 4.0.4
-    transitivePeerDependencies:
-      - supports-color
-
-  mdast-util-mdx@3.0.0(supports-color@10.2.2):
-    dependencies:
-      mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      mdast-util-mdx-expression: 2.0.1(supports-color@10.2.2)
-      mdast-util-mdx-jsx: 3.2.0(supports-color@10.2.2)
-      mdast-util-mdxjs-esm: 2.0.1(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
-    transitivePeerDependencies:
-      - supports-color
-
-  mdast-util-mdxjs-esm@2.0.1(supports-color@10.2.2):
-    dependencies:
-      '@types/estree-jsx': 1.0.5
-      '@types/hast': 3.0.5
-      '@types/mdast': 4.0.4
-      devlop: 1.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.2.4
     transitivePeerDependencies:
       - supports-color
 
@@ -17995,20 +17820,6 @@ snapshots:
       unist-util-position: 5.0.0
       unist-util-visit: 5.2.0
       vfile: 6.0.3
-
-  mdast-util-to-markdown@2.2.4:
-    dependencies:
-      '@types/mdast': 4.0.4
-      '@types/unist': 3.0.3
-      longest-streak: 3.1.0
-      mdast-util-phrasing: 4.1.0
-      mdast-util-to-string: 4.0.0
-      micromark-util-character: 2.1.1
-      micromark-util-classify-character: 2.0.1
-      micromark-util-decode-string: 2.0.1
-      micromark-util-html-tag-name: 2.0.1
-      unist-util-visit: 5.2.0
-      zwitch: 2.0.4
 
   mdast-util-to-markdown@2.2.6:
     dependencies:
@@ -18033,8 +17844,6 @@ snapshots:
   mdn-data@2.27.1: {}
 
   mdn-data@2.38.1: {}
-
-  mdurl@2.1.0: {}
 
   micromark-core-commonmark@2.0.4:
     dependencies:
@@ -18180,17 +17989,6 @@ snapshots:
       micromark-util-types: 2.0.3
       unist-util-position-from-estree: 2.0.0
       vfile-message: 4.0.4
-
-  micromark-extension-mdxjs@3.0.0:
-    dependencies:
-      acorn: 8.19.2
-      acorn-jsx: 5.3.2(acorn@8.19.2)
-      micromark-extension-mdx-expression: 3.0.1
-      micromark-extension-mdx-jsx: 3.0.2
-      micromark-extension-mdx-md: 2.0.0
-      micromark-extension-mdxjs-esm: 3.0.0
-      micromark-util-combine-extensions: 2.0.1
-      micromark-util-types: 2.0.3
 
   micromark-factory-destination@2.0.1:
     dependencies:
@@ -18506,11 +18304,6 @@ snapshots:
       undici: 6.29.2
       which: 6.0.1
 
-  node-html-parser@6.1.13:
-    dependencies:
-      css-select: 5.2.2
-      he: 1.2.0
-
   node-mock-http@1.0.5: {}
 
   node-releases@2.0.69: {}
@@ -18825,7 +18618,7 @@ snapshots:
   oxlint-plugin-oxlint-comments@0.1.0(oxlint-tsgolint@7.0.2009):
     dependencies:
       escape-string-regexp: 4.0.0
-      ignore: 7.0.17
+      ignore: 7.0.18
       oxlint: 1.98.0(oxlint-tsgolint@7.0.2009)
     transitivePeerDependencies:
       - oxlint-tsgolint
@@ -19180,8 +18973,6 @@ snapshots:
       picocolors: 1.1.1
       sade: 1.8.1
 
-  punycode.js@2.3.1: {}
-
   punycode@2.3.1: {}
 
   pure-rand@8.4.2: {}
@@ -19308,48 +19099,6 @@ snapshots:
       unified: 11.0.5
     transitivePeerDependencies:
       - supports-color
-
-  remark-frontmatter@5.0.0(supports-color@10.2.2):
-    dependencies:
-      '@types/mdast': 4.0.4
-      mdast-util-frontmatter: 2.0.1(supports-color@10.2.2)
-      micromark-extension-frontmatter: 2.0.0
-      unified: 11.0.5
-    transitivePeerDependencies:
-      - supports-color
-
-  remark-gfm@4.0.1(supports-color@10.2.2):
-    dependencies:
-      '@types/mdast': 4.0.4
-      mdast-util-gfm: 3.1.0(supports-color@10.2.2)
-      micromark-extension-gfm: 3.0.0
-      remark-parse: 11.0.0(supports-color@10.2.2)
-      remark-stringify: 11.0.0
-      unified: 11.0.5
-    transitivePeerDependencies:
-      - supports-color
-
-  remark-mdx@3.1.1(supports-color@10.2.2):
-    dependencies:
-      mdast-util-mdx: 3.0.0(supports-color@10.2.2)
-      micromark-extension-mdxjs: 3.0.0
-    transitivePeerDependencies:
-      - supports-color
-
-  remark-parse@11.0.0(supports-color@10.2.2):
-    dependencies:
-      '@types/mdast': 4.0.4
-      mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
-      micromark-util-types: 2.0.3
-      unified: 11.0.5
-    transitivePeerDependencies:
-      - supports-color
-
-  remark-stringify@11.0.0:
-    dependencies:
-      '@types/mdast': 4.0.4
-      mdast-util-to-markdown: 2.2.4
-      unified: 11.0.5
 
   remeda@2.52.0: {}
 
@@ -19958,14 +19707,14 @@ snapshots:
 
   tunnel@0.0.6: {}
 
-  turbo@2.11.14:
+  turbo@2.11.15:
     optionalDependencies:
-      '@turbo/darwin-64': 2.11.14
-      '@turbo/darwin-arm64': 2.11.14
-      '@turbo/linux-64': 2.11.14
-      '@turbo/linux-arm64': 2.11.14
-      '@turbo/windows-64': 2.11.14
-      '@turbo/windows-arm64': 2.11.14
+      '@turbo/darwin-64': 2.11.15
+      '@turbo/darwin-arm64': 2.11.15
+      '@turbo/linux-64': 2.11.15
+      '@turbo/linux-arm64': 2.11.15
+      '@turbo/windows-64': 2.11.15
+      '@turbo/windows-arm64': 2.11.15
 
   type-check@0.4.0:
     dependencies:
@@ -20004,8 +19753,6 @@ snapshots:
   typescript@5.9.3: {}
 
   typescript@6.0.3: {}
-
-  uc.micro@2.1.0: {}
 
   ufo@1.6.4: {}
 
@@ -20060,11 +19807,6 @@ snapshots:
     dependencies:
       '@types/unist': 3.0.3
 
-  unist-util-lsp@2.1.0:
-    dependencies:
-      '@types/unist': 3.0.3
-      vscode-languageserver-types: 3.17.5
-
   unist-util-position-from-estree@2.0.0:
     dependencies:
       '@types/unist': 3.0.3
@@ -20095,9 +19837,10 @@ snapshots:
 
   universal-user-agent@7.0.3: {}
 
-  unplugin@3.4.0(esbuild@0.28.2)(rolldown@1.5.0)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)):
+  unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.5.0)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
+      '@rolldown/pluginutils': 1.1.2
       picomatch: 4.0.7
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
@@ -20191,7 +19934,7 @@ snapshots:
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
-      magic-string: 1.4.5
+      magic-string: 1.5.0
       obug: 3.0.0
       picomatch: 4.0.7
       std-env: 4.3.0
@@ -20243,15 +19986,6 @@ snapshots:
     optionalDependencies:
       '@volar/language-service': 2.4.28(@typescript/typescript6@6.0.2)
 
-  volar-service-markdown@0.0.65(@volar/language-service@2.4.28(@typescript/typescript6@6.0.2)):
-    dependencies:
-      markdown-it: 14.3.3
-      vscode-jsonrpc: 8.2.1
-      vscode-markdown-languageservice: 0.5.0
-      vscode-uri: 3.2.0
-    optionalDependencies:
-      '@volar/language-service': 2.4.28(@typescript/typescript6@6.0.2)
-
   volar-service-prettier@0.0.71(@volar/language-service@2.4.28(@typescript/typescript6@6.0.2))(prettier@3.10.1):
     dependencies:
       vscode-uri: 3.2.0
@@ -20261,18 +19995,6 @@ snapshots:
 
   volar-service-typescript-twoslash-queries@0.0.71(@typescript/typescript6@6.0.2)(@volar/language-service@2.4.28(@typescript/typescript6@6.0.2)):
     dependencies:
-      vscode-uri: 3.2.0
-    optionalDependencies:
-      '@volar/language-service': 2.4.28(@typescript/typescript6@6.0.2)
-      typescript: '@typescript/typescript6@6.0.2'
-
-  volar-service-typescript@0.0.65(@typescript/typescript6@6.0.2)(@volar/language-service@2.4.28(@typescript/typescript6@6.0.2)):
-    dependencies:
-      path-browserify: 1.0.1
-      semver: 7.8.6
-      typescript-auto-import-cache: 0.3.6
-      vscode-languageserver-textdocument: 1.0.16
-      vscode-nls: 5.2.0
       vscode-uri: 3.2.0
     optionalDependencies:
       '@volar/language-service': 2.4.28(@typescript/typescript6@6.0.2)
@@ -20319,14 +20041,19 @@ snapshots:
       vscode-nls: 5.2.0
       vscode-uri: 3.2.0
 
-  vscode-jsonrpc@8.2.0: {}
+  vscode-jsonrpc@10.0.2: {}
 
-  vscode-jsonrpc@8.2.1: {}
+  vscode-jsonrpc@8.2.0: {}
 
   vscode-languageserver-protocol@3.17.5:
     dependencies:
       vscode-jsonrpc: 8.2.0
       vscode-languageserver-types: 3.17.5
+
+  vscode-languageserver-protocol@3.18.7:
+    dependencies:
+      vscode-jsonrpc: 10.0.2
+      vscode-languageserver-types: 3.18.6
 
   vscode-languageserver-textdocument@1.0.16: {}
 
@@ -20334,18 +20061,15 @@ snapshots:
 
   vscode-languageserver-types@3.18.3: {}
 
+  vscode-languageserver-types@3.18.6: {}
+
+  vscode-languageserver@11.0.2:
+    dependencies:
+      vscode-languageserver-protocol: 3.18.7
+
   vscode-languageserver@9.0.1:
     dependencies:
       vscode-languageserver-protocol: 3.17.5
-
-  vscode-markdown-languageservice@0.5.0:
-    dependencies:
-      '@vscode/l10n': 0.0.18
-      node-html-parser: 6.1.13
-      picomatch: 2.3.2
-      vscode-languageserver-protocol: 3.17.5
-      vscode-languageserver-textdocument: 1.0.16
-      vscode-uri: 3.2.0
 
   vscode-nls@5.2.0: {}
 
@@ -20520,7 +20244,7 @@ snapshots:
 
 time:
   '@arethetypeswrong/core@0.18.5': '2026-07-09T22:24:26.774Z'
-  '@ark/aot@3.0.7': '2026-12-14T21:30:46.664Z'
+  '@ark/aot@3.0.10': '2026-12-15T21:21:06.628Z'
   '@astrojs/check@0.9.12': '2026-10-21T14:13:59.283Z'
   '@astrojs/markdown-satteri@0.5.0': '2026-12-10T11:48:59.045Z'
   '@astrojs/mdx@8.2.0': '2026-12-10T11:49:14.411Z'
@@ -20542,12 +20266,12 @@ time:
   '@isentinel/hooks@1.7.0': '2026-10-06T16:13:06.841Z'
   '@jsr/cliffy__command@1.3.1': '2026-09-18T20:43:56.527Z'
   '@jsr/std__msgpack@1.0.3': '2025-01-31T08:14:09.999Z'
-  '@mdx-js/language-server@0.6.4': '2026-08-28T13:19:56.433Z'
+  '@mdx-js/language-server@0.7.0': '2026-12-15T11:25:05.251Z'
   '@mitata/counters@0.0.8': '2025-01-09T11:02:22.407Z'
   '@octokit/rest@22.0.1': '2025-10-31T20:59:36.519Z'
   '@opencode/plugin@2.5.1': '2026-12-09T20:30:13.959Z'
   '@opencode/schema@2.5.1': '2026-12-09T20:29:28.554Z'
-  '@openrouter/sdk@1.5.228': '2026-12-15T01:19:24.947Z'
+  '@openrouter/sdk@1.5.237': '2026-12-15T21:11:43.305Z'
   '@playwright/test@1.66.0': '2026-12-10T19:55:20.615Z'
   '@stryker-mutator/api@10.1.1': '2026-10-23T19:18:09.456Z'
   '@stryker-mutator/core@10.1.1': '2026-10-23T19:18:22.458Z'
@@ -20556,7 +20280,7 @@ time:
   '@testing-library/react@16.3.3': '2026-08-27T17:41:18.735Z'
   '@testing-library/user-event@14.6.15': '2026-12-10T09:42:18.274Z'
   '@total-typescript/shoehorn@0.1.2': '2024-02-26T15:26:40.706Z'
-  '@turbo/gen@2.11.14': '2026-12-06T08:14:42.124Z'
+  '@turbo/gen@2.11.15': '2026-12-15T19:01:31.313Z'
   '@types/bun@1.4.5': '2026-11-20T02:06:17.679Z'
   '@types/node@26.6.12': '2026-12-10T11:38:42.682Z'
   '@types/react-dom@19.3.0': '2026-09-09T18:07:51.886Z'
@@ -20569,7 +20293,7 @@ time:
   '@vitiate/core@0.3.1': '2026-06-22T01:48:29.902Z'
   '@vitiate/fuzzed-data-provider@0.3.1': '2026-06-22T01:48:27.001Z'
   ansis@4.5.1: '2026-12-14T23:18:22.923Z'
-  arktype@3.0.7: '2026-12-14T21:52:19.017Z'
+  arktype@3.0.10: '2026-12-15T21:44:37.411Z'
   astro@7.5.2: '2026-12-15T18:52:28.692Z'
   boxen@9.0.0: '2026-09-21T21:57:39.213Z'
   bumpp@12.3.0: '2026-09-03T07:21:10.442Z'
@@ -20587,7 +20311,7 @@ time:
   eslint-plugin-jest-extended@3.0.1: '2025-09-21T19:13:44.347Z'
   eslint-plugin-jsdoc@65.8.3: '2026-12-14T23:31:45.472Z'
   eslint-plugin-n@18.6.0: '2026-11-25T03:00:23.902Z'
-  eslint-plugin-oxfmt@0.36.0: '2026-12-08T01:43:20.811Z'
+  eslint-plugin-oxfmt@0.37.0: '2026-12-15T05:17:38.116Z'
   eslint-plugin-perfectionist@5.14.0: '2026-11-15T14:49:07.800Z'
   eslint-plugin-pnpm@1.9.1: '2026-09-02T01:31:47.410Z'
   eslint-plugin-react-jsx@5.30.9: '2026-12-12T03:57:37.015Z'
@@ -20602,7 +20326,7 @@ time:
   fast-check@4.11.0: '2026-11-21T22:44:30.307Z'
   fast-string-width@3.0.2: '2025-09-30T10:31:05.462Z'
   fdir@6.5.0: '2025-08-14T16:56:03.948Z'
-  ignore@7.0.17: '2026-11-25T10:30:10.243Z'
+  ignore@7.0.18: '2026-12-15T07:56:06.360Z'
   jest-extended@7.0.0: '2025-11-05T19:15:00.324Z'
   jiti@2.7.0: '2026-05-05T21:02:47.918Z'
   jsdom@31.3.0: '2026-12-13T09:27:39.740Z'
@@ -20636,7 +20360,7 @@ time:
   tinyexec@1.5.1: '2026-12-06T22:52:25.870Z'
   tsdown@0.23.10: '2026-12-10T13:53:19.926Z'
   tsrs@7.1.0-rc.5: '2026-12-15T17:15:48.484Z'
-  turbo@2.11.14: '2026-12-06T08:17:32.498Z'
+  turbo@2.11.15: '2026-12-15T19:03:52.827Z'
   type-fest@6.0.3: '2026-11-19T07:47:40.570Z'
   verb-corpus@3.5.0: '2022-07-22T06:19:45.834Z'
   vitest-pool-fastforks@0.1.7: '2026-12-13T08:09:02.821Z'
