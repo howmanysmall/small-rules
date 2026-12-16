@@ -209,8 +209,16 @@ local fileChecks = new Mapping<String, Step> {
   ["pkl-format"] = Builtins.pkl_format
   ["rumdl"] = Builtins.rumdl |> authoredMarkdown
   ["rumdl-format"] = Builtins.rumdl_format |> authoredMarkdown
+  // Vale exits nonzero on errors only, so warnings and suggestions would pass
+  // here and then show up in CI. Any alert blocks. The styles are gitignored,
+  // hence the sync.
   ["vale"] = (Builtins.vale) {
-    glob = MARKDOWN_FILES
+    glob = MARKDOWN_FILES + List("**/*.tsx")
+    check = new CommandSpec {
+      command =
+        "vale sync >/dev/null && out=\"$(vale --no-color --output=line {{files}})\" && { [ -z \"$out\" ] || { printf '%s\\n' \"$out\"; exit 1; }; }"
+      effect = "read"
+    }
   }
   // Local links only, so a commit never waits on the network. pre-push checks
   // remote links too. Markdown is where a URL is meant to be followed: in
