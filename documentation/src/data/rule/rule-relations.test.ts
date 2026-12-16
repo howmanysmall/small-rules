@@ -1,7 +1,12 @@
 import { describe, it } from "vitest";
 
 import generatedRelationsDocument from "$documentation/data/generated/rule-relations.json";
-import { getRelatedRules, isDirectedKind, mergeRelations, parseGeneratedRelations } from "$documentation/data/rule/rule-relations";
+import {
+	getRelatedRules,
+	isDirectedKind,
+	mergeRelations,
+	parseGeneratedRelations,
+} from "$documentation/data/rule/rule-relations";
 
 import type { RuleRelation, RuleRelationPair } from "$documentation/data/rule/rule-relations";
 
