@@ -14,22 +14,22 @@ Duplication is gated against `fallow-baselines/dupes.json`: a clone group missin
 
 ## Task Map
 
-| When you are about to... | Run |
-|---|---|
-| delete an "unused" export or file | `fallow dead-code --trace <file>:<export>` |
-| prove a TypeScript symbol's exact consumers before refactoring | `fallow dead-code --type-aware --symbol-impact <file>:<export-or-class.method>` |
-| find how one module reaches another | `fallow trace --path <from> <to>` |
-| delete an "unused" dependency | `fallow dead-code --trace-dependency <name>` |
-| find every unused file, export, type, or dependency | `nr fallow:dead-code` |
-| find duplicated and structurally-similar code | `nr fallow:dupes` |
-| commit or open a PR | `fallow audit --base <ref>` (`nr fallow:audit`) |
-| read a diff before approving it | `fallow review --base <ref> --brief` (orientation only, never gates) |
-| prioritize refactoring | `fallow health --hotspots --targets` (`nr fallow:health`) |
-| ask who owns code | `fallow health --ownership` |
-| check untested-but-reachable code | `fallow health --coverage-gaps` |
-| consolidate duplication | `fallow dupes --trace dup:<fingerprint>` |
-| find feature flags | `fallow flags` |
-| check which architecture rules apply to a file before changing it | `fallow guard <files>` |
-| surface security candidates | `fallow security` |
-| understand a finding | `fallow explain <issue-type>` |
-| scope a monorepo | `--workspace <glob>` / `--changed-workspaces <ref>` (global flags, prefix any command) |
+| When you are about to...                                          | Run                                                                                    |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| delete an "unused" export or file                                 | `fallow dead-code --trace <file>:<export>`                                             |
+| prove a TypeScript symbol's exact consumers before refactoring    | `fallow dead-code --type-aware --symbol-impact <file>:<export-or-class.method>`        |
+| find how one module reaches another                               | `fallow trace --path <from> <to>`                                                      |
+| delete an "unused" dependency                                     | `fallow dead-code --trace-dependency <name>`                                           |
+| find every unused file, export, type, or dependency               | `nr fallow:dead-code`                                                                  |
+| find duplicated and structurally-similar code                     | `nr fallow:dupes`                                                                      |
+| commit or open a PR                                               | `fallow audit --base <ref>` (`nr fallow:audit`)                                        |
+| read a diff before approving it                                   | `fallow review --base <ref> --brief` (orientation only, never gates)                   |
+| prioritize refactoring                                            | `fallow health --hotspots --targets` (`nr fallow:health`)                              |
+| ask who owns code                                                 | `fallow health --ownership`                                                            |
+| check untested-but-reachable code                                 | `fallow health --coverage-gaps`                                                        |
+| consolidate duplication                                           | `fallow dupes --trace dup:<fingerprint>`                                               |
+| find feature flags                                                | `fallow flags`                                                                         |
+| check which architecture rules apply to a file before changing it | `fallow guard <files>`                                                                 |
+| surface security candidates                                       | `fallow security`                                                                      |
+| understand a finding                                              | `fallow explain <issue-type>`                                                          |
+| scope a monorepo                                                  | `--workspace <glob>` / `--changed-workspaces <ref>` (global flags, prefix any command) |

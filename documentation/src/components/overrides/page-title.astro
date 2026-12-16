@@ -4,7 +4,9 @@ import InlineMarkdownText from "$documentation/components/inline-markdown-text.a
 const PAGE_TITLE_ID = "_top";
 ---
 
-<h1 id={PAGE_TITLE_ID}><InlineMarkdownText text={Astro.locals.starlightRoute.entry.data.title} /></h1>
+<h1 id={PAGE_TITLE_ID}>
+	<InlineMarkdownText text={Astro.locals.starlightRoute.entry.data.title} />
+</h1>
 
 <style>
 	@layer starlight.core {

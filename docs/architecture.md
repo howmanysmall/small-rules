@@ -30,12 +30,12 @@ Ambient declarations only: a module augmentation for `oxlint-plugin-utilities` a
 
 `tsconfig.base.json` holds compiler options only. Each project declares the path aliases it uses in its own `tsconfig.json`, and an alias into another project names that project and goes through a project reference:
 
-| Project | Aliases | References |
-|---|---|---|
-| `src/` | `$oxc-generated/*`, `$oxc-rules/*`, `$oxc-utilities/*`, `$small-rules` | |
-| `test/` | `$oxc-rules/*`, `$oxc-utilities/*`, `$small-rules` | `src` |
-| `scripts/` | `$script-*/*`, `$documentation/*`, `$oxc-generated/*`, `$small-rules` | `src` |
-| `documentation/` | `$documentation/*`, `$repository/*`, `$small-rules` | `src` |
+| Project          | Aliases                                                                | References |
+| ---------------- | ---------------------------------------------------------------------- | ---------- |
+| `src/`           | `$oxc-generated/*`, `$oxc-rules/*`, `$oxc-utilities/*`, `$small-rules` |            |
+| `test/`          | `$oxc-rules/*`, `$oxc-utilities/*`, `$small-rules`                     | `src`      |
+| `scripts/`       | `$script-*/*`, `$documentation/*`, `$oxc-generated/*`, `$small-rules`  | `src`      |
+| `documentation/` | `$documentation/*`, `$repository/*`, `$small-rules`                    | `src`      |
 
 `src/tsconfig.json` is the only composite project; `src/tsconfig.build.json` narrows it to shipped files for `tsdown`. Vite and Bun resolve the same aliases from the nearest `tsconfig.json` (`resolve.tsconfigPaths`).
 
