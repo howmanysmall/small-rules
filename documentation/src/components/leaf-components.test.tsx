@@ -1,12 +1,12 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, it } from "vitest";
 
-import { Badge } from "$components/badge";
-import { CategoryCard } from "$components/category-card";
-import { FeatureCard } from "$components/feature-card";
-import { HeroSplash } from "$components/hero-splash";
-import { Overprint } from "$components/overprint";
-import { PageHeader } from "$components/page-header";
+import { Badge } from "$documentation/components/badge";
+import { CategoryCard } from "$documentation/components/category-card";
+import { FeatureCard } from "$documentation/components/feature-card";
+import { HeroSplash } from "$documentation/components/hero-splash";
+import { Overprint } from "$documentation/components/overprint";
+import { PageHeader } from "$documentation/components/page-header";
 
 const reactHeadingName = /React/u;
 

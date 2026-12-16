@@ -6,9 +6,9 @@ import {
 	parseAddCommits,
 	parseLastModuleCommits,
 	resolveNewness,
-} from "$data/rule/rule-newness";
+} from "$documentation/data/rule/rule-newness";
 
-import type { GitRunner } from "$data/rule/rule-newness";
+import type { GitRunner } from "$documentation/data/rule/rule-newness";
 
 const ADD_LOG_FIXTURE = [
 	"__COMMIT__aaaa1111",

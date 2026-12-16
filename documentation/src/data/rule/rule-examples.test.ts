@@ -5,14 +5,14 @@ import { Predicate } from "effect";
 import { RuleTester } from "oxlint/plugins-dev";
 import { parse, walk } from "yuku";
 
-import { ruleExamples } from "$data/rule/rule-examples";
-import { ruleManifest } from "$data/rule/rule-manifest";
+import { ruleExamples } from "$documentation/data/rule/rule-examples";
+import { ruleManifest } from "$documentation/data/rule/rule-manifest";
 import smallRules from "$small-rules";
-import { formatExampleSnippetAsync } from "$utilities/format-rule-example";
+import { formatExampleSnippetAsync } from "$documentation/utilities/format-rule-example";
 
 import type { Node, Program } from "yuku";
 
-import type { RuleExample } from "$utilities/extract-rule-examples";
+import type { RuleExample } from "$documentation/utilities/extract-rule-examples";
 
 interface RuleExampleCoverage {
 	readonly name: string;

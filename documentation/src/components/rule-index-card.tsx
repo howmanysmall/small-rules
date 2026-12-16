@@ -1,4 +1,4 @@
-import { siteBasePath } from "$utilities/site-base-path";
+import { siteBasePath } from "$documentation/utilities/site-base-path";
 
 import { InlineMarkdownNodes } from "./inline-markdown-nodes";
 

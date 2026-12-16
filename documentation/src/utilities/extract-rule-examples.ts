@@ -1,7 +1,7 @@
 import { Predicate } from "effect";
 import { parse, walk } from "yuku";
 
-import { ExtractionError } from "../classes/extraction-error";
+import { ExtractionError } from "$documentation/classes/extraction-error";
 
 import type {
 	ArrayExpression,
@@ -15,7 +15,7 @@ import type {
 	TemplateLiteral,
 } from "yuku";
 
-import type { ExtractionContext } from "../classes/extraction-error";
+import type { ExtractionContext } from "$documentation/classes/extraction-error";
 
 type StaticValue =
 	| boolean

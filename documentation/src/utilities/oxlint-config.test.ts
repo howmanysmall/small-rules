@@ -1,6 +1,6 @@
 import { describe, it } from "vitest";
 
-import { formatJsonSource, toTsConfigSource } from "$utilities/oxlint-config";
+import { formatJsonSource, toTsConfigSource } from "$documentation/utilities/oxlint-config";
 
 describe("formatJsonSource", () => {
 	it("restores tab indentation when MDX strips it", ({ expect }) => {

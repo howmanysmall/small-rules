@@ -5,10 +5,8 @@
 		"jsx": "react-jsx",
 		"jsxImportSource": "react",
 		"paths": {
-			"$classes/*": ["./src/classes/*"],
-			"$components/*": ["./src/components/*"],
-			"$data/*": ["./src/data/*"],
-			"$utilities/*": ["./src/utilities/*"],
+			"$documentation/*": ["./src/*"],
+			"$repository/*": ["../*"],
 			"$small-rules": ["../src/index.ts"]
 		}
 	},

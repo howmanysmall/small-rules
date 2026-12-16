@@ -1,5 +1,5 @@
-import { ruleManifest } from "$data/rule/rule-manifest";
-import { getRuleNewness } from "$data/rule/rule-newness";
+import { ruleManifest } from "$documentation/data/rule/rule-manifest";
+import { getRuleNewness } from "$documentation/data/rule/rule-newness";
 
 export const categoryCount = ruleManifest.categories.length;
 

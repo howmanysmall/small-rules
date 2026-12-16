@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-import { parseInlineMarkdown } from "$utilities/inline-markdown";
+import { parseInlineMarkdown } from "$documentation/utilities/inline-markdown";
 
 import type { ReactNode } from "react";
 

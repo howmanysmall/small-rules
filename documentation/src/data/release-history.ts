@@ -1,6 +1,6 @@
 import { regex } from "arktype";
 
-import { ReleaseFilenameError } from "$classes/release-filename-error";
+import { ReleaseFilenameError } from "$documentation/classes/release-filename-error";
 
 interface ReleaseVersion {
 	readonly major: number;

@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import nodePath from "node:path";
 import { describe, it } from "vitest";
 
-import { extractRuleExamples } from "$utilities/extract-rule-examples";
+import { extractRuleExamples } from "$documentation/utilities/extract-rule-examples";
 
-import type { RuleExample } from "$utilities/extract-rule-examples";
+import type { RuleExample } from "$documentation/utilities/extract-rule-examples";
 
 const fixtureDirectory = nodePath.join(
 	import.meta.dirname,

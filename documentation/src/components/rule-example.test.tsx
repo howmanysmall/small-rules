@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, vi } from "vitest";
 
-import { RuleExample } from "$components/rule-example";
+import { RuleExample } from "$documentation/components/rule-example";
 
 const answerExample = "const answer = 42;";
 const basicExample = "example";
