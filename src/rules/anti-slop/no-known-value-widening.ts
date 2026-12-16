@@ -145,6 +145,7 @@ function getVariableTypeAnnotation(
 		isVariableDeclarator(definition.node) &&
 		isBindingIdentifier(definition.node.id)
 	) {
+		// oxlint-disable-next-line typescript/no-unnecessary-condition -- safety first!
 		return definition.node.id.typeAnnotation ?? undefined;
 	}
 

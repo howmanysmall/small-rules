@@ -103,7 +103,7 @@ export function createOpenRouterClientOptions(apiKey: string): SDKOptions {
  *
  * @param request - The request the SDK built.
  * @returns The response.
- * @rejects {ConnectionError} When the network request fails.
+ * @rejects When the network request fails.
  */
 async function fetchWithConnectionErrorsAsync(request: RequestInfo | URL): Promise<Response> {
 	try {

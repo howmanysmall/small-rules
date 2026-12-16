@@ -48,7 +48,6 @@ export async function getEslintAsync(tsconfigPath: string): Promise<LintConfigur
 			jsonc: true,
 			markdown: false,
 			oxlint: true,
-			oxlintWarnDeadRules: true,
 			pnpm: true,
 			roblox: false,
 			rules: {
