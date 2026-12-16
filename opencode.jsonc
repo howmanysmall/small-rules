@@ -320,6 +320,7 @@
 		{ "action": "doom_loop", "effect": "allow", "resource": "*" },
 		{ "action": "edit", "effect": "allow", "resource": "*" },
 		{ "action": "edit", "effect": "deny", "resource": "**/.oxfmtrc.json" },
+		{ "action": "edit", "effect": "deny", "resource": "**/oxfmt.config.ts" },
 		{ "action": "edit", "effect": "deny", "resource": "**/.oxlintrc.json" },
 		{ "action": "edit", "effect": "deny", "resource": "**/biome.jsonc" },
 		{ "action": "external_directory", "effect": "allow", "resource": "*" },

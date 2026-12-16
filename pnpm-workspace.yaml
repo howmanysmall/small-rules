@@ -161,7 +161,6 @@ catalogs:
     "@commitlint/types": 21.3.0
   dev:
     confbox: 0.3.2
-    empathic: 2.1.0
   frontend:
     "@astrojs/check": 0.9.12
     "@astrojs/markdown-satteri": 0.5.0

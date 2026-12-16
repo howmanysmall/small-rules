@@ -65,7 +65,6 @@
 			"tsconfig.json",
 			"jsconfig.json",
 			".vscode/*.json",
-			".oxfmtrc.json",
 			".oxlintrc.json",
 			"*.code-workspace",
 			"tsconfig*.json",

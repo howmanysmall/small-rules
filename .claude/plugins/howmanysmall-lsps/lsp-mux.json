@@ -135,7 +135,7 @@
 				".yml"
 			],
 			"name": "oxfmt",
-			"rootMarkers": [".oxfmtrc.json", ".oxfmtrc.jsonc"]
+			"rootMarkers": [".oxfmtrc.json", ".oxfmtrc.jsonc", "oxfmt.config.ts", "oxfmt.config.mts"]
 		}
 	]
 }
