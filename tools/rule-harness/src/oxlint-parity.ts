@@ -41,12 +41,10 @@ export interface OxlintParityCases {
 const ONLY_TEST_KEY = "only";
 
 RuleTester.describe = (text, callback): void => {
-	// biome-ignore lint/nursery/useValidTestTitle: it is a string lol
 	describe(text, callback);
 };
 
 RuleTester.it = (text, callback): void => {
-	// biome-ignore lint/nursery/useValidTestTitle: it is a string lol
 	it(text, callback);
 };
 
