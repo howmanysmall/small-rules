@@ -1,3 +1,4 @@
+// oxlint-disable typescript/no-unnecessary-condition -- sloprule, this is a safety precaution as the types are wrong.
 import {
 	isAnyFunction,
 	isArrayExpression,
