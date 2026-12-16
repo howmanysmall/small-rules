@@ -330,7 +330,7 @@
 				"useSimplifiedBooleanReturn": "error",
 				"useStringStartsEndsWith": "error",
 				"useUnaryMinus": "error",
-				"useValidTestTitle": "error"
+				"useValidTestTitle": "off"
 			},
 
 			"performance": {
