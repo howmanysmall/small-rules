@@ -32,6 +32,7 @@ exclude = [
 	# Specific files or patterns
 	"CHANGELOG.md",
 	"LICENSE.md",
+	"THIRD-PARTY-NOTICES.md",
 	".opencode/command/*.md",
 ]
 # Respect .gitignore files when scanning directories (default: true)

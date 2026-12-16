@@ -22,6 +22,9 @@ export default isentinelOxfmt({
 		"documentation/src/content/releases/*.md",
 		"**/do-not-sync-ever/**",
 		"**/generated/**",
+		// Generated from scripts/utilities/vendored-notices.ts; the sync test
+		// compares its bytes to the generator output.
+		"THIRD-PARTY-NOTICES.md",
 		"**/ses_*.json",
 		".mise/**",
 		".vale/**",

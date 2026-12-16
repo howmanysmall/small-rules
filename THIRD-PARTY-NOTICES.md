@@ -21,24 +21,24 @@ This file is distributed in the published npm package. The same notices are embe
 
 Vendored into `src/rules/anti-slop/`, adapted rather than verbatim:
 
-| This project                                   | Upstream                                                 |
-| ---------------------------------------------- | -------------------------------------------------------- |
-| `no-chained-type-assertions.ts`                | `src/rules/no-chained-type-assertions.ts`                |
-| `no-conditional-empty-object-spread.ts`        | `src/rules/no-conditional-empty-object-spread.ts`        |
-| `no-known-value-widening.ts`                   | `src/rules/no-known-value-widening.ts`                   |
-| `no-module-mocking.ts`                         | `src/rules/no-module-mocking.ts`                         |
-| `no-object-parameters.ts`                      | `src/rules/no-object-parameters.ts`                      |
-| `no-reduce-accumulator-copy.ts`                | `src/rules/no-reduce-accumulator-copy.ts`                |
-| `no-reflect-apply.ts`                          | `src/rules/no-reflect-apply.ts`                          |
-| `no-reflect-get.ts`                            | `src/rules/no-reflect-get.ts`                            |
-| `no-runtime-typeof.ts`                         | `src/rules/no-runtime-typeof.ts`                         |
-| `no-shape-in-symbol-names.ts`                  | `src/rules/no-shape-in-symbol-names.ts`                  |
-| `no-unknown-parameters.ts`                     | `src/rules/no-unknown-parameters.ts`                     |
-| `no-unknown-returns.ts`                        | `src/rules/no-unknown-returns.ts`                        |
-| `no-unknown-type-aliases.ts`                   | `src/rules/no-unknown-type-aliases.ts`                   |
-| `no-unsafe-dictionary-type.ts`                 | `src/rules/no-unsafe-dictionary-type.ts`                 |
-| `no-widen-then-assert.ts`                      | `src/rules/no-widen-then-assert.ts`                      |
-| `require-readable-spacing.ts`                  | `src/rules/require-readable-spacing.ts`                  |
+| This project | Upstream |
+| --- | --- |
+| `no-chained-type-assertions.ts` | `src/rules/no-chained-type-assertions.ts` |
+| `no-conditional-empty-object-spread.ts` | `src/rules/no-conditional-empty-object-spread.ts` |
+| `no-known-value-widening.ts` | `src/rules/no-known-value-widening.ts` |
+| `no-module-mocking.ts` | `src/rules/no-module-mocking.ts` |
+| `no-object-parameters.ts` | `src/rules/no-object-parameters.ts` |
+| `no-reduce-accumulator-copy.ts` | `src/rules/no-reduce-accumulator-copy.ts` |
+| `no-reflect-apply.ts` | `src/rules/no-reflect-apply.ts` |
+| `no-reflect-get.ts` | `src/rules/no-reflect-get.ts` |
+| `no-runtime-typeof.ts` | `src/rules/no-runtime-typeof.ts` |
+| `no-shape-in-symbol-names.ts` | `src/rules/no-shape-in-symbol-names.ts` |
+| `no-unknown-parameters.ts` | `src/rules/no-unknown-parameters.ts` |
+| `no-unknown-returns.ts` | `src/rules/no-unknown-returns.ts` |
+| `no-unknown-type-aliases.ts` | `src/rules/no-unknown-type-aliases.ts` |
+| `no-unsafe-dictionary-type.ts` | `src/rules/no-unsafe-dictionary-type.ts` |
+| `no-widen-then-assert.ts` | `src/rules/no-widen-then-assert.ts` |
+| `require-readable-spacing.ts` | `src/rules/require-readable-spacing.ts` |
 | `require-safety-comment-for-type-assertion.ts` | `src/rules/require-safety-comment-for-type-assertion.ts` |
 
 ```text
@@ -76,15 +76,15 @@ SOFTWARE.
 
 Vendored into `src/utilities/anti-slop/`, adapted rather than verbatim:
 
-| This project                         | Upstream                                                         |
-| ------------------------------------ | ---------------------------------------------------------------- |
-| `dictionary-types.ts`                | `src/shared/dictionary-types.ts`                                 |
-| `function-parameters.ts`             | `src/shared/function-parameters.ts`                              |
-| `lexical-type-parameters.ts`         | `src/shared/lexical-type-parameters.ts`                          |
+| This project | Upstream |
+| --- | --- |
+| `dictionary-types.ts` | `src/shared/dictionary-types.ts` |
+| `function-parameters.ts` | `src/shared/function-parameters.ts` |
+| `lexical-type-parameters.ts` | `src/shared/lexical-type-parameters.ts` |
 | `padding-line-between-statements.ts` | `src/vendor/eslint-stylistic/padding-line-between-statements.ts` |
-| `reflect-method.ts`                  | `src/shared/reflect-method.ts`                                   |
-| `statement-kinds.ts`                 | `src/rules/require-readable-spacing.ts`                          |
-| `type-alias-resolution.ts`           | `src/shared/type-alias-resolution.ts`                            |
+| `reflect-method.ts` | `src/shared/reflect-method.ts` |
+| `statement-kinds.ts` | `src/rules/require-readable-spacing.ts` |
+| `type-alias-resolution.ts` | `src/shared/type-alias-resolution.ts` |
 
 ```text
 MIT License
@@ -122,8 +122,8 @@ SOFTWARE.
 
 Vendored into `src/utilities/anti-slop/`, adapted rather than verbatim:
 
-| This project                         | Upstream                                                                                          |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| This project | Upstream |
+| --- | --- |
 | `padding-line-between-statements.ts` | `packages/eslint-plugin/rules/padding-line-between-statements/padding-line-between-statements.ts` |
 
 ```text
@@ -162,8 +162,8 @@ SOFTWARE.
 
 Vendored into `src/rules/roblox/`, adapted rather than verbatim:
 
-| This project               | Upstream                                  |
-| -------------------------- | ----------------------------------------- |
+| This project | Upstream |
+| --- | --- |
 | `no-unsupported-syntax.ts` | `src/rules/no-unsupported-syntax/rule.ts` |
 
 ```text

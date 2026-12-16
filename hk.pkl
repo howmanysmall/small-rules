@@ -45,6 +45,8 @@ local GENERATED_DATA =
     "mise.lock",
     "skills-lock.json",
     "patches/**",
+    // Generated from scripts/utilities/vendored-notices.ts.
+    "THIRD-PARTY-NOTICES.md",
     // communique writes these on release.
     "documentation/src/content/releases/**",
   )
