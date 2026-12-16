@@ -521,7 +521,7 @@ const requirePairedCalls = createRule("require-paired-calls", "general", {
 			for (const opener of openers) {
 				const branchesWithOpener = getBranchesWithOpener(opener, branches);
 				if (
-					branchesWithOpener.length <= 0 ||
+					branchesWithOpener.length === 0 ||
 					branchesWithOpener.length >= branches.length ||
 					resolvedOptions.allowConditionalClosers !== false
 				) {
@@ -555,10 +555,8 @@ const requirePairedCalls = createRule("require-paired-calls", "general", {
 		}
 
 		function onFunctionExit(): void {
-			if (openerStack.length > 0) {
-				for (const entry of openerStack) {
-					reportUnpairedEntry(entry, "function exit");
-				}
+			for (const entry of openerStack) {
+				reportUnpairedEntry(entry, "function exit");
 			}
 
 			const parentStack = functionStacks.pop();
