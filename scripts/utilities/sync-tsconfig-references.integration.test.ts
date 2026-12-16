@@ -199,7 +199,10 @@ describe("sync-tsconfig-references", () => {
 			]);
 		});
 
-		it("should report a package tsconfig whose references tsrs cannot build", async ({ expect, onTestFinished }) => {
+		it("should report a package tsconfig whose references tsrs cannot build", async ({
+			expect,
+			onTestFinished,
+		}) => {
 			expect.assertions(1);
 
 			const rootDirectory = await createWorkspaceAsync({ illegalPackageReferences: true });

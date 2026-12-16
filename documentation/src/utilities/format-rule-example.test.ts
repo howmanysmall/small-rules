@@ -45,7 +45,9 @@ describe(formatExampleSnippetAsync, () => {
 		expect(interfaceDeclaration).toBe(["interface UserShape {", "  id: string;", "}"].join("\n"));
 	});
 
-	it("should handle jsx, dts, and undefined languages and strips leading/trailing blank lines", async ({ expect }) => {
+	it("should handle jsx, dts, and undefined languages and strips leading/trailing blank lines", async ({
+		expect,
+	}) => {
 		expect.assertions(3);
 
 		const jsxResult = await formatExampleSnippetAsync("\n\nfunction Component() { return <frame />; }\n\n", "jsx");

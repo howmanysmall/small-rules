@@ -73,7 +73,10 @@ function createProject(files: Readonly<Record<string, string>>, onTestFinished: 
 }
 
 describe(createProjectUsageCounter, () => {
-	it("should total bundled source files, using live counts for the file being linted", ({ expect, onTestFinished }) => {
+	it("should total bundled source files, using live counts for the file being linted", ({
+		expect,
+		onTestFinished,
+	}) => {
 		expect.assertions(3);
 
 		const root = createProject(

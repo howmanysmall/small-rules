@@ -3,7 +3,9 @@ import { describe, it } from "vitest";
 import { expandInlineRules } from "./expand-inline-rules";
 
 describe(expandInlineRules, () => {
-	it("should put each entry of a one-line list on its own line so nothing merges into the next category", ({ expect }) => {
+	it("should put each entry of a one-line list on its own line so nothing merges into the next category", ({
+		expect,
+	}) => {
 		expect.assertions(1);
 
 		const lines = ['\t\t\tkey: "cliffy",', '\t\t\trules: [{ name: "first" }, { name: "second" }],', "\t\t},"];

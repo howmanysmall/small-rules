@@ -69,18 +69,21 @@ describe("relatedness gate", () => {
 		{ probabilities: { "0": 0.1, "1": 0.3, "2": 0.6 }, verdict: "relation" },
 		{ probabilities: { "0": 0.1, "1": 0.301, "2": 0.599 }, verdict: "review" },
 		{ probabilities: { "0": 0.6, "1": 0.3, "2": 0.1 }, verdict: "none" },
-	])("should gate on relatedness, not accept: $probabilities -> $verdict", ({ probabilities, verdict }, { expect }) => {
-		expect.assertions(1);
+	])(
+		"should gate on relatedness, not accept: $probabilities -> $verdict",
+		({ probabilities, verdict }, { expect }) => {
+			expect.assertions(1);
 
-		const result = resolvePairRelation({
-			judgments: createJudgments({ assessment: { probabilities, score: 1, type: "score" } }),
-			left: "no-print",
-			right: "no-warn",
-			thresholds: splitGateThresholds,
-		});
+			const result = resolvePairRelation({
+				judgments: createJudgments({ assessment: { probabilities, score: 1, type: "score" } }),
+				left: "no-print",
+				right: "no-warn",
+				thresholds: splitGateThresholds,
+			});
 
-		expect(result.type).toBe(verdict);
-	});
+			expect(result.type).toBe(verdict);
+		},
+	);
 });
 
 describe("duplicate evidence", () => {

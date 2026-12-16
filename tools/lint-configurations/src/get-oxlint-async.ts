@@ -60,10 +60,18 @@ function removeInlineOxfmt(configuration: OxlintConfig): OxlintConfig {
 
 	if (Array.isArray(next.overrides)) {
 		next.overrides = next.overrides.map((override) => {
-			if (override.rules === undefined || !("oxfmt/oxfmt" in override.rules)) return override;
+			const nextOverride = { ...override };
 
-			const { "oxfmt/oxfmt": _removed, ...rules } = override.rules;
-			return { ...override, rules };
+			if (Array.isArray(nextOverride.jsPlugins)) {
+				nextOverride.jsPlugins = nextOverride.jsPlugins.filter((plugin) => !isOxfmtPlugin(plugin));
+			}
+
+			if (nextOverride.rules !== undefined && "oxfmt/oxfmt" in nextOverride.rules) {
+				const { "oxfmt/oxfmt": _removed, ...rules } = nextOverride.rules;
+				nextOverride.rules = rules;
+			}
+
+			return nextOverride;
 		});
 	}
 

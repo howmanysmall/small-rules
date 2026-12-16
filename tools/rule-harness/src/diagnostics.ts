@@ -184,7 +184,6 @@ function assertSuggestions(
 
 	// oxlint-disable-next-line unicorn-js/no-for-loop -- lol.
 	for (let index = 0; index < expected.length; index += 1) {
-		 
 		const expectedSuggestion: RuleTestSuggestion | undefined = expected[index];
 		const actualSuggestion = actual.suggestions[index];
 		if (expectedSuggestion === undefined || actualSuggestion === undefined) continue;

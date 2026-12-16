@@ -177,7 +177,10 @@ describe(createUtilitiesIndexLoader, () => {
 		]);
 	});
 
-	it("should reuse a recent index and rereads once it is older than the maximum age", ({ expect, onTestFinished }) => {
+	it("should reuse a recent index and rereads once it is older than the maximum age", ({
+		expect,
+		onTestFinished,
+	}) => {
 		expect.assertions(3);
 
 		const directory = createDirectory({ "react.ts": 'export const ROBLOX_TS = "roblox-ts";' }, onTestFinished);

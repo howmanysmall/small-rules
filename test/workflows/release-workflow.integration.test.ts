@@ -152,7 +152,9 @@ describe("release workflow", () => {
 		expect(RELEASE_YAML).toContain('gh run watch "$CI_RUN_ID" --exit-status');
 	});
 
-	it("should commit release notes to main before publishing the tag so the docs deployment sees them", ({ expect }) => {
+	it("should commit release notes to main before publishing the tag so the docs deployment sees them", ({
+		expect,
+	}) => {
 		expect.assertions(3);
 
 		const worktreeIndex = RELEASE_YAML.indexOf("git worktree add");

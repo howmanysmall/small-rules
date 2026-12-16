@@ -202,7 +202,10 @@ const everyPair = [
 ] satisfies ReadonlyArray<UnorderedRulePair>;
 
 describe("judgeRulePairs", () => {
-	it("should judge each unordered pair once and can repeat offline from cache", async ({ expect, onTestFinished }) => {
+	it("should judge each unordered pair once and can repeat offline from cache", async ({
+		expect,
+		onTestFinished,
+	}) => {
 		expect.assertions(5);
 
 		const calls = new Array<string>();

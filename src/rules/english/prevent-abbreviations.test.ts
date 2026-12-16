@@ -936,7 +936,9 @@ describe("prevent-abbreviations", () => {
 			expect(isDiscouragedReplacementName("missing", options)).toBe(false);
 		});
 
-		it("should support shorthand fallbacks, ignored shorthand matches, and property access allow lists", ({ expect }) => {
+		it("should support shorthand fallbacks, ignored shorthand matches, and property access allow lists", ({
+			expect,
+		}) => {
 			expect.assertions(9);
 
 			const options = prepareOptions({

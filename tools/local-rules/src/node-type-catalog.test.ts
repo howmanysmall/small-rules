@@ -50,7 +50,9 @@ describe(createNodeTypeCatalog, () => {
 		expect(catalog.getNodeTypeOfConstant("COUNT")).toBeUndefined();
 	});
 
-	it("should keep only guards whose answer depends on the node type alone and matches exactly one type", ({ expect }) => {
+	it("should keep only guards whose answer depends on the node type alone and matches exactly one type", ({
+		expect,
+	}) => {
 		expect.assertions(1);
 
 		const catalog = createNodeTypeCatalog(Object.entries(UTILITIES));

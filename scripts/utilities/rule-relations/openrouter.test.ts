@@ -184,7 +184,10 @@ describe("openRouter retry options", () => {
 		expect(seen).toStrictEqual(steps);
 	});
 
-	it("should keep retrying a network failure for minutes, then shows its cause", async ({ expect, onTestFinished }) => {
+	it("should keep retrying a network failure for minutes, then shows its cause", async ({
+		expect,
+		onTestFinished,
+	}) => {
 		expect.assertions(4);
 
 		vi.useFakeTimers();
@@ -258,17 +261,20 @@ describe("openRouter relation adapters", () => {
 	it.for([
 		{ "0": 0.93, "1": 0.05, "2": 0.01 },
 		{ "0": 0.93, "1": 0.06, "2": 0.02 },
-	] as const)("should preserve API probabilities rounded to two decimal places: %j", async (probabilities, { expect }) => {
-		expect.assertions(1);
+	] as const)(
+		"should preserve API probabilities rounded to two decimal places: %j",
+		async (probabilities, { expect }) => {
+			expect.assertions(1);
 
-		const transport = createOpenRouterDecisionTransport(async () => ({
-			answers: { assessment: { probabilities, score: 0.08, type: "score" } },
-		}));
+			const transport = createOpenRouterDecisionTransport(async () => ({
+				answers: { assessment: { probabilities, score: 0.08, type: "score" } },
+			}));
 
-		const answers = await transport.decide({ model: "test", questions: {}, state: noPrintCard });
+			const answers = await transport.decide({ model: "test", questions: {}, state: noPrintCard });
 
-		expect(answers.assessment).toMatchObject({ probabilities });
-	});
+			expect(answers.assessment).toMatchObject({ probabilities });
+		},
+	);
 
 	it.for([
 		{ probabilities: { "0": 0.1, "1": 0.1, "2": 1.2 }, score: 2, type: "score" },
