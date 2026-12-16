@@ -141,7 +141,11 @@ export async function getOxlintAsync({
 				"default-case": "off",
 				// this is literally not true -- it just worsens performance!
 				"e18e/prefer-static-collator": "off",
+				// `oxc/no-const-enum` is the const-enum rule; this is isentinel's
+				// `no-restricted-syntax` selector for the same thing.
+				"eslint-js/no-restricted-syntax": "off",
 				"flawless/arrow-return-style": "off",
+				"flawless/filename-match-default-export": "off",
 				"flawless/max-lines-per-function": "off",
 				"func-style": [
 					"error",
