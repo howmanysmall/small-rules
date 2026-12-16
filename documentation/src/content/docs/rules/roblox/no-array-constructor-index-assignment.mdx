@@ -7,7 +7,7 @@ import RulePage from "$components/rule-page.astro";
 <RulePage rule="no-array-constructor-index-assignment">
 	<Fragment slot="rationale">
 		<p>
-			`new Array<T>()` then immediately writing `arr[0] = a; arr[1] = b;` right after is just a slow, ugly way to
+			`new Array<T>()` then immediately writing `arr[0] = a; arr[1] = b;` right after is a slow, ugly way to
 			write `[a, b]`. And on roblox-ts specifically, you're doing something that Luau doesn't like: unnecessary indexing.
 		</p>
 		<p>

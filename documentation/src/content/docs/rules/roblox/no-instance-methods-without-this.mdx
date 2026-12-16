@@ -8,7 +8,7 @@ import RulePage from "$components/rule-page.astro";
 	<Fragment slot="rationale">
 		<p>
 			If a method never touches `this`, it shouldn't be a method. In roblox-ts, instance methods carry metatable
-			overhead even when they don't use the instance. A standalone function is just faster.
+			overhead even when they don't use the instance. A standalone function is faster.
 		</p>
 		<p>
 			This catches any non-static method that never uses its own `this` or `super`. A `this` inside a nested

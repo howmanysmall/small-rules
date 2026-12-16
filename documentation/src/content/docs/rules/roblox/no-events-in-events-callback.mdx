@@ -8,7 +8,7 @@ import RulePage from "$components/rule-page.astro";
 	<Fragment slot="rationale">
 		<p>
 			Sending an Event back to the same player from inside its own `.connect` callback is a footgun. You'll get
-			recursion or just confuse the request/response flow. Use a `Functions` callback for that. It's the right
+			recursion or confuse the request/response flow. Use a `Functions` callback for that. It's the right
 			tool.
 		</p>
 		<p>

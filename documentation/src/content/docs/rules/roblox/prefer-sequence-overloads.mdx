@@ -7,7 +7,7 @@ import RulePage from "$components/rule-page.astro";
 <RulePage rule="prefer-sequence-overloads">
 	<Fragment slot="rationale">
 		<p>
-			`new ColorSequence(a, a)` is just `new ColorSequence(a)` with extra typing and overhead. Same for
+			`new ColorSequence(a, a)` is `new ColorSequence(a)` with extra typing and overhead. Same for
 			`NumberSequence`. And `new ColorSequence([a, b])` is the two-keypoint array form when `new ColorSequence(a,
 			b)` exists and is FAR cheaper to run AND type.
 		</p>

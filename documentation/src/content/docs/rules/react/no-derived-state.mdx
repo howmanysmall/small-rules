@@ -14,12 +14,12 @@ import RulePage from "$components/rule-page.astro";
 			of the React docs.
 		</p>
 		<p>
-			This catches state that's just a copy of something you could compute: an effect sets state whose value comes
+			This catches state that's a copy of something you could compute: an effect sets state whose value comes
 			from props or other state. The copy only refreshes when the effect runs, and the effect only runs after
 			render, so you're permanently one render behind whatever it's derived from.
 		</p>
 		<p>
-			Just compute it during render. If the computation is expensive, memoize it, but the common case on Roblox is
+			Compute it during render. If the computation is expensive, memoize it, but the common case on Roblox is
 			a cheap calculation and the memo is the overhead. Dropping the state copy also drops the whole class of “why
 			is the label stale” bugs.
 		</p>

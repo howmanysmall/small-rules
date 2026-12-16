@@ -34,7 +34,7 @@ import RulePage from "$components/rule-page.astro";
 		<Code code={`if (name.length === 0) return;\nif (name.trim().length !== 0) submit(name);`} lang="ts" />
 		<p>
 			The rule has no type information. On a `string | undefined` operand, `.length` throws where `=== ""`
-			returned false. That is why the autofix is off by default. Set `allowAutofix` to `true` once your strict
+			returned false. The autofix is off by default for that reason. Set `allowAutofix` to `true` once your strict
 			comparisons are known to be plain strings, and the fixer rewrites them under `oxlint --fix`. Comparisons
 			against non-empty strings, template literals, and `String()` calls aren't reported.
 		</p>

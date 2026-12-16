@@ -12,7 +12,7 @@ import RulePage from "$components/rule-page.astro";
 			interface gives the type one home and one name, such as `BadgeProperties` for the props of `Badge`.
 		</p>
 		<p>
-			Return types include type predicates. The rule reports `node is Reference & { name: Identifier }`
+			Return types include type predicates. The rule reports `node is Reference & Named`
 			like any other return type. Set `returnTypes` to `false` to check only parameters.
 		</p>
 		<p>
