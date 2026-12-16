@@ -10,7 +10,8 @@
 		"**/*-lock.json",
 		"**/*.hbs",
 		"**/*.js",
-		"**/*.{md,toml,js,yaml,yml,toml}",
+		"**/skills/**/*.md",
+		"documentation/src/content/releases/*.md",
 		"**/.opencode/goals",
 		"**/do-not-sync-ever/**",
 		"**/generated/**",
@@ -35,6 +36,13 @@
 		{
 			"files": [".oxfmtrc.json"],
 			"options": { "trailingComma": "all" }
+		},
+		{
+			"files": ["**/*.{yaml,yml}"],
+			"options": {
+				"tabWidth": 2,
+				"useTabs": false
+			}
 		}
 	],
 	"printWidth": 120,

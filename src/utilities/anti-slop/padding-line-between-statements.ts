@@ -285,7 +285,7 @@ function getReportLocation(node: ESTree.Node, text: string): Location {
  *
  * @template Options - The options type of the calling rule.
  * @param context - The rule context; its rule must declare
- *   {@linkcode PADDING_LINE_MESSAGES}.
+ *   `PADDING_LINE_MESSAGES`.
  * @param policy - The padding requirements, highest priority first.
  * @returns Handlers for each node type that holds a list of statements.
  */
