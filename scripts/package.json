@@ -33,7 +33,6 @@
 		"yuku": "catalog:runtime"
 	},
 	"devDependencies": {
-		"@total-typescript/ts-reset": "catalog:types",
 		"@types/spdx-expression-parse": "catalog:types",
 		"tsdown": "catalog:build",
 		"vitest": "catalog:test"

@@ -42,7 +42,6 @@
 		"@small-rules/vite-configuration": "workspace:*",
 		"@testing-library/react": "catalog:test",
 		"@testing-library/user-event": "catalog:test",
-		"@total-typescript/ts-reset": "catalog:types",
 		"@types/react": "catalog:types",
 		"@types/react-dom": "catalog:types",
 		"jsdom": "catalog:test",
