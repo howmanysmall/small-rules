@@ -96,14 +96,14 @@
 			"format_on_save": "on",
 			"formatter": [
 				{
-					"external": {
-						"arguments": ["--run", "biome", "--", "check", "--fix", "--stdin-file-path", "{buffer_path}"],
-						"command": "node"
-					}
+					"language_server": { "name": "biome" }
+				},
+				{
+					"language_server": { "name": "oxfmt" }
 				}
 			],
 			"hard_tabs": true,
-			"language_servers": ["!knip", "astro-language-server", "biome", "..."]
+			"language_servers": ["!knip", "astro-language-server", "biome", "oxfmt", "..."]
 		},
 		"CSS": {
 			"code_actions_on_format": {
@@ -130,6 +130,14 @@
 				"source.organizeImports.biome": true
 			},
 			"format_on_save": "on",
+			"formatter": [
+				{
+					"language_server": { "name": "biome" }
+				},
+				{
+					"language_server": { "name": "oxfmt" }
+				}
+			],
 			"hard_tabs": true,
 			"language_servers": [
 				"!knip",
@@ -137,6 +145,7 @@
 				"dependi",
 				"deputy",
 				"eslint",
+				"oxfmt",
 				"json-language-server",
 				"package-version-server",
 				"wakatime",
@@ -152,6 +161,14 @@
 				"source.organizeImports.biome": true
 			},
 			"format_on_save": "on",
+			"formatter": [
+				{
+					"language_server": { "name": "biome" }
+				},
+				{
+					"language_server": { "name": "oxfmt" }
+				}
+			],
 			"hard_tabs": true,
 			"language_servers": [
 				"!knip",
@@ -159,6 +176,7 @@
 				"dependi",
 				"deputy",
 				"eslint",
+				"oxfmt",
 				"json-language-server",
 				"package-version-server",
 				"wakatime",
@@ -181,6 +199,9 @@
 		},
 		"MDX": {
 			"format_on_save": "on",
+			"formatter": {
+				"language_server": { "name": "oxfmt" }
+			},
 			"language_servers": [
 				"oxfmt",
 				"rumdl",
@@ -195,11 +216,16 @@
 		},
 		"Markdown": {
 			"format_on_save": "on",
-			"formatter": {
-				"language_server": { "name": "rumdl" }
-			},
+			"formatter": [
+				{
+					"language_server": { "name": "rumdl" }
+				},
+				{
+					"language_server": { "name": "oxfmt" }
+				}
+			],
 			"hard_tabs": true,
-			"language_servers": ["!knip", "codebook", "harper-ls", "rumdl", "wakatime", "vale"],
+			"language_servers": ["!knip", "codebook", "oxfmt", "harper-ls", "rumdl", "wakatime", "vale"],
 			"prettier": { "allowed": false },
 			"show_whitespaces": "none",
 			"soft_wrap": "editor_width",
@@ -265,6 +291,14 @@
 				"source.organizeImports": false
 			},
 			"format_on_save": "on",
+			"formatter": [
+				{
+					"language_server": { "name": "biome" }
+				},
+				{
+					"language_server": { "name": "oxfmt" }
+				}
+			],
 			"hard_tabs": true,
 			"language_servers": [
 				"!deno",
@@ -287,6 +321,14 @@
 				"source.organizeImports": false
 			},
 			"format_on_save": "on",
+			"formatter": [
+				{
+					"language_server": { "name": "biome" }
+				},
+				{
+					"language_server": { "name": "oxfmt" }
+				}
+			],
 			"hard_tabs": true,
 			"language_servers": [
 				"!deno",
@@ -303,11 +345,15 @@
 		},
 		"YAML": {
 			"format_on_save": "on",
+			"formatter": {
+				"language_server": { "name": "oxfmt" }
+			},
 			"hard_tabs": false,
 			"language_servers": [
 				"!knip",
 				"dependi",
 				"eslint",
+				"oxfmt",
 				"json-language-server",
 				"yaml-language-server",
 				"wakatime",
@@ -368,6 +414,18 @@
 			"binary": {
 				"arguments": ["--run", "mdx-language-server", "--", "--stdio"],
 				"path": "node"
+			}
+		},
+		"oxfmt": {
+			"binary": {
+				"arguments": ["--run", "oxfmt", "--", "--lsp"],
+				"path": "node"
+			},
+			"initialization_options": {
+				"settings": {
+					"configPath": "./oxfmt.config.ts",
+					"run": "onSave"
+				}
 			}
 		},
 		"oxlint": {
