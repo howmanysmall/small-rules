@@ -10,12 +10,12 @@ That module is the only place a component is described. Do not hand-edit either 
 
 1. **Add the provenance header** to each vendored file:
 
-    ```ts
-    // oxlint-disable comment-length/limit-single-line-comments -- vendored header
-    // Vendored from <upstream-path>@<upstream-sha> by <upstream-author>.
-    // Source: <upstream-url>
-    // SPDX-License-Identifier: MIT
-    ```
+   ```ts
+   // oxlint-disable comment-length/limit-single-line-comments -- vendored header
+   // Vendored from <upstream-path>@<upstream-sha> by <upstream-author>.
+   // Source: <upstream-url>
+   // SPDX-License-Identifier: MIT
+   ```
 
    For vendored `*.md` files, use `<!--` / `-->` instead of `//`.
 
@@ -24,24 +24,24 @@ That module is the only place a component is described. Do not hand-edit either 
 
 2. **Add one entry** to `VENDORED_COMPONENTS`:
 
-    ```ts
-    {
-        commit: "446268e5d15baa968eaec669ff65358d36ae6259",
-        copyright: "Copyright (c) 2026 Dillon Mulroy",
-        directory: "src/rules/anti-slop/",
-        files: [{ local: "no-chained-type-assertions.ts", upstream: "src/rules/no-chained-type-assertions.ts" }],
-        license: "MIT",
-        name: "anti-slop",
-        source: "https://github.com/dmmulroy/anti-slop",
-        verbatim: false,
-    }
-    ```
+   ```ts
+   {
+       commit: "446268e5d15baa968eaec669ff65358d36ae6259",
+       copyright: "Copyright (c) 2026 Dillon Mulroy",
+       directory: "src/rules/anti-slop/",
+       files: [{ local: "no-chained-type-assertions.ts", upstream: "src/rules/no-chained-type-assertions.ts" }],
+       license: "MIT",
+       name: "anti-slop",
+       source: "https://github.com/dmmulroy/anti-slop",
+       verbatim: false,
+   }
+   ```
 
 3. **Regenerate:**
 
-    ```bash
-    node --run generate:third-party-notices
-    ```
+   ```bash
+   node --run generate:third-party-notices
+   ```
 
 That is the whole procedure. The notices file, the bundle banner, and the npm tarball all
 follow from the entry.

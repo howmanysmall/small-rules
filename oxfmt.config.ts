@@ -39,12 +39,15 @@ export default isentinelOxfmt({
 			options: { trailingComma: "none" },
 		},
 		{
+			// tabWidth 2 makes oxfmt align list continuations to the marker
+			// ("1. " = 3 spaces, "- " = 2), as rumdl MD077 requires. At 4 it
+			// pads every continuation to 4 spaces and rumdl reverts them.
 			files: ["**/*.md"],
 			options: {
 				embeddedLanguageFormatting: "auto",
 				printWidth: 120,
 				proseWrap: "preserve",
-				tabWidth: 4,
+				tabWidth: 2,
 				useTabs: true,
 			},
 		},
