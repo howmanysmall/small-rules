@@ -55,13 +55,13 @@ function getRulePageSources(): ReadonlyArray<RulePageSource> {
 }
 
 describe("rule page routes", () => {
-	it("keeps one authored MDX page per manifest rule", ({ expect }) => {
+	it("should keep one authored MDX page per manifest rule", ({ expect }) => {
 		expect.assertions(1);
 
 		expect([...getExpectedRulePagePaths().keys()].filter((path) => !existsSync(path))).toStrictEqual([]);
 	});
 
-	it("does not contain orphan rule pages", ({ expect }) => {
+	it("should not contain orphan rule pages", ({ expect }) => {
 		expect.assertions(1);
 
 		const expectedRulePagePaths = getExpectedRulePagePaths();
@@ -73,7 +73,7 @@ describe("rule page routes", () => {
 		).toStrictEqual([]);
 	});
 
-	it("binds exactly one RulePage wrapper per page to the route's rule", ({ expect }) => {
+	it("should bind exactly one RulePage wrapper per page to the route's rule", ({ expect }) => {
 		expect.assertions(2);
 
 		const expectedRulePagePaths = getExpectedRulePagePaths();
@@ -88,7 +88,7 @@ describe("rule page routes", () => {
 		).toStrictEqual([]);
 	});
 
-	it("provides an all-rules page and one landing page per category", ({ expect }) => {
+	it("should provide an all-rules page and one landing page per category", ({ expect }) => {
 		expect.assertions(1);
 
 		const indexPaths = [

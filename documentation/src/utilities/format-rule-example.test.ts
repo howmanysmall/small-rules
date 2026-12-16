@@ -15,7 +15,7 @@ function createExample(overrides: Partial<RuleExample>): RuleExample {
 }
 
 describe(formatExampleSnippetAsync, () => {
-	it("expands single-line classes, enums, interfaces, and blocks across multiple lines", async ({ expect }) => {
+	it("should expand single-line classes, enums, interfaces, and blocks across multiple lines", async ({ expect }) => {
 		expect.assertions(4);
 
 		const constructorClass = await formatExampleSnippetAsync(
@@ -45,7 +45,7 @@ describe(formatExampleSnippetAsync, () => {
 		expect(interfaceDeclaration).toBe(["interface UserShape {", "  id: string;", "}"].join("\n"));
 	});
 
-	it("handles jsx, dts, and undefined languages and strips leading/trailing blank lines", async ({ expect }) => {
+	it("should handle jsx, dts, and undefined languages and strips leading/trailing blank lines", async ({ expect }) => {
 		expect.assertions(3);
 
 		const jsxResult = await formatExampleSnippetAsync("\n\nfunction Component() { return <frame />; }\n\n", "jsx");
@@ -59,7 +59,7 @@ describe(formatExampleSnippetAsync, () => {
 		expect(defaultResult).toBe(["function f() {", "  return 1;", "}"].join("\n"));
 	});
 
-	it("throws an explicit error when formatting fails on invalid syntax", async ({ expect }) => {
+	it("should throw an explicit error when formatting fails on invalid syntax", async ({ expect }) => {
 		expect.assertions(1);
 
 		await expect(formatExampleSnippetAsync("const = ;", "ts")).rejects.toThrow(
@@ -69,7 +69,7 @@ describe(formatExampleSnippetAsync, () => {
 });
 
 describe(formatRuleExampleAsync, () => {
-	it("formats both code and non-empty string output using language rather than extensionless filename", async ({
+	it("should format both code and non-empty string output using language rather than extensionless filename", async ({
 		expect,
 	}) => {
 		expect.assertions(2);
@@ -88,7 +88,7 @@ describe(formatRuleExampleAsync, () => {
 		expect(formatted.output).toBe(["function f() {", "  return 2;", "}"].join("\n"));
 	});
 
-	it("preserves empty string and missing output fields", async ({ expect }) => {
+	it("should preserve empty string and missing output fields", async ({ expect }) => {
 		expect.assertions(2);
 
 		const emptyOutput = await formatRuleExampleAsync(createExample({ kind: "invalid", output: "" }));
@@ -99,7 +99,7 @@ describe(formatRuleExampleAsync, () => {
 		expect("output" in missingOutput).toBe(false);
 	});
 
-	it("preserves internal formatting when preserveFormatting is true and trims only blank edge lines", async ({
+	it("should preserve internal formatting when preserveFormatting is true and trims only blank edge lines", async ({
 		expect,
 	}) => {
 		expect.assertions(3);

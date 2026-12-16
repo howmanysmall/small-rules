@@ -8,7 +8,7 @@ import { createKeywordsDetector } from "$oxc-utilities/recognizers/keywords-dete
 
 describe("createContainsDetector utility", () => {
 	describe("string patterns", () => {
-		it("finds a plain string pattern", ({ expect }) => {
+		it("should find a plain string pattern", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createContainsDetector(0.5, ["for("]);
@@ -16,7 +16,7 @@ describe("createContainsDetector utility", () => {
 			expect(detector.scan("for(let i=0;i<n;i++)")).toBe(1);
 		});
 
-		it("is case-sensitive for string patterns", ({ expect }) => {
+		it("should be case-sensitive for string patterns", ({ expect }) => {
 			expect.assertions(2);
 
 			const detector = createContainsDetector(0.5, ["import"]);
@@ -25,7 +25,7 @@ describe("createContainsDetector utility", () => {
 			expect(detector.scan("Import 'x'")).toBe(0);
 		});
 
-		it("finds multiple occurrences of the same pattern", ({ expect }) => {
+		it("should find multiple occurrences of the same pattern", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createContainsDetector(0.5, ["this."]);
@@ -33,7 +33,7 @@ describe("createContainsDetector utility", () => {
 			expect(detector.scan("this.x = this.y")).toBe(2);
 		});
 
-		it("finds across multiple patterns", ({ expect }) => {
+		it("should find across multiple patterns", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createContainsDetector(0.5, ["for(", "if("]);
@@ -41,7 +41,7 @@ describe("createContainsDetector utility", () => {
 			expect(detector.scan("for(let i=0;i<n;i++){if(x)break}")).toBe(2);
 		});
 
-		it("returns 0 when no pattern matches", ({ expect }) => {
+		it("should return 0 when no pattern matches", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createContainsDetector(0.5, ["for("]);
@@ -49,7 +49,7 @@ describe("createContainsDetector utility", () => {
 			expect(detector.scan("const x = 1")).toBe(0);
 		});
 
-		it("treats an empty pattern as matching nothing", ({ expect }) => {
+		it("should treat an empty pattern as matching nothing", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createContainsDetector(0.5, [""]);
@@ -59,7 +59,7 @@ describe("createContainsDetector utility", () => {
 	});
 
 	describe("regex patterns", () => {
-		it("uses regex source against whitespace-compressed text", ({ expect }) => {
+		it("should use regex source against whitespace-compressed text", ({ expect }) => {
 			expect.assertions(2);
 
 			const detector = createContainsDetector(0.5, [/\breturn\b/u]);
@@ -68,7 +68,7 @@ describe("createContainsDetector utility", () => {
 			expect(detector.scan("return(42)")).toBe(1);
 		});
 
-		it("counts multiple regex matches in compressed text", ({ expect }) => {
+		it("should count multiple regex matches in compressed text", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createContainsDetector(0.5, [/\bconst\b/gu]);
@@ -76,7 +76,7 @@ describe("createContainsDetector utility", () => {
 			expect(detector.scan("const a = 1; const b = 2")).toBe(0);
 		});
 
-		it("matches regex patterns without word boundaries in compressed text", ({ expect }) => {
+		it("should match regex patterns without word boundaries in compressed text", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createContainsDetector(0.5, [/return/u]);
@@ -86,7 +86,7 @@ describe("createContainsDetector utility", () => {
 	});
 
 	describe("whitespace compression", () => {
-		it("matches patterns ignoring whitespace", ({ expect }) => {
+		it("should match patterns ignoring whitespace", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createContainsDetector(0.5, ["for("]);
@@ -94,7 +94,7 @@ describe("createContainsDetector utility", () => {
 			expect(detector.scan("for  (  let i=0;i<n;i++)")).toBe(1);
 		});
 
-		it("compresses whitespace before matching", ({ expect }) => {
+		it("should compress whitespace before matching", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createContainsDetector(0.5, ["if("]);
@@ -104,7 +104,7 @@ describe("createContainsDetector utility", () => {
 	});
 
 	describe("regex special characters in string patterns", () => {
-		it("escapes dots in string patterns literally", ({ expect }) => {
+		it("should escape dots in string patterns literally", ({ expect }) => {
 			expect.assertions(2);
 
 			const detector = createContainsDetector(0.5, ["this."]);
@@ -113,7 +113,7 @@ describe("createContainsDetector utility", () => {
 			expect(detector.scan("thisX")).toBe(0);
 		});
 
-		it("escapes parentheses in string patterns literally", ({ expect }) => {
+		it("should escape parentheses in string patterns literally", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createContainsDetector(0.5, ["require("]);
@@ -123,7 +123,7 @@ describe("createContainsDetector utility", () => {
 	});
 
 	describe("lastIndex safety", () => {
-		it("resets lastIndex between scans", ({ expect }) => {
+		it("should reset lastIndex between scans", ({ expect }) => {
 			expect.assertions(3);
 
 			const detector = createContainsDetector(0.5, ["const"]);
@@ -133,7 +133,7 @@ describe("createContainsDetector utility", () => {
 			expect(detector.scan("const z = 3")).toBe(1);
 		});
 
-		it("does not leak state across repeated scan calls", ({ expect }) => {
+		it("should not leak state across repeated scan calls", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createContainsDetector(0.5, [/var/u]);
@@ -146,7 +146,7 @@ describe("createContainsDetector utility", () => {
 
 describe("createEndWithDetector utility", () => {
 	describe("basic matching", () => {
-		it("detects line ending with semicolon", ({ expect }) => {
+		it("should detect line ending with semicolon", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createEndWithDetector(0.95, [";"]);
@@ -154,7 +154,7 @@ describe("createEndWithDetector utility", () => {
 			expect(detector.scan("const x = 1;")).toBe(1);
 		});
 
-		it("detects line ending with closing brace", ({ expect }) => {
+		it("should detect line ending with closing brace", ({ expect }) => {
 			expect.assertions(2);
 
 			const detector = createEndWithDetector(0.95, ["}", "{"]);
@@ -163,7 +163,7 @@ describe("createEndWithDetector utility", () => {
 			expect(detector.scan("}")).toBe(1);
 		});
 
-		it("returns 0 when line does not end with target", ({ expect }) => {
+		it("should return 0 when line does not end with target", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createEndWithDetector(0.95, [";"]);
@@ -173,7 +173,7 @@ describe("createEndWithDetector utility", () => {
 	});
 
 	describe("whitespace handling", () => {
-		it("skips trailing whitespace", ({ expect }) => {
+		it("should skip trailing whitespace", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createEndWithDetector(0.95, [";"]);
@@ -181,7 +181,7 @@ describe("createEndWithDetector utility", () => {
 			expect(detector.scan("const x = 1;   ")).toBe(1);
 		});
 
-		it("skips trailing tabs", ({ expect }) => {
+		it("should skip trailing tabs", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createEndWithDetector(0.95, [";"]);
@@ -191,7 +191,7 @@ describe("createEndWithDetector utility", () => {
 	});
 
 	describe("comment marker handling", () => {
-		it("skips trailing comment markers", ({ expect }) => {
+		it("should skip trailing comment markers", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createEndWithDetector(0.95, [";"]);
@@ -199,7 +199,7 @@ describe("createEndWithDetector utility", () => {
 			expect(detector.scan("const x = 1; */")).toBe(1);
 		});
 
-		it("skips trailing asterisk", ({ expect }) => {
+		it("should skip trailing asterisk", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createEndWithDetector(0.95, [";"]);
@@ -209,7 +209,7 @@ describe("createEndWithDetector utility", () => {
 	});
 
 	describe("empty and edge cases", () => {
-		it("returns 0 for empty string", ({ expect }) => {
+		it("should return 0 for empty string", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createEndWithDetector(0.95, [";"]);
@@ -217,7 +217,7 @@ describe("createEndWithDetector utility", () => {
 			expect(detector.scan("")).toBe(0);
 		});
 
-		it("returns 0 for whitespace-only string", ({ expect }) => {
+		it("should return 0 for whitespace-only string", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createEndWithDetector(0.95, [";"]);
@@ -227,7 +227,7 @@ describe("createEndWithDetector utility", () => {
 	});
 
 	describe("multiple endings", () => {
-		it("matches any of the specified endings", ({ expect }) => {
+		it("should match any of the specified endings", ({ expect }) => {
 			expect.assertions(4);
 
 			const detector = createEndWithDetector(0.95, ["}", ";", "{"]);
@@ -242,7 +242,7 @@ describe("createEndWithDetector utility", () => {
 
 describe("createKeywordsDetector utility", () => {
 	describe("basic matching", () => {
-		it("counts keyword occurrences", ({ expect }) => {
+		it("should count keyword occurrences", ({ expect }) => {
 			expect.assertions(2);
 
 			const detector = createKeywordsDetector(0.3, ["const", "let", "var"]);
@@ -251,7 +251,7 @@ describe("createKeywordsDetector utility", () => {
 			expect(detector.scan("const x = 1; let y = 2")).toBe(2);
 		});
 
-		it("returns 0 when no keyword matches", ({ expect }) => {
+		it("should return 0 when no keyword matches", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createKeywordsDetector(0.3, ["const"]);
@@ -261,7 +261,7 @@ describe("createKeywordsDetector utility", () => {
 	});
 
 	describe("word boundary splitting", () => {
-		it("splits on spaces", ({ expect }) => {
+		it("should split on spaces", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createKeywordsDetector(0.3, ["return"]);
@@ -269,7 +269,7 @@ describe("createKeywordsDetector utility", () => {
 			expect(detector.scan("return 42")).toBe(1);
 		});
 
-		it("splits on parentheses", ({ expect }) => {
+		it("should split on parentheses", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createKeywordsDetector(0.3, ["if"]);
@@ -277,7 +277,7 @@ describe("createKeywordsDetector utility", () => {
 			expect(detector.scan("if(x)")).toBe(1);
 		});
 
-		it("splits on braces", ({ expect }) => {
+		it("should split on braces", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createKeywordsDetector(0.3, ["else"]);
@@ -285,7 +285,7 @@ describe("createKeywordsDetector utility", () => {
 			expect(detector.scan("else{x}")).toBe(1);
 		});
 
-		it("splits on tabs", ({ expect }) => {
+		it("should split on tabs", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createKeywordsDetector(0.3, ["const"]);
@@ -295,7 +295,7 @@ describe("createKeywordsDetector utility", () => {
 	});
 
 	describe("multi-word lines", () => {
-		it("counts multiple keyword occurrences across split words", ({ expect }) => {
+		it("should count multiple keyword occurrences across split words", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createKeywordsDetector(0.3, ["return"]);
@@ -303,7 +303,7 @@ describe("createKeywordsDetector utility", () => {
 			expect(detector.scan("return return")).toBe(2);
 		});
 
-		it("does not match partial keywords embedded in other tokens", ({ expect }) => {
+		it("should not match partial keywords embedded in other tokens", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createKeywordsDetector(0.7, ["++"]);
@@ -315,7 +315,7 @@ describe("createKeywordsDetector utility", () => {
 
 describe("createCamelCaseDetector utility", () => {
 	describe("detection", () => {
-		it("detects camelCase pattern", ({ expect }) => {
+		it("should detect camelCase pattern", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createCamelCaseDetector(0.5);
@@ -323,7 +323,7 @@ describe("createCamelCaseDetector utility", () => {
 			expect(detector.scan("const myVariable = 1")).toBe(1);
 		});
 
-		it("detects camelCase at different positions", ({ expect }) => {
+		it("should detect camelCase at different positions", ({ expect }) => {
 			expect.assertions(2);
 
 			const detector = createCamelCaseDetector(0.5);
@@ -332,7 +332,7 @@ describe("createCamelCaseDetector utility", () => {
 			expect(detector.scan("const fooBarBaz")).toBe(1);
 		});
 
-		it("returns 0 for all-lowercase", ({ expect }) => {
+		it("should return 0 for all-lowercase", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createCamelCaseDetector(0.5);
@@ -340,7 +340,7 @@ describe("createCamelCaseDetector utility", () => {
 			expect(detector.scan("const myvariable = 1")).toBe(0);
 		});
 
-		it("returns 0 for all-uppercase with no lowercase prefix", ({ expect }) => {
+		it("should return 0 for all-uppercase with no lowercase prefix", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createCamelCaseDetector(0.5);
@@ -348,7 +348,7 @@ describe("createCamelCaseDetector utility", () => {
 			expect(detector.scan("CONST")).toBe(0);
 		});
 
-		it("detects space-to-uppercase transition as camelCase-like", ({ expect }) => {
+		it("should detect space-to-uppercase transition as camelCase-like", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createCamelCaseDetector(0.5);
@@ -358,7 +358,7 @@ describe("createCamelCaseDetector utility", () => {
 	});
 
 	describe("edge cases", () => {
-		it("returns 0 for empty string", ({ expect }) => {
+		it("should return 0 for empty string", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createCamelCaseDetector(0.5);
@@ -366,7 +366,7 @@ describe("createCamelCaseDetector utility", () => {
 			expect(detector.scan("")).toBe(0);
 		});
 
-		it("returns 0 for single character", ({ expect }) => {
+		it("should return 0 for single character", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createCamelCaseDetector(0.5);
@@ -374,7 +374,7 @@ describe("createCamelCaseDetector utility", () => {
 			expect(detector.scan("a")).toBe(0);
 		});
 
-		it("returns 0 for two lowercase characters", ({ expect }) => {
+		it("should return 0 for two lowercase characters", ({ expect }) => {
 			expect.assertions(1);
 
 			const detector = createCamelCaseDetector(0.5);
@@ -385,7 +385,7 @@ describe("createCamelCaseDetector utility", () => {
 });
 
 describe("recognize (detector probability)", () => {
-	it("returns 0 for zero matches", ({ expect }) => {
+	it("should return 0 for zero matches", ({ expect }) => {
 		expect.assertions(1);
 
 		const detector = createKeywordsDetector(0.5, ["xyz"]);
@@ -393,7 +393,7 @@ describe("recognize (detector probability)", () => {
 		expect(recognize(detector, "hello world")).toBe(0);
 	});
 
-	it("returns probability for single match", ({ expect }) => {
+	it("should return probability for single match", ({ expect }) => {
 		expect.assertions(1);
 
 		const detector = createKeywordsDetector(0.5, ["const"]);
@@ -401,7 +401,7 @@ describe("recognize (detector probability)", () => {
 		expect(recognize(detector, "const x = 1")).toBeCloseTo(0.5, 10);
 	});
 
-	it("increases probability for multiple matches", ({ expect }) => {
+	it("should increase probability for multiple matches", ({ expect }) => {
 		expect.assertions(2);
 
 		const detector = createKeywordsDetector(0.5, ["const"]);
@@ -411,7 +411,7 @@ describe("recognize (detector probability)", () => {
 		expect(probability).toBeLessThan(1);
 	});
 
-	it("compounds the documented probability for repeated matches", ({ expect }) => {
+	it("should compound the documented probability for repeated matches", ({ expect }) => {
 		expect.assertions(1);
 
 		const detector = createKeywordsDetector(0.3, ["return"]);

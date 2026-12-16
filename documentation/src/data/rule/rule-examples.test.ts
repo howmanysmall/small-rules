@@ -398,7 +398,7 @@ function collectOxlintOutcomeFailures(): ReadonlyArray<string> {
 }
 
 describe("documented rule examples", () => {
-	it("extracts at least one fail and one pass example for each non-exempt rule", ({ expect }) => {
+	it("should extract at least one fail and one pass example for each non-exempt rule", ({ expect }) => {
 		expect.assertions(1);
 
 		const violations = getRuleExampleCoverage()
@@ -408,7 +408,7 @@ describe("documented rule examples", () => {
 		expect(violations).toStrictEqual([]);
 	});
 
-	it("rejects blank example exemptions", ({ expect }) => {
+	it("should reject blank example exemptions", ({ expect }) => {
 		expect.assertions(1);
 
 		const blankExemptions = getRuleExampleCoverage()
@@ -418,13 +418,13 @@ describe("documented rule examples", () => {
 		expect(blankExemptions).toStrictEqual([]);
 	});
 
-	it("keeps documented examples free of edge blank lines and squished containers", ({ expect }) => {
+	it("should keep documented examples free of edge blank lines and squished containers", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(getMalformedExampleLabels()).toStrictEqual([]);
 	});
 
-	it("formats documented examples idempotently with oxfmt", async ({ expect }) => {
+	it("should format documented examples idempotently with oxfmt", async ({ expect }) => {
 		expect.assertions(1);
 
 		const mismatches = await getFormattingIdempotencyMismatchesAsync();
@@ -432,7 +432,7 @@ describe("documented rule examples", () => {
 		expect(mismatches).toStrictEqual([]);
 	});
 
-	it("preserves Oxlint rule outcomes across all formatted examples", ({ expect }) => {
+	it("should preserve Oxlint rule outcomes across all formatted examples", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(collectOxlintOutcomeFailures()).toStrictEqual([]);

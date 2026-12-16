@@ -75,7 +75,7 @@ const changedFiles = collectChangedFiles(
 );
 
 describe("changed file collection", () => {
-	it("selects only pull request changes after the base branch advances", ({ expect }) => {
+	it("should select only pull request changes after the base branch advances", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(changedFiles).toStrictEqual(Buffer.from("docs.txt\0"));

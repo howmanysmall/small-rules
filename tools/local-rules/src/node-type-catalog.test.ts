@@ -39,7 +39,7 @@ const UTILITIES = {
 };
 
 describe(createNodeTypeCatalog, () => {
-	it("maps each node type to the exported constant holding it", ({ expect }) => {
+	it("should map each node type to the exported constant holding it", ({ expect }) => {
 		expect.assertions(4);
 
 		const catalog = createNodeTypeCatalog(Object.entries(UTILITIES));
@@ -50,7 +50,7 @@ describe(createNodeTypeCatalog, () => {
 		expect(catalog.getNodeTypeOfConstant("COUNT")).toBeUndefined();
 	});
 
-	it("keeps only guards whose answer depends on the node type alone and matches exactly one type", ({ expect }) => {
+	it("should keep only guards whose answer depends on the node type alone and matches exactly one type", ({ expect }) => {
 		expect.assertions(1);
 
 		const catalog = createNodeTypeCatalog(Object.entries(UTILITIES));
@@ -72,7 +72,7 @@ describe(createNodeTypeCatalog, () => {
 		});
 	});
 
-	it("knows which functions are guards", ({ expect }) => {
+	it("should know which functions are guards", ({ expect }) => {
 		expect.assertions(3);
 
 		const catalog = createNodeTypeCatalog(Object.entries(UTILITIES));
@@ -82,7 +82,7 @@ describe(createNodeTypeCatalog, () => {
 		expect(catalog.isGuardName("getName")).toBe(false);
 	});
 
-	it("knows which guards accept a missing node", ({ expect }) => {
+	it("should know which guards accept a missing node", ({ expect }) => {
 		expect.assertions(2);
 
 		const catalog = createNodeTypeCatalog(Object.entries(UTILITIES));

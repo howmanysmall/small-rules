@@ -227,7 +227,7 @@ function isListed(node: ESTree.Node): boolean | undefined {
 }
 
 describe("ast node guards", () => {
-	it.for(GUARD_CASES)("recognizes only $name", ({ acceptedTypes, code, guard, rejectedType }, { expect }) => {
+	it.for(GUARD_CASES)("should recognize only $name", ({ acceptedTypes, code, guard, rejectedType }, { expect }) => {
 		expect.assertions(2);
 
 		const source = parseCode(code);
@@ -236,7 +236,7 @@ describe("ast node guards", () => {
 		expect(guard(findNode(source, rejectedType))).toBe(false);
 	});
 
-	it("distinguishes namespace declarations from global declarations", ({ expect }) => {
+	it("should distinguish namespace declarations from global declarations", ({ expect }) => {
 		expect.assertions(2);
 
 		const source = parseCode("namespace Values {} export {}; declare global {}");
@@ -257,7 +257,7 @@ describe(isTsTypeAssertion, () => {
 		expect(isTsTypeAssertion(node)).toBe(true);
 	});
 
-	it("does not treat as-expressions as angle-bracket type assertions", ({ expect }) => {
+	it("should not treat as-expressions as angle-bracket type assertions", ({ expect }) => {
 		expect.assertions(1);
 
 		// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Utility tests build minimal AST nodes for parser-shape branches.
@@ -268,7 +268,7 @@ describe(isTsTypeAssertion, () => {
 });
 
 describe(getTypeAnnotationFromBinding, () => {
-	it("returns the annotation of an annotated binding and nothing for a bare one", ({ expect }) => {
+	it("should return the annotation of an annotated binding and nothing for a bare one", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode('const annotated: string = "";\nconst bare = 1;');
@@ -282,7 +282,7 @@ describe(getTypeAnnotationFromBinding, () => {
 });
 
 describe(isUnbracedControlBody, () => {
-	it("is true only for a statement that is itself a control-flow body", ({ expect }) => {
+	it("should be true only for a statement that is itself a control-flow body", ({ expect }) => {
 		expect.assertions(2);
 
 		const source = parseCode("if (ready) run();\nif (ready) { stop(); }");
@@ -294,7 +294,7 @@ describe(isUnbracedControlBody, () => {
 });
 
 describe(getStatementList, () => {
-	it("lists the statements a node sits among, and nothing for other parents", ({ expect }) => {
+	it("should list the statements a node sits among, and nothing for other parents", ({ expect }) => {
 		expect.assertions(7);
 
 		const source = parseCode(
@@ -320,7 +320,7 @@ describe(getStatementList, () => {
 });
 
 describe(isConstAssertion, () => {
-	it("is true only for an `as const` assertion", ({ expect }) => {
+	it("should be true only for an `as const` assertion", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode("value as const;\nvalue as string;\nvalue as Values.Const;\nvalue as Constant;");

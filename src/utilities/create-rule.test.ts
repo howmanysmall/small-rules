@@ -17,13 +17,13 @@ function makeExampleRule(): CreateRule {
 }
 
 describe(createRule, () => {
-	it("publishes the documented docs URL for a registered rule", ({ expect }) => {
+	it("should publish the documented docs URL for a registered rule", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(noPrint.meta?.docs?.url).toBe("https://docs.howmanysmall.com/small-rules/rules/roblox/no-print/");
 	});
 
-	it("adds the docs URL without discarding the description", ({ expect }) => {
+	it("should add the docs URL without discarding the description", ({ expect }) => {
 		expect.assertions(2);
 
 		const decorated = createRule("example-rule", "general", makeExampleRule());
@@ -32,7 +32,7 @@ describe(createRule, () => {
 		expect(decorated.meta?.docs?.description).toBe("Keeps its description.");
 	});
 
-	it("returns a rule without meta unchanged", ({ expect }) => {
+	it("should return a rule without meta unchanged", ({ expect }) => {
 		expect.assertions(2);
 
 		const bare: CreateRule = { create: () => ({}) };
@@ -42,7 +42,7 @@ describe(createRule, () => {
 		expect(decorated.create).toBeTypeOf("function");
 	});
 
-	it("does not mutate the rule it decorates", ({ expect }) => {
+	it("should not mutate the rule it decorates", ({ expect }) => {
 		expect.assertions(1);
 
 		const original = makeExampleRule();

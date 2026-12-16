@@ -25,7 +25,7 @@ const policy: LicensePolicy = {
 const withoutExceptions: LicensePolicy = { ...policy, exceptions: [] };
 
 describe(evaluateLicenses, () => {
-	it("passes an OR expression when one side is allowed", ({ expect }) => {
+	it("should pass an OR expression when one side is allowed", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = evaluateLicenses(
@@ -36,7 +36,7 @@ describe(evaluateLicenses, () => {
 		expect(result).toStrictEqual({ checked: 1, failures: [], staleExceptions: [] });
 	});
 
-	it("fails an AND expression when one side is disallowed", ({ expect }) => {
+	it("should fail an AND expression when one side is disallowed", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = evaluateLicenses(
@@ -55,7 +55,7 @@ describe(evaluateLicenses, () => {
 		]);
 	});
 
-	it("judges a WITH expression by its base license", ({ expect }) => {
+	it("should judge a WITH expression by its base license", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = evaluateLicenses(
@@ -66,7 +66,7 @@ describe(evaluateLicenses, () => {
 		expect(result.failures).toStrictEqual([]);
 	});
 
-	it("allows a scoped license only for the packages it names", ({ expect }) => {
+	it("should allow a scoped license only for the packages it names", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = evaluateLicenses(
@@ -82,7 +82,7 @@ describe(evaluateLicenses, () => {
 		expect(result.failures.map(({ name }) => name)).toStrictEqual(["some-font"]);
 	});
 
-	it("fails an invalid SPDX expression without an exception", ({ expect }) => {
+	it("should fail an invalid SPDX expression without an exception", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = evaluateLicenses(
@@ -101,7 +101,7 @@ describe(evaluateLicenses, () => {
 		]);
 	});
 
-	it("fails a missing license without an exception", ({ expect }) => {
+	it("should fail a missing license without an exception", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = evaluateLicenses(
@@ -112,7 +112,7 @@ describe(evaluateLicenses, () => {
 		expect(result.failures.map(({ reason }) => reason)).toStrictEqual(["license is missing"]);
 	});
 
-	it("passes an invalid SPDX expression that has an exception", ({ expect }) => {
+	it("should pass an invalid SPDX expression that has an exception", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = evaluateLicenses(
@@ -127,7 +127,7 @@ describe(evaluateLicenses, () => {
 		expect(result).toStrictEqual({ checked: 1, failures: [], staleExceptions: [] });
 	});
 
-	it("does not let an exception cover a different license string", ({ expect }) => {
+	it("should not let an exception cover a different license string", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = evaluateLicenses(
@@ -138,7 +138,7 @@ describe(evaluateLicenses, () => {
 		expect(result.failures.map(({ name }) => name)).toStrictEqual(["@cspell/dict-en-common-misspellings"]);
 	});
 
-	it("judges a package in both tiers by the stricter tier", ({ expect }) => {
+	it("should judge a package in both tiers by the stricter tier", ({ expect }) => {
 		expect.assertions(1);
 
 		const lightningcss = { name: "lightningcss", license: "MPL-2.0", version: "1.33.0" };
@@ -151,7 +151,7 @@ describe(evaluateLicenses, () => {
 		});
 	});
 
-	it("reports an exception that no installed package needs as stale", ({ expect }) => {
+	it("should report an exception that no installed package needs as stale", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = evaluateLicenses({ workspace: [{ name: "plain", license: "MIT", version: "1.0.0" }] }, policy);
@@ -161,7 +161,7 @@ describe(evaluateLicenses, () => {
 });
 
 describe(parseLicenseReport, () => {
-	it("lists every installed version of each package", ({ expect }) => {
+	it("should list every installed version of each package", ({ expect }) => {
 		expect.assertions(1);
 
 		const stdout = JSON.stringify({
@@ -174,7 +174,7 @@ describe(parseLicenseReport, () => {
 		]);
 	});
 
-	it("rejects output that is not a pnpm license report", ({ expect }) => {
+	it("should reject output that is not a pnpm license report", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() => parseLicenseReport(JSON.stringify({ MIT: [{ name: "a" }] }))).toThrow(/pnpm licenses list/u);

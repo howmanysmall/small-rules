@@ -20,7 +20,7 @@ const EXTRA_DENY_LIST = ["get", "set", "handle", "make", "build"];
 
 const startsWithVerb = importedStartsWithVerb;
 
-it("startsWithVerb", async ({ bench }) => {
+it("should benchmark startsWithVerb", async ({ bench }) => {
 	await bench.compare(
 		bench("default options", () => {
 			for (const functionName of FUNCTION_NAMES) {

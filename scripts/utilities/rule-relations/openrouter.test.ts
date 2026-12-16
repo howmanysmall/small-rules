@@ -98,7 +98,7 @@ async function createDecisionAsync(client: OpenRouter): Promise<DecisionsRespons
 }
 
 describe("openRouter retry options", () => {
-	it("retries rate limits and server errors until a request succeeds", async ({ expect, onTestFinished }) => {
+	it("should retry rate limits and server errors until a request succeeds", async ({ expect, onTestFinished }) => {
 		expect.assertions(2);
 
 		vi.useFakeTimers();
@@ -117,7 +117,7 @@ describe("openRouter retry options", () => {
 		expect(seen).toStrictEqual([429, 503, 429, 200]);
 	});
 
-	it("keeps retrying a rate limit for minutes, then rejects with it", async ({ expect, onTestFinished }) => {
+	it("should keep retrying a rate limit for minutes, then rejects with it", async ({ expect, onTestFinished }) => {
 		expect.assertions(2);
 
 		vi.useFakeTimers();
@@ -138,7 +138,7 @@ describe("openRouter retry options", () => {
 		expect(Date.now() - startedAt).toBeGreaterThanOrEqual(3 * 60_000);
 	});
 
-	it("does not retry a client error", async ({ expect, onTestFinished }) => {
+	it("should not retry a client error", async ({ expect, onTestFinished }) => {
 		expect.assertions(2);
 
 		vi.useFakeTimers();
@@ -158,7 +158,7 @@ describe("openRouter retry options", () => {
 		expect(seen).toStrictEqual([400]);
 	});
 
-	it("retries a failed TLS handshake until a request succeeds", async ({ expect, onTestFinished }) => {
+	it("should retry a failed TLS handshake until a request succeeds", async ({ expect, onTestFinished }) => {
 		expect.assertions(2);
 
 		vi.useFakeTimers();
@@ -184,7 +184,7 @@ describe("openRouter retry options", () => {
 		expect(seen).toStrictEqual(steps);
 	});
 
-	it("keeps retrying a network failure for minutes, then shows its cause", async ({ expect, onTestFinished }) => {
+	it("should keep retrying a network failure for minutes, then shows its cause", async ({ expect, onTestFinished }) => {
 		expect.assertions(4);
 
 		vi.useFakeTimers();
@@ -210,7 +210,7 @@ describe("openRouter retry options", () => {
 		expect(Date.now() - startedAt).toBeGreaterThanOrEqual(3 * 60_000);
 	});
 
-	it("does not retry an aborted request", async ({ expect, onTestFinished }) => {
+	it("should not retry an aborted request", async ({ expect, onTestFinished }) => {
 		expect.assertions(2);
 
 		vi.useFakeTimers();
@@ -233,7 +233,7 @@ describe("openRouter retry options", () => {
 });
 
 describe("openRouter connection failures", () => {
-	it("wraps a real fetch failure in a connection error that keeps it as the cause", async ({ expect }) => {
+	it("should wrap a real fetch failure in a connection error that keeps it as the cause", async ({ expect }) => {
 		expect.assertions(2);
 
 		const httpClient = createHttpClient();
@@ -245,7 +245,7 @@ describe("openRouter connection failures", () => {
 		await expect(httpClient.request(new Request("http://127.0.0.1:1/decisions"))).rejects.toHaveProperty("cause");
 	});
 
-	it("passes an aborted request through without wrapping it", async ({ expect }) => {
+	it("should pass an aborted request through without wrapping it", async ({ expect }) => {
 		expect.assertions(1);
 
 		const aborted = new Request("http://127.0.0.1:1/decisions", { signal: AbortSignal.abort() });
@@ -258,7 +258,7 @@ describe("openRouter relation adapters", () => {
 	it.for([
 		{ "0": 0.93, "1": 0.05, "2": 0.01 },
 		{ "0": 0.93, "1": 0.06, "2": 0.02 },
-	] as const)("preserves API probabilities rounded to two decimal places: %j", async (probabilities, { expect }) => {
+	] as const)("should preserve API probabilities rounded to two decimal places: %j", async (probabilities, { expect }) => {
 		expect.assertions(1);
 
 		const transport = createOpenRouterDecisionTransport(async () => ({
@@ -276,7 +276,7 @@ describe("openRouter relation adapters", () => {
 		{ probabilities: { "0": 0.2, "1": 0.8 }, score: 1, type: "score" },
 		{ noul: -0.1, type: "noul" },
 		{ noul: 1.1, type: "noul" },
-	] as const)("rejects malformed probability evidence: %j", async (answer, { expect }) => {
+	] as const)("should reject malformed probability evidence: %j", async (answer, { expect }) => {
 		expect.assertions(1);
 
 		const transport = createOpenRouterDecisionTransport(async () => ({ answers: { assessment: answer } }));
@@ -284,7 +284,7 @@ describe("openRouter relation adapters", () => {
 		await expect(transport.decide({ model: "test", questions: {}, state: noPrintCard })).rejects.toThrow(TypeError);
 	});
 
-	it("returns score distributions and noul answers from the Decisions API", async ({ expect }) => {
+	it("should return score distributions and noul answers from the Decisions API", async ({ expect }) => {
 		expect.assertions(3);
 
 		let requestedModel: string | undefined;
@@ -336,7 +336,7 @@ describe("openRouter relation adapters", () => {
 		]);
 	});
 
-	it("rejects a score without its publication probabilities", async ({ expect }) => {
+	it("should reject a score without its publication probabilities", async ({ expect }) => {
 		expect.assertions(1);
 
 		const transport = createOpenRouterDecisionTransport(async () => ({
@@ -346,7 +346,7 @@ describe("openRouter relation adapters", () => {
 		await expect(transport.decide({ model: "test", questions: {}, state: noPrintCard })).rejects.toThrow(TypeError);
 	});
 
-	it("uses the configured reason model and returns trimmed text", async ({ expect }) => {
+	it("should use the configured reason model and returns trimmed text", async ({ expect }) => {
 		expect.assertions(3);
 
 		let requestedModel = "";
@@ -385,7 +385,7 @@ describe("openRouter relation adapters", () => {
 		]);
 	});
 
-	it("sends a rejected attempt back to the reason model", async ({ expect }) => {
+	it("should send a rejected attempt back to the reason model", async ({ expect }) => {
 		expect.assertions(1);
 
 		let prompt = "";

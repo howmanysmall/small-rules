@@ -27,7 +27,7 @@ const pinnedFixture = {
 const denyFixture = { from: "no-warn", to: "no-print" } satisfies RuleRelationPair;
 
 describe(parseGeneratedRelations, () => {
-	it("parses the committed generated relation document", ({ expect }) => {
+	it("should parse the committed generated relation document", ({ expect }) => {
 		expect.assertions(1);
 
 		const relations = parseGeneratedRelations(generatedRelationsDocument.edges);
@@ -35,7 +35,7 @@ describe(parseGeneratedRelations, () => {
 		expect(relations).toHaveLength(generatedRelationsDocument.edges.length);
 	});
 
-	it("rejects unknown relation kinds", ({ expect }) => {
+	it("should reject unknown relation kinds", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() =>
@@ -43,7 +43,7 @@ describe(parseGeneratedRelations, () => {
 		).toThrow('Unknown relation kind "best-friends" for no-print → no-warn.');
 	});
 
-	it("rejects unknown rule names", ({ expect }) => {
+	it("should reject unknown rule names", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() =>
@@ -51,7 +51,7 @@ describe(parseGeneratedRelations, () => {
 		).toThrow('Unknown rule name "no-such-rule".');
 	});
 
-	it("rejects self-relations", ({ expect }) => {
+	it("should reject self-relations", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() =>
@@ -59,7 +59,7 @@ describe(parseGeneratedRelations, () => {
 		).toThrow("Self-relation for no-print.");
 	});
 
-	it("rejects duplicate relations for the same rule pair", ({ expect }) => {
+	it("should reject duplicate relations for the same rule pair", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() =>
@@ -70,7 +70,7 @@ describe(parseGeneratedRelations, () => {
 		).toThrow("Duplicate relation for no-print ↔ no-warn.");
 	});
 
-	it("normalizes undirected endpoints into sorted order", ({ expect }) => {
+	it("should normalize undirected endpoints into sorted order", ({ expect }) => {
 		expect.assertions(2);
 
 		const [relation] = parseGeneratedRelations([
@@ -81,7 +81,7 @@ describe(parseGeneratedRelations, () => {
 		expect(relation?.to).toBe("no-warn");
 	});
 
-	it("preserves directed endpoint order", ({ expect }) => {
+	it("should preserve directed endpoint order", ({ expect }) => {
 		expect.assertions(1);
 
 		const [relation] = parseGeneratedRelations([
@@ -93,7 +93,7 @@ describe(parseGeneratedRelations, () => {
 });
 
 describe(isDirectedKind, () => {
-	it("knows which relation kinds carry direction", ({ expect }) => {
+	it("should know which relation kinds carry direction", ({ expect }) => {
 		expect.assertions(4);
 
 		expect(isDirectedKind("depends-on")).toBe(true);
@@ -104,31 +104,31 @@ describe(isDirectedKind, () => {
 });
 
 describe(mergeRelations, () => {
-	it("returns generated relations when no overrides apply", ({ expect }) => {
+	it("should return generated relations when no overrides apply", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(mergeRelations([generatedFixture], [], [])).toStrictEqual([generatedFixture]);
 	});
 
-	it("replaces a generated relation with a pinned relation for the same pair", ({ expect }) => {
+	it("should replace a generated relation with a pinned relation for the same pair", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(mergeRelations([generatedFixture], [pinnedFixture], [])).toStrictEqual([pinnedFixture]);
 	});
 
-	it("drops denied pairs in either endpoint order", ({ expect }) => {
+	it("should drop denied pairs in either endpoint order", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(mergeRelations([generatedFixture], [], [denyFixture])).toStrictEqual([]);
 	});
 
-	it("keeps pinned relations even when the pair is on the denylist", ({ expect }) => {
+	it("should keep pinned relations even when the pair is on the denylist", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(mergeRelations([generatedFixture], [pinnedFixture], [denyFixture])).toStrictEqual([pinnedFixture]);
 	});
 
-	it("appends pinned relations for pairs without generated relations", ({ expect }) => {
+	it("should append pinned relations for pairs without generated relations", ({ expect }) => {
 		expect.assertions(2);
 
 		const extraPin = {
@@ -146,7 +146,7 @@ describe(mergeRelations, () => {
 });
 
 describe(getRelatedRules, () => {
-	it("returns the same relation from both endpoints", ({ expect }) => {
+	it("should return the same relation from both endpoints", ({ expect }) => {
 		expect.assertions(2);
 
 		const printedRelation = getRelatedRules("no-print").find((relation) => relation.to === "no-warn");
@@ -156,7 +156,7 @@ describe(getRelatedRules, () => {
 		expect(warnedRelation?.kind).toBe("related");
 	});
 
-	it("returns no relations for rules without curated relations", ({ expect }) => {
+	it("should return no relations for rules without curated relations", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(getRelatedRules("no-underscore-react-props")).toStrictEqual([]);

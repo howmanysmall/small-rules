@@ -8,7 +8,7 @@ import { countInlineNodeTypes, createProjectUsageCounter } from "./project-usage
 import type { TestContext } from "vitest";
 
 describe(countInlineNodeTypes, () => {
-	it("counts node type strings in type comparisons, type switches, and node type arrays", ({ expect }) => {
+	it("should count node type strings in type comparisons, type switches, and node type arrays", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = [
@@ -27,7 +27,7 @@ describe(countInlineNodeTypes, () => {
 		});
 	});
 
-	it("ignores strings that are not node type uses", ({ expect }) => {
+	it("should ignore strings that are not node type uses", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = [
@@ -45,7 +45,7 @@ describe(countInlineNodeTypes, () => {
 		expect(countInlineNodeTypes(source, "case.ts").size).toBe(0);
 	});
 
-	it("parses TSX files", ({ expect }) => {
+	it("should parse TSX files", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = 'const element = <A />;\nif (node.type === "JSXText") {}';
@@ -73,7 +73,7 @@ function createProject(files: Readonly<Record<string, string>>, onTestFinished: 
 }
 
 describe(createProjectUsageCounter, () => {
-	it("totals bundled source files, using live counts for the file being linted", ({ expect, onTestFinished }) => {
+	it("should total bundled source files, using live counts for the file being linted", ({ expect, onTestFinished }) => {
 		expect.assertions(3);
 
 		const root = createProject(
@@ -103,7 +103,7 @@ describe(createProjectUsageCounter, () => {
 		).toBe(4);
 	});
 
-	it("reuses a recent scan and rescans once it is older than the maximum age", ({ expect, onTestFinished }) => {
+	it("should reuse a recent scan and rescans once it is older than the maximum age", ({ expect, onTestFinished }) => {
 		expect.assertions(3);
 
 		const root = createProject({ "src/a.ts": 'if (node.type === "ContinueStatement") {}' }, onTestFinished);

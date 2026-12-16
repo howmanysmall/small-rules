@@ -45,7 +45,7 @@ function getOwnedNames(): ReadonlySet<string> {
 }
 
 describe("docs deploy build step", () => {
-	it("builds with a tool documentation/package.json owns, so a stray root-level binary cannot walk up the tree", ({
+	it("should build with a tool documentation/package.json owns, so a stray root-level binary cannot walk up the tree", ({
 		expect,
 	}) => {
 		expect.assertions(1);

@@ -30,7 +30,7 @@ function getFixtureExamples(fixtureName: string): ReadonlyArray<RuleExample> | u
 }
 
 describe(extractRuleExamples, () => {
-	it("extracts every supported static expression and orders examples by kind then ID", ({ expect }) => {
+	it("should extract every supported static expression and orders examples by kind then ID", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(getFixtureExamples("static-values.fixture.ts")).toStrictEqual([
@@ -78,7 +78,7 @@ describe(extractRuleExamples, () => {
 		]);
 	});
 
-	it("ignores unmarked cases even when they contain unsupported expressions", ({ expect }) => {
+	it("should ignore unmarked cases even when they contain unsupported expressions", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(getFixtureExamples("unmarked-unsupported.fixture.ts")).toStrictEqual([
@@ -92,7 +92,7 @@ describe(extractRuleExamples, () => {
 		]);
 	});
 
-	it("rejects duplicate example IDs within a rule", ({ expect }) => {
+	it("should reject duplicate example IDs within a rule", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("duplicate-id.fixture.ts")).toThrow(
@@ -100,7 +100,7 @@ describe(extractRuleExamples, () => {
 		);
 	});
 
-	it("rejects interpolated template literals in marked cases", ({ expect }) => {
+	it("should reject interpolated template literals in marked cases", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("interpolated-template.fixture.ts")).toThrow(
@@ -108,7 +108,7 @@ describe(extractRuleExamples, () => {
 		);
 	});
 
-	it("rejects identifier references in marked cases", ({ expect }) => {
+	it("should reject identifier references in marked cases", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("identifier-reference.fixture.ts")).toThrow(
@@ -116,7 +116,7 @@ describe(extractRuleExamples, () => {
 		);
 	});
 
-	it("rejects spreads in marked cases", ({ expect }) => {
+	it("should reject spreads in marked cases", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("spread.fixture.ts")).toThrow(
@@ -124,7 +124,7 @@ describe(extractRuleExamples, () => {
 		);
 	});
 
-	it("rejects function calls other than supported join calls", ({ expect }) => {
+	it("should reject function calls other than supported join calls", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("call.fixture.ts")).toThrow(
@@ -132,7 +132,7 @@ describe(extractRuleExamples, () => {
 		);
 	});
 
-	it("rejects computed keys in marked cases", ({ expect }) => {
+	it("should reject computed keys in marked cases", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("computed-key.fixture.ts")).toThrow(
@@ -140,7 +140,7 @@ describe(extractRuleExamples, () => {
 		);
 	});
 
-	it("rejects documentation markers without static id and title strings", ({ expect }) => {
+	it("should reject documentation markers without static id and title strings", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("invalid-marker.fixture.ts")).toThrow(
@@ -148,7 +148,7 @@ describe(extractRuleExamples, () => {
 		);
 	});
 
-	it("rejects marked focused cases", ({ expect }) => {
+	it("should reject marked focused cases", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("only.fixture.ts")).toThrow(
@@ -156,7 +156,7 @@ describe(extractRuleExamples, () => {
 		);
 	});
 
-	it("rejects marked skipped cases", ({ expect }) => {
+	it("should reject marked skipped cases", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() => extractFixture("skip.fixture.ts")).toThrow(
@@ -164,7 +164,7 @@ describe(extractRuleExamples, () => {
 		);
 	});
 
-	it("extracts preserveFormatting when set to true", ({ expect }) => {
+	it("should extract preserveFormatting when set to true", ({ expect }) => {
 		expect.assertions(1);
 
 		const sourceText = [
@@ -206,7 +206,7 @@ describe(extractRuleExamples, () => {
 		]);
 	});
 
-	it("rejects non-boolean preserveFormatting in documentation metadata", ({ expect }) => {
+	it("should reject non-boolean preserveFormatting in documentation metadata", ({ expect }) => {
 		expect.assertions(1);
 
 		const sourceText = [
@@ -222,7 +222,7 @@ describe(extractRuleExamples, () => {
 		);
 	});
 
-	it("rejects unsupported documentation metadata fields", ({ expect }) => {
+	it("should reject unsupported documentation metadata fields", ({ expect }) => {
 		expect.assertions(1);
 
 		const sourceText = [

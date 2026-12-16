@@ -917,7 +917,7 @@ describe("prevent-abbreviations", () => {
 	});
 
 	describe("replacement utilities", () => {
-		it("normalizes disabled and malformed replacement overrides", ({ expect }) => {
+		it("should normalize disabled and malformed replacement overrides", ({ expect }) => {
 			expect.assertions(5);
 
 			const options = prepareOptions({
@@ -936,7 +936,7 @@ describe("prevent-abbreviations", () => {
 			expect(isDiscouragedReplacementName("missing", options)).toBe(false);
 		});
 
-		it("supports shorthand fallbacks, ignored shorthand matches, and property access allow lists", ({ expect }) => {
+		it("should support shorthand fallbacks, ignored shorthand matches, and property access allow lists", ({ expect }) => {
 			expect.assertions(9);
 
 			const options = prepareOptions({
@@ -968,7 +968,7 @@ describe("prevent-abbreviations", () => {
 			expect(isPropertyAccessAllowed("Title", textReplacement, new Set(["Txt"]))).toBe(true);
 		});
 
-		it("formats replacement suggestions without omitted counts when all samples are shown", ({ expect }) => {
+		it("should format replacement suggestions without omitted counts when all samples are shown", ({ expect }) => {
 			expect.assertions(9);
 
 			const options = prepareOptions({
@@ -1004,7 +1004,7 @@ describe("prevent-abbreviations", () => {
 			expect(getNameReplacements("testName", options)).toStrictEqual({ total: 0 });
 		});
 
-		it("accepts RegExp instances in ignore from oxlint.config.ts", ({ expect }) => {
+		it("should accept RegExp instances in ignore from oxlint.config.ts", ({ expect }) => {
 			expect.assertions(6);
 
 			const options = prepareOptions({
@@ -1019,7 +1019,7 @@ describe("prevent-abbreviations", () => {
 			expect(getNameReplacements("ignoredErr", options)).toStrictEqual({ total: 0 });
 		});
 
-		it("returns consistent results across repeated lookups and separately prepared configurations", ({
+		it("should return consistent results across repeated lookups and separately prepared configurations", ({
 			expect,
 		}) => {
 			expect.assertions(4);
@@ -1049,7 +1049,7 @@ describe("prevent-abbreviations", () => {
 			});
 		});
 
-		it("shares remembered lookups between files that use one configuration", ({ expect }) => {
+		it("should share remembered lookups between files that use one configuration", ({ expect }) => {
 			expect.assertions(2);
 
 			const configuration = { replacements: { res: { response: true } } };
@@ -1060,7 +1060,7 @@ describe("prevent-abbreviations", () => {
 			expect(getNameReplacements("res", prepareOptions(configuration))).toBe(remembered);
 		});
 
-		it("bounds how many lookups one configuration remembers", ({ expect }) => {
+		it("should bound how many lookups one configuration remembers", ({ expect }) => {
 			expect.assertions(3);
 
 			const options = prepareOptions({ shorthands: { Props: "Properties" } });

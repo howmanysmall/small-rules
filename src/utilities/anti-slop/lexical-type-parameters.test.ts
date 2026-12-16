@@ -65,7 +65,7 @@ function findMappedTypeAnnotation(source: HarnessSourceCode): ESTree.TSType {
 }
 
 describe(getLexicalTypeParameterNames, () => {
-	it("stops descending when the node type has no visitor keys", ({ expect }) => {
+	it("should stop descending when the node type has no visitor keys", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode("type Handler<Value> = Value extends { readonly item: infer Item } ? Item : never;");
@@ -75,7 +75,7 @@ describe(getLexicalTypeParameterNames, () => {
 		expect([...names]).toStrictEqual(["Value"]);
 	});
 
-	it("collects infer bindings through real visitor keys", ({ expect }) => {
+	it("should collect infer bindings through real visitor keys", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode("type Handler<Value> = Value extends { readonly item: infer Item } ? Item : never;");
@@ -85,7 +85,7 @@ describe(getLexicalTypeParameterNames, () => {
 		expect([...names].toSorted((left, right) => left.localeCompare(right))).toStrictEqual(["Item", "Value"]);
 	});
 
-	it("collects mapped type key names from nested descendants", ({ expect }) => {
+	it("should collect mapped type key names from nested descendants", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode("type Mappers<Key extends string> = { [Target in Key]: () => void };");

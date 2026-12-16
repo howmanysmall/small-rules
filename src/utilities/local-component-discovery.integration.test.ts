@@ -118,7 +118,7 @@ describe("addLocalComponentImportIdentifiers accumulation", () => {
 });
 
 describe("addLocalComponentImportIdentifiers Oxc IdentifierName behavior", () => {
-	it("named imports with IdentifierName type do not match Identifier check", ({ expect }) => {
+	it("should not match named imports with IdentifierName type against the Identifier check", ({ expect }) => {
 		expect.assertions(3);
 
 		const identifiers = new Set<string>();

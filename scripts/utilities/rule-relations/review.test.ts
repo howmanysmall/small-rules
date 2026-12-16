@@ -27,13 +27,13 @@ function createResult(judgments: PairJudgments): RegenerationResult {
 }
 
 describe("relation review report", () => {
-	it("writes the review report outside documentation under gitignored reports/", ({ expect }) => {
+	it("should write the review report outside documentation under gitignored reports/", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(reviewReportPath).toBe("reports/rule-relations.review.json");
 	});
 
-	it("uses schemaVersion 3 and omits ruleCards from the report", ({ expect }) => {
+	it("should use schemaVersion 3 and omits ruleCards from the report", ({ expect }) => {
 		expect.assertions(2);
 
 		const report = createRelationReviewReport({
@@ -47,7 +47,7 @@ describe("relation review report", () => {
 		expect("ruleCards" in report).toBe(false);
 	});
 
-	it("checks negative labels against rejections and leaves unjudged pins unevaluated", ({ expect }) => {
+	it("should check negative labels against rejections and leaves unjudged pins unevaluated", ({ expect }) => {
 		expect.assertions(3);
 
 		const report = createRelationReviewReport({
@@ -72,7 +72,7 @@ describe("relation review report", () => {
 		expect(report.modelJudgments.rejectedCount).toBe(1);
 	});
 
-	it("does not invent evaluation labels when there are no manual decisions", ({ expect }) => {
+	it("should not invent evaluation labels when there are no manual decisions", ({ expect }) => {
 		expect.assertions(1);
 
 		const report = createRelationReviewReport({
@@ -85,7 +85,7 @@ describe("relation review report", () => {
 		expect(report.qualityEvaluation).toMatchObject({ checkedPairCount: 0, status: "not-measured" });
 	});
 
-	it("matches undirected pins in either order but detects reversed dependencies", ({ expect }) => {
+	it("should match undirected pins in either order but detects reversed dependencies", ({ expect }) => {
 		expect.assertions(2);
 
 		const base = { denylist: [], previous: [] };
@@ -106,7 +106,7 @@ describe("relation review report", () => {
 		expect(reversed.qualityEvaluation.disagreements).toHaveLength(1);
 	});
 
-	it("keeps rejected reasons in review rather than counting them as capped or unrelated", ({ expect }) => {
+	it("should keep rejected reasons in review rather than counting them as capped or unrelated", ({ expect }) => {
 		expect.assertions(4);
 
 		const report = createRelationReviewReport({
@@ -128,7 +128,7 @@ describe("relation review report", () => {
 		expect(report.modelJudgments.published).toHaveLength(0);
 	});
 
-	it("omits low-signal relationship reviews while keeping actionable, non-relationship, and unjudged findings", ({
+	it("should omit low-signal relationship reviews while keeping actionable, non-relationship, and unjudged findings", ({
 		expect,
 	}) => {
 		expect.assertions(4);
@@ -231,7 +231,7 @@ describe("relation review report", () => {
 		expect(report.modelJudgments.capped).toHaveLength(0);
 	});
 
-	it("exposes a wrong directed prediction before a manual pin replaces it", ({ expect }) => {
+	it("should expose a wrong directed prediction before a manual pin replaces it", ({ expect }) => {
 		expect.assertions(3);
 
 		const report = createRelationReviewReport({

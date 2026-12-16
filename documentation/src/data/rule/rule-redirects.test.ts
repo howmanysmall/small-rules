@@ -23,7 +23,7 @@ const fixtureManifest = {
 } satisfies RuleManifest;
 
 describe(createRuleRedirects, () => {
-	it("redirects every previous category path to the current rule path", ({ expect }) => {
+	it("should redirect every previous category path to the current rule path", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(createRuleRedirects(fixtureManifest, "/small-rules")).toStrictEqual({
@@ -32,7 +32,7 @@ describe(createRuleRedirects, () => {
 		});
 	});
 
-	it("creates no redirects for rules that never moved", ({ expect }) => {
+	it("should create no redirects for rules that never moved", ({ expect }) => {
 		expect.assertions(1);
 
 		const unmovedManifest = {
@@ -46,7 +46,7 @@ describe(createRuleRedirects, () => {
 });
 
 describe("ruleRedirects", () => {
-	it("keeps the old naming links for rules moved to the English category", ({ expect }) => {
+	it("should keep the old naming links for rules moved to the English category", ({ expect }) => {
 		expect.assertions(3);
 
 		expect(ruleRedirects["/rules/naming/consistent-compound-words"]).toBe(
@@ -62,7 +62,7 @@ describe("ruleRedirects", () => {
 		);
 	});
 
-	it("never redirects away from a page that still exists", ({ expect }) => {
+	it("should never redirect away from a page that still exists", ({ expect }) => {
 		expect.assertions(1);
 
 		const currentPaths = ruleManifest.categories.flatMap((category) =>

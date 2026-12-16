@@ -3,7 +3,7 @@ import { describe, it } from "vitest";
 import { createReleaseHistory, getReleaseContentEntry } from "$documentation/data/release-history";
 
 describe("documentation release history", () => {
-	it("renders an explanatory empty state pointing at GitHub releases when no releases exist", ({ expect }) => {
+	it("should render an explanatory empty state pointing at GitHub releases when no releases exist", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(createReleaseHistory([])).toStrictEqual({
@@ -16,7 +16,7 @@ describe("documentation release history", () => {
 		});
 	});
 
-	it("sorts populated release entries by semantic version", ({ expect }) => {
+	it("should sort populated release entries by semantic version", ({ expect }) => {
 		expect.assertions(1);
 
 		const history = createReleaseHistory([
@@ -35,7 +35,7 @@ describe("documentation release history", () => {
 		});
 	});
 
-	it("uses the release filename when Astro normalizes the collection id", ({ expect }) => {
+	it("should use the release filename when Astro normalizes the collection id", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(

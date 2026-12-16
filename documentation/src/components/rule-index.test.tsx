@@ -20,7 +20,7 @@ function getShowingRulesLabel(count: number): string {
 }
 
 describe("rule-index", () => {
-	it("renders the complete catalog with accessible filter controls", ({ expect }) => {
+	it("should render the complete catalog with accessible filter controls", ({ expect }) => {
 		expect.assertions(5);
 
 		render(<RuleIndex categories={catalogCategories} mode="catalog" />);
@@ -39,7 +39,7 @@ describe("rule-index", () => {
 		expect(screen.getAllByRole("link")).toHaveLength(catalogRuleCount);
 	});
 
-	it("filters rules by search text", async ({ expect }) => {
+	it("should filter rules by search text", async ({ expect }) => {
 		expect.assertions(3);
 
 		const user = userEvent.setup();
@@ -57,7 +57,7 @@ describe("rule-index", () => {
 		expect(screen.queryByRole("link", { name: banReactFcPattern })).toBeNull();
 	});
 
-	it("filters rules by category", async ({ expect }) => {
+	it("should filter rules by category", async ({ expect }) => {
 		expect.assertions(3);
 
 		const user = userEvent.setup();
@@ -77,7 +77,7 @@ describe("rule-index", () => {
 		expect(screen.queryByRole("link", { name: noPrintPattern })).toBeNull();
 	});
 
-	it("shows the empty state when no rules match", async ({ expect }) => {
+	it("should show the empty state when no rules match", async ({ expect }) => {
 		expect.assertions(3);
 
 		const user = userEvent.setup();
@@ -91,7 +91,7 @@ describe("rule-index", () => {
 		expect(screen.queryAllByRole("link")).toHaveLength(0);
 	});
 
-	it("resets search and category filters together", async ({ expect }) => {
+	it("should reset search and category filters together", async ({ expect }) => {
 		expect.assertions(3);
 
 		const user = userEvent.setup();
@@ -115,7 +115,7 @@ describe("rule-index", () => {
 		);
 	});
 
-	it("renders a category listing without catalog filters", ({ expect }) => {
+	it("should render a category listing without catalog filters", ({ expect }) => {
 		expect.assertions(4);
 
 		const robloxCategory = catalogCategories.filter((category) => category.key === "roblox");
@@ -132,7 +132,7 @@ describe("rule-index", () => {
 		expect(document.querySelector(".rule-index-card-category")).toBeNull();
 	});
 
-	it("shows the category pill only in the full catalog", ({ expect }) => {
+	it("should show the category pill only in the full catalog", ({ expect }) => {
 		expect.assertions(1);
 
 		render(<RuleIndex categories={catalogCategories} mode="catalog" />);
@@ -140,7 +140,7 @@ describe("rule-index", () => {
 		expect(document.querySelectorAll(".rule-index-card-category").length).toBeGreaterThan(0);
 	});
 
-	it("renders backticked identifiers in rule descriptions as inline code", ({ expect }) => {
+	it("should render backticked identifiers in rule descriptions as inline code", ({ expect }) => {
 		expect.assertions(3);
 
 		render(<RuleIndex categories={catalogCategories} mode="catalog" />);
@@ -154,7 +154,7 @@ describe("rule-index", () => {
 });
 
 describe("rule-index freshness", () => {
-	it("marks index entries as new with their release tag", ({ expect }) => {
+	it("should mark index entries as new with their release tag", ({ expect }) => {
 		expect.assertions(2);
 
 		const categories = createRuleIndexCategories(
@@ -168,7 +168,7 @@ describe("rule-index freshness", () => {
 		expect(noPrint?.addedIn).toBe("v3.0.2");
 	});
 
-	it("marks index entries as updated with their release tag", ({ expect }) => {
+	it("should mark index entries as updated with their release tag", ({ expect }) => {
 		expect.assertions(2);
 
 		const categories = createRuleIndexCategories(
@@ -182,7 +182,7 @@ describe("rule-index freshness", () => {
 		expect(noPrint?.updatedIn).toBe("v3.0.2");
 	});
 
-	it("prefers new over updated for index entries", ({ expect }) => {
+	it("should prefer new over updated for index entries", ({ expect }) => {
 		expect.assertions(2);
 
 		const categories = createRuleIndexCategories(
@@ -196,7 +196,7 @@ describe("rule-index freshness", () => {
 		expect(noPrint?.isUpdated).toBeUndefined();
 	});
 
-	it("renders new and updated pills with release tooltips", ({ expect }) => {
+	it("should render new and updated pills with release tooltips", ({ expect }) => {
 		expect.assertions(3);
 
 		const categories = createRuleIndexCategories(
@@ -217,7 +217,7 @@ describe("rule-index freshness", () => {
 		expect(updatedPill.textContent).toBe("Updated");
 	});
 
-	it("shows the release tag for updates shipped in a release", ({ expect }) => {
+	it("should show the release tag for updates shipped in a release", ({ expect }) => {
 		expect.assertions(1);
 
 		const categories = createRuleIndexCategories(
@@ -232,7 +232,7 @@ describe("rule-index freshness", () => {
 		).toBe("Updated in v3.0.2");
 	});
 
-	it("shows unreleased wording for new rules not yet in a release", ({ expect }) => {
+	it("should show unreleased wording for new rules not yet in a release", ({ expect }) => {
 		expect.assertions(1);
 
 		const categories = createRuleIndexCategories(

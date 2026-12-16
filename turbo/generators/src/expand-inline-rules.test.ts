@@ -3,7 +3,7 @@ import { describe, it } from "vitest";
 import { expandInlineRules } from "./expand-inline-rules";
 
 describe(expandInlineRules, () => {
-	it("puts each entry of a one-line list on its own line so nothing merges into the next category", ({ expect }) => {
+	it("should put each entry of a one-line list on its own line so nothing merges into the next category", ({ expect }) => {
 		expect.assertions(1);
 
 		const lines = ['\t\t\tkey: "cliffy",', '\t\t\trules: [{ name: "first" }, { name: "second" }],', "\t\t},"];
@@ -20,7 +20,7 @@ describe(expandInlineRules, () => {
 		]);
 	});
 
-	it("keeps an entry with an array of its own in one piece", ({ expect }) => {
+	it("should keep an entry with an array of its own in one piece", ({ expect }) => {
 		expect.assertions(1);
 
 		const lines = ['\t\t\trules: [{ name: "first", movedFrom: ["general", "naming"] }],'];
@@ -34,7 +34,7 @@ describe(expandInlineRules, () => {
 		]);
 	});
 
-	it("leaves a list that already spans several lines alone", ({ expect }) => {
+	it("should leave a list that already spans several lines alone", ({ expect }) => {
 		expect.assertions(1);
 
 		const lines = ["\t\t\trules: [", '\t\t\t\t{ name: "first" },', "\t\t\t],"];
@@ -44,7 +44,7 @@ describe(expandInlineRules, () => {
 		expect(lines).toStrictEqual(["\t\t\trules: [", '\t\t\t\t{ name: "first" },', "\t\t\t],"]);
 	});
 
-	it("only touches the first list at or after the given line, not a neighbouring category's", ({ expect }) => {
+	it("should only touch the first list at or after the given line, not a neighbouring category's", ({ expect }) => {
 		expect.assertions(1);
 
 		const lines = [
@@ -63,7 +63,7 @@ describe(expandInlineRules, () => {
 		expect(lines).toStrictEqual(expected);
 	});
 
-	it("changes nothing when no list follows", ({ expect }) => {
+	it("should change nothing when no list follows", ({ expect }) => {
 		expect.assertions(1);
 
 		const lines = ['\t\t\tkey: "cliffy",'];

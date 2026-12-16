@@ -87,7 +87,7 @@ describe("getHookName utility", () => {
 });
 
 describe("isSetterIdentifier behavior", () => {
-	it("matches setter pattern setX where X is uppercase", ({ expect }) => {
+	it("should match setter pattern setX where X is uppercase", ({ expect }) => {
 		expect.assertions(4);
 
 		expect(isSetterIdentifier("setState")).toBe(true);
@@ -96,7 +96,7 @@ describe("isSetterIdentifier behavior", () => {
 		expect(isSetterIdentifier("setA")).toBe(true);
 	});
 
-	it("rejects lowercase after set", ({ expect }) => {
+	it("should reject lowercase after set", ({ expect }) => {
 		expect.assertions(3);
 
 		expect(isSetterIdentifier("setstate")).toBe(false);
@@ -104,14 +104,14 @@ describe("isSetterIdentifier behavior", () => {
 		expect(isSetterIdentifier("setup")).toBe(false);
 	});
 
-	it("rejects names not starting with set", ({ expect }) => {
+	it("should reject names not starting with set", ({ expect }) => {
 		expect.assertions(2);
 
 		expect(isSetterIdentifier("state")).toBe(false);
 		expect(isSetterIdentifier("resetState")).toBe(false);
 	});
 
-	it("rejects empty and short strings", ({ expect }) => {
+	it("should reject empty and short strings", ({ expect }) => {
 		expect.assertions(2);
 
 		expect(isSetterIdentifier("")).toBe(false);
