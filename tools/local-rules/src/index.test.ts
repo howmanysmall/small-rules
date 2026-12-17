@@ -6,7 +6,7 @@ import preferNodeTypeConstant from "./prefer-node-type-constant";
 import preferSharedStringConstant from "./prefer-shared-string-constant";
 
 describe("local-rules", () => {
-	it("registers every rule in the local plugin", ({ expect }) => {
+	it("should register every rule in the local plugin", ({ expect }) => {
 		expect.assertions(2);
 
 		expect(localRules.meta?.name).toBe("local");

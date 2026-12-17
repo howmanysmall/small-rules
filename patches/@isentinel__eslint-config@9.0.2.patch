@@ -1,8 +1,7 @@
 diff --git a/dist/oxlint.mjs b/dist/oxlint.mjs
-index bc2bf8e137ed84dd5bd10bef3daaeccb418c2ec6..d9b023a7f1d432cd5f5f5485d019ac146b54604d 100644
---- a/dist/oxlint.mjs	
+--- a/dist/oxlint.mjs
 +++ b/dist/oxlint.mjs
-@@ -1128,7 +1128,7 @@ function oxlintOxfmt(options) {
+@@ -1178,7 +1178,7 @@
  	const inlineOverrides = oxfmtOptions["overrides"];
  	const ruleOverrides = [...editorConfigOverrides, ...Array.isArray(inlineOverrides) ? inlineOverrides : []];
  	const jsFiles = oxfmtFiles?.flat() ?? [...FORMATTED_FILES.javascript];
@@ -11,7 +10,7 @@ index bc2bf8e137ed84dd5bd10bef3daaeccb418c2ec6..d9b023a7f1d432cd5f5f5485d019ac14
  	function createFragments(name, files) {
  		return [{
  			name,
-@@ -1705,7 +1705,7 @@ function isentinel(factoryOptions, ...userConfigs) {
+@@ -1872,7 +1872,7 @@
  	if (Object.keys(rules).length > 0) {
  		const optionsFragments = createOxlintConfigs({
  			name: "isentinel/options-rules",

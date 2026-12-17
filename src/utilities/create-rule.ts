@@ -15,6 +15,7 @@ const BASE_URL = "https://docs.howmanysmall.com/small-rules/rules";
  * @template TSchema - The schema definition for the rule options.
  * @template TMessageIds - The message IDs used in the rule.
  * @template TDefaultOptions - The default options derived from the schema.
+ * @returns The rule with the documentation URL included in its metadata.
  */
 export function createRule<
 	const TSchema extends RuleSchemaDefinition | undefined = undefined,

@@ -2,8 +2,10 @@
 import { Code } from "@astrojs/starlight/components";
 
 import { ruleExamples } from "$documentation/data/rule/rule-examples";
-import type { RuleName } from "$documentation/data/rule/rule-manifest";
+
 import { RuleExample } from "./rule-example";
+
+import type { RuleName } from "$documentation/data/rule/rule-manifest";
 
 interface Props {
 	readonly exemption?: string | undefined;

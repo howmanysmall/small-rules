@@ -138,7 +138,7 @@ function doesReferenceResolveToUnknown(code: string, name: string, index = 0): b
 }
 
 describe("visibleTypeAlias", () => {
-	it("collects known module and nested aliases under their names", () => {
+	it("should collect known module and nested aliases under their names", () => {
 		expect.assertions(3);
 
 		const source = parseCode(
@@ -165,7 +165,7 @@ describe("visibleTypeAlias", () => {
 		expect(getAnnotationType(alias)).toBe("TSUnknownKeyword");
 	});
 
-	it("hoists an alias throughout its enclosing block", () => {
+	it("should hoist an alias throughout its enclosing block", () => {
 		expect.assertions(1);
 
 		const source = parseCode("function run() { let value: Local; type Local = string; }");
@@ -176,7 +176,7 @@ describe("visibleTypeAlias", () => {
 		expect(getAnnotationType(alias)).toBe("TSStringKeyword");
 	});
 
-	it("hoists a module alias declared after its use", () => {
+	it("should hoist a module alias declared after its use", () => {
 		expect.assertions(1);
 
 		const source = parseCode("let value: Local; type Local = string;");
@@ -213,7 +213,7 @@ describe("visibleTypeAlias", () => {
 				"let outer: Item;",
 			].join("\n"),
 		],
-	])("keeps same-name aliases within the nearest %s scope", (_name, code) => {
+	])("should keep same-name aliases within the nearest %s scope", (_name, code) => {
 		expect.assertions(2);
 
 		const source = parseCode(code);
@@ -227,7 +227,7 @@ describe("visibleTypeAlias", () => {
 		expect(getAnnotationType(outerAlias)).toBe("TSStringKeyword");
 	});
 
-	it("treats equal-distance duplicate bindings as ambiguous", () => {
+	it("should treat equal-distance duplicate bindings as ambiguous", () => {
 		expect.assertions(2);
 
 		const source = parseCode("type Choice = string; type Choice = number; let value: Choice;");
@@ -245,7 +245,7 @@ describe("visibleTypeAlias", () => {
 		["named import", 'import { Record } from "./owner"; let value: Record;'],
 		["default import", 'import Record from "./owner"; let value: Record;'],
 		["namespace import", 'import * as Record from "./owner"; let value: Record;'],
-	])("recognizes a visible %s type binding", (_name, code) => {
+	])("should recognize a visible %s type binding", (_name, code) => {
 		expect.assertions(2);
 
 		const source = parseCode(code);
@@ -261,7 +261,7 @@ describe("visibleTypeAlias", () => {
 		["qualified-name import-equals", "import Record = Owner.Record; let value: Record;"],
 		["identifier namespace", "namespace Record {} let value: Record;"],
 		["identifier module", "module Record {} let value: Record;"],
-	])("recognizes a visible %s binding", (_name, code) => {
+	])("should recognize a visible %s binding", (_name, code) => {
 		expect.assertions(1);
 
 		const source = parseCode(code);
@@ -270,7 +270,7 @@ describe("visibleTypeAlias", () => {
 		expect(hasVisibleTypeBinding("Record", findTypeReference(source, "Record"), environment)).toBe(true);
 	});
 
-	it("binds only the leftmost identifier of a qualified namespace", () => {
+	it("should bind only the leftmost identifier of a qualified namespace", () => {
 		expect.assertions(2);
 
 		const source = parseCode("namespace Record.Inner {} let outer: Record; let nested: Inner;");
@@ -283,7 +283,7 @@ describe("visibleTypeAlias", () => {
 	it.each([
 		["string-literal ambient module", 'declare module "record" {} let value: Record;', "Record"],
 		["global declaration", "export {}; declare global {} let value: global;", "global"],
-	])("does not invent a binding for a %s", (_name, code, referenceName) => {
+	])("should not invent a binding for a %s", (_name, code, referenceName) => {
 		expect.assertions(1);
 
 		const source = parseCode(code);
@@ -292,7 +292,7 @@ describe("visibleTypeAlias", () => {
 		expect(hasVisibleTypeBinding(referenceName, findTypeReference(source, referenceName), environment)).toBe(false);
 	});
 
-	it("does not place a value-only function in the type namespace", () => {
+	it("should not place a value-only function in the type namespace", () => {
 		expect.assertions(1);
 
 		const source = parseCode("function Record() {} let value: Record;");
@@ -301,7 +301,7 @@ describe("visibleTypeAlias", () => {
 		expect(hasVisibleTypeBinding("Record", findTypeReference(source, "Record"), environment)).toBe(false);
 	});
 
-	it("lets a type parameter shadow an outer alias", () => {
+	it("should let a type parameter shadow an outer alias", () => {
 		expect.assertions(2);
 
 		const source = parseCode("type Identity = unknown; function run<Identity>(value: Identity): void {}");
@@ -312,7 +312,7 @@ describe("visibleTypeAlias", () => {
 		expect(hasVisibleTypeBinding("Identity", use, environment)).toBe(true);
 	});
 
-	it("limits a named class expression type binding to that class", () => {
+	it("should limit a named class expression type binding to that class", () => {
 		expect.assertions(4);
 
 		const source = parseCode(
@@ -329,7 +329,7 @@ describe("visibleTypeAlias", () => {
 		expect(getVisibleTypeAlias("Record", outside, environment)).toBeUndefined();
 	});
 
-	it("does not invent a type binding for an anonymous class expression", () => {
+	it("should not invent a type binding for an anonymous class expression", () => {
 		expect.assertions(1);
 
 		const source = parseCode("const Local = class { value!: Record };");
@@ -338,7 +338,7 @@ describe("visibleTypeAlias", () => {
 		expect(hasVisibleTypeBinding("Record", findTypeReference(source, "Record"), environment)).toBe(false);
 	});
 
-	it("hoists a declaration from a same-file global augmentation", () => {
+	it("should hoist a declaration from a same-file global augmentation", () => {
 		expect.assertions(2);
 
 		const source = parseCode("export {}; let before: Shared; declare global { type Shared = unknown; }");
@@ -350,7 +350,7 @@ describe("visibleTypeAlias", () => {
 		expect(getAnnotationType(alias)).toBe("TSUnknownKeyword");
 	});
 
-	it("hoists a competing binding from a same-file global augmentation", () => {
+	it("should hoist a competing binding from a same-file global augmentation", () => {
 		expect.assertions(2);
 
 		const source = parseCode("export {}; let before: Shared; declare global { interface Shared {} }");
@@ -361,7 +361,7 @@ describe("visibleTypeAlias", () => {
 		expect(getVisibleTypeAlias("Shared", use, environment)).toBeUndefined();
 	});
 
-	it("lets a module alias shadow a same-name global binding", () => {
+	it("should let a module alias shadow a same-name global binding", () => {
 		expect.assertions(1);
 
 		expect(
@@ -372,7 +372,7 @@ describe("visibleTypeAlias", () => {
 		).toBe(true);
 	});
 
-	it("prefers global bindings inside an augmentation and module bindings outside", () => {
+	it("should prefer global bindings inside an augmentation and module bindings outside", () => {
 		expect.assertions(2);
 
 		const source = parseCode(
@@ -391,7 +391,7 @@ describe("visibleTypeAlias", () => {
 		expect(getAnnotationType(outside)).toBe("TSStringKeyword");
 	});
 
-	it("propagates global ambientness through reopened nested namespaces", () => {
+	it("should propagate global ambientness through reopened nested namespaces", () => {
 		expect.assertions(1);
 
 		expect(
@@ -407,7 +407,7 @@ describe("visibleTypeAlias", () => {
 		).toBe(true);
 	});
 
-	it("shares exported aliases across a reopened namespace", () => {
+	it("should share exported aliases across a reopened namespace", () => {
 		expect.assertions(1);
 
 		expect(
@@ -418,7 +418,7 @@ describe("visibleTypeAlias", () => {
 		).toBe(true);
 	});
 
-	it("does not share private aliases across a reopened namespace", () => {
+	it("should not share private aliases across a reopened namespace", () => {
 		expect.assertions(2);
 
 		const source = parseCode("namespace Owner { type Private = unknown; } namespace Owner { let value: Private; }");
@@ -429,7 +429,7 @@ describe("visibleTypeAlias", () => {
 		expect(getVisibleTypeAlias("Private", use, environment)).toBeUndefined();
 	});
 
-	it("keeps a private namespace alias visible in its own block", () => {
+	it("should keep a private namespace alias visible in its own block", () => {
 		expect.assertions(1);
 
 		expect(
@@ -442,7 +442,7 @@ describe("visibleTypeAlias", () => {
 		["enum", "export enum Shared {}"],
 		["class", "export class Shared {}"],
 		["namespace", "export namespace Shared {}"],
-	])("lets an exported %s block an outer alias across namespace declarations", (_name, declaration) => {
+	])("should let an exported %s block an outer alias across namespace declarations", (_name, declaration) => {
 		expect.assertions(2);
 
 		const source = parseCode(
@@ -456,7 +456,7 @@ describe("visibleTypeAlias", () => {
 		expect(getVisibleTypeAlias("Shared", use, environment)).toBeUndefined();
 	});
 
-	it("shares exported aliases across reopened nested namespaces", () => {
+	it("should share exported aliases across reopened nested namespaces", () => {
 		expect.assertions(1);
 
 		expect(
@@ -470,7 +470,7 @@ describe("visibleTypeAlias", () => {
 		).toBe(true);
 	});
 
-	it("merges private nested namespaces reopened in one concrete parent block", () => {
+	it("should merge private nested namespaces reopened in one concrete parent block", () => {
 		expect.assertions(1);
 
 		expect(
@@ -486,7 +486,7 @@ describe("visibleTypeAlias", () => {
 		).toBe(true);
 	});
 
-	it("keeps private nested namespaces isolated across reopened parent blocks", () => {
+	it("should keep private nested namespaces isolated across reopened parent blocks", () => {
 		expect.assertions(1);
 
 		const source = parseCode(
@@ -501,7 +501,7 @@ describe("visibleTypeAlias", () => {
 		expect(getVisibleTypeAlias("Shared", findTypeReference(source, "Shared"), environment)).toBeUndefined();
 	});
 
-	it("merges qualified private namespace paths within one parent block", () => {
+	it("should merge qualified private namespace paths within one parent block", () => {
 		expect.assertions(1);
 
 		expect(
@@ -517,7 +517,7 @@ describe("visibleTypeAlias", () => {
 		).toBe(true);
 	});
 
-	it("merges qualified and exported nested namespace declarations", () => {
+	it("should merge qualified and exported nested namespace declarations", () => {
 		expect.assertions(2);
 
 		const code = [
@@ -529,7 +529,7 @@ describe("visibleTypeAlias", () => {
 		expect(doesReferenceResolveToUnknown(code, "FromQualified")).toBe(true);
 	});
 
-	it("implicitly shares members across ambient identifier namespaces", () => {
+	it("should implicitly share members across ambient identifier namespaces", () => {
 		expect.assertions(1);
 
 		expect(
@@ -540,7 +540,7 @@ describe("visibleTypeAlias", () => {
 		).toBe(true);
 	});
 
-	it("does not merge a string-literal ambient module with an identifier namespace", () => {
+	it("should not merge a string-literal ambient module with an identifier namespace", () => {
 		expect.assertions(1);
 
 		const source = parseCode(
@@ -552,7 +552,7 @@ describe("visibleTypeAlias", () => {
 		expect(getVisibleTypeAlias("Shared", findTypeReference(source, "Shared"), environment)).toBeUndefined();
 	});
 
-	it("isolates identifier namespaces nested in string-literal modules", () => {
+	it("should isolate identifier namespaces nested in string-literal modules", () => {
 		expect.assertions(1);
 
 		const source = parseCode(
@@ -567,7 +567,7 @@ describe("visibleTypeAlias", () => {
 		expect(getVisibleTypeAlias("Shared", findTypeReference(source, "Shared"), environment)).toBeUndefined();
 	});
 
-	it("merges reopened namespaces within one string-literal ambient module", () => {
+	it("should merge reopened namespaces within one string-literal ambient module", () => {
 		expect.assertions(1);
 
 		expect(
@@ -583,7 +583,7 @@ describe("visibleTypeAlias", () => {
 		).toBe(true);
 	});
 
-	it("isolates namespaces across separate string-literal ambient modules", () => {
+	it("should isolate namespaces across separate string-literal ambient modules", () => {
 		expect.assertions(1);
 
 		const source = parseCode(
@@ -598,7 +598,7 @@ describe("visibleTypeAlias", () => {
 		expect(getVisibleTypeAlias("X", findTypeReference(source, "X"), environment)).toBeUndefined();
 	});
 
-	it("does not invent a binding for a bodyless string-literal ambient module", () => {
+	it("should not invent a binding for a bodyless string-literal ambient module", () => {
 		expect.assertions(1);
 
 		const source = parseCode('declare module "pkg"; let value: Package;');
@@ -607,7 +607,7 @@ describe("visibleTypeAlias", () => {
 		expect(hasVisibleTypeBinding("Package", findTypeReference(source, "Package"), environment)).toBe(false);
 	});
 
-	it("keeps module-local and global namespace trees separate", () => {
+	it("should keep module-local and global namespace trees separate", () => {
 		expect.assertions(2);
 
 		const source = parseCode(
@@ -625,7 +625,7 @@ describe("visibleTypeAlias", () => {
 });
 
 describe("visibleInterfaceDeclarations", () => {
-	it("returns every declaration in a same-scope interface merge", () => {
+	it("should return every declaration in a same-scope interface merge", () => {
 		expect.assertions(1);
 
 		const source = parseCode("interface Item {} interface Item { value: string } let item: Item;");
@@ -634,7 +634,7 @@ describe("visibleInterfaceDeclarations", () => {
 		expect(getVisibleInterfaceDeclarations("Item", findTypeReference(source, "Item"), environment)).toHaveLength(2);
 	});
 
-	it("uses the nearest lexical interface declaration", () => {
+	it("should use the nearest lexical interface declaration", () => {
 		expect.assertions(2);
 
 		const source = parseCode(
@@ -649,7 +649,7 @@ describe("visibleInterfaceDeclarations", () => {
 		expect(getInterfacePropertyNames(outer)).toStrictEqual(["outer"]);
 	});
 
-	it("lets a type parameter shadow an interface", () => {
+	it("should let a type parameter shadow an interface", () => {
 		expect.assertions(1);
 
 		const source = parseCode("interface Item {} function run<Item>(value: Item): void {}");
@@ -661,7 +661,7 @@ describe("visibleInterfaceDeclarations", () => {
 	it.each([
 		["alias", "interface Item {} type Item = string; let item: Item;"],
 		["class", "interface Item {} class Item {} let item: Item;"],
-	])("treats a same-scope %s as an interface competitor", (_name, code) => {
+	])("should treat a same-scope %s as an interface competitor", (_name, code) => {
 		expect.assertions(1);
 
 		const source = parseCode(code);
@@ -670,7 +670,7 @@ describe("visibleInterfaceDeclarations", () => {
 		expect(getVisibleInterfaceDeclarations("Item", findTypeReference(source, "Item"), environment)).toBeUndefined();
 	});
 
-	it("merges exported interfaces across reopened namespaces", () => {
+	it("should merge exported interfaces across reopened namespaces", () => {
 		expect.assertions(1);
 
 		const source = parseCode(
@@ -684,7 +684,7 @@ describe("visibleInterfaceDeclarations", () => {
 		).toHaveLength(2);
 	});
 
-	it("keeps private interfaces isolated across reopened namespaces", () => {
+	it("should keep private interfaces isolated across reopened namespaces", () => {
 		expect.assertions(1);
 
 		const source = parseCode("namespace Owner { interface Private {} } namespace Owner { let item: Private; }");
@@ -695,7 +695,7 @@ describe("visibleInterfaceDeclarations", () => {
 		).toBeUndefined();
 	});
 
-	it("uses global interfaces as fallback outside an augmentation", () => {
+	it("should use global interfaces as fallback outside an augmentation", () => {
 		expect.assertions(1);
 
 		const source = parseCode(
@@ -713,7 +713,7 @@ describe("visibleInterfaceDeclarations", () => {
 		expect(getInterfacePropertyNames(declarations)).toStrictEqual(["global"]);
 	});
 
-	it("prefers global bindings inside and module bindings outside an augmentation", () => {
+	it("should prefer global bindings inside and module bindings outside an augmentation", () => {
 		expect.assertions(2);
 
 		const source = parseCode(
@@ -782,19 +782,19 @@ describe("resolvedTypeMatches", () => {
 			"Identity",
 			0,
 		],
-	])("resolves unknown through %s", (_name, code, referenceName, index) => {
+	])("should resolve unknown through %s", (_name, code, referenceName, index) => {
 		expect.assertions(1);
 
 		expect(doesReferenceResolveToUnknown(code, referenceName, index)).toBe(true);
 	});
 
-	it("does not resolve a generic alias missing a required argument", () => {
+	it("should not resolve a generic alias missing a required argument", () => {
 		expect.assertions(1);
 
 		expect(doesReferenceResolveToUnknown("type Identity<T> = T; let value: Identity;", "Identity")).toBe(false);
 	});
 
-	it("does not substitute a type-parameter reference that has type arguments", () => {
+	it("should not substitute a type-parameter reference that has type arguments", () => {
 		expect.assertions(1);
 
 		expect(
@@ -805,7 +805,7 @@ describe("resolvedTypeMatches", () => {
 		).toBe(false);
 	});
 
-	it("preserves substitutions when the matcher enqueues parenthesized union members", () => {
+	it("should preserve substitutions when the matcher enqueues parenthesized union members", () => {
 		expect.assertions(1);
 
 		expect(doesReferenceResolveToUnknown("type Maybe<T> = (string | T); let value: Maybe<unknown>;", "Maybe")).toBe(
@@ -813,7 +813,7 @@ describe("resolvedTypeMatches", () => {
 		);
 	});
 
-	it("resolves references in an alias body against that body's lexical scope", () => {
+	it("should resolve references in an alias body against that body's lexical scope", () => {
 		expect.assertions(1);
 
 		expect(
@@ -827,7 +827,7 @@ describe("resolvedTypeMatches", () => {
 		).toBe(true);
 	});
 
-	it("does not rebind a qualified type reference", () => {
+	it("should not rebind a qualified type reference", () => {
 		expect.assertions(1);
 
 		const source = parseCode(
@@ -839,13 +839,13 @@ describe("resolvedTypeMatches", () => {
 		expect(getResolvedTypeMatches(findQualifiedTypeReference(source), environment, matchesUnknown)).toBe(false);
 	});
 
-	it("terminates a self-referential alias without a match", () => {
+	it("should terminate a self-referential alias without a match", () => {
 		expect.assertions(1);
 
 		expect(doesReferenceResolveToUnknown("type Cycle = Cycle; let value: Cycle;", "Cycle", 1)).toBe(false);
 	});
 
-	it("does not leak caller substitutions into an unrelated alias", () => {
+	it("should not leak caller substitutions into an unrelated alias", () => {
 		expect.assertions(1);
 
 		expect(
@@ -856,7 +856,7 @@ describe("resolvedTypeMatches", () => {
 		).toBe(false);
 	});
 
-	it("lets a nested function type parameter shadow an outer substitution", () => {
+	it("should let a nested function type parameter shadow an outer substitution", () => {
 		expect.assertions(2);
 
 		expect(doesReferenceResolveToUnknown("type Outer<T> = <T>() => T; let value: Outer<unknown>;", "Outer")).toBe(
@@ -868,7 +868,7 @@ describe("resolvedTypeMatches", () => {
 		);
 	});
 
-	it("lets a mapped type parameter shadow an outer substitution", () => {
+	it("should let a mapped type parameter shadow an outer substitution", () => {
 		expect.assertions(1);
 
 		expect(
@@ -879,7 +879,7 @@ describe("resolvedTypeMatches", () => {
 		).toBe(false);
 	});
 
-	it("lets a conditional infer parameter shadow an outer substitution", () => {
+	it("should let a conditional infer parameter shadow an outer substitution", () => {
 		expect.assertions(1);
 
 		expect(
@@ -890,7 +890,7 @@ describe("resolvedTypeMatches", () => {
 		).toBe(false);
 	});
 
-	it("does not give a nested conditional's infer binder to its owner", () => {
+	it("should not give a nested conditional's infer binder to its owner", () => {
 		expect.assertions(1);
 
 		expect(
@@ -904,7 +904,7 @@ describe("resolvedTypeMatches", () => {
 		).toBe(true);
 	});
 
-	it("keeps a nested conditional's infer binder in its own true branch", () => {
+	it("should keep a nested conditional's infer binder in its own true branch", () => {
 		expect.assertions(1);
 
 		expect(
@@ -918,7 +918,7 @@ describe("resolvedTypeMatches", () => {
 		).toBe(false);
 	});
 
-	it("keeps an ordinary structural infer binder in its true branch", () => {
+	it("should keep an ordinary structural infer binder in its true branch", () => {
 		expect.assertions(1);
 
 		expect(
@@ -932,7 +932,7 @@ describe("resolvedTypeMatches", () => {
 		).toBe(false);
 	});
 
-	it("resolves an alias nested inside an explicit argument", () => {
+	it("should resolve an alias nested inside an explicit argument", () => {
 		expect.assertions(1);
 
 		expect(
@@ -946,13 +946,13 @@ describe("resolvedTypeMatches", () => {
 		["generic", "type Cycle<T> = Cycle<T>; let value: Cycle<unknown>;", "Cycle", 1],
 		["default argument", "type Cycle<T = Cycle> = T; let value: Cycle;", "Cycle", 1],
 		["explicit argument", "type Identity<T> = T; type Cycle = Identity<Cycle>; let value: Cycle;", "Cycle", 1],
-	])("terminates a %s alias cycle", (_name, code, referenceName, index) => {
+	])("should terminate a %s alias cycle", (_name, code, referenceName, index) => {
 		expect.assertions(1);
 
 		expect(doesReferenceResolveToUnknown(code, referenceName, index)).toBe(false);
 	});
 
-	it("captures caller substitutions in forwarded explicit arguments", () => {
+	it("should capture caller substitutions in forwarded explicit arguments", () => {
 		expect.assertions(1);
 
 		expect(
@@ -963,7 +963,7 @@ describe("resolvedTypeMatches", () => {
 		).toBe(true);
 	});
 
-	it("captures earlier parameters in dependent defaults", () => {
+	it("should capture earlier parameters in dependent defaults", () => {
 		expect.assertions(1);
 
 		expect(doesReferenceResolveToUnknown("type Select<T, U = T> = U; let value: Select<unknown>;", "Select")).toBe(
@@ -971,7 +971,7 @@ describe("resolvedTypeMatches", () => {
 		);
 	});
 
-	it("lets an explicit argument override its default", () => {
+	it("should let an explicit argument override its default", () => {
 		expect.assertions(1);
 
 		expect(
@@ -981,7 +981,7 @@ describe("resolvedTypeMatches", () => {
 });
 
 describe("type resolution", () => {
-	it("preserves captured substitutions through a structured explicit argument", () => {
+	it("should preserve captured substitutions through a structured explicit argument", () => {
 		expect.assertions(1);
 
 		const source = parseCode(
@@ -997,7 +997,7 @@ describe("type resolution", () => {
 		expect(unknown?.type.type).toBe("TSUnknownKeyword");
 	});
 
-	it("terminates a captured alias cycle", () => {
+	it("should terminate a captured alias cycle", () => {
 		expect.assertions(1);
 
 		const source = parseCode("type Cycle = Cycle; let value: Cycle;");
@@ -1034,8 +1034,8 @@ function resolveNext(
 	return resolution === undefined ? undefined : resolveTypeReference(resolution, environment);
 }
 
-describe("createTypeAliasEnvironment", () => {
-	it("returns the same immutable environment for repeated requests on one program", () => {
+describe(createTypeAliasEnvironment, () => {
+	it("should return the same immutable environment for repeated requests on one program", () => {
 		expect.assertions(1);
 
 		const source = parseCode("type Value = unknown;");
@@ -1045,7 +1045,7 @@ describe("createTypeAliasEnvironment", () => {
 		expect(createTypeAliasEnvironment(program, source.visitorKeys)).toBe(first);
 	});
 
-	it("caches separately by visitor-key identity for the same program", () => {
+	it("should cache separately by visitor-key identity for the same program", () => {
 		expect.assertions(4);
 
 		const source = parseCode("type Value = unknown;");
@@ -1060,7 +1060,7 @@ describe("createTypeAliasEnvironment", () => {
 		expect(createTypeAliasEnvironment(program, emptyVisitorKeys)).toBe(empty);
 	});
 
-	it("keeps names isolated across programs", () => {
+	it("should keep names isolated across programs", () => {
 		expect.assertions(3);
 
 		const first = parseCode("type First = unknown;");

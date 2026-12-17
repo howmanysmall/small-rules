@@ -8,6 +8,7 @@
 // than a second `getText` call; `AssignmentPattern.typeAnnotation` is always
 // null in the oxc AST, so only the left-hand binding's annotation is
 // consulted.
+// oxlint-disable typescript/no-unnecessary-condition -- sloprule, this is a safety precaution as the types are wrong.
 
 import {
 	isAssignmentPattern,
@@ -120,8 +121,7 @@ export function getFunctionParameterTypeAnnotation(parameter: FunctionParameter)
  * Return only a function parameter's local binding, excluding its annotation
  * and default value.
  *
- * @param parameter - A function parameter, unwrapped as in
- *   {@linkcode getFunctionParameterTypeAnnotation}.
+ * @param parameter - A function parameter, unwrapped as in `getFunctionParameterTypeAnnotation`.
  * @param sourceCode - Source text access for parameters whose binding is a
  *   destructuring pattern.
  * @returns The parameter's displayed binding, e.g. `value` or `{ value }`.

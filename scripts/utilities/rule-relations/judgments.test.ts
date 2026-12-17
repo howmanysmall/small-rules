@@ -30,8 +30,8 @@ function createScoredRelation(from: RuleName, to: RuleName, strength: number): S
 	return { relation: { from, kind: "related", to }, strength };
 }
 
-describe("createPairJudgmentQuestions", () => {
-	it("supplies evidence to an overall assessment and both directions in the same request", ({ expect }) => {
+describe(createPairJudgmentQuestions, () => {
+	it("should supply evidence to an overall assessment and both directions in the same request", ({ expect }) => {
 		expect.assertions(5);
 
 		const questions = createPairJudgmentQuestions([noWarnCard, noErrorCard]);
@@ -44,8 +44,8 @@ describe("createPairJudgmentQuestions", () => {
 	});
 });
 
-describe("interpretJudgmentAnswers", () => {
-	it("maps answers back to per-candidate judgment scores", ({ expect }) => {
+describe(interpretJudgmentAnswers, () => {
+	it("should map answers back to per-candidate judgment scores", ({ expect }) => {
 		expect.assertions(2);
 
 		const answers = {
@@ -72,18 +72,18 @@ describe("interpretJudgmentAnswers", () => {
 		);
 	});
 
-	it("throws when an answer is missing", ({ expect }) => {
+	it("should throw when an answer is missing", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() => interpretJudgmentAnswers({}, [noWarnCard])).toThrow(TypeError);
 	});
 });
 
-describe("resolvePairRelation", () => {
+describe(resolvePairRelation, () => {
 	const left = "no-print";
 	const right = "no-warn";
 
-	it("accepts a single high directed score as a directed relation", ({ expect }) => {
+	it("should accept a single high directed score as a directed relation", ({ expect }) => {
 		expect.assertions(2);
 
 		const supersedes = resolvePairRelation({
@@ -113,7 +113,7 @@ describe("resolvePairRelation", () => {
 		});
 	});
 
-	it("routes conflicting directed scores to review", ({ expect }) => {
+	it("should route conflicting directed scores to review", ({ expect }) => {
 		expect.assertions(1);
 
 		const resolution = resolvePairRelation({
@@ -126,7 +126,7 @@ describe("resolvePairRelation", () => {
 		expect(resolution).toMatchObject({ type: "review" });
 	});
 
-	it("routes same-direction kind conflicts to review", ({ expect }) => {
+	it("should route same-direction kind conflicts to review", ({ expect }) => {
 		expect.assertions(1);
 
 		const resolution = resolvePairRelation({
@@ -139,7 +139,7 @@ describe("resolvePairRelation", () => {
 		expect(resolution).toMatchObject({ type: "review" });
 	});
 
-	it("falls back to undirected kinds by score priority", ({ expect }) => {
+	it("should fall back to undirected kinds by score priority", ({ expect }) => {
 		expect.assertions(3);
 
 		const overlaps = resolvePairRelation({
@@ -182,7 +182,7 @@ describe("resolvePairRelation", () => {
 		});
 	});
 
-	it("reviews near-threshold pairs and ignores weak ones", ({ expect }) => {
+	it("should review near-threshold pairs and ignores weak ones", ({ expect }) => {
 		expect.assertions(2);
 
 		const thresholdsKeepingFixtureInReview = { accept: 0.8, relatedness: 0.8, review: 0.55 };
@@ -210,8 +210,8 @@ describe("resolvePairRelation", () => {
 	});
 });
 
-describe("applyRelationCap", () => {
-	it("keeps the strongest relations up to the per-rule cap", ({ expect }) => {
+describe(applyRelationCap, () => {
+	it("should keep the strongest relations up to the per-rule cap", ({ expect }) => {
 		expect.assertions(1);
 
 		const relations = [
@@ -225,7 +225,7 @@ describe("applyRelationCap", () => {
 		expect(capped.map((scored) => scored.relation.to)).toStrictEqual(["no-warn", "no-error"]);
 	});
 
-	it("counts both endpoints against the cap", ({ expect }) => {
+	it("should count both endpoints against the cap", ({ expect }) => {
 		expect.assertions(1);
 
 		const relations = [
@@ -239,7 +239,7 @@ describe("applyRelationCap", () => {
 		expect(capped).toStrictEqual([relations[0]]);
 	});
 
-	it("breaks strength ties deterministically by endpoints", ({ expect }) => {
+	it("should break strength ties deterministically by endpoints", ({ expect }) => {
 		expect.assertions(1);
 
 		const relations = [

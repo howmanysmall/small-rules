@@ -12,7 +12,7 @@ describe("rule-example", () => {
 	it.for([
 		["pass", "Allowed"],
 		["fail", "Flagged"],
-	] as const)("renders the default %s state", ([type, title], { expect }) => {
+	] as const)("should render the default %s state", ([type, title], { expect }) => {
 		expect.assertions(2);
 
 		const { container } = render(
@@ -27,7 +27,7 @@ describe("rule-example", () => {
 		expect(screen.getByText(title).textContent).toBe(title);
 	});
 
-	it("renders a custom title", ({ expect }) => {
+	it("should render a custom title", ({ expect }) => {
 		expect.assertions(1);
 
 		render(
@@ -41,7 +41,7 @@ describe("rule-example", () => {
 		expect(title.className).toBe("RuleExample-title");
 	});
 
-	it("composes the rendered code child", ({ expect }) => {
+	it("should compose the rendered code child", ({ expect }) => {
 		expect.assertions(1);
 
 		const { container } = render(
@@ -57,7 +57,7 @@ describe("rule-example", () => {
 		expect(content?.textContent).toBe('print("hello")');
 	});
 
-	it("copies the rendered code", async ({ expect }) => {
+	it("should copy the rendered code", async ({ expect }) => {
 		expect.assertions(1);
 
 		const user = userEvent.setup();
@@ -75,7 +75,7 @@ describe("rule-example", () => {
 		expect(await navigator.clipboard.readText()).toBe(answerExample);
 	});
 
-	it("announces the copied state", async ({ expect }) => {
+	it("should announce the copied state", async ({ expect }) => {
 		expect.assertions(2);
 
 		const user = userEvent.setup();
@@ -94,7 +94,7 @@ describe("rule-example", () => {
 		expect(copyButton.getAttribute("aria-label")).toBe("Example copied");
 	});
 
-	it("resets the copied state after 1.5 seconds", async ({ expect, onTestFinished }) => {
+	it("should reset the copied state after 1.5 seconds", async ({ expect, onTestFinished }) => {
 		expect.assertions(2);
 
 		userEvent.setup();

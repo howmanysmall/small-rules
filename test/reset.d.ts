@@ -1,1 +1,1 @@
-import "@total-typescript/ts-reset";
+import "@small-rules/ts-reset";

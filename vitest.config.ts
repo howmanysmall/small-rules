@@ -43,7 +43,7 @@ const testConfiguration = mergeConfig(
 					"src/types/**/*.ts",
 					"src/utilities/prevent-abbreviations/types.ts",
 					// Build and test tooling: nothing ships from these.
-					"tools/{lint-configurations,linter-utilities,rule-harness,vite-configuration}/**",
+					"tools/{lint-configurations,rule-harness,vite-configuration}/**",
 				],
 				include: ["src/**/*.ts", "{packages,tools}/*/src/**/*.ts"],
 				provider: "v8",

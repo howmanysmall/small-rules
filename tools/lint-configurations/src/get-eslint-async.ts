@@ -13,9 +13,6 @@ const BANNED_DEPENDENCIES = {
 type LintConfiguration = Awaited<ReturnType<typeof isentinel>>;
 
 export async function getEslintAsync(tsconfigPath: string): Promise<LintConfiguration> {
-	const { getOxfmtConfigurationAsync } = await import("@howmanysmall/linter-utilities/configuration");
-	const oxfmtOptions = await getOxfmtConfigurationAsync();
-
 	return isentinel(
 		{
 			e18e: {
@@ -28,27 +25,12 @@ export async function getEslintAsync(tsconfigPath: string): Promise<LintConfigur
 				performanceImprovements: true,
 			},
 			eslintPlugin: true,
-			formatters: {
-				css: true,
-				graphql: true,
-				html: true,
-				json: true,
-				lua: false,
-				markdown: false,
-				oxfmtOptions,
-				yaml: true,
-			},
+			formatter: "standalone",
 			gitignore: true,
-			ignores: [
-				...baseIgnores,
-				"{.omo,.rumdl_cache}/**",
-				".github/workflows/react-doctor.yml",
-			] satisfies ReadonlyArray<string>,
 			jsdoc: false,
 			jsonc: true,
 			markdown: false,
 			oxlint: true,
-			oxlintWarnDeadRules: true,
 			pnpm: true,
 			roblox: false,
 			rules: {
@@ -114,6 +96,7 @@ export async function getEslintAsync(tsconfigPath: string): Promise<LintConfigur
 		{
 			name: "small-rules/ignores",
 			ignores: [
+				...baseIgnores,
 				"{.omo,.rumdl_cache}/**",
 				".github/workflows/react-doctor.yml",
 				"**/*.js",

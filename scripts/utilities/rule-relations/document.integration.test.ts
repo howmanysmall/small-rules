@@ -91,7 +91,7 @@ const secondEdgeFixture = {
 const modelsFixture = { decisions: "~typesafe/jev-latest", reasons: "anthropic/claude-sonnet-5" };
 
 describe("stableStringify", () => {
-	it("is independent of object key order", ({ expect }) => {
+	it("should be independent of object key order", ({ expect }) => {
 		expect.assertions(2);
 
 		const reorderedNested = recordFromEntries([
@@ -113,7 +113,7 @@ describe("stableStringify", () => {
 		expect(createCacheKey({ a: 1, b: 2 })).toBe(createCacheKey(reorderedPair));
 	});
 
-	it("distinguishes different values", ({ expect }) => {
+	it("should distinguish different values", ({ expect }) => {
 		expect.assertions(2);
 
 		expect(createCacheKey({ a: 1 })).not.toBe(createCacheKey({ a: 2 }));
@@ -122,7 +122,7 @@ describe("stableStringify", () => {
 });
 
 describe("file caches", () => {
-	it("round-trips judgment and reason values", ({ expect, onTestFinished }) => {
+	it("should round-trip judgment and reason values", ({ expect, onTestFinished }) => {
 		expect.assertions(4);
 
 		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-cache-"));
@@ -144,7 +144,7 @@ describe("file caches", () => {
 		expect(reasonCache.get("missing")).toBeUndefined();
 	});
 
-	it("treats corrupt cache files as misses", ({ expect, onTestFinished }) => {
+	it("should treat corrupt cache files as misses", ({ expect, onTestFinished }) => {
 		expect.assertions(2);
 
 		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-cache-"));
@@ -162,8 +162,8 @@ describe("file caches", () => {
 	});
 });
 
-describe("createReasonMessages", () => {
-	it("asks for one sentence grounded in both rule cards", ({ expect }) => {
+describe(createReasonMessages, () => {
+	it("should ask for one sentence grounded in both rule cards", ({ expect }) => {
 		expect.assertions(4);
 
 		const messages = createReasonMessages({
@@ -178,7 +178,7 @@ describe("createReasonMessages", () => {
 		expect(messages[0]?.content).toContain("no-warn");
 	});
 
-	it("asks for both rule names in backticks", ({ expect }) => {
+	it("should ask for both rule names in backticks", ({ expect }) => {
 		expect.assertions(1);
 
 		const [message] = createReasonMessages({
@@ -190,7 +190,7 @@ describe("createReasonMessages", () => {
 		expect(message?.content).toContain("Write both rule names in backticks");
 	});
 
-	it("quotes a rejected sentence and its problems on a retry", ({ expect }) => {
+	it("should quote a rejected sentence and its problems on a retry", ({ expect }) => {
 		expect.assertions(4);
 
 		const base = { left: cardFixtures["no-print"], relation: relatedDraft, right: cardFixtures["no-warn"] };
@@ -211,10 +211,10 @@ describe("createReasonMessages", () => {
 	});
 });
 
-describe("validateReason", () => {
+describe(validateReason, () => {
 	const allNames = ["directive-disable-enable-pair", "directive-no-use", "no-error", "no-print", "no-warn"];
 
-	it("accepts a grounded one-liner", ({ expect }) => {
+	it("should accept a grounded one-liner", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(
@@ -226,7 +226,7 @@ describe("validateReason", () => {
 		).toStrictEqual([]);
 	});
 
-	it("rejects third-rule mentions, empty text, newlines, and overlong text", ({ expect }) => {
+	it("should reject third-rule mentions, empty text, newlines, and overlong text", ({ expect }) => {
 		expect.assertions(4);
 
 		expect(validateReason({ allNames, reason: "See no-error for failures.", relation: relatedDraft })).toHaveLength(
@@ -238,7 +238,7 @@ describe("validateReason", () => {
 		expect(validateReason({ allNames, reason: "x".repeat(161), relation: relatedDraft })).toHaveLength(1);
 	});
 
-	it("allows naming both endpoints of a directed relation", ({ expect }) => {
+	it("should allow naming both endpoints of a directed relation", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(
@@ -251,8 +251,8 @@ describe("validateReason", () => {
 	});
 });
 
-describe("createRelationDocument", () => {
-	it("sorts edges deterministically regardless of input order", ({ expect }) => {
+describe(createRelationDocument, () => {
+	it("should sort edges deterministically regardless of input order", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(
@@ -262,7 +262,7 @@ describe("createRelationDocument", () => {
 		);
 	});
 
-	it("emits edges the documentation parser accepts", ({ expect }) => {
+	it("should emit edges the documentation parser accepts", ({ expect }) => {
 		expect.assertions(2);
 
 		const document = createRelationDocument({ edges: [firstEdgeFixture], models: modelsFixture });
@@ -272,8 +272,8 @@ describe("createRelationDocument", () => {
 	});
 });
 
-describe("renderRelationDocument", () => {
-	it("serializes the document with a trailing newline", ({ expect }) => {
+describe(renderRelationDocument, () => {
+	it("should serialize the document with a trailing newline", ({ expect }) => {
 		expect.assertions(2);
 
 		const output = renderRelationDocument({
@@ -286,8 +286,8 @@ describe("renderRelationDocument", () => {
 	});
 });
 
-describe("checkRelationsDocument", () => {
-	it("accepts a well-formed document", ({ expect }) => {
+describe(checkRelationsDocument, () => {
+	it("should accept a well-formed document", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(
@@ -300,7 +300,7 @@ describe("checkRelationsDocument", () => {
 		).toStrictEqual([]);
 	});
 
-	it("reports unparseable edges, conflicting pins, and cap violations", ({ expect }) => {
+	it("should report unparseable edges, conflicting pins, and cap violations", ({ expect }) => {
 		expect.assertions(3);
 
 		const broken = checkRelationsDocument({
@@ -332,7 +332,7 @@ describe("checkRelationsDocument", () => {
 		expect(overCap).toHaveLength(1);
 	});
 
-	it("reports pins that their own denylist would suppress", ({ expect }) => {
+	it("should report pins that their own denylist would suppress", ({ expect }) => {
 		expect.assertions(1);
 
 		const problems = checkRelationsDocument({

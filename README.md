@@ -40,11 +40,11 @@ Register the plugin in your `.oxlintrc.json` and enable the rules you want:
 
 ```json
 {
-  "plugins": ["@pobammer-ts/small-rules"],
-  "rules": {
-    "small-rules/no-print": "error",
-    "small-rules/no-warn": "error"
-  }
+	"plugins": ["@pobammer-ts/small-rules"],
+	"rules": {
+		"small-rules/no-print": "error",
+		"small-rules/no-warn": "error"
+	}
 }
 ```
 

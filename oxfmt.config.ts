@@ -1,22 +1,36 @@
-import type { OxfmtOptions } from "@isentinel/eslint-config";
-import type { UnknownRecord } from "type-fest";
+import { isentinelOxfmt } from "@isentinel/eslint-config/oxfmt";
 
-const DEFAULT_CONFIGURATION = {
+export default isentinelOxfmt({
 	arrowParens: "always",
 	bracketSameLine: false,
 	bracketSpacing: true,
+	componentExts: ["astro"],
+	cwd: import.meta.dirname,
 	embeddedLanguageFormatting: "auto",
 	endOfLine: "lf",
 	htmlWhitespaceSensitivity: "css",
 	ignorePatterns: [
-		"src/generated/",
-		"**/*.{md,toml,js,yml,toml}",
-		"test/fixtures/**/{invalid-*,*-invalid}/**/*.json",
-		"**/do-not-sync-ever/**",
-		".tsbuildinfo*",
+		"!**/*.mdx",
+		"!**/.opencode",
+		"!**/.opencode/**",
+		"**/.opencode/node_modules/**",
+		"**/.opencode/goals",
 		"**/*-lock.json",
+		"**/*.hbs",
+		"**/*.js",
+		"**/skills/**/*.md",
+		"documentation/src/content/releases/*.md",
+		"**/do-not-sync-ever/**",
+		"**/generated/**",
+		// Generated from scripts/utilities/vendored-notices.ts; the sync test
+		// compares its bytes to the generator output.
+		"THIRD-PARTY-NOTICES.md",
 		"**/ses_*.json",
-		".mise/",
+		".mise/**",
+		".vale/**",
+		".tsbuildinfo*",
+		"**/tombi.toml",
+		"test/fixtures/**",
 	],
 	insertFinalNewline: true,
 	jsdoc: false,
@@ -24,16 +38,28 @@ const DEFAULT_CONFIGURATION = {
 	objectWrap: "preserve",
 	overrides: [
 		{
-			files: ["**/*.jsonc"],
-			options: { trailingComma: "all" },
-		},
-		{
-			files: ["biome.jsonc", ".oxlintrc.json"],
+			files: ["biome.jsonc"],
 			options: { trailingComma: "none" },
 		},
 		{
-			files: [".oxfmtrc.json"],
-			options: { trailingComma: "all" },
+			// tabWidth 2 makes oxfmt align list continuations to the marker
+			// ("1. " = 3 spaces, "- " = 2), as rumdl MD077 requires. At 4 it
+			// pads every continuation to 4 spaces and rumdl reverts them.
+			files: ["**/*.md"],
+			options: {
+				embeddedLanguageFormatting: "auto",
+				printWidth: 120,
+				proseWrap: "preserve",
+				tabWidth: 2,
+				useTabs: true,
+			},
+		},
+		{
+			files: ["**/*.toml"],
+			options: {
+				tabWidth: 4,
+				useTabs: true,
+			},
 		},
 	],
 	printWidth: 120,
@@ -128,31 +154,4 @@ const DEFAULT_CONFIGURATION = {
 	tabWidth: 4,
 	trailingComma: "all",
 	useTabs: true,
-} satisfies OxfmtOptions;
-
-// biome-ignore lint/style/noRestrictedTypes: Except will not work here.
-function deleteSchema<TObject extends UnknownRecord>(object: TObject): Omit<TObject, "$schema"> {
-	if ("$schema" in object) {
-		const { $schema, ...rest } = object;
-		return rest;
-	}
-
-	return object;
-}
-
-export async function getOxfmtConfigurationAsync(): Promise<OxfmtOptions> {
-	try {
-		const { up } = await import("empathic/find");
-		const filePath = up(".oxfmtrc.json");
-		if (filePath === undefined) return DEFAULT_CONFIGURATION;
-
-		const { readFile } = await import("node:fs/promises");
-		const { parseJSONC } = await import("confbox");
-		const jsonc = parseJSONC(await readFile(filePath, "utf8"));
-
-		const { isOxfmtConfiguration } = await import("./oxfmt-types.ts");
-		return deleteSchema(isOxfmtConfiguration.allows(jsonc) ? jsonc : DEFAULT_CONFIGURATION);
-	} catch {
-		return DEFAULT_CONFIGURATION;
-	}
-}
+});

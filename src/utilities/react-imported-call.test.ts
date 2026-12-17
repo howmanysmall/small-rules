@@ -78,8 +78,8 @@ function isEffectCall(source: HarnessSourceCode, name: string): boolean {
 	return isReactImportedCall(source as never, findCall(source, name) as never, effectNames, reactSources);
 }
 
-describe("isReactImportedCall", () => {
-	it("matches a named import by its imported name", ({ expect }) => {
+describe(isReactImportedCall, () => {
+	it("should match a named import by its imported name", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode('import { useEffect as effect } from "react"; effect(() => {});');
@@ -87,7 +87,7 @@ describe("isReactImportedCall", () => {
 		expect(isEffectCall(source, "effect")).toBe(true);
 	});
 
-	it("rejects an identifier with no binding", ({ expect }) => {
+	it("should reject an identifier with no binding", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode("useEffect(() => {});");
@@ -95,7 +95,7 @@ describe("isReactImportedCall", () => {
 		expect(isEffectCall(source, "useEffect")).toBe(false);
 	});
 
-	it("rejects an import from a non-react source", ({ expect }) => {
+	it("should reject an import from a non-react source", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode('import { useEffect } from "preact/hooks"; useEffect(() => {});');
@@ -103,7 +103,7 @@ describe("isReactImportedCall", () => {
 		expect(isEffectCall(source, "useEffect")).toBe(false);
 	});
 
-	it("rejects a default/namespace import used as a named callee", ({ expect }) => {
+	it("should reject a default/namespace import used as a named callee", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode('import * as React from "react"; React(() => {});');
@@ -111,7 +111,7 @@ describe("isReactImportedCall", () => {
 		expect(isEffectCall(source, "React")).toBe(false);
 	});
 
-	it("rejects a non-imported identifier binding", ({ expect }) => {
+	it("should reject a non-imported identifier binding", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode("const useEffect = () => {}; useEffect(() => {});");
@@ -119,7 +119,7 @@ describe("isReactImportedCall", () => {
 		expect(isEffectCall(source, "useEffect")).toBe(false);
 	});
 
-	it("matches a namespace member call", ({ expect }) => {
+	it("should match a namespace member call", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode('import * as React from "react"; React.useEffect(() => {});');
@@ -127,7 +127,7 @@ describe("isReactImportedCall", () => {
 		expect(isEffectCall(source, "useEffect")).toBe(true);
 	});
 
-	it("rejects a computed member call", ({ expect }) => {
+	it("should reject a computed member call", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode('import * as React from "react"; React["useEffect"](() => {});');
@@ -135,7 +135,7 @@ describe("isReactImportedCall", () => {
 		expect(isEffectCall(source, "useEffect")).toBe(false);
 	});
 
-	it("rejects a non-identifier member object", ({ expect }) => {
+	it("should reject a non-identifier member object", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode('import * as React from "react"; getReact().useEffect(() => {});');

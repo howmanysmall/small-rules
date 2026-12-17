@@ -202,7 +202,10 @@ const everyPair = [
 ] satisfies ReadonlyArray<UnorderedRulePair>;
 
 describe("judgeRulePairs", () => {
-	it("judges each unordered pair once and can repeat offline from cache", async ({ expect, onTestFinished }) => {
+	it("should judge each unordered pair once and can repeat offline from cache", async ({
+		expect,
+		onTestFinished,
+	}) => {
 		expect.assertions(5);
 
 		const calls = new Array<string>();
@@ -252,7 +255,7 @@ describe("judgeRulePairs", () => {
 		expect(progress.at(-1)).toStrictEqual({ cached: 1, completed: 1, phase: "judgments", total: 1 });
 	});
 
-	it("keeps no more judgment requests in flight than the limit", async ({ expect }) => {
+	it("should keep no more judgment requests in flight than the limit", async ({ expect }) => {
 		expect.assertions(2);
 
 		const probe = createConcurrencyProbe();
@@ -273,7 +276,7 @@ describe("judgeRulePairs", () => {
 		expect(probe.getPeak()).toBe(2);
 	});
 
-	it("caches finished batches and rethrows the original error", async ({ expect }) => {
+	it("should cache finished batches and rethrows the original error", async ({ expect }) => {
 		expect.assertions(3);
 
 		const failure = new Error("HTTP 429: rate limited");
@@ -310,7 +313,7 @@ describe("judgeRulePairs", () => {
 });
 
 describe("regenerateRelations", () => {
-	it("writes fresh relations with reasons and evidence", async ({ expect }) => {
+	it("should write fresh relations with reasons and evidence", async ({ expect }) => {
 		expect.assertions(6);
 
 		const calls = new Array<string>();
@@ -364,7 +367,7 @@ describe("regenerateRelations", () => {
 		expect(progress.at(-1)).toStrictEqual({ cached: 0, completed: 2, phase: "reasons", total: 2 });
 	});
 
-	it("keeps untouched relations and drops re-judged ones", async ({ expect }) => {
+	it("should keep untouched relations and drops re-judged ones", async ({ expect }) => {
 		expect.assertions(1);
 
 		const calls = new Array<string>();
@@ -403,7 +406,7 @@ describe("regenerateRelations", () => {
 		expect(result.edges.map((edge) => edge.reason)).toStrictEqual(["Retained."]);
 	});
 
-	it("surfaces near-threshold reviews and rejects ungrounded reasons", async ({ expect }) => {
+	it("should surface near-threshold reviews and rejects ungrounded reasons", async ({ expect }) => {
 		expect.assertions(4);
 
 		const thresholdsThatSurfacePointSixAsReview = { accept: 0.8, relatedness: 0.8, review: 0.55 };
@@ -463,7 +466,7 @@ describe("regenerateRelations", () => {
 		expect(rejected.reviews[0]?.concern).toContain("reason");
 	});
 
-	it("keeps no more reason requests in flight than the limit", async ({ expect }) => {
+	it("should keep no more reason requests in flight than the limit", async ({ expect }) => {
 		expect.assertions(2);
 
 		const probe = createConcurrencyProbe();
@@ -494,7 +497,7 @@ describe("regenerateRelations", () => {
 		expect(probe.getPeak()).toBe(2);
 	});
 
-	it("caches finished reasons and rethrows the original error", async ({ expect }) => {
+	it("should cache finished reasons and rethrows the original error", async ({ expect }) => {
 		expect.assertions(2);
 
 		const failure = new Error("HTTP 503: provider overloaded");
@@ -583,7 +586,7 @@ describe("reason retries", () => {
 	const lengthProblem = `Reason exceeds ${maxReasonLength} characters (${maxReasonLength + 1}).`;
 	const valid = "Both no-print and no-warn matter.";
 
-	it("retries a rejected sentence and tells the writer what was wrong", async ({ expect }) => {
+	it("should retry a rejected sentence and tells the writer what was wrong", async ({ expect }) => {
 		expect.assertions(3);
 
 		const scripted = createScriptedReasonWriter([tooLong, valid]);
@@ -595,7 +598,7 @@ describe("reason retries", () => {
 		expect(scripted.received).toStrictEqual([undefined, { problems: [lengthProblem], reason: tooLong }]);
 	});
 
-	it("sends the relation to review after the last attempt", async ({ expect }) => {
+	it("should send the relation to review after the last attempt", async ({ expect }) => {
 		expect.assertions(3);
 
 		const scripted = createScriptedReasonWriter(["See no-error for details."]);
@@ -607,7 +610,7 @@ describe("reason retries", () => {
 		expect(result.reviews[0]?.concern).toContain('Reason mentions unrelated rule "no-error".');
 	});
 
-	it("asks once when the first sentence is valid", async ({ expect }) => {
+	it("should ask once when the first sentence is valid", async ({ expect }) => {
 		expect.assertions(1);
 
 		const scripted = createScriptedReasonWriter([valid]);
@@ -617,7 +620,7 @@ describe("reason retries", () => {
 		expect(scripted.received).toStrictEqual([undefined]);
 	});
 
-	it("caches only a sentence that passed validation", async ({ expect }) => {
+	it("should cache only a sentence that passed validation", async ({ expect }) => {
 		expect.assertions(2);
 
 		const rejectedSaves = new Array<string>();
@@ -642,7 +645,7 @@ describe("reason retries", () => {
 		expect(retriedSaves).toStrictEqual([valid]);
 	});
 
-	it("does not serve a cached sentence that fails validation", async ({ expect }) => {
+	it("should not serve a cached sentence that fails validation", async ({ expect }) => {
 		expect.assertions(2);
 
 		const scripted = createScriptedReasonWriter([valid]);
@@ -657,8 +660,8 @@ describe("reason retries", () => {
 	});
 });
 
-describe("createAllRulePairs", () => {
-	it("creates each unordered pair exactly once", ({ expect }) => {
+describe(createAllRulePairs, () => {
+	it("should create each unordered pair exactly once", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(createAllRulePairs(["no-warn", "no-error", "no-print", "no-error"])).toStrictEqual([
@@ -669,8 +672,8 @@ describe("createAllRulePairs", () => {
 	});
 });
 
-describe("readGeneratedEdges", () => {
-	it("reads relation identities and reasons from a document", ({ expect, onTestFinished }) => {
+describe(readGeneratedEdges, () => {
+	it("should read relation identities and reasons from a document", ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
 		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-edges-"));
@@ -692,7 +695,7 @@ describe("readGeneratedEdges", () => {
 		]);
 	});
 
-	it("rejects documents with malformed edges", ({ expect, onTestFinished }) => {
+	it("should reject documents with malformed edges", ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
 		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-edges-"));
@@ -709,8 +712,8 @@ describe("readGeneratedEdges", () => {
 	});
 });
 
-describe("compareRelationBaseline", () => {
-	it("explains what changed from the previous generated relation file", ({ expect }) => {
+describe(compareRelationBaseline, () => {
+	it("should explain what changed from the previous generated relation file", ({ expect }) => {
 		expect.assertions(1);
 
 		const comparison = compareRelationBaseline({

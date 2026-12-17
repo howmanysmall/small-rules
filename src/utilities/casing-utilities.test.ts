@@ -10,7 +10,7 @@ const twoLetterPlusLowercaseWordsArbitrary = fc.array(fc.stringMatching(/^[a-z]{
 
 const alphanumericNameArbitrary = fc.stringMatching(/^[A-Za-z][A-Za-z0-9]*$/u);
 
-describe("toPascalCase", () => {
+describe(toPascalCase, () => {
 	it("should return an empty string for blank input", ({ expect }) => {
 		expect.assertions(1);
 

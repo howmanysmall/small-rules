@@ -16,8 +16,8 @@ const canonical = {
 	},
 };
 
-describe("compactDefaultProperties", () => {
-	it("sorts properties and deduplicates shared encoded values", ({ expect }) => {
+describe(compactDefaultProperties, () => {
+	it("should sort properties and deduplicates shared encoded values", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(compactDefaultProperties(canonical)).toStrictEqual({
@@ -36,7 +36,7 @@ describe("compactDefaultProperties", () => {
 		});
 	});
 
-	it("passes infinite components through untouched", ({ expect }) => {
+	it("should pass infinite components through untouched", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(
@@ -59,7 +59,7 @@ describe("compactDefaultProperties", () => {
 		});
 	});
 
-	it("compacts an empty class map", ({ expect }) => {
+	it("should compact an empty class map", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(compactDefaultProperties({ classes: {} })).toStrictEqual({
@@ -70,7 +70,7 @@ describe("compactDefaultProperties", () => {
 		});
 	});
 
-	it("rejects unknown canonical value types", ({ expect }) => {
+	it("should reject unknown canonical value types", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() =>
@@ -80,7 +80,7 @@ describe("compactDefaultProperties", () => {
 		).toThrow(TypeError);
 	});
 
-	it("rejects enum values without an enum type", ({ expect }) => {
+	it("should reject enum values without an enum type", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(() =>
@@ -90,7 +90,7 @@ describe("compactDefaultProperties", () => {
 		).toThrow(TypeError);
 	});
 
-	it("rejects values that fail canonical validation", ({ expect }) => {
+	it("should reject values that fail canonical validation", ({ expect }) => {
 		expect.assertions(2);
 
 		expect(() => compactDefaultProperties({ classes: { Part: { Anchored: { type: "bool" } } } })).toThrow(

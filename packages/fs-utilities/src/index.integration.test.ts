@@ -10,8 +10,8 @@ const existingFilePath = fileURLToPath(new URL("../package.json", import.meta.ur
 
 const pathThroughFileAnswersEnotdir = fileURLToPath(new URL("../package.json/child", import.meta.url));
 
-describe("existsAsync", () => {
-	it("returns true for an existing file", async ({ expect }) => {
+describe(existsAsync, () => {
+	it("should return true for an existing file", async ({ expect }) => {
 		expect.assertions(1);
 
 		const result = await existsAsync(existingFilePath);
@@ -19,7 +19,7 @@ describe("existsAsync", () => {
 		expect(result).toBe(true);
 	});
 
-	it("returns false for a missing path", async ({ expect }) => {
+	it("should return false for a missing path", async ({ expect }) => {
 		expect.assertions(1);
 
 		const missingPath = path.join(tmpdir(), `small-rules-fs-utilities-missing-${randomUUID()}`);
@@ -29,15 +29,15 @@ describe("existsAsync", () => {
 		expect(result).toBe(false);
 	});
 
-	it("rethrows failures that are not a missing path", async ({ expect }) => {
+	it("should rethrow failures that are not a missing path", async ({ expect }) => {
 		expect.assertions(1);
 
 		await expect(existsAsync(pathThroughFileAnswersEnotdir)).rejects.toMatchObject({ code: "ENOTDIR" });
 	});
 });
 
-describe("isFileAccessibleAsync", () => {
-	it("returns true for an existing file", async ({ expect }) => {
+describe(isFileAccessibleAsync, () => {
+	it("should return true for an existing file", async ({ expect }) => {
 		expect.assertions(1);
 
 		const result = await isFileAccessibleAsync(existingFilePath);
@@ -45,7 +45,7 @@ describe("isFileAccessibleAsync", () => {
 		expect(result).toBe(true);
 	});
 
-	it("returns false for a missing path", async ({ expect }) => {
+	it("should return false for a missing path", async ({ expect }) => {
 		expect.assertions(1);
 
 		const missingPath = path.join(tmpdir(), `small-rules-fs-utilities-inaccessible-${randomUUID()}`);

@@ -130,13 +130,13 @@ function requireFirstParameter(owner: HasParameters): ESTree.ParamPattern {
 	return parameter;
 }
 
-describe("getFunctionParameterTypeAnnotation", () => {
+describe(getFunctionParameterTypeAnnotation, () => {
 	it.for([
 		["identifier", "function f(value: string): void {}", "TSStringKeyword"],
 		["rest element", "function f(...values: string[]): void {}", "TSArrayType"],
 		["assignment pattern", 'function f(value: string = "default"): void {}', "TSStringKeyword"],
 		["destructured object", "function f({ value }: { value: string }): void {}", "TSTypeLiteral"],
-	] as const)("extracts the annotation from a %s parameter", ([, code, expectedType], { expect }) => {
+	] as const)("should extract the annotation from a %s parameter", ([, code, expectedType], { expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode(code);
@@ -149,7 +149,7 @@ describe("getFunctionParameterTypeAnnotation", () => {
 		["unannotated identifier", "function f(value): void {}"],
 		["unannotated rest element", "function f(...values): void {}"],
 		["unannotated assignment pattern", 'function f(value = "default"): void {}'],
-	] as const)("returns undefined for an %s", ([, code], { expect }) => {
+	] as const)("should return undefined for an %s", ([, code], { expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode(code);
@@ -158,7 +158,7 @@ describe("getFunctionParameterTypeAnnotation", () => {
 		expect(getFunctionParameterTypeAnnotation(parameter)).toBeUndefined();
 	});
 
-	it("extracts the annotation through a parameter property wrapper", ({ expect }) => {
+	it("should extract the annotation through a parameter property wrapper", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode("class C { constructor(public value: string) {} }");
@@ -167,7 +167,7 @@ describe("getFunctionParameterTypeAnnotation", () => {
 		expect(getFunctionParameterTypeAnnotation(parameter)?.typeAnnotation.type).toBe("TSStringKeyword");
 	});
 
-	it("extracts the annotation from an arrow function parameter", ({ expect }) => {
+	it("should extract the annotation from an arrow function parameter", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode("const f = (value: string) => {};");
@@ -176,7 +176,7 @@ describe("getFunctionParameterTypeAnnotation", () => {
 		expect(getFunctionParameterTypeAnnotation(parameter)?.typeAnnotation.type).toBe("TSStringKeyword");
 	});
 
-	it("extracts the annotation from a function type parameter", ({ expect }) => {
+	it("should extract the annotation from a function type parameter", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode("type F = (value: string) => void;");
@@ -186,13 +186,13 @@ describe("getFunctionParameterTypeAnnotation", () => {
 	});
 });
 
-describe("unwrapFunctionParameter", () => {
+describe(unwrapFunctionParameter, () => {
 	it.for([
 		["identifier", "function f(value: string): void {}", "Identifier"],
 		["default-value", 'function f(value: string = "default"): void {}', "Identifier"],
 		["rest", "function f(...values: string[]): void {}", "Identifier"],
 		["destructured", "function f({ value }: { value: string }): void {}", "ObjectPattern"],
-	] as const)("unwraps a %s parameter", ([, code, expectedType], { expect }) => {
+	] as const)("should unwrap a %s parameter", ([, code, expectedType], { expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode(code);
@@ -201,7 +201,7 @@ describe("unwrapFunctionParameter", () => {
 		expect(unwrapFunctionParameter(parameter).type).toBe(expectedType);
 	});
 
-	it("unwraps a parameter property", ({ expect }) => {
+	it("should unwrap a parameter property", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode("class C { constructor(public value: string) {} }");
@@ -211,7 +211,7 @@ describe("unwrapFunctionParameter", () => {
 	});
 });
 
-describe("getFunctionParameterBindingName", () => {
+describe(getFunctionParameterBindingName, () => {
 	it.for([
 		["simple parameter", "function f(value: string): void {}", "value"],
 		["default-value parameter", 'function f(value: string = "default"): void {}', "value"],
@@ -219,7 +219,7 @@ describe("getFunctionParameterBindingName", () => {
 		["unannotated destructured parameter", "function f({ value }): void {}", "{ value }"],
 		["default-value destructured parameter", "function f({ value }: { value: string } = {}): void {}", "{ value }"],
 		["rest parameter", "function f(...values: string[]): void {}", "values"],
-	] as const)("returns the binding name for a %s", ([, code, expected], { expect }) => {
+	] as const)("should return the binding name for a %s", ([, code, expected], { expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode(code);
@@ -228,7 +228,7 @@ describe("getFunctionParameterBindingName", () => {
 		expect(getFunctionParameterBindingName(parameter, source)).toBe(expected);
 	});
 
-	it("returns the parameter property binding name", ({ expect }) => {
+	it("should return the parameter property binding name", ({ expect }) => {
 		expect.assertions(1);
 
 		const source = parseCode("class C { constructor(public value: string) {} }");
@@ -238,7 +238,7 @@ describe("getFunctionParameterBindingName", () => {
 	});
 });
 
-describe("containsUnknownType", () => {
+describe(containsUnknownType, () => {
 	it.for([
 		["bare unknown", "let _v: unknown;", "TSUnknownKeyword", true],
 		["union with unknown", "let _v: string | unknown;", "TSUnionType", true],
@@ -247,7 +247,7 @@ describe("containsUnknownType", () => {
 		["string only", "let _v: string;", "TSStringKeyword", false],
 		["union without unknown", "let _v: string | number;", "TSUnionType", false],
 		["parenthesized non-unknown", "let _v: (string);", "TSParenthesizedType", false],
-	] as const)("detects unknown in %s", ([, code, expectedRootType, expected], { expect }) => {
+	] as const)("should detect unknown in %s", ([, code, expectedRootType, expected], { expect }) => {
 		expect.assertions(2);
 
 		const type = findFirstTypeAnnotation(code);

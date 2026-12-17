@@ -45,8 +45,8 @@ const UTILITIES_SOURCE = [
 	"export { isPrivate };",
 ].join("\n");
 
-describe("indexUtilities", () => {
-	it("indexes exported string constants by value, skipping node types", ({ expect }) => {
+describe(indexUtilities, () => {
+	it("should index exported string constants by value, skipping node types", ({ expect }) => {
 		expect.assertions(1);
 
 		const index = indexUtilities([{ source: UTILITIES_SOURCE, specifier: "@small-rules/example" }]);
@@ -64,7 +64,7 @@ describe("indexUtilities", () => {
 		});
 	});
 
-	it("knows the value of every exported string constant, node types included", ({ expect }) => {
+	it("should know the value of every exported string constant, node types included", ({ expect }) => {
 		expect.assertions(1);
 
 		const index = indexUtilities([{ source: UTILITIES_SOURCE, specifier: "@small-rules/example" }]);
@@ -82,7 +82,7 @@ describe("indexUtilities", () => {
 		});
 	});
 
-	it("indexes exported guards whose whole body is one logical chain", ({ expect }) => {
+	it("should index exported guards whose whole body is one logical chain", ({ expect }) => {
 		expect.assertions(1);
 
 		const index = indexUtilities([{ source: UTILITIES_SOURCE, specifier: "@small-rules/example" }]);
@@ -93,7 +93,7 @@ describe("indexUtilities", () => {
 		]);
 	});
 
-	it("indexes every exported single-return function by name", ({ expect }) => {
+	it("should index every exported single-return function by name", ({ expect }) => {
 		expect.assertions(1);
 
 		const index = indexUtilities([{ source: UTILITIES_SOURCE, specifier: "@small-rules/example" }]);
@@ -111,7 +111,7 @@ describe("indexUtilities", () => {
 		});
 	});
 
-	it("keeps constants from every module that exports the value", ({ expect }) => {
+	it("should keep constants from every module that exports the value", ({ expect }) => {
 		expect.assertions(1);
 
 		const index = indexUtilities([
@@ -147,8 +147,8 @@ function createDirectory(
 	return directory;
 }
 
-describe("createUtilitiesIndexLoader", () => {
-	it("reads source files and names each module by its import specifier", ({ expect, onTestFinished }) => {
+describe(createUtilitiesIndexLoader, () => {
+	it("should read source files and names each module by its import specifier", ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
 		const directory = createDirectory(
@@ -177,7 +177,10 @@ describe("createUtilitiesIndexLoader", () => {
 		]);
 	});
 
-	it("reuses a recent index and rereads once it is older than the maximum age", ({ expect, onTestFinished }) => {
+	it("should reuse a recent index and rereads once it is older than the maximum age", ({
+		expect,
+		onTestFinished,
+	}) => {
 		expect.assertions(3);
 
 		const directory = createDirectory({ "react.ts": 'export const ROBLOX_TS = "roblox-ts";' }, onTestFinished);

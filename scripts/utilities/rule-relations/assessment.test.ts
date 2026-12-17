@@ -16,7 +16,7 @@ describe("relationship publication gate", () => {
 		{ probabilities: { "0": 0.05, "1": 0.9, "2": 0.05 }, score: 1, verdict: "review" },
 		{ probabilities: { "0": 0.5, "1": 0, "2": 0.5 }, score: 1, verdict: "review" },
 	])(
-		"uses publication probability rather than the weighted score: $probabilities -> $verdict",
+		"should use publication probability rather than the weighted score: $probabilities -> $verdict",
 		({ probabilities, score, verdict }, { expect }) => {
 			expect.assertions(1);
 
@@ -32,7 +32,7 @@ describe("relationship publication gate", () => {
 	);
 
 	it.for([{ forwardRequires: 0.55 }, { backwardReplaces: 0.79 }, { duplicates: 0.65 }])(
-		"does not conceal an uncertain kind behind a generic related label: %j",
+		"should not conceal an uncertain kind behind a generic related label: %j",
 		(judgments, { expect }) => {
 			expect.assertions(1);
 
@@ -47,7 +47,7 @@ describe("relationship publication gate", () => {
 		},
 	);
 
-	it("does not publish an unrelated pair because a speculative kind answer is high", ({ expect }) => {
+	it("should not publish an unrelated pair because a speculative kind answer is high", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = resolvePairRelation({
@@ -69,22 +69,25 @@ describe("relatedness gate", () => {
 		{ probabilities: { "0": 0.1, "1": 0.3, "2": 0.6 }, verdict: "relation" },
 		{ probabilities: { "0": 0.1, "1": 0.301, "2": 0.599 }, verdict: "review" },
 		{ probabilities: { "0": 0.6, "1": 0.3, "2": 0.1 }, verdict: "none" },
-	])("gates on relatedness, not accept: $probabilities -> $verdict", ({ probabilities, verdict }, { expect }) => {
-		expect.assertions(1);
+	])(
+		"should gate on relatedness, not accept: $probabilities -> $verdict",
+		({ probabilities, verdict }, { expect }) => {
+			expect.assertions(1);
 
-		const result = resolvePairRelation({
-			judgments: createJudgments({ assessment: { probabilities, score: 1, type: "score" } }),
-			left: "no-print",
-			right: "no-warn",
-			thresholds: splitGateThresholds,
-		});
+			const result = resolvePairRelation({
+				judgments: createJudgments({ assessment: { probabilities, score: 1, type: "score" } }),
+				left: "no-print",
+				right: "no-warn",
+				thresholds: splitGateThresholds,
+			});
 
-		expect(result.type).toBe(verdict);
-	});
+			expect(result.type).toBe(verdict);
+		},
+	);
 });
 
 describe("duplicate evidence", () => {
-	it("publishes strong duplicates as overlaps despite an uncertain direction", ({ expect }) => {
+	it("should publish strong duplicates as overlaps despite an uncertain direction", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = resolvePairRelation({
@@ -101,7 +104,7 @@ describe("duplicate evidence", () => {
 		});
 	});
 
-	it("still reviews an uncertain direction without strong duplicates", ({ expect }) => {
+	it("should still review an uncertain direction without strong duplicates", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = resolvePairRelation({
@@ -118,7 +121,7 @@ describe("duplicate evidence", () => {
 		});
 	});
 
-	it("prefers an accepted directed relation over strong duplicates", ({ expect }) => {
+	it("should prefer an accepted directed relation over strong duplicates", ({ expect }) => {
 		expect.assertions(1);
 
 		const result = resolvePairRelation({

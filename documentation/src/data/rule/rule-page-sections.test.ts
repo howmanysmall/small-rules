@@ -6,8 +6,8 @@ import {
 	getRulePageSections,
 } from "$documentation/data/rule/rule-page-sections";
 
-describe("getRulePageSections", () => {
-	it("lists every section a rule page renders, in page order", ({ expect }) => {
+describe(getRulePageSections, () => {
+	it("should list every section a rule page renders, in page order", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(getRulePageSections("no-print", { hasRationale: true }).map((section) => section.text)).toStrictEqual([
@@ -19,7 +19,7 @@ describe("getRulePageSections", () => {
 		]);
 	});
 
-	it("leaves out the rationale when the page does not write one", ({ expect }) => {
+	it("should leave out the rationale when the page does not write one", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(getRulePageSections("no-print", { hasRationale: false }).map((section) => section.slug)).not.toContain(
@@ -27,7 +27,7 @@ describe("getRulePageSections", () => {
 		);
 	});
 
-	it("leaves out related rules when the rule has none", ({ expect }) => {
+	it("should leave out related rules when the rule has none", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(
@@ -36,22 +36,22 @@ describe("getRulePageSections", () => {
 	});
 });
 
-describe("findRuleNameByPath", () => {
-	it("finds the rule a docs entry documents", ({ expect }) => {
+describe(findRuleNameByPath, () => {
+	it("should find the rule a docs entry documents", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(findRuleNameByPath("rules/roblox/no-print")).toBe("no-print");
 	});
 
-	it("returns undefined for pages that are not rule pages", ({ expect }) => {
+	it("should return undefined for pages that are not rule pages", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(findRuleNameByPath("quick-start")).toBeUndefined();
 	});
 });
 
-describe("appendRulePageSections", () => {
-	it("adds the sections after the overview as top-level entries", ({ expect }) => {
+describe(appendRulePageSections, () => {
+	it("should add the sections after the overview as top-level entries", ({ expect }) => {
 		expect.assertions(1);
 
 		const items = appendRulePageSections(
@@ -65,7 +65,7 @@ describe("appendRulePageSections", () => {
 		]);
 	});
 
-	it("does not repeat a section the page already lists", ({ expect }) => {
+	it("should not repeat a section the page already lists", ({ expect }) => {
 		expect.assertions(1);
 
 		const items = appendRulePageSections(

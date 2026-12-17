@@ -165,8 +165,8 @@ async function createWorkspaceAsync(options: FixtureOptions = {}): Promise<strin
 }
 
 describe("sync-tsconfig-references", () => {
-	describe("findStaleReferencesAsync", () => {
-		it("reports no drift on a synced workspace", async ({ expect, onTestFinished }) => {
+	describe(findStaleReferencesAsync, () => {
+		it("should report no drift on a synced workspace", async ({ expect, onTestFinished }) => {
 			expect.assertions(1);
 
 			const rootDirectory = await createWorkspaceAsync();
@@ -178,7 +178,7 @@ describe("sync-tsconfig-references", () => {
 			expect(staleReferences).toStrictEqual([]);
 		});
 
-		it("reports the solution when a workspace project is missing from its references", async ({
+		it("should report the solution when a workspace project is missing from its references", async ({
 			expect,
 			onTestFinished,
 		}) => {
@@ -199,7 +199,10 @@ describe("sync-tsconfig-references", () => {
 			]);
 		});
 
-		it("reports a package tsconfig whose references tsrs cannot build", async ({ expect, onTestFinished }) => {
+		it("should report a package tsconfig whose references tsrs cannot build", async ({
+			expect,
+			onTestFinished,
+		}) => {
 			expect.assertions(1);
 
 			const rootDirectory = await createWorkspaceAsync({ illegalPackageReferences: true });
@@ -217,7 +220,7 @@ describe("sync-tsconfig-references", () => {
 			]);
 		});
 
-		it("leaves every file untouched while checking", async ({ expect, onTestFinished }) => {
+		it("should leave every file untouched while checking", async ({ expect, onTestFinished }) => {
 			expect.assertions(3);
 
 			const rootDirectory = await createWorkspaceAsync({
@@ -244,8 +247,8 @@ describe("sync-tsconfig-references", () => {
 		});
 	});
 
-	describe("syncTsconfigReferencesAsync", () => {
-		it("adds a missing workspace project to the solution", async ({ expect, onTestFinished }) => {
+	describe(syncTsconfigReferencesAsync, () => {
+		it("should add a missing workspace project to the solution", async ({ expect, onTestFinished }) => {
 			expect.assertions(2);
 
 			const rootDirectory = await createWorkspaceAsync({ omitBetaFromSolution: true });
@@ -261,7 +264,7 @@ describe("sync-tsconfig-references", () => {
 			);
 		});
 
-		it("removes package references tsrs cannot build without disturbing other keys", async ({
+		it("should remove package references tsrs cannot build without disturbing other keys", async ({
 			expect,
 			onTestFinished,
 		}) => {

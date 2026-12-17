@@ -68,7 +68,7 @@
 			],
 			"id": "oxfmt",
 			"languageIds": ["oxfmt"],
-			"rootPatterns": [".oxfmtrc.json", ".git"]
+			"rootPatterns": [".oxfmtrc.json", "oxfmt.config.ts", ".git"]
 		},
 		{
 			"args": ["--run", "oxlint", "--", "--lsp"],

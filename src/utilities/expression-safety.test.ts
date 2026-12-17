@@ -39,7 +39,7 @@ const tester = createRuleTester({ language: "js", sourceType: "module" });
 // oxlint-disable-next-line unicorn/prefer-code-point -- slop rule
 const templateExpressionCode = `check(\`${String.fromCharCode(36)}{value}\`);`;
 
-describe("isExpressionSideEffectSafe", () => {
+describe(isExpressionSideEffectSafe, () => {
 	it("should treat private identifier property keys as safe parser keys", ({ expect }) => {
 		expect.assertions(1);
 

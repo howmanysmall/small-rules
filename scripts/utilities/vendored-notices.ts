@@ -1,13 +1,13 @@
 /**
  * Single source of truth for third-party code vendored into this repository.
  *
- * Adding a component means adding one entry to {@linkcode VENDORED_COMPONENTS}
+ * Adding a component means adding one entry to `VENDORED_COMPONENTS`
  * and running `node --run generate:third-party-notices`. Both consumers derive
  * from this module, so they cannot drift:
  *
  * - `THIRD-PARTY-NOTICES.md`, shipped in the npm tarball, via
- *   {@linkcode renderNoticesMarkdown}.
- * - The `dist/index.js` legal banner, via {@linkcode renderBundleBanner},
+ *   `renderNoticesMarkdown`.
+ * - The `dist/index.js` legal banner, via `renderBundleBanner`,
  * wired into
  *   `tsdown.config.ts`.
  *
@@ -123,7 +123,7 @@ type LicenseIdentifier = keyof typeof LICENSE_TEMPLATES;
 
 /** One vendored file and the upstream file it came from. */
 interface VendoredFile {
-	/** Path within {@linkcode VendoredComponent.directory}. */
+	/** Path within `VendoredComponent.directory`. */
 	readonly local: string;
 	/** Path within the upstream repository. */
 	readonly upstream: string;

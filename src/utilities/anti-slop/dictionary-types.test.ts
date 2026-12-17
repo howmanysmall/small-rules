@@ -67,7 +67,7 @@ function collectTypes(source: HarnessSourceCode): Array<ESTree.TSType> {
 	return collected;
 }
 
-describe("classifyUnsafeDictionary", () => {
+describe(classifyUnsafeDictionary, () => {
 	it.for([
 		[
 			"caller and callee parameters with the same name",
@@ -94,7 +94,7 @@ describe("classifyUnsafeDictionary", () => {
 			"type Outer<Readonly> = Record<string, Readonly>; let value: Outer<unknown>;",
 			"unknown",
 		],
-	] as const)("resolves unsafe values through $1", ([_name, code, expected], { expect }) => {
+	] as const)("should resolve unsafe values through $1", ([_name, code, expected], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -116,7 +116,7 @@ describe("classifyUnsafeDictionary", () => {
 			"a nested mapped binder",
 			"interface Source { value: string } type Outer<T> = { [T in keyof Source]: T }; let value: Outer<unknown>;",
 		],
-	] as const)("keeps $1 conservative and terminating", ([_name, code], { expect }) => {
+	] as const)("should keep $1 conservative and terminating", ([_name, code], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -147,7 +147,7 @@ describe("classifyUnsafeDictionary", () => {
 			undefined,
 		],
 		["a class competitor", "interface Empty {} class Empty {} let value: Record<string, Empty>;", undefined],
-	] as const)("classifies $1 through visible declarations", ([_name, code, expected], { expect }) => {
+	] as const)("should classify $1 through visible declarations", ([_name, code, expected], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -156,7 +156,7 @@ describe("classifyUnsafeDictionary", () => {
 		expect(classifyUnsafeDictionary(record, fixture.environment)?.unsafeValue).toBe(expected);
 	});
 
-	it("uses local interface shadows for dictionary values", ({ expect }) => {
+	it("should use local interface shadows for dictionary values", ({ expect }) => {
 		expect.assertions(2);
 
 		const empty = setup(
@@ -176,7 +176,7 @@ describe("classifyUnsafeDictionary", () => {
 		).toBeUndefined();
 	});
 
-	it("merges reopened namespace interfaces for dictionary values", ({ expect }) => {
+	it("should merge reopened namespace interfaces for dictionary values", ({ expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(
@@ -189,7 +189,7 @@ describe("classifyUnsafeDictionary", () => {
 		).toBe("empty-object");
 	});
 
-	it("uses global fallback and module precedence for interface values", ({ expect }) => {
+	it("should use global fallback and module precedence for interface values", ({ expect }) => {
 		expect.assertions(2);
 
 		const fixture = setup(
@@ -222,7 +222,7 @@ describe("classifyUnsafeDictionary", () => {
 		["unions containing empty aliases", "interface Empty {} type A = Record<string, string | Empty>;", "union"],
 		["generic substitution", "type Index<T> = Record<string, T>; type A = Index<unknown>;", "unknown"],
 		["defaulted generic parameters", "type Index<T = unknown> = Record<string, T>; type A = Index;", "unknown"],
-	] as const)("reports $1 as $2", ([_name, code, unsafeValue], { expect }) => {
+	] as const)("should report $1 as $2", ([_name, code, unsafeValue], { expect }) => {
 		expect.assertions(2);
 
 		const fixture = setup(code);
@@ -248,7 +248,7 @@ describe("classifyUnsafeDictionary", () => {
 			"interface Owner { readonly id: string } interface Child extends Owner {} type A = Record<string, Child>;",
 		],
 		["indirect Record alias", "type Safe = Index<Command>; type Index<T> = Record<string, T>;"],
-	] as const)("keeps %s safe", ([, code], { expect }) => {
+	] as const)("should keep %s safe", ([, code], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -257,7 +257,7 @@ describe("classifyUnsafeDictionary", () => {
 	});
 
 	it.for(["Pick", "Omit"] as const)(
-		"propagates unsafe values through %s of an unsafe dictionary",
+		"should propagate unsafe values through %s of an unsafe dictionary",
 		(wrapper, { expect }) => {
 			expect.assertions(1);
 
@@ -268,7 +268,7 @@ describe("classifyUnsafeDictionary", () => {
 		},
 	);
 
-	it("classifies a dictionary whose value type is a self-referential union and terminates instead of hanging", ({
+	it("should classify a dictionary whose value type is a self-referential union and terminates instead of hanging", ({
 		expect,
 	}) => {
 		expect.assertions(1);
@@ -283,8 +283,8 @@ describe("classifyUnsafeDictionary", () => {
 	});
 });
 
-describe("classifyUnsafeDictionaryValue", () => {
-	it("classifies direct value types including intersections and wrappers", ({ expect }) => {
+describe(classifyUnsafeDictionaryValue, () => {
+	it("should classify direct value types including intersections and wrappers", ({ expect }) => {
 		expect.assertions(6);
 
 		const plainUnknown = setup("type A = Record<string, unknown>;");
@@ -331,7 +331,7 @@ describe("classifyUnsafeDictionaryValue", () => {
 		expect(classifyUnsafeDictionaryValue(escapeReference, mergedInterfaces.environment)).toBeUndefined();
 	});
 
-	it("leaves qualified references and generic aliases without arguments unclassified", ({ expect }) => {
+	it("should leave qualified references and generic aliases without arguments unclassified", ({ expect }) => {
 		expect.assertions(2);
 
 		const qualified = setup("declare namespace NS { export type Value = unknown } const value: NS.Value = input;");
@@ -546,7 +546,7 @@ function clearIndexTypeAnnotations(literal: ESTree.TSTypeLiteral): ESTree.TSType
 	return literal;
 }
 
-describe("classifyWideningTarget", () => {
+describe(classifyWideningTarget, () => {
 	it.for([
 		[
 			"a transparent generic key alias",
@@ -569,7 +569,7 @@ describe("classifyWideningTarget", () => {
 			"generic container",
 		],
 		["keyof any", "type Index<T> = Record<keyof any, T>; let value: Index<Command>;", "generic container"],
-	] as const)("classifies $1 as broad", ([, code, expected], { expect }) => {
+	] as const)("should classify $1 as broad", ([, code, expected], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -583,7 +583,7 @@ describe("classifyWideningTarget", () => {
 		["never", "let value: Record<never, Command>;"],
 		["an enum", "enum Key { Start } let value: Record<Key, Command>;"],
 		["a unique symbol", "declare const key: unique symbol; let value: Record<typeof key, Command>;"],
-	] as const)("keeps %s Record keys finite or conservative", ([, code], { expect }) => {
+	] as const)("should keep %s Record keys finite or conservative", ([, code], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -599,7 +599,7 @@ describe("classifyWideningTarget", () => {
 		["PropertyKey", "const value: Record<PropertyKey, Command> = {};", "open dictionary"],
 		["a mixed broad union", "const value: Record<string | 'start', Command> = {};", "open dictionary"],
 		["a literal union", "const value: Record<'start' | 'stop', Command> = {};", undefined],
-	] as const)("classifies Record with %s from its key domain", ([, code, expected], { expect }) => {
+	] as const)("should classify Record with %s from its key domain", ([, code, expected], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -627,7 +627,7 @@ describe("classifyWideningTarget", () => {
 			"type Key = string; type Key = 'start'; const value: Record<Key, Command> = {};",
 			undefined,
 		],
-	] as const)("classifies Record through %s", ([, code, expected], { expect }) => {
+	] as const)("should classify Record through %s", ([, code, expected], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -653,7 +653,7 @@ describe("classifyWideningTarget", () => {
 			"type Index<Value> = Record<'start', Value>; const value: Index<Command> = {};",
 			undefined,
 		],
-	] as const)("classifies generic alias with %s", ([, code, expected], { expect }) => {
+	] as const)("should classify generic alias with %s", ([, code, expected], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -663,7 +663,7 @@ describe("classifyWideningTarget", () => {
 		);
 	});
 
-	it("applies lexical Record shadows only where they are visible", ({ expect }) => {
+	it("should apply lexical Record shadows only where they are visible", ({ expect }) => {
 		expect.assertions(4);
 
 		const fixture = setup(
@@ -687,7 +687,7 @@ describe("classifyWideningTarget", () => {
 		);
 	});
 
-	it("suppresses built-in classification for a competing global Record binding", ({ expect }) => {
+	it("should suppress built-in classification for a competing global Record binding", ({ expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(
@@ -704,7 +704,7 @@ describe("classifyWideningTarget", () => {
 		["index-signature literals", "const value: { [key: string]: number } = {};", "open dictionary"],
 		["mapped types", "const value: { [K in string]: number } = {};", "open dictionary"],
 		["transparent record wrappers", "const value: Readonly<Record<string, number>> = {};", "open dictionary"],
-	] as const)("classifies $1 as $2", ([, code, kind], { expect }) => {
+	] as const)("should classify $1 as $2", ([, code, kind], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -714,7 +714,7 @@ describe("classifyWideningTarget", () => {
 		});
 	});
 
-	it("leaves empty literals, named contracts, and non-dictionary generics unclassified", ({ expect }) => {
+	it("should leave empty literals, named contracts, and non-dictionary generics unclassified", ({ expect }) => {
 		expect.assertions(5);
 
 		const emptyLiteral = setup("const value: {} = {};");
@@ -755,7 +755,7 @@ describe("classifyWideningTarget", () => {
 		).toBeUndefined();
 	});
 
-	it("classifies mapped aliases through broad key shapes and substitutions", ({ expect }) => {
+	it("should classify mapped aliases through broad key shapes and substitutions", ({ expect }) => {
 		expect.assertions(5);
 
 		const symbolKey = setup("type Levels = { readonly [Level in symbol]: number }; const levels: Levels = {};");
@@ -797,7 +797,7 @@ describe("classifyWideningTarget", () => {
 		).toBeUndefined();
 	});
 
-	it("classifies generic aliases only when their body resolves to a dictionary", ({ expect }) => {
+	it("should classify generic aliases only when their body resolves to a dictionary", ({ expect }) => {
 		expect.assertions(1);
 
 		const genericDictionary = setup("type Index<T> = Record<string, T>; const commands: Index<Command> = {};");
@@ -824,7 +824,7 @@ describe("classifyWideningTarget", () => {
 		],
 		["const value: Index = {}; type Index<T> = Record<string, T>;", undefined],
 	] as const)(
-		"handles transparent, qualified, and alias-backed widening target %s",
+		"should handle transparent, qualified, and alias-backed widening target %s",
 		([code, expected], { expect }) => {
 			expect.assertions(1);
 
@@ -836,7 +836,7 @@ describe("classifyWideningTarget", () => {
 		},
 	);
 
-	it("does not classify dictionaries when a generic alias lacks its required argument", ({ expect }) => {
+	it("should not classify dictionaries when a generic alias lacks its required argument", ({ expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup("type Index<T> = Record<string, T>; const value: Index = {};");
@@ -877,7 +877,7 @@ describe("classifyWideningTarget", () => {
 			"generic container",
 		],
 		["recursive alias targets", "type Cycle2 = Cycle2; const value: Cycle2 = {};", undefined],
-	] as const)("widening: $1", ([, code, expected], { expect }) => {
+	] as const)("should classify widening: $1", ([, code, expected], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -897,7 +897,7 @@ describe("classifyWideningTarget", () => {
 		["bare utility values", "type A5 = Record<string, Partial>;", false],
 		["pick without arguments", "type A6 = Pick;", false],
 		["mapped types without annotations", "type A7 = { [K in string] };", false],
-	] as const)("dictionary safety: $1", ([, code, expectUnsafe], { expect }) => {
+	] as const)("should report dictionary safety: $1", ([, code, expectUnsafe], { expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(code);
@@ -905,7 +905,7 @@ describe("classifyWideningTarget", () => {
 		expect(checkDictionaryReported(fixture.source, fixture.environment)).toBe(expectUnsafe);
 	});
 
-	it("ignores index signatures with missing type annotations", ({ expect }) => {
+	it("should ignore index signatures with missing type annotations", ({ expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup("type A = { [key: string]: unknown };");
@@ -914,7 +914,7 @@ describe("classifyWideningTarget", () => {
 		expect(classifyUnsafeDictionary(literal, fixture.environment)).toBeUndefined();
 	});
 
-	it("substitutes a generic Readonly value before recognizing built-in wrappers", ({ expect }) => {
+	it("should substitute a generic Readonly value before recognizing built-in wrappers", ({ expect }) => {
 		expect.assertions(1);
 
 		const fixture = setup(

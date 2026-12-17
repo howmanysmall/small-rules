@@ -11,6 +11,7 @@
 		"@small-rules/fs-utilities": "workspace:*",
 		"@small-rules/release-notes": "workspace:*",
 		"@small-rules/string-utilities": "workspace:*",
+		"@small-rules/ts-reset": "workspace:*",
 		"@std/msgpack": "catalog:scripts",
 		"ansis": "catalog:scripts",
 		"arktype": "catalog:runtime",
@@ -32,7 +33,6 @@
 		"yuku": "catalog:runtime"
 	},
 	"devDependencies": {
-		"@total-typescript/ts-reset": "catalog:types",
 		"@types/spdx-expression-parse": "catalog:types",
 		"tsdown": "catalog:build",
 		"vitest": "catalog:test"

@@ -55,7 +55,7 @@ export function getReferencedVariable(
 /**
  * Resolves an identifier to the variable the scope manager bound it to.
  *
- * Unlike {@linkcode getReferencedVariable}, which matches by name, this reads
+ * Unlike `getReferencedVariable`, which matches by name, this reads
  * the identifier's own reference, so a type-only binding never shadows the
  * value binding the identifier uses.
  *

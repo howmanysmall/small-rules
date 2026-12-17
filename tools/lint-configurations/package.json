@@ -15,7 +15,6 @@
 		"test:agent": "node --run test -- --reporter agent"
 	},
 	"dependencies": {
-		"@howmanysmall/linter-utilities": "workspace:*",
 		"@interfere/landmines": "catalog:lint",
 		"@isentinel/eslint-config": "catalog:lint",
 		"eslint-plugin-astro": "catalog:lint",

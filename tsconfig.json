@@ -13,6 +13,9 @@
 			"path": "./packages/string-utilities"
 		},
 		{
+			"path": "./packages/ts-reset"
+		},
+		{
 			"path": "./scripts"
 		},
 		{

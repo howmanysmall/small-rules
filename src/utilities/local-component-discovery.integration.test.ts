@@ -118,7 +118,7 @@ describe("addLocalComponentImportIdentifiers accumulation", () => {
 });
 
 describe("addLocalComponentImportIdentifiers Oxc IdentifierName behavior", () => {
-	it("named imports with IdentifierName type do not match Identifier check", ({ expect }) => {
+	it("should not match named imports with IdentifierName type against the Identifier check", ({ expect }) => {
 		expect.assertions(3);
 
 		const identifiers = new Set<string>();
@@ -149,7 +149,7 @@ describe("addLocalComponentImportIdentifiers Oxc IdentifierName behavior", () =>
 	});
 });
 
-describe("addLocalComponentImportIdentifiers", () => {
+describe(addLocalComponentImportIdentifiers, () => {
 	it("should ignore namespace imports when collecting identifiers", ({ expect }) => {
 		expect.assertions(1);
 
@@ -173,7 +173,7 @@ describe("addLocalComponentImportIdentifiers", () => {
 	});
 });
 
-describe("inspectRelativeLocalComponentImport", () => {
+describe(inspectRelativeLocalComponentImport, () => {
 	it("should ignore unresolved relative imports", ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 

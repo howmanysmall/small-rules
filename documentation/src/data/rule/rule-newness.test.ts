@@ -74,8 +74,8 @@ function createManifestFilteredRunner(): GitRunner {
 	};
 }
 
-describe("parseAddCommits", () => {
-	it("maps each rule to its first add commit", ({ expect }) => {
+describe(parseAddCommits, () => {
+	it("should map each rule to its first add commit", ({ expect }) => {
 		expect.assertions(4);
 
 		const adds = parseAddCommits(ADD_LOG_FIXTURE);
@@ -86,7 +86,7 @@ describe("parseAddCommits", () => {
 		expect(adds.get("no-initialize-state")).toBe("cccc3333");
 	});
 
-	it("keeps the first occurrence when a rule appears in multiple commits", ({ expect }) => {
+	it("should keep the first occurrence when a rule appears in multiple commits", ({ expect }) => {
 		expect.assertions(1);
 
 		const adds = parseAddCommits(ADD_LOG_FIXTURE);
@@ -94,7 +94,7 @@ describe("parseAddCommits", () => {
 		expect(adds.get("no-chain-state-updates")).toBe("aaaa1111");
 	});
 
-	it("ignores deeply nested paths and non-`.ts` files", ({ expect }) => {
+	it("should ignore deeply nested paths and non-`.ts` files", ({ expect }) => {
 		expect.assertions(2);
 
 		const adds = parseAddCommits(ADD_LOG_FIXTURE);
@@ -105,7 +105,7 @@ describe("parseAddCommits", () => {
 });
 
 describe("parseLastModCommits", () => {
-	it("maps each rule to its most recent touching commit", ({ expect }) => {
+	it("should map each rule to its most recent touching commit", ({ expect }) => {
 		expect.assertions(4);
 
 		const lastMods = parseLastModuleCommits(LAST_MOD_LOG_FIXTURE);
@@ -116,7 +116,7 @@ describe("parseLastModCommits", () => {
 		expect(lastMods.get("no-initialize-state")).toBe("cccc3333");
 	});
 
-	it("ignores deeply nested paths", ({ expect }) => {
+	it("should ignore deeply nested paths", ({ expect }) => {
 		expect.assertions(2);
 
 		const lastMods = parseLastModuleCommits(LAST_MOD_LOG_FIXTURE);
@@ -125,7 +125,7 @@ describe("parseLastModCommits", () => {
 		expect(lastMods.has("not-a-rule")).toBe(false);
 	});
 
-	it("follows rules grouped in a folder named after their prefix", ({ expect }) => {
+	it("should follow rules grouped in a folder named after their prefix", ({ expect }) => {
 		expect.assertions(2);
 
 		const lastMods = parseLastModuleCommits(
@@ -142,8 +142,8 @@ describe("parseLastModCommits", () => {
 	});
 });
 
-describe("resolveNewness", () => {
-	it("marks rules new only when added in the latest release or unreleased", ({ expect }) => {
+describe(resolveNewness, () => {
+	it("should mark rules new only when added in the latest release or unreleased", ({ expect }) => {
 		expect.assertions(3);
 
 		const newness = resolveNewness(
@@ -182,7 +182,7 @@ describe("resolveNewness", () => {
 		});
 	});
 
-	it("marks old rules updated when last modified in the latest release", ({ expect }) => {
+	it("should mark old rules updated when last modified in the latest release", ({ expect }) => {
 		expect.assertions(1);
 
 		const newness = resolveNewness(
@@ -199,7 +199,7 @@ describe("resolveNewness", () => {
 		});
 	});
 
-	it("marks old rules updated when modifications are unreleased", ({ expect }) => {
+	it("should mark old rules updated when modifications are unreleased", ({ expect }) => {
 		expect.assertions(1);
 
 		const newness = resolveNewness(
@@ -216,7 +216,7 @@ describe("resolveNewness", () => {
 		});
 	});
 
-	it("prefers new over updated when a latest rule was also modified", ({ expect }) => {
+	it("should prefer new over updated when a latest rule was also modified", ({ expect }) => {
 		expect.assertions(1);
 
 		const newness = resolveNewness(
@@ -233,7 +233,7 @@ describe("resolveNewness", () => {
 		});
 	});
 
-	it("falls back to the add release when no last-mod entry exists", ({ expect }) => {
+	it("should fall back to the add release when no last-mod entry exists", ({ expect }) => {
 		expect.assertions(1);
 
 		const newness = resolveNewness(new Map([["lonely-rule", "v1.1.0"]]), new Map(), "v2.14.0");
@@ -247,8 +247,8 @@ describe("resolveNewness", () => {
 	});
 });
 
-describe("createRuleNewness", () => {
-	it("classifies rules against the latest release", ({ expect }) => {
+describe(createRuleNewness, () => {
+	it("should classify rules against the latest release", ({ expect }) => {
 		expect.assertions(4);
 
 		const newness = createRuleNewness(createFakeRunner(RESPONSES));
@@ -282,7 +282,7 @@ describe("createRuleNewness", () => {
 		});
 	});
 
-	it("runs one tag lookup per distinct add or last-mod commit", ({ expect }) => {
+	it("should run one tag lookup per distinct add or last-mod commit", ({ expect }) => {
 		expect.assertions(1);
 
 		const calls = new Array<ReadonlyArray<string>>();
@@ -296,13 +296,13 @@ describe("createRuleNewness", () => {
 		expect(containsCalls).toHaveLength(5);
 	});
 
-	it("returns an empty map when no release tags exist", ({ expect }) => {
+	it("should return an empty map when no release tags exist", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(createRuleNewness(() => "")).toStrictEqual(new Map());
 	});
 
-	it("drops rules absent from the manifest", ({ expect }) => {
+	it("should drop rules absent from the manifest", ({ expect }) => {
 		expect.assertions(1);
 
 		const newness = createRuleNewness(createManifestFilteredRunner());
@@ -311,8 +311,8 @@ describe("createRuleNewness", () => {
 	});
 });
 
-describe("getRuleNewnessWith", () => {
-	it("returns an empty map and warns when git is unavailable", ({ expect }) => {
+describe(getRuleNewnessWith, () => {
+	it("should return an empty map and warns when git is unavailable", ({ expect }) => {
 		expect.assertions(2);
 
 		const warn = vi.spyOn(console, "warn");

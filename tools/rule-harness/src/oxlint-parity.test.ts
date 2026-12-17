@@ -2,8 +2,8 @@ import { describe, it } from "vitest";
 
 import { toOxlintParityCases } from "./oxlint-parity";
 
-describe("toOxlintParityCases", () => {
-	it("leaves out cases that carry a harnessOnly reason and counts them", ({ expect }) => {
+describe(toOxlintParityCases, () => {
+	it("should leave out cases that carry a harnessOnly reason and counts them", ({ expect }) => {
 		expect.assertions(1);
 
 		const converted = toOxlintParityCases({
@@ -20,7 +20,7 @@ describe("toOxlintParityCases", () => {
 		});
 	});
 
-	it("leaves out skipped cases without counting them as harness-only", ({ expect }) => {
+	it("should leave out skipped cases without counting them as harness-only", ({ expect }) => {
 		expect.assertions(1);
 
 		const converted = toOxlintParityCases({ invalid: [], valid: [{ code: "first();", skip: true }] });
@@ -28,7 +28,7 @@ describe("toOxlintParityCases", () => {
 		expect(converted).toStrictEqual({ harnessOnlyCount: 0, tests: { invalid: [], valid: [] } });
 	});
 
-	it("carries the filename, options, settings, language, and source type across", ({ expect }) => {
+	it("should carry the filename, options, settings, language, and source type across", ({ expect }) => {
 		expect.assertions(1);
 
 		const { tests } = toOxlintParityCases({
@@ -56,7 +56,7 @@ describe("toOxlintParityCases", () => {
 		]);
 	});
 
-	it("carries declared globals across", ({ expect }) => {
+	it("should carry declared globals across", ({ expect }) => {
 		expect.assertions(1);
 
 		const { tests } = toOxlintParityCases({
@@ -69,7 +69,7 @@ describe("toOxlintParityCases", () => {
 		]);
 	});
 
-	it("drops the documentation entry, which only the docs site reads", ({ expect }) => {
+	it("should drop the documentation entry, which only the docs site reads", ({ expect }) => {
 		expect.assertions(1);
 
 		const { tests } = toOxlintParityCases({
@@ -80,7 +80,7 @@ describe("toOxlintParityCases", () => {
 		expect(tests.valid).toStrictEqual([{ code: "first();" }]);
 	});
 
-	it("keeps positions, message data, and suggestions that state their output", ({ expect }) => {
+	it("should keep positions, message data, and suggestions that state their output", ({ expect }) => {
 		expect.assertions(1);
 
 		const { tests } = toOxlintParityCases({
@@ -123,7 +123,7 @@ describe("toOxlintParityCases", () => {
 		]);
 	});
 
-	it("falls back to the error count when an expected error names no message", ({ expect }) => {
+	it("should fall back to the error count when an expected error names no message", ({ expect }) => {
 		expect.assertions(1);
 
 		const { tests } = toOxlintParityCases({
@@ -134,7 +134,7 @@ describe("toOxlintParityCases", () => {
 		expect(tests.invalid).toStrictEqual([{ code: "first();", errors: 2 }]);
 	});
 
-	it("leaves suggestions unchecked when one of them states no output", ({ expect }) => {
+	it("should leave suggestions unchecked when one of them states no output", ({ expect }) => {
 		expect.assertions(1);
 
 		const { tests } = toOxlintParityCases({
@@ -152,7 +152,7 @@ describe("toOxlintParityCases", () => {
 		]);
 	});
 
-	it("leaves message data unchecked when a value is not a primitive", ({ expect }) => {
+	it("should leave message data unchecked when a value is not a primitive", ({ expect }) => {
 		expect.assertions(1);
 
 		const { tests } = toOxlintParityCases({

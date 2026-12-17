@@ -27,7 +27,7 @@ function getWrappedMemberFixture(): ESTree.MemberExpression {
 }
 
 describe("oxc utilities", () => {
-	describe("getRootIdentifier", () => {
+	describe(getRootIdentifier, () => {
 		it("should return the identifier at the root of a wrapped member chain", ({ expect }) => {
 			expect.assertions(1);
 

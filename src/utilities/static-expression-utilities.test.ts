@@ -558,7 +558,7 @@ describe("new expression edge cases", () => {
 });
 
 describe("dEFAULT_STATIC_GLOBAL_FACTORIES Array", () => {
-	it("contains expected Roblox global factory names", ({ expect }) => {
+	it("should contain expected Roblox global factory names", ({ expect }) => {
 		expect.assertions(5);
 
 		expect(DEFAULT_STATIC_GLOBAL_FACTORIES).toContain("Color3");

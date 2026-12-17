@@ -2,7 +2,7 @@ import { describe, it } from "vitest";
 
 import { resolveRelativeImport } from "$oxc-utilities/resolve-import";
 
-describe("resolveRelativeImport", () => {
+describe(resolveRelativeImport, () => {
 	it("should not resolve package import specifiers", ({ expect }) => {
 		expect.assertions(1);
 

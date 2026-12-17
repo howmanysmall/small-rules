@@ -1,0 +1,11 @@
+{
+	"name": "@small-rules/ts-reset",
+	"version": "0.0.0",
+	"private": true,
+	"sideEffects": false,
+	"type": "module",
+	"exports": {
+		".": "./src/index.d.ts",
+		"./package.json": "./package.json"
+	}
+}

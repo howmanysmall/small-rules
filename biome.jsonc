@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
 	"assist": {
 		"actions": {
 			"source": {
@@ -125,7 +125,7 @@
 			"attributePosition": "auto",
 			"bracketSameLine": false,
 			"bracketSpacing": true,
-			"enabled": true,
+			"enabled": false,
 			"expand": "auto",
 			"indentStyle": "tab",
 			"indentWidth": 4,
@@ -330,7 +330,7 @@
 				"useSimplifiedBooleanReturn": "error",
 				"useStringStartsEndsWith": "error",
 				"useUnaryMinus": "error",
-				"useValidTestTitle": "error"
+				"useValidTestTitle": "off"
 			},
 
 			"performance": {

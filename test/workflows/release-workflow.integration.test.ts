@@ -117,7 +117,7 @@ async function getWorkspacePackageNamesAsync(): Promise<ReadonlySet<string>> {
 }
 
 describe("release workflow", () => {
-	it("serializes all releases through one never-cancelling concurrency group", ({ expect }) => {
+	it("should serialize all releases through one never-cancelling concurrency group", ({ expect }) => {
 		expect.assertions(2);
 
 		const workflow = isWorkflow.assert(parseYAML(RELEASE_YAML));
@@ -126,7 +126,7 @@ describe("release workflow", () => {
 		expect(workflow.concurrency?.["cancel-in-progress"]).toBe(false);
 	});
 
-	it("publishes with provenance through pnpm rather than npm", ({ expect }) => {
+	it("should publish with provenance through pnpm rather than npm", ({ expect }) => {
 		expect.assertions(2);
 
 		const workflow = isWorkflow.assert(parseYAML(RELEASE_YAML));
@@ -139,20 +139,22 @@ describe("release workflow", () => {
 		expect(publishStep?.run).toContain("--provenance");
 	});
 
-	it("does not rerun CI checks for a tag already validated on main", ({ expect }) => {
+	it("should not rerun CI checks for a tag already validated on main", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(RELEASE_YAML).not.toContain("uses: ./.github/workflows/checks.yaml");
 	});
 
-	it("waits for the matching main-branch CI run before publishing", ({ expect }) => {
+	it("should wait for the matching main-branch CI run before publishing", ({ expect }) => {
 		expect.assertions(2);
 
 		expect(RELEASE_YAML).toContain('gh run list --workflow ci.yaml --commit "$GITHUB_SHA"');
 		expect(RELEASE_YAML).toContain('gh run watch "$CI_RUN_ID" --exit-status');
 	});
 
-	it("commits release notes to main before publishing the tag so the docs deployment sees them", ({ expect }) => {
+	it("should commit release notes to main before publishing the tag so the docs deployment sees them", ({
+		expect,
+	}) => {
 		expect.assertions(3);
 
 		const worktreeIndex = RELEASE_YAML.indexOf("git worktree add");
@@ -163,14 +165,14 @@ describe("release workflow", () => {
 		expect(RELEASE_YAML).toContain('git -C "$RELEASE_WORKTREE" push origin HEAD:main');
 	});
 
-	it("keeps dry runs read-only", ({ expect }) => {
+	it("should keep dry runs read-only", ({ expect }) => {
 		expect.assertions(2);
 
 		expect(RELEASE_YAML).toContain("env.DRY_RUN != 'true'");
 		expect(RELEASE_YAML).not.toContain("env.DRY_RUN == 'true'\n        run: git");
 	});
 
-	it("uses prepublishOnly as the single real-release build instead of a prepublish script or Build step", ({
+	it("should use prepublishOnly as the single real-release build instead of a prepublish script or Build step", ({
 		expect,
 	}) => {
 		expect.assertions(3);
@@ -182,13 +184,13 @@ describe("release workflow", () => {
 		expect(RELEASE_YAML).not.toContain("name: Build");
 	});
 
-	it("resolves catalog dependencies to registry-compatible versions", async ({ expect }) => {
+	it("should resolve catalog dependencies to registry-compatible versions", async ({ expect }) => {
 		expect.assertions(1);
 
 		await expect(packManifestAsync()).resolves.not.toContain("catalog:");
 	});
 
-	it("depends at runtime only on packages published to the registry, never on workspace packages", async ({
+	it("should depend at runtime only on packages published to the registry, never on workspace packages", async ({
 		expect,
 	}) => {
 		expect.assertions(1);

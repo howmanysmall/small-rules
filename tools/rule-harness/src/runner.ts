@@ -37,7 +37,6 @@ function runRuleTests(
 	const normalizedCases = normalizeCases(cases, defaults);
 	const execute = createRuleExecutor(ruleName, rule);
 
-	// biome-ignore lint/nursery/useValidTestTitle: it is a string lol
 	describe(ruleName, () => {
 		for (const testCase of normalizedCases) {
 			registerCase(testCase, execute);
@@ -70,7 +69,6 @@ function registerCase(testCase: NormalizedCase, execute: (testCase: NormalizedCa
 		return;
 	}
 
-	// biome-ignore lint/nursery/useValidTestTitle: it is a string lol
 	it(name, run);
 }
 

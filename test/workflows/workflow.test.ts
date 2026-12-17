@@ -365,7 +365,7 @@ function writeViolations(): ReadonlyArray<WriteViolation> {
 }
 
 describe("validation workflow triggers", () => {
-	it("runs for every workspace package that CI tests or type-checks", ({ expect }) => {
+	it("should run for every workspace package that CI tests or type-checks", ({ expect }) => {
 		expect.assertions(2);
 
 		expect(getWorkspacesRunByCi().length).toBeGreaterThan(0);
@@ -374,20 +374,20 @@ describe("validation workflow triggers", () => {
 });
 
 describe("documentation deployment workflow", () => {
-	it("releases docs only for version tags, after publish succeeds", ({ expect }) => {
+	it("should release docs only for version tags, after publish succeeds", ({ expect }) => {
 		expect.assertions(2);
 
 		expect(getDeployCondition()).toContain("refs/tags/");
 		expect(getDeployNeeds()).toContain("publish");
 	});
 
-	it("is never called by ordinary CI", ({ expect }) => {
+	it("should never be called by ordinary CI", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(getCiJobsCallingDocs()).toStrictEqual([]);
 	});
 
-	it("is callable for releases, not for pull requests", ({ expect }) => {
+	it("should be callable for releases, not for pull requests", ({ expect }) => {
 		expect.assertions(3);
 
 		const triggers = getDocsTriggers();
@@ -397,7 +397,7 @@ describe("documentation deployment workflow", () => {
 		expect(triggers.pullRequest).toBeUndefined();
 	});
 
-	it("deploys to GitHub Pages with only the permissions Pages requires", ({ expect }) => {
+	it("should deploy to GitHub Pages with only the permissions Pages requires", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(getDeployEffectivePermissions()).toStrictEqual({
@@ -407,7 +407,7 @@ describe("documentation deployment workflow", () => {
 		});
 	});
 
-	it("never persists checkout credentials", ({ expect }) => {
+	it("should never persist checkout credentials", ({ expect }) => {
 		expect.assertions(2);
 
 		const audit = checkoutAudit();
@@ -416,7 +416,7 @@ describe("documentation deployment workflow", () => {
 		expect(audit.total).toBeGreaterThan(0);
 	});
 
-	it("grants validation workflows no write access", ({ expect }) => {
+	it("should grant validation workflows no write access", ({ expect }) => {
 		expect.assertions(1);
 
 		expect(writeViolations()).toStrictEqual([]);

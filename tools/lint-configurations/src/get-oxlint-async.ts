@@ -7,8 +7,8 @@ import { isentinel } from "@isentinel/eslint-config/oxlint";
 
 import { baseIgnores, projectType } from "./constants.ts";
 
-import type { OxfmtOptions } from "@isentinel/eslint-config";
 import type { OxlintConfig, OxlintRules } from "@isentinel/eslint-config/oxlint";
+import type { ExternalPluginEntry } from "oxlint";
 
 const CONFIGURATION_FILES = `**/*.config.${GLOB_SRC_EXT}`;
 const FIXTURES_FILES = `test/fixtures/${GLOB_SRC}`;
@@ -38,10 +38,44 @@ interface ConfigurationOptions {
 	readonly tsconfigPath: string;
 }
 
-async function getOxfmtOptionsAsync(): Promise<OxfmtOptions> {
-	const { getOxfmtConfigurationAsync } = await import("@howmanysmall/linter-utilities/configuration");
+type NamedPluginEntry = Exclude<ExternalPluginEntry, string>;
 
-	return getOxfmtConfigurationAsync();
+function isOxfmtPlugin(plugin: ExternalPluginEntry): plugin is NamedPluginEntry {
+	return typeof plugin !== "string" && plugin.name === "oxfmt";
+}
+
+/**
+ * The preset warns about `componentExts` and `ignores` in standalone mode, even
+ * when oxfmt.config.ts sets the same options. Build the equivalent config in
+ * ESLint mode and drop the inline oxfmt pass, leaving formatting to oxfmt.
+ * @param configuration - The generated oxlint configuration.
+ * @returns The configuration without its inline oxfmt plugin or rules.
+ */
+function removeInlineOxfmt(configuration: OxlintConfig): OxlintConfig {
+	const next = { ...configuration };
+
+	if (Array.isArray(next.jsPlugins)) {
+		next.jsPlugins = next.jsPlugins.filter((plugin) => !isOxfmtPlugin(plugin));
+	}
+
+	if (Array.isArray(next.overrides)) {
+		next.overrides = next.overrides.map((override) => {
+			const nextOverride = { ...override };
+
+			if (Array.isArray(nextOverride.jsPlugins)) {
+				nextOverride.jsPlugins = nextOverride.jsPlugins.filter((plugin) => !isOxfmtPlugin(plugin));
+			}
+
+			if (nextOverride.rules !== undefined && "oxfmt/oxfmt" in nextOverride.rules) {
+				const { "oxfmt/oxfmt": _removed, ...rules } = nextOverride.rules;
+				nextOverride.rules = rules;
+			}
+
+			return nextOverride;
+		});
+	}
+
+	return next;
 }
 
 const reactTestRules: OxlintRules = {
@@ -58,10 +92,9 @@ export async function getOxlintAsync({
 	rootDirectory,
 	tsconfigPath,
 }: ConfigurationOptions): Promise<OxlintConfig> {
-	const [allReactDoctorRules, oxfmtOptions] = await Promise.all([
-		import("oxlint-plugin-react-doctor").then((library) => library.ALL_REACT_DOCTOR_RULES),
-		getOxfmtOptionsAsync(),
-	]);
+	const allReactDoctorRules = await import("oxlint-plugin-react-doctor").then(
+		(library) => library.ALL_REACT_DOCTOR_RULES,
+	);
 
 	const reactDoctorRules = Object.fromEntries(
 		Object.entries(allReactDoctorRules).map(([key, value]) => {
@@ -73,7 +106,7 @@ export async function getOxlintAsync({
 		}),
 	);
 
-	return isentinel(
+	const configuration = await isentinel(
 		{
 			name: "small-rules",
 			categories: {
@@ -87,7 +120,6 @@ export async function getOxlintAsync({
 			},
 			componentExts: ["astro"],
 			eslintPlugin: false,
-			formatters: { oxfmtOptions },
 			ignores: [
 				...baseIgnores,
 				"**/{dist,do-not-sync-ever,node_modules}/**",
@@ -141,7 +173,11 @@ export async function getOxlintAsync({
 				"default-case": "off",
 				// this is literally not true -- it just worsens performance!
 				"e18e/prefer-static-collator": "off",
+				// `oxc/no-const-enum` is the const-enum rule; this is isentinel's
+				// `no-restricted-syntax` selector for the same thing.
+				"eslint-js/no-restricted-syntax": "off",
 				"flawless/arrow-return-style": "off",
+				"flawless/filename-match-default-export": "off",
 				"flawless/max-lines-per-function": "off",
 				"func-style": [
 					"error",
@@ -169,7 +205,7 @@ export async function getOxlintAsync({
 							"**/*.scss",
 							"**/*.less",
 							"**/*.sass",
-							"@total-typescript/ts-reset",
+							"@small-rules/ts-reset",
 							"$configure-arktype",
 							"$polyfill",
 							"@dotenvx/dotenvx",
@@ -536,12 +572,12 @@ export async function getOxlintAsync({
 				"unicorn-js/no-break-in-nested-loop": "off",
 				"unicorn-js/no-keyword-prefix": "off",
 				"unicorn-js/no-unreadable-new-expression": "off",
-				"unicorn-js/no-useless-undefined": "off",
 				"unicorn-js/prefer-global-number-constants": "off",
 				"unicorn/catch-error-name": ["warn", { name: "error" }],
 				"unicorn/no-array-callback-reference": "off",
 				"unicorn/no-new-array": "error",
 				"unicorn/no-process-exit": "off",
+				"unicorn/no-useless-undefined": "off",
 				"unicorn/numeric-separators-style": "off",
 				"unicorn/prefer-event-target": "off",
 				"unicorn/prefer-math-trunc": "off",
@@ -958,4 +994,6 @@ export async function getOxlintAsync({
 			},
 		},
 	);
+
+	return removeInlineOxfmt(configuration);
 }

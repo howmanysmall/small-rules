@@ -139,10 +139,16 @@ overrides:
   # cross-spawn 7.0.x: Windows command injection (GHSA-ghv9-86vm-4v8m). Pulled
   # by eslint toolchain; patched in 7.1.0.
   cross-spawn: ^7.1.2
+  # css-what <8.1.0: parser stack overflows and CSS delimiter injection
+  # (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff). Pulled by
+  # astro via svgo 4.1.0, which pins css-what ^7.0.0 and css-select ^6.0.0;
+  # css-what 8 keeps the parse/stringify API both use.
+  css-what: ^8.1.0
   vite: ^8
 
 patchedDependencies:
-  "@isentinel/eslint-config@8.0.0": patches/@isentinel__eslint-config@8.0.0.patch
+  "@isentinel/eslint-config@9.0.2": >-
+    patches/@isentinel__eslint-config@9.0.2.patch
 
 catalogs:
   benchmark:
@@ -151,86 +157,85 @@ catalogs:
     mitata: 1.0.34
   build:
     "@arethetypeswrong/core": 0.18.5
-    "@ark/aot": 3.0.4
+    "@ark/aot": 3.0.10
     publint: 0.3.25
-    tsdown: 0.23.8
+    tsdown: 0.23.10
   commitlint:
     "@commitlint/cli": 21.3.0
     "@commitlint/config-conventional": 21.3.0
     "@commitlint/types": 21.3.0
   dev:
     confbox: 0.3.2
-    empathic: 2.1.0
   frontend:
     "@astrojs/check": 0.9.12
-    "@astrojs/markdown-satteri": 0.4.10
-    "@astrojs/mdx": 8.1.6
-    "@astrojs/react": 7.1.9
-    "@astrojs/starlight": 0.43.2
+    "@astrojs/markdown-satteri": 0.5.0
+    "@astrojs/mdx": 8.2.0
+    "@astrojs/react": 7.1.10
+    "@astrojs/starlight": 0.43.3
     "@fontsource-variable/ibm-plex-sans": 5.3.1
     "@fontsource-variable/newsreader": 5.3.1
     "@fontsource/ibm-plex-mono": 5.3.2
-    astro: 7.4.14
-    oxc-transform-react: 0.158.0
+    astro: 7.5.2
+    oxc-transform-react: 0.163.0
     react: 19.3.1
     react-dom: 19.3.1
     sharp: 0.35.6
-    shiki: 4.6.0
-    simple-icons: 16.40.0
+    shiki: 4.6.1
+    simple-icons: 16.41.0
   lint:
-    "@biomejs/biome": 2.6.10
+    "@biomejs/biome": 2.6.11
     "@e18e/eslint-plugin": 0.8.1
     "@interfere/landmines": 0.4.0
-    "@isentinel/eslint-config": 8.0.0
-    "@stylistic/eslint-plugin": 6.0.1
+    "@isentinel/eslint-config": 9.0.2
+    "@stylistic/eslint-plugin": 6.1.0
     "@vitest/eslint-plugin": 1.6.28
-    eslint: 10.16.0
-    eslint-plugin-antfu: 3.3.1
+    eslint: 10.17.0
+    eslint-plugin-antfu: 3.3.2
     eslint-plugin-astro: 3.2.3
     eslint-plugin-better-max-params: 1.0.0
     eslint-plugin-comment-length: 2.3.1
     eslint-plugin-de-morgan: 2.3.0
     eslint-plugin-eslint-plugin: 7.6.2
-    eslint-plugin-flawless: 1.19.0
+    eslint-plugin-flawless: 1.20.0
     eslint-plugin-jest-extended: 3.0.1
-    eslint-plugin-jsdoc: 65.7.3
+    eslint-plugin-jsdoc: 65.8.3
     eslint-plugin-n: 18.6.0
-    eslint-plugin-oxfmt: 0.35.0
+    eslint-plugin-oxfmt: 0.37.0
     eslint-plugin-perfectionist: 5.14.0
     eslint-plugin-pnpm: 1.9.1
-    eslint-plugin-react-jsx: 5.30.8
-    eslint-plugin-react-naming-convention: 5.30.8
-    eslint-plugin-react-x: 5.30.8
+    eslint-plugin-react-jsx: 5.30.9
+    eslint-plugin-react-naming-convention: 5.30.9
+    eslint-plugin-react-x: 5.30.9
     eslint-plugin-roblox-ts: 1.5.0
     eslint-plugin-sonarjs: 4.2.3
-    eslint-plugin-unicorn: 80.0.0
+    eslint-plugin-unicorn: 81.0.2
     eslint-plugin-unused-imports: 4.4.1
-    fallow: 3.54.0
-    oxfmt: 0.82.0
-    oxlint: 1.97.0
+    fallow: 3.58.0
+    oxfmt: 0.83.0
+    oxlint: 1.98.0
     oxlint-plugin-react-doctor: 0.9.23
     oxlint-tsgolint: 7.0.2009
     react-doctor: 0.9.23
   opencode2:
-    "@opencode/plugin": 2.4.5
-    "@opencode/schema": 2.4.5
+    "@opencode/plugin": 2.5.1
+    "@opencode/schema": 2.5.1
     effect: 4.1.0
   runtime:
-    arktype: 3.0.4
+    arktype: 3.0.10
     # eslint-disable-next-line pnpm/yaml-no-duplicate-catalog-item -- different versions.
-    effect: 4.2.0
-    ignore: 7.0.17
-    minimatch: 11.0.10
+    effect: 4.2.1
+    ignore: 7.0.18
+    minimatch: 11.0.13
     oxc-resolver: 11.25.0
     oxlint-plugin-utilities: 1.1.0
-    yuku: 0.30.0
+    yuku: 0.30.2
   scripts:
     "@clack/prompts": 1.9.0
     "@cliffy/command": npm:@jsr/cliffy__command@1.3.1
     "@octokit/rest": 22.0.1
-    "@openrouter/sdk": 1.5.185
+    "@openrouter/sdk": 1.5.237
     "@std/msgpack": npm:@jsr/std__msgpack@1.0.3
-    ansis: 4.5.0
+    ansis: 4.5.1
     boxen: 9.0.0
     consola: 3.4.2
     fast-string-width: 3.0.2
@@ -242,17 +247,17 @@ catalogs:
     pretty-ms: 10.0.0
     smol-toml: 1.9.1
     spdx-expression-parse: 5.0.0
-    tinyexec: 1.5.0
+    tinyexec: 1.5.1
     verb-corpus: 3.5.0
     zx: 8.8.5
   test:
-    "@fast-check/vitest": 0.6.1
-    "@playwright/test": 1.65.2
+    "@fast-check/vitest": 0.6.2
+    "@playwright/test": 1.66.0
     "@stryker-mutator/api": 10.1.1
     "@stryker-mutator/core": 10.1.1
     "@stryker-mutator/vitest-runner": 10.1.1
     "@testing-library/react": 16.3.3
-    "@testing-library/user-event": 14.6.14
+    "@testing-library/user-event": 14.6.15
     "@total-typescript/shoehorn": 0.1.2
     "@vitest/coverage-istanbul": 5.1.2
     "@vitest/coverage-v8": 5.1.2
@@ -260,28 +265,27 @@ catalogs:
     "@vitiate/fuzzed-data-provider": 0.3.1
     fast-check: 4.11.0
     jest-extended: 7.0.0
-    jsdom: 31.0.1
+    jsdom: 31.3.0
     vitest: 5.1.2
-    vitest-pool-fastforks: 0.1.6
+    vitest-pool-fastforks: 0.1.7
     vitiate: 0.3.1
   tooling:
     "@isentinel/hooks": 1.7.0
-    "@mdx-js/language-server": 0.6.4
-    "@turbo/gen": 2.11.14
+    "@mdx-js/language-server": 0.7.0
+    "@turbo/gen": 2.11.15
     bumpp: 12.3.0
     jiti: 2.7.0
     pkg-pr-new: 0.0.95
     pncat: 0.15.0
     sfw: 2.0.6
-    skills: 1.10.1
-    tsrs: 7.1.0-rc.1
-    turbo: 2.11.14
+    skills: 1.11.0
+    tsrs: 7.1.0-rc.5
+    turbo: 2.11.15
     typescript: npm:@typescript/typescript6@^6.0.2
   types:
-    "@total-typescript/ts-reset": 0.6.1
     "@types/bun": 1.4.5
-    "@types/node": ^26.6.11
-    "@types/react": 19.3.3
+    "@types/node": ^26.6.12
+    "@types/react": 19.3.4
     "@types/react-dom": 19.3.0
     "@types/spdx-expression-parse": 4.0.0
     type-fest: 6.0.3

@@ -8,7 +8,7 @@ function getManifestRuleNames(): ReadonlyArray<string> {
 }
 
 describe("rule manifest integrity", () => {
-	it("derives every documented rule from the plugin", ({ expect }) => {
+	it("should derive every documented rule from the plugin", ({ expect }) => {
 		expect.assertions(1);
 
 		function compareNames(left: string, right: string): number {
@@ -20,7 +20,7 @@ describe("rule manifest integrity", () => {
 		);
 	});
 
-	it("registers each rule exactly once", ({ expect }) => {
+	it("should register each rule exactly once", ({ expect }) => {
 		expect.assertions(1);
 
 		const names = getManifestRuleNames();
@@ -28,7 +28,7 @@ describe("rule manifest integrity", () => {
 		expect(new Set(names).size).toBe(names.length);
 	});
 
-	it("keeps category keys unique", ({ expect }) => {
+	it("should keep category keys unique", ({ expect }) => {
 		expect.assertions(1);
 
 		const keys = ruleManifest.categories.map((category) => category.key);
@@ -40,7 +40,7 @@ describe("rule manifest integrity", () => {
 		(category) => [category.key, category.description, category.label] as const,
 	);
 
-	it.for(allCategoriesForEach)("keeps category %s unique", ([key, description, label], { expect }) => {
+	it.for(allCategoriesForEach)("should keep category %s unique", ([key, description, label], { expect }) => {
 		expect.assertions(2);
 
 		expect(description.trim(), `${key} description`).not.toBe("");

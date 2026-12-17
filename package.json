@@ -119,13 +119,13 @@
 		"@small-rules/oxlint-utilities": "workspace:*",
 		"@small-rules/rule-harness": "workspace:*",
 		"@small-rules/string-utilities": "workspace:*",
+		"@small-rules/ts-reset": "workspace:*",
 		"@small-rules/vite-configuration": "workspace:*",
 		"@stryker-mutator/api": "catalog:test",
 		"@stryker-mutator/core": "catalog:test",
 		"@stryker-mutator/vitest-runner": "catalog:test",
 		"@stylistic/eslint-plugin": "catalog:lint",
 		"@total-typescript/shoehorn": "catalog:test",
-		"@total-typescript/ts-reset": "catalog:types",
 		"@types/bun": "catalog:types",
 		"@types/node": "catalog:types",
 		"@vitest/coverage-istanbul": "catalog:test",
@@ -186,7 +186,7 @@
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "12.27.0"
+			"version": "12.29.0"
 		}
 	},
 	"publishConfig": {

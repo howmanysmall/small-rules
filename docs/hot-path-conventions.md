@@ -42,15 +42,15 @@ Don't call a full-tree walk (`walkAst`) or an ancestor climb from inside a per-n
 
 ## Enforcement
 
-| Convention | Enforced by |
-| --- | --- |
-| §1 hoist allocations | review |
-| §2 no parse-per-lookup | review |
-| §3 stateful `g` regex | review |
-| §4 spread into variadic call | `no-variadic-spread` |
-| §4 recursion in walks | review |
-| §5 `createOnce` state reset | review |
-| §6 structural comparison | review |
-| §7 one pass then `Program:exit` | review |
+| Convention                      | Enforced by          |
+| ------------------------------- | -------------------- |
+| §1 hoist allocations            | review               |
+| §2 no parse-per-lookup          | review               |
+| §3 stateful `g` regex           | review               |
+| §4 spread into variadic call    | `no-variadic-spread` |
+| §4 recursion in walks           | review               |
+| §5 `createOnce` state reset     | review               |
+| §6 structural comparison        | review               |
+| §7 one pass then `Program:exit` | review               |
 
 The remaining conventions are candidates for rules but are not mechanically decidable without whole-program analysis; see the triage notes when adding new ones. All previously recorded violations of these conventions have been fixed.
