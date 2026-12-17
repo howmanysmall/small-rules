@@ -13,6 +13,27 @@ describe("no-array-constructor-elements", () => {
 				documentation: { id: "fail", title: "array constructor with elements" },
 			},
 			{
+				code: "const short: Array<string> = [];",
+				output: "const short = new Array<string>();",
+				errors: [{ messageId: "preferNewArrayForEmptyArray" }],
+				documentation: { id: "fail-annotated-empty-array", title: "annotated empty array literal" },
+			},
+			{
+				code: "let values: Array<Array<number | undefined>> = [];",
+				output: "let values = new Array<Array<number | undefined>>();",
+				errors: [{ messageId: "preferNewArrayForEmptyArray" }],
+			},
+			{
+				code: "const values: Array<string> = [/* element */];",
+				output: null,
+				errors: [{ messageId: "preferNewArrayForEmptyArray" }],
+			},
+			{
+				code: "const values: Array</* element */ string> = [];",
+				output: null,
+				errors: [{ messageId: "preferNewArrayForEmptyArray" }],
+			},
+			{
 				code: 'const values = new Array<string>("a", "b");',
 				output: 'const values = ["a", "b"];',
 				errors: [{ messageId: "avoidConstructorEnumeration" }],
@@ -478,6 +499,27 @@ const items = [1, 2]; // two
 				code: "const value = new Array<string>();",
 				documentation: { id: "pass", title: "empty generic array constructor" },
 			},
+			"const values: ReadonlyArray<string> = [];",
+			"const values: Array<string> = ['a'];",
+			"const values: string[] = [];",
+			"const values: Array = [];",
+			"let pending: Array<string>;",
+			`
+function collect(values: Array<string> = []): Array<string> {
+	return values;
+}
+`,
+			`
+class Store {
+	public values: Array<string> = [];
+}
+`,
+			`
+class Array<TValue> {
+	constructor(..._arguments: Array<TValue>) {}
+}
+const value: Array<string> = [];
+`,
 			"const value: Array<string> = new Array();",
 			"const value: ReadonlyArray<string> = new Array();",
 			"const [first]: Array<string> = new Array();",

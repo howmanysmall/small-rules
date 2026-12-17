@@ -15,7 +15,10 @@ import RulePage from "$documentation/components/rule-page.astro";
 			Array()` with no generic type, and the "declare an empty array then `.push()` a bunch right after" pattern,
 			which it rewrites as one literal. Auto-fixes when the values are side-effect free. If later code uses the
 			array, the generic moves to the variable so it keeps its type. A push that reads the array itself still
-			reports, but with no fix.
+			reports, but with no fix. It also catches the mirror image. An annotated empty array puts the generic
+			on the variable. `new Array<T>()` declares it with no annotation at all. The rule rewrites the
+			annotated form to the constructor form. A comment inside the annotation or the brackets keeps it to a
+			report with no fix.
 		</p>
 		<p>
 			In `standard` mode it also bans `new Array(n)` length constructors, but in roblox-ts that's allowed. Flip

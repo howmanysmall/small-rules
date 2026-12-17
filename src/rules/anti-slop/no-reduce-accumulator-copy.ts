@@ -236,7 +236,7 @@ function isAccumulatorCopy(
 const noReduceAccumulatorCopy = createRule("no-reduce-accumulator-copy", "anti-slop", {
 	createOnce(context): Visitor {
 		const reducerFrames = new Map<ESTree.Node, ReducerFrame>();
-		const functionFrames: Array<ReducerFrame | undefined> = [];
+		const functionFrames = new Array<ReducerFrame | undefined>();
 
 		function enterFunction(node: ESTree.Node): void {
 			functionFrames.push(reducerFrames.get(node));
