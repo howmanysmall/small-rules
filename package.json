@@ -157,6 +157,7 @@
 		"eslint-plugin-unicorn": "catalog:lint",
 		"eslint-plugin-unused-imports": "catalog:lint",
 		"fallow": "catalog:lint",
+		"fallow-type-aware": "catalog:lint",
 		"fast-check": "catalog:test",
 		"jiti": "catalog:tooling",
 		"oxfmt": "catalog:lint",
