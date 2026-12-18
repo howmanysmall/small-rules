@@ -47,6 +47,7 @@ import type { Environment } from "$oxc-utilities/react-utilities";
 interface NoArrayConstructorElementsOptions {
 	readonly environment?: Environment;
 	readonly requireExplicitGenericOnNewArray?: boolean;
+	readonly requireNewArrayForAnnotatedEmptyArray?: boolean;
 }
 
 type ProgramStatement = ESTree.ModuleDeclaration | ESTree.Statement;
@@ -92,6 +93,7 @@ interface NoArrayConstructorElementsContext {
 const DEFAULT_OPTIONS: Required<NoArrayConstructorElementsOptions> = {
 	environment: ROBLOX_TS,
 	requireExplicitGenericOnNewArray: true,
+	requireNewArrayForAnnotatedEmptyArray: true,
 };
 
 function extractElementTypeFromArrayAnnotation(typeNode: ESTree.TSType, sourceCode: SourceCode): string | undefined {
@@ -312,10 +314,14 @@ function reportEmptyArrayConstructor(
 	});
 }
 
-function reportAnnotatedEmptyArray(context: NoArrayConstructorElementsContext, node: ESTree.VariableDeclarator): void {
+function reportAnnotatedEmptyArray(
+	context: NoArrayConstructorElementsContext,
+	node: ESTree.VariableDeclarator,
+	options: Required<NoArrayConstructorElementsOptions>,
+): void {
 	const { sourceCode } = context;
 
-	if (!isIdentifier(node.id)) return;
+	if (!options.requireNewArrayForAnnotatedEmptyArray || !isIdentifier(node.id)) return;
 
 	const typeAnnotation = getBindingTypeAnnotation(node.id);
 	const initializer = node.init;
@@ -678,7 +684,7 @@ const noArrayConstructorElements = createRule("no-array-constructor-elements", "
 			},
 
 			VariableDeclarator(node): void {
-				reportAnnotatedEmptyArray(context, node);
+				reportAnnotatedEmptyArray(context, node, options);
 			},
 		} satisfies Visitor;
 	},
@@ -721,6 +727,12 @@ const noArrayConstructorElements = createRule("no-array-constructor-elements", "
 						default: true,
 						description:
 							"When true, zero-argument new Array() requires explicit generic type arguments or contextual array typing.",
+						type: "boolean",
+					},
+					requireNewArrayForAnnotatedEmptyArray: {
+						default: true,
+						description:
+							"When true, an Array<T> annotation on an empty array literal must be rewritten as new Array<T>().",
 						type: "boolean",
 					},
 				},

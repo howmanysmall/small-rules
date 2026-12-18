@@ -17,7 +17,8 @@ import RulePage from "$documentation/components/rule-page.astro";
 			array, the generic moves to the variable so it keeps its type. A push that reads the array itself still
 			reports, but with no fix. It also catches the mirror image. An annotated empty array puts the generic
 			on the variable. `new Array<T>()` declares it with no annotation at all. The rule rewrites the
-			annotated form to the constructor form. A comment inside the annotation or the brackets keeps it to a
+			annotated form to the constructor form. Set `requireNewArrayForAnnotatedEmptyArray` to `false` to keep
+			annotated empty arrays. A comment inside the annotation or the brackets keeps it to a
 			report with no fix.
 		</p>
 		<p>

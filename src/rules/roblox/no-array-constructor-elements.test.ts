@@ -499,6 +499,10 @@ const items = [1, 2]; // two
 				code: "const value = new Array<string>();",
 				documentation: { id: "pass", title: "empty generic array constructor" },
 			},
+			{
+				code: "const short: Array<string> = [];",
+				options: [{ requireNewArrayForAnnotatedEmptyArray: false }],
+			},
 			"const values: ReadonlyArray<string> = [];",
 			"const values: Array<string> = ['a'];",
 			"const values: string[] = [];",
