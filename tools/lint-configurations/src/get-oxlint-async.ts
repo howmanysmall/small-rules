@@ -345,7 +345,6 @@ export async function getOxlintAsync({
 					{
 						environment: "standard",
 						requireExplicitGenericOnNewArray: true,
-						requireNewArrayForAnnotatedEmptyArray: true,
 					},
 				],
 				"small-rules/no-array-constructor-index-assignment": "error",
