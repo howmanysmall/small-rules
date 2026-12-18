@@ -47,6 +47,13 @@ ignoreExportsUsedInFile = true
 ignoreUnresolvedImports = ["$repository/CHANGELOG.md"]
 overrides = []
 
+# getTestCallback is exercised only by jest-utilities.test.ts, so production
+# mode (which excludes tests) reports it unused. Other exports in the file are
+# used by shipped rules.
+[[ignoreExports]]
+file = "src/utilities/jest-utilities.ts"
+exports = ["getTestCallback"]
+
 [[ignoreDependencyOverrides]]
 package = "vite"
 source = "pnpm-workspace.yaml"
@@ -68,6 +75,11 @@ type-only-dependencies = "error"
 test-only-dependencies = "error"
 unused-dependency-overrides = "error"
 stale-suppressions = "error"
+# No boundaries or rule packs are configured. Off states the detectors are not
+# wanted instead of repeating not-configured diagnostics on every run and
+# reporting zero violations for checks that never measured anything.
+boundary-violation = "off"
+policy-violation = "off"
 
 [typeAware]
 enabled = true
@@ -93,6 +105,17 @@ projects = [
 	"tools/vite-configuration/tsconfig.json",
 ]
 
+[production]
+# Test-support code that production mode's built-in test exclusion would
+# otherwise report as unused files: the property-test generators (only
+# src/properties/*.test.ts imports them) and the release-history pair (only
+# release-history.test.ts imports them). Normal runs still analyse them.
+ignore = [
+	"src/properties/**",
+	"documentation/src/data/release-history.ts",
+	"documentation/src/classes/release-filename-error.ts",
+]
+
 [health]
 maxCyclomatic = 20
 maxCognitive = 15
@@ -102,6 +125,9 @@ maxUnitSize = 60
 coverage = ".cache/istanbul/coverage-final.json"
 # Tests and the rule harness are outside Istanbul coverage, so CRAP there is an estimate.
 # The harness is an AST type switch, and it is already ignored for duplication.
+# custom.css holds Starlight overrides with intentional raw values; fallow
+# reports them as low-confidence token drift, and the file is already ignored
+# for duplication.
 ignore = [
 	"**/*.{bench,test}.ts",
 	"scripts/**",
@@ -109,8 +135,15 @@ ignore = [
 	"src/properties/**",
 	"test/**",
 	"tools/rule-harness/**",
+	"documentation/src/styles/custom.css",
 ]
 suggestInlineSuppression = true
+
+# At the default (5 shared commits) hidden change coupling lists 121 pairs,
+# almost all coincidental co-change. 8 shared commits keeps only repeated
+# co-change worth acting on.
+[health.changeCoupling]
+minSharedRevisions = 8
 
 [health.ownership]
 botPatterns = ["*\\[bot\\]*", "dependabot*", "renovate*", "github-actions*", "svc-*", "*-service-account*"]
