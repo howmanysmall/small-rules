@@ -31,6 +31,7 @@ import {
 	collectFunctionDeclarations,
 	hasCommentInRange,
 	hasEagerIdentifierReference,
+	hasShadowedBinding,
 } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
 import { isExpressionSideEffectSafe } from "$oxc-utilities/expression-safety";
@@ -46,6 +47,7 @@ import type { Environment } from "$oxc-utilities/react-utilities";
 interface NoArrayConstructorElementsOptions {
 	readonly environment?: Environment;
 	readonly requireExplicitGenericOnNewArray?: boolean;
+	readonly requireNewArrayForAnnotatedEmptyArray?: boolean;
 }
 
 type ProgramStatement = ESTree.ModuleDeclaration | ESTree.Statement;
@@ -77,6 +79,7 @@ type NoArrayConstructorElementsMessageId =
 	| "avoidLengthConstructorInStandard"
 	| "avoidSingleArgumentConstructor"
 	| "collapseArrayPushInitialization"
+	| "preferNewArrayForEmptyArray"
 	| "requireExplicitGenericOnNewArray"
 	| "suggestArrayFromLength"
 	| "suggestArrayLiteral"
@@ -90,6 +93,7 @@ interface NoArrayConstructorElementsContext {
 const DEFAULT_OPTIONS: Required<NoArrayConstructorElementsOptions> = {
 	environment: ROBLOX_TS,
 	requireExplicitGenericOnNewArray: true,
+	requireNewArrayForAnnotatedEmptyArray: true,
 };
 
 function extractElementTypeFromArrayAnnotation(typeNode: ESTree.TSType, sourceCode: SourceCode): string | undefined {
@@ -306,6 +310,48 @@ function reportEmptyArrayConstructor(
 
 	context.report({
 		messageId: "requireExplicitGenericOnNewArray",
+		node,
+	});
+}
+
+function reportAnnotatedEmptyArray(
+	context: NoArrayConstructorElementsContext,
+	node: ESTree.VariableDeclarator,
+	options: Required<NoArrayConstructorElementsOptions>,
+): void {
+	const { sourceCode } = context;
+
+	if (!options.requireNewArrayForAnnotatedEmptyArray || !isIdentifier(node.id)) return;
+
+	const typeAnnotation = getBindingTypeAnnotation(node.id);
+	const initializer = node.init;
+	if (
+		typeAnnotation === undefined ||
+		isReadonlyArrayAnnotation(typeAnnotation) ||
+		!isArrayExpression(initializer) ||
+		initializer.elements.length > 0
+	) {
+		return;
+	}
+
+	const elementType = extractElementTypeFromArrayAnnotation(typeAnnotation.typeAnnotation, sourceCode);
+	// The fix rewrites the initializer to `new Array<...>()`, which only
+	// means the global constructor when `Array` is not shadowed.
+	if (elementType === undefined || hasShadowedBinding(sourceCode, node.id, "Array")) return;
+
+	if (
+		sourceCode.getCommentsInside(typeAnnotation).length > 0 ||
+		sourceCode.getCommentsInside(initializer).length > 0
+	) {
+		context.report({ messageId: "preferNewArrayForEmptyArray", node });
+		return;
+	}
+
+	context.report({
+		fix(fixer) {
+			return [fixer.remove(typeAnnotation), fixer.replaceText(initializer, `new Array<${elementType}>()`)];
+		},
+		messageId: "preferNewArrayForEmptyArray",
 		node,
 	});
 }
@@ -636,6 +682,10 @@ const noArrayConstructorElements = createRule("no-array-constructor-elements", "
 			Program(node): void {
 				inspectPushCollapse(node.body);
 			},
+
+			VariableDeclarator(node): void {
+				reportAnnotatedEmptyArray(context, node, options);
+			},
 		} satisfies Visitor;
 	},
 	meta: {
@@ -653,6 +703,8 @@ const noArrayConstructorElements = createRule("no-array-constructor-elements", "
 				"Single-argument Array constructor form is not allowed here. Use an array literal instead.",
 			collapseArrayPushInitialization:
 				"Collapse new Array<T>() + consecutive .push(...) calls into a single array literal initializer.",
+			preferNewArrayForEmptyArray:
+				"Annotated empty array literals are not allowed. Use new Array<T>() so the generic is declared once.",
 			requireExplicitGenericOnNewArray:
 				"new Array() must use an explicit generic argument or a contextual Array<T>/ReadonlyArray<T> annotation.",
 			suggestArrayFromLength: "Replace with Array.from({ length: value }).",
@@ -675,6 +727,12 @@ const noArrayConstructorElements = createRule("no-array-constructor-elements", "
 						default: true,
 						description:
 							"When true, zero-argument new Array() requires explicit generic type arguments or contextual array typing.",
+						type: "boolean",
+					},
+					requireNewArrayForAnnotatedEmptyArray: {
+						default: true,
+						description:
+							"When true, an Array<T> annotation on an empty array literal must be rewritten as new Array<T>().",
 						type: "boolean",
 					},
 				},

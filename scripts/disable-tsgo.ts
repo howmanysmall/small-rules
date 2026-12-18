@@ -350,7 +350,7 @@ const command = new Command()
 			printDryRunHeader(scanRoot, settingsJsons.length);
 		}
 
-		const writes: Array<Promise<unknown>> = [];
+		const writes = new Array<Promise<unknown>>();
 		let changedCount = 0;
 
 		for (const settings of settingsJsons) {
