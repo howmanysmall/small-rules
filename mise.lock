@@ -105,6 +105,7 @@ url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64
 [tools.bun."platforms.macos-arm64"]
 checksum = "sha256:b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766782467"
 
 [tools.bun."platforms.macos-x64"]
 checksum = "sha256:a4972e778cce4b6a194d7d289f326aa61576d71d80b7a53e9da2f3739566e5fd"
