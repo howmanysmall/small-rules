@@ -3,6 +3,9 @@ _.file = { path = ".env" }
 _.path = ["{{config_root}}/node_modules/.bin", "{{cwd}}/node_modules/.bin"]
 
 HK_MISE = 1
+# The pnpm global virtual store puts fallow-type-aware in a different install
+# tree than fallow, so the npm launcher cannot discover it by itself.
+FALLOW_TYPE_AWARE_BIN = "{{config_root}}/node_modules/.bin/fallow-type-aware"
 
 [settings]
 experimental = true

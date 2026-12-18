@@ -12,6 +12,10 @@ In Claude Code, `.claude/hooks/fallow-gate.sh` runs this audit on every `git com
 
 Duplication is gated against `fallow-baselines/dupes.json`: a clone group missing from it fails pre-push. The baseline is shrink-only. After removing a clone, run `fallow baselines prune`, and never re-save the baseline to admit a new clone. Reuse the existing helper instead.
 
+## Type-aware analysis
+
+Type-aware analysis is enabled in `fallow.toml` (`typeAware.enabled`, `require = "complete"`) and covers every workspace tsconfig except `documentation/tsconfig.json`, which TypeScript 7.0 currently rejects with TS2321 in `rule-examples.test.ts`. The companion is `fallow-type-aware`, pinned to the same catalog version as `fallow`. `mise.toml` sets `FALLOW_TYPE_AWARE_BIN` because the pnpm global virtual store stops fallow's npm launcher from discovering the companion in another install tree; CI uses the per-project store and discovers it on its own.
+
 ## Task Map
 
 | When you are about to...                                          | Run                                                                                    |

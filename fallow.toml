@@ -69,6 +69,30 @@ test-only-dependencies = "error"
 unused-dependency-overrides = "error"
 stale-suppressions = "error"
 
+[typeAware]
+enabled = true
+require = "complete"
+# documentation/tsconfig.json is omitted while TypeScript 7.0 reports TS2321 in
+# documentation/src/data/rule/rule-examples.test.ts, which blocks that project's
+# semantic evidence.
+projects = [
+	"packages/arktype-utilities/tsconfig.json",
+	"packages/fs-utilities/tsconfig.json",
+	"packages/oxlint-utilities/tsconfig.json",
+	"packages/string-utilities/tsconfig.json",
+	"packages/ts-reset/tsconfig.json",
+	"scripts/tsconfig.json",
+	"src/tsconfig.json",
+	"test/tsconfig.json",
+	"tools/lint-configurations/tsconfig.json",
+	"tools/local-rules/tsconfig.json",
+	"tools/release-notes/tsconfig.json",
+	"tools/rule-harness/tsconfig.json",
+	"tools/vite-configuration/tsconfig.json",
+	"tsconfig.node.json",
+	"turbo/generators/tsconfig.json",
+]
+
 [health]
 maxCyclomatic = 20
 maxCognitive = 15
