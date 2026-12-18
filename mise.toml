@@ -11,6 +11,7 @@ FALLOW_TYPE_AWARE_BIN = "{{config_root}}/node_modules/.bin/fallow-type-aware"
 experimental = true
 auto_install = false
 lockfile = true
+minimum_release_age_excludes = ["bun"]
 provenance_api_failures_fatal = false
 cargo.binstall_native = true
 
