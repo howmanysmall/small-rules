@@ -74,14 +74,16 @@ enabled = true
 require = "complete"
 # documentation/tsconfig.json is omitted while TypeScript 7.0 reports TS2321 in
 # documentation/src/data/rule/rule-examples.test.ts, which blocks that project's
-# semantic evidence.
+# semantic evidence. scripts, tsconfig.node, turbo/generators, and ts-reset are
+# omitted because none has a detectable package API entry point (ts-reset exports
+# only a .d.ts), so type-coupling reports them as no-api-entry-point omissions
+# and require = "complete" fails a bare `fallow health`. Syntactic dead-code
+# analysis still covers them.
 projects = [
 	"packages/arktype-utilities/tsconfig.json",
 	"packages/fs-utilities/tsconfig.json",
 	"packages/oxlint-utilities/tsconfig.json",
 	"packages/string-utilities/tsconfig.json",
-	"packages/ts-reset/tsconfig.json",
-	"scripts/tsconfig.json",
 	"src/tsconfig.json",
 	"test/tsconfig.json",
 	"tools/lint-configurations/tsconfig.json",
@@ -89,8 +91,6 @@ projects = [
 	"tools/release-notes/tsconfig.json",
 	"tools/rule-harness/tsconfig.json",
 	"tools/vite-configuration/tsconfig.json",
-	"tsconfig.node.json",
-	"turbo/generators/tsconfig.json",
 ]
 
 [health]
