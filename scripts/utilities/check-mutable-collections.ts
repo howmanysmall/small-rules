@@ -128,6 +128,15 @@ const ASSIGNMENT_OPERATORS: ReadonlySet<SyntaxKind> = new Set([
 	SyntaxKind.SlashEqualsToken,
 ]);
 
+const VALUE_PARAMETER_PARENTS: ReadonlySet<SyntaxKind> = new Set([
+	SyntaxKind.ArrowFunction,
+	SyntaxKind.Constructor,
+	SyntaxKind.FunctionDeclaration,
+	SyntaxKind.FunctionExpression,
+	SyntaxKind.GetAccessor,
+	SyntaxKind.MethodDeclaration,
+]);
+
 const LIB_DECLARATION = /(?:^|\/)lib\.[^/]+\.d\.ts$/u;
 
 const NULLISH_FLAGS = TypeFlags.Null | TypeFlags.Undefined;
@@ -375,7 +384,13 @@ function doesAnnotationOwnCollection(typeNode: TypeNode, kind: CollectionKind): 
 		current = current.type;
 	}
 
-	if (isTypeReferenceNode(current)) return true;
+	if (isTypeReferenceNode(current)) {
+		// Only a reference that names the collection itself counts. An alias
+		// (`type Steps = typeof isSteps.infer`) or a projection
+		// (`ESTree.JSXOpeningElement["attributes"]`) is a type this
+		// declaration does not own, even when it resolves to a lib collection.
+		return current.typeName.getText().split(".").at(-1) === kind;
+	}
 
 	if (isArrayTypeNode(current)) return kind === "Array";
 
@@ -393,8 +408,11 @@ function isSkippedDeclaration(declaration: CandidateDeclarationNode, exportedNam
 		// a field.
 		// Contextually typed parameters own no written type either; the
 		// annotation lives on the interface or signature they implement.
+		// Parameters of a function *type* are type-level names, not values:
+		// their parent is a FunctionType/signature node, never a real function.
 		return (
 			declaration.parent.kind === SyntaxKind.SetAccessor ||
+			!VALUE_PARAMETER_PARENTS.has(declaration.parent.kind) ||
 			declaration.type === undefined ||
 			(declaration.getModifiers()?.length ?? 0) > 0 ||
 			!doesParameterHaveBody(declaration)

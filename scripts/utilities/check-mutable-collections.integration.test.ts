@@ -146,6 +146,17 @@ export function callInferredLocal(): number {
 	return values.length;
 }
 
+export function walkWithCallback(
+	node: string,
+	pushChildren: (current: string, worklist: Array<string>) => void,
+): void {
+	const worklist = [node];
+
+	for (const current of worklist) {
+		pushChildren(current, worklist);
+	}
+}
+
 export function inferredLocals(): number {
 	const numbers = [1, 2, 3];
 	const labels = new Set(["a"]);
@@ -182,7 +193,6 @@ describe("check-mutable-collections", () => {
 			"values:Array",
 			"values:Array",
 			"values:Map",
-			"values:Set",
 			"values:Set",
 			"values:Set",
 			"values:Set",
