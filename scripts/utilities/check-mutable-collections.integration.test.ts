@@ -181,8 +181,13 @@ describe("check-mutable-collections", () => {
 			"values:Set",
 		]);
 
-		expect(findings.map(({ message }) => message)).toContain("Prefer `ReadonlyArray` over `Array`.");
-		expect(findings.map(({ message }) => message)).toContain("Prefer `ReadonlySet` over `Set`.");
+		expect(
+			findings.some(({ message }) => message.startsWith("Prefer `ReadonlyArray` over `Array` for `values`")),
+		).toBe(true);
+
+		expect(findings.some(({ message }) => message.startsWith("Prefer `ReadonlySet` over `Set` for `values`"))).toBe(
+			true,
+		);
 	});
 
 	it("should report an annotated local that is only read, at its declaration name", async ({
@@ -202,7 +207,7 @@ describe("check-mutable-collections", () => {
 				column: 8,
 				kind: "Array",
 				line: 2,
-				message: "Prefer `ReadonlyArray` over `Array`.",
+				message: "Prefer `ReadonlyArray` over `Array` for `numbers` (`number[]`).",
 			}),
 		]);
 	});

@@ -91,10 +91,10 @@ const RULES: Readonly<Record<CollectionKind, MutableCollectionRule>> = {
 	Set: "mutable-set",
 };
 
-const MESSAGES: Readonly<Record<CollectionKind, string>> = {
-	Array: "Prefer `ReadonlyArray` over `Array`.",
-	Map: "Prefer `ReadonlyMap` over `Map`.",
-	Set: "Prefer `ReadonlySet` over `Set`.",
+const READONLY_NAMES: Readonly<Record<CollectionKind, string>> = {
+	Array: "ReadonlyArray",
+	Map: "ReadonlyMap",
+	Set: "ReadonlySet",
 };
 
 const MUTATING_METHODS: Readonly<Record<CollectionKind, ReadonlySet<string>>> = {
@@ -132,6 +132,7 @@ interface CandidateDeclaration {
 	readonly declaration: CandidateDeclarationNode;
 	readonly kind: CollectionKind;
 	readonly nameNode: Identifier;
+	readonly typeText: string;
 }
 
 export async function checkMutableCollectionsAsync(
@@ -344,9 +345,14 @@ async function toCandidateAsync(
 ): Promise<CandidateDeclaration | undefined> {
 	if (!isIdentifier(declaration.name) || isSkippedDeclaration(declaration, exportedNames)) return undefined;
 
-	const kind = await classifyTypeAsync(await project.checker.getTypeAtLocation(declaration), project);
+	const type = await project.checker.getTypeAtLocation(declaration);
+	const kind = await classifyTypeAsync(type, project);
 
-	return kind === undefined ? undefined : { declaration, kind, nameNode: declaration.name };
+	if (kind === undefined) return undefined;
+
+	const typeText = await project.checker.typeToString(type);
+
+	return { declaration, kind, nameNode: declaration.name, typeText };
 }
 
 function isSkippedDeclaration(declaration: CandidateDeclarationNode, exportedNames: ReadonlySet<string>): boolean {
@@ -416,7 +422,7 @@ function toFinding(candidate: CandidateDeclaration, sourceFile: SourceFile): Mut
 		kind: candidate.kind,
 		length: candidate.nameNode.text.length,
 		line: position.line + 1,
-		message: MESSAGES[candidate.kind],
+		message: `Prefer \`${READONLY_NAMES[candidate.kind]}\` over \`${candidate.kind}\` for \`${candidate.nameNode.text}\` (\`${candidate.typeText}\`).`,
 		rule: RULES[candidate.kind],
 	};
 }
