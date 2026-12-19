@@ -4,6 +4,7 @@ import process from "node:process";
 import { SyntaxKind } from "tsrs/ast";
 import {
 	isArrayLiteralExpression,
+	isArrayTypeNode,
 	isArrowFunction,
 	isAsExpression,
 	isAwaitExpression,
@@ -28,6 +29,7 @@ import {
 	isNewExpression,
 	isParameterDeclaration,
 	isParenthesizedExpression,
+	isParenthesizedTypeNode,
 	isPostfixUnaryExpression,
 	isPrefixUnaryExpression,
 	isPropertyAccessExpression,
@@ -42,6 +44,8 @@ import {
 	isTaggedTemplateExpression,
 	isThrowStatement,
 	isTypeAssertion,
+	isTypeReferenceNode,
+	isUnionOrIntersectionTypeNode,
 	isVariableDeclaration,
 	isVariableStatement,
 	isYieldExpression,
@@ -56,6 +60,7 @@ import type {
 	Node,
 	ParameterDeclaration,
 	SourceFile,
+	TypeNode,
 	VariableDeclaration,
 } from "tsrs/ast";
 import type { Project, Type as TsrsType } from "tsrs/async";
@@ -349,13 +354,36 @@ async function toCandidateAsync(
 	const type = await project.checker.getTypeAtLocation(declaration);
 	const kind = await classifyTypeAsync(type, project);
 
-	if (kind === undefined) return undefined;
+	// An indexed-access or conditional annotation merely projects a type owned
+	// elsewhere (`ESTree.JSXOpeningElement["attributes"]`); the author never
+	// wrote the collection type that resolved here.
+	if (kind === undefined || declaration.type === undefined || !doesAnnotationOwnCollection(declaration.type, kind)) {
+		return undefined;
+	}
 
-	const annotationText = declaration.type?.getText(declaration.getSourceFile());
+	const annotationText = declaration.type.getText(declaration.getSourceFile());
 	const resolvedText = await project.checker.typeToString(type);
-	const typeText = annotationText?.includes(kind) === true ? annotationText : resolvedText;
+	const typeText = annotationText.includes(kind) ? annotationText : resolvedText;
 
 	return { declaration, kind, nameNode: declaration.name, typeText };
+}
+
+function doesAnnotationOwnCollection(typeNode: TypeNode, kind: CollectionKind): boolean {
+	let current = typeNode;
+
+	while (isParenthesizedTypeNode(current)) {
+		current = current.type;
+	}
+
+	if (isTypeReferenceNode(current)) return true;
+
+	if (isArrayTypeNode(current)) return kind === "Array";
+
+	if (isUnionOrIntersectionTypeNode(current)) {
+		return current.types.some((inner) => doesAnnotationOwnCollection(inner, kind));
+	}
+
+	return false;
 }
 
 function isSkippedDeclaration(declaration: CandidateDeclarationNode, exportedNames: ReadonlySet<string>): boolean {

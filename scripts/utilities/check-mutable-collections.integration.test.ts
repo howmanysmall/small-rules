@@ -107,6 +107,14 @@ export interface ShadowedSet {
 	readonly x: number;
 }
 
+export interface AttributesHolder {
+	readonly items: Array<string>;
+}
+
+export function indexedAccessItems(items: AttributesHolder["items"]): number {
+	return items.length;
+}
+
 export function shadowedSet(values: ShadowedSet): number {
 	return values.x;
 }
