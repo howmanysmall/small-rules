@@ -16,8 +16,8 @@ The old `mutable-array`, `mutable-set`, and `mutable-map` ast-grep rules matched
 [`scripts/check-mutable-collections.ts`](../scripts/check-mutable-collections.ts) replaces them. It drives the `tsrs` checker, `tsrs/async`, and reports an annotated parameter or local variable when:
 
 - Its _resolved_ type is the standard library's mutable `Array`, `Set`, or `Map`. Tuples and user types named `Set` don't count.
-- No checker-resolved reference to it mutates it. That covers `push`/`add`/`set`/`sort`, index writes, and `length` writes.
-- No reference escapes to code that expects a mutable collection. Those escapes include mutable-typed arguments, return values, alias bindings, and stored values.
+- Every checker-resolved reference to it only reads it. That rules out `push`/`add`/`set`/`sort`, index writes, and `length` writes.
+- Every reference stays out of code that expects a mutable collection. That rules out mutable-typed arguments, return values, alias bindings, and stored values.
 
 Readonly parameters, unsafe escapes, and declarations in body-less signatures aren't reported. Body-less signatures include `declare` functions, overloads, and interfaces. The check skips exported locals, since their other references may live in files the check can't see, and it doesn't inspect class properties.
 

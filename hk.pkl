@@ -277,18 +277,18 @@ local fileChecks = new Mapping<String, Step> {
     }
   }
   ["betterleaks"] {
+    glob = "**/*"
     check = new CommandSpec {
       command = new Command {
         argv =
           List(
             "betterleaks",
-            "git",
+            "filesystem",
             "--config",
             ".betterleaks.toml",
-            "--pre-commit",
-            "--staged",
             "--redact",
             "--no-banner",
+            "{{files}}",
           )
       }
       effect = "read"
