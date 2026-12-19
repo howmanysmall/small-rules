@@ -25,7 +25,6 @@
 		"arktype": "catalog:runtime",
 		"effect": "catalog:runtime",
 		"oxlint": "catalog:lint",
-		"oxlint-plugin-utilities": "catalog:runtime",
 		"type-fest": "catalog:types",
 		"yuku": "catalog:runtime"
 	},
@@ -33,6 +32,7 @@
 		"@small-rules/ts-reset": "workspace:*",
 		"@small-rules/vite-configuration": "workspace:*",
 		"@types/node": "catalog:types",
+		"oxlint-plugin-utilities": "catalog:runtime",
 		"vitest": "catalog:test"
 	}
 }
