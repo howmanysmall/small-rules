@@ -110,26 +110,29 @@ function groupByFile(findings: ReadonlyArray<MutableCollectionFinding>): Array<F
 	return Array.from(groups, ([file, items]) => ({ file, items }));
 }
 
-function formatAgent(findings: ReadonlyArray<MutableCollectionFinding>, options: FormatOptions): string {
+function formatFindingLines(
+	findings: ReadonlyArray<MutableCollectionFinding>,
+	toLine: (finding: MutableCollectionFinding) => string,
+): string {
 	if (findings.length === 0) return "";
 
-	const lines = findings.map(
+	return `${findings.map(toLine).join("\n")}\n`;
+}
+
+function formatAgent(findings: ReadonlyArray<MutableCollectionFinding>, options: FormatOptions): string {
+	return formatFindingLines(
+		findings,
 		(finding) =>
 			`${toDisplayPath(finding.file, options)}:${finding.line}:${finding.column}: ${finding.rule}: ${finding.message}`,
 	);
-
-	return `${lines.join("\n")}\n`;
 }
 
 function formatUnix(findings: ReadonlyArray<MutableCollectionFinding>, options: FormatOptions): string {
-	if (findings.length === 0) return "";
-
-	const lines = findings.map(
+	return formatFindingLines(
+		findings,
 		(finding) =>
 			`${toDisplayPath(finding.file, options)}:${finding.line}:${finding.column}: ${finding.message} [${finding.rule}]`,
 	);
-
-	return `${lines.join("\n")}\n`;
 }
 
 function escapeGithubProperty(value: string): string {
@@ -141,14 +144,11 @@ function escapeGithubData(value: string): string {
 }
 
 function formatGithub(findings: ReadonlyArray<MutableCollectionFinding>, options: FormatOptions): string {
-	if (findings.length === 0) return "";
-
-	const lines = findings.map(
+	return formatFindingLines(
+		findings,
 		(finding) =>
 			`::warning file=${escapeGithubProperty(toDisplayPath(finding.file, options))},line=${finding.line},col=${finding.column},title=${finding.rule}::${escapeGithubData(finding.message)}`,
 	);
-
-	return `${lines.join("\n")}\n`;
 }
 
 function formatGitlab(findings: ReadonlyArray<MutableCollectionFinding>, options: FormatOptions): string {

@@ -1,6 +1,3 @@
-import { access, realpath } from "node:fs/promises";
-import nodePath from "node:path";
-import process from "node:process";
 import { SyntaxKind } from "tsrs/ast";
 import {
 	isArrayLiteralExpression,
@@ -50,7 +47,15 @@ import {
 	isVariableStatement,
 	isYieldExpression,
 } from "tsrs/ast/is";
-import { API, getSymbol, isObjectType, ObjectFlags, TypeFlags } from "tsrs/async";
+import { getSymbol, isObjectType, ObjectFlags, TypeFlags } from "tsrs/async";
+
+import {
+	checkProjectsAsync,
+	collectProjectTargetFileNamesAsync,
+	compareFindings,
+	getLintedSourceFileAsync,
+	LIB_DECLARATION,
+} from "$script-utilities/tsrs-project-check";
 
 import type {
 	CallExpression,
@@ -137,8 +142,6 @@ const VALUE_PARAMETER_PARENTS: ReadonlySet<SyntaxKind> = new Set([
 	SyntaxKind.MethodDeclaration,
 ]);
 
-const LIB_DECLARATION = /(?:^|\/)lib\.[^/]+\.d\.ts$/u;
-
 const NULLISH_FLAGS = TypeFlags.Null | TypeFlags.Undefined;
 
 type CandidateDeclarationNode = ParameterDeclaration | VariableDeclaration;
@@ -158,122 +161,19 @@ export interface CheckMutableCollectionsResult {
 export async function checkMutableCollectionsAsync(
 	options: CheckMutableCollectionsOptions,
 ): Promise<CheckMutableCollectionsResult> {
-	const projectPath = await resolveProjectPathAsync(options);
-	const targetFiles = await resolveTargetFilesAsync(options.files);
-	const api = new API();
+	const perProject = await checkProjectsAsync(options, findInProjectAsync);
+	const findings = new Array<MutableCollectionFinding>();
+	let filesChecked = 0;
 
-	try {
-		const projects = await loadProjectsAsync(api, projectPath);
-		const findings = new Array<MutableCollectionFinding>();
-		const seenFiles = new Set<string>();
+	for (const result of perProject) {
+		filesChecked += result.filesChecked;
 
-		const perProject = await Promise.all(
-			projects.map(async (project) => findInProjectAsync(project, targetFiles, seenFiles)),
-		);
-
-		let filesChecked = 0;
-
-		for (const result of perProject) {
-			filesChecked += result.filesChecked;
-
-			for (const finding of result.findings) {
-				findings.push(finding);
-			}
+		for (const finding of result.findings) {
+			findings.push(finding);
 		}
-
-		return { filesChecked, findings: findings.toSorted(compareFindings) };
-	} finally {
-		await api.close();
-	}
-}
-
-function compareFindings(a: MutableCollectionFinding, b: MutableCollectionFinding): number {
-	if (a.file !== b.file) return a.file.localeCompare(b.file);
-
-	if (a.line !== b.line) return a.line - b.line;
-
-	return a.column - b.column;
-}
-
-async function resolveTargetFilesAsync(files?: ReadonlyArray<string>): Promise<ReadonlySet<string> | undefined> {
-	if (files === undefined || files.length === 0) return undefined;
-
-	return new Set(await Promise.all(files.map(async (file) => toCanonicalPathAsync(file))));
-}
-
-async function toCanonicalPathAsync(file: string): Promise<string> {
-	const absolute = nodePath.resolve(file);
-
-	return realpath(absolute).catch(() => absolute);
-}
-
-async function resolveProjectPathAsync(options: CheckMutableCollectionsOptions): Promise<string> {
-	if (options.project !== undefined) return toCanonicalPathAsync(options.project);
-
-	const firstFile = options.files?.[0];
-	const startDirectory = firstFile === undefined ? process.cwd() : nodePath.dirname(nodePath.resolve(firstFile));
-
-	return findTsconfigAsync(startDirectory);
-}
-
-async function doesFileExistAsync(filePath: string): Promise<boolean> {
-	try {
-		await access(filePath);
-		return true;
-	} catch {
-		return false;
-	}
-}
-
-function collectCandidateAncestors(startDirectory: string): Array<string> {
-	const candidates = new Array<string>();
-	let directory = startDirectory;
-
-	while (true) {
-		candidates.push(nodePath.join(directory, "tsconfig.json"));
-
-		const parent = nodePath.dirname(directory);
-
-		if (parent === directory) return candidates;
-
-		directory = parent;
-	}
-}
-
-async function findTsconfigAsync(startDirectory: string): Promise<string> {
-	const candidates = collectCandidateAncestors(startDirectory);
-	const exists = await Promise.all(candidates.map(async (candidate) => doesFileExistAsync(candidate)));
-	const found = candidates[exists.indexOf(true)];
-
-	if (found !== undefined) return found;
-
-	throw new Error(`No tsconfig.json found at or above ${startDirectory}. Pass --project to choose one.`);
-}
-
-async function loadProjectsAsync(api: API, projectPath: string): Promise<Array<Project>> {
-	const snapshot = await api.createSnapshot({ openProjects: [projectPath] });
-	const configured = snapshot.getConfiguredProject(projectPath);
-
-	if (configured === undefined) {
-		return [...snapshot.getProjects()];
 	}
 
-	const projectReferences = configured.parsedCommandLine.projectReferences ?? [];
-
-	if (configured.parsedCommandLine.fileNames.length > 0 || projectReferences.length === 0) {
-		return [configured];
-	}
-
-	const referencedConfigs = projectReferences.map(({ path }) =>
-		path.endsWith(".json") ? path : nodePath.join(path, "tsconfig.json"),
-	);
-	const referenceSnapshot = await api.createSnapshot({ openProjects: referencedConfigs });
-
-	return [...referenceSnapshot.getProjects()];
-}
-
-function isExcludedFile(fileName: string): boolean {
-	return fileName.includes(`${nodePath.sep}node_modules${nodePath.sep}`) || LIB_DECLARATION.test(fileName);
+	return { filesChecked, findings: findings.toSorted(compareFindings) };
 }
 
 async function findInProjectAsync(
@@ -281,30 +181,16 @@ async function findInProjectAsync(
 	targetFiles: ReadonlySet<string> | undefined,
 	seenFiles: Set<string>,
 ): Promise<CheckMutableCollectionsResult> {
-	const fileNames = await project.program.getSourceFileNames();
-	const canonicalNames = await Promise.all(
-		fileNames.map(async (fileName) => ({ canonical: await toCanonicalPathAsync(fileName), fileName })),
-	);
-	const targetNames = new Array<string>();
-
-	for (const { canonical, fileName } of canonicalNames) {
-		if (targetFiles !== undefined && !targetFiles.has(canonical)) continue;
-
-		if (seenFiles.has(canonical) || isExcludedFile(canonical)) continue;
-
-		seenFiles.add(canonical);
-		targetNames.push(fileName);
-	}
-
+	const targetNames = await collectProjectTargetFileNamesAsync(project, targetFiles, seenFiles);
 	const perFile = await Promise.all(targetNames.map(async (fileName) => findInFileAsync(fileName, project)));
 
 	return { filesChecked: targetNames.length, findings: perFile.flat() };
 }
 
 async function findInFileAsync(fileName: string, project: Project): Promise<Array<MutableCollectionFinding>> {
-	const sourceFile = await project.program.getSourceFile(fileName);
+	const sourceFile = await getLintedSourceFileAsync(project, fileName);
 
-	if (sourceFile === undefined || sourceFile.isDeclarationFile) {
+	if (sourceFile === undefined) {
 		return [];
 	}
 

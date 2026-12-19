@@ -1,9 +1,15 @@
-import { access, realpath } from "node:fs/promises";
 import nodePath from "node:path";
 import process from "node:process";
 import { SyntaxKind } from "tsrs/ast";
 import { isCallExpression, isExportDeclaration, isImportDeclaration, isStringLiteral } from "tsrs/ast/is";
-import { API } from "tsrs/async";
+
+import {
+	checkProjectsAsync,
+	collectProjectTargetFileNamesAsync,
+	compareFindings,
+	getLintedSourceFileAsync,
+	toCanonicalPathAsync,
+} from "$script-utilities/tsrs-project-check";
 
 import type { Node, SourceFile, StringLiteral } from "tsrs/ast";
 import type { Project } from "tsrs/async";
@@ -27,8 +33,6 @@ interface PathAlias {
 	readonly prefix: string;
 }
 
-const LIB_DECLARATION = /(?:^|\/)lib\.[^/]+\.d\.ts$/u;
-
 const SOURCE_EXTENSION = /\.(?:[cm]?ts|tsx|[cm]?js|jsx)$/u;
 
 const OTHER_EXTENSION = /\.[^./]+$/u;
@@ -36,113 +40,9 @@ const OTHER_EXTENSION = /\.[^./]+$/u;
 export async function checkAliasedImportsAsync(
 	options: CheckAliasedImportsOptions,
 ): Promise<Array<AliasedImportFinding>> {
-	const projectPath = await resolveProjectPathAsync(options);
-	const targetFiles = await resolveTargetFilesAsync(options.files);
-	const api = new API();
+	const perProject = await checkProjectsAsync(options, findInProjectAsync);
 
-	try {
-		const projects = await loadProjectsAsync(api, projectPath);
-		const seenFiles = new Set<string>();
-
-		const perProject = await Promise.all(
-			projects.map(async (project) => findInProjectAsync(project, targetFiles, seenFiles)),
-		);
-
-		return perProject.flat().toSorted(compareFindings);
-	} finally {
-		await api.close();
-	}
-}
-
-function compareFindings(a: AliasedImportFinding, b: AliasedImportFinding): number {
-	if (a.file !== b.file) return a.file.localeCompare(b.file);
-
-	if (a.line !== b.line) return a.line - b.line;
-
-	return a.column - b.column;
-}
-
-async function resolveTargetFilesAsync(files?: ReadonlyArray<string>): Promise<ReadonlySet<string> | undefined> {
-	if (files === undefined || files.length === 0) return undefined;
-
-	const canonical = await Promise.all(files.map(async (file) => toCanonicalPathAsync(file)));
-
-	return new Set(canonical);
-}
-
-async function toCanonicalPathAsync(file: string): Promise<string> {
-	const absolute = nodePath.resolve(file);
-
-	try {
-		return await realpath(absolute);
-	} catch {
-		return absolute;
-	}
-}
-
-async function resolveProjectPathAsync(options: CheckAliasedImportsOptions): Promise<string> {
-	if (options.project !== undefined) return toCanonicalPathAsync(options.project);
-
-	const firstFile = options.files?.[0];
-	const startDirectory = firstFile === undefined ? process.cwd() : nodePath.dirname(nodePath.resolve(firstFile));
-
-	return findTsconfigAsync(startDirectory);
-}
-
-async function findTsconfigAsync(startDirectory: string): Promise<string> {
-	const candidates = new Array<string>();
-	let directory = startDirectory;
-
-	while (true) {
-		candidates.push(nodePath.join(directory, "tsconfig.json"));
-
-		const parent = nodePath.dirname(directory);
-
-		if (parent === directory) break;
-
-		directory = parent;
-	}
-
-	const existing = await Promise.all(
-		candidates.map(async (candidate) => {
-			try {
-				await access(candidate);
-				return true;
-			} catch {
-				return false;
-			}
-		}),
-	);
-	const foundIndex = existing.indexOf(true);
-	const found = foundIndex === -1 ? undefined : candidates[foundIndex];
-
-	if (found === undefined) {
-		throw new Error(`No tsconfig.json found at or above ${startDirectory}. Pass --project to choose one.`);
-	}
-
-	return found;
-}
-
-async function loadProjectsAsync(api: API, projectPath: string): Promise<Array<Project>> {
-	const snapshot = await api.createSnapshot({ openProjects: [projectPath] });
-	const configured = snapshot.getConfiguredProject(projectPath);
-
-	if (configured === undefined) {
-		return [...snapshot.getProjects()];
-	}
-
-	const projectReferences = configured.parsedCommandLine.projectReferences ?? [];
-
-	if (configured.parsedCommandLine.fileNames.length > 0 || projectReferences.length === 0) {
-		return [configured];
-	}
-
-	const referencedConfigs = projectReferences.map(({ path }) =>
-		path.endsWith(".json") ? path : nodePath.join(path, "tsconfig.json"),
-	);
-	const referenceSnapshot = await api.createSnapshot({ openProjects: referencedConfigs });
-
-	return [...referenceSnapshot.getProjects()];
+	return perProject.flat().toSorted(compareFindings);
 }
 
 async function collectAliasesAsync(project: Project): Promise<Array<PathAlias>> {
@@ -172,10 +72,6 @@ async function collectAliasesAsync(project: Project): Promise<Array<PathAlias>> 
 	);
 }
 
-function isExcludedFile(fileName: string): boolean {
-	return fileName.includes(`${nodePath.sep}node_modules${nodePath.sep}`) || LIB_DECLARATION.test(fileName);
-}
-
 async function findInProjectAsync(
 	project: Project,
 	targetFiles: ReadonlySet<string> | undefined,
@@ -187,20 +83,7 @@ async function findInProjectAsync(
 		return [];
 	}
 
-	const fileNames = await project.program.getSourceFileNames();
-	const canonicalNames = await Promise.all(
-		fileNames.map(async (fileName) => ({ canonical: await toCanonicalPathAsync(fileName), fileName })),
-	);
-	const targetNames = new Array<string>();
-
-	for (const { canonical, fileName } of canonicalNames) {
-		if (targetFiles !== undefined && !targetFiles.has(canonical)) continue;
-
-		if (seenFiles.has(canonical) || isExcludedFile(canonical)) continue;
-
-		seenFiles.add(canonical);
-		targetNames.push(fileName);
-	}
+	const targetNames = await collectProjectTargetFileNamesAsync(project, targetFiles, seenFiles);
 
 	const perFile = await Promise.all(targetNames.map(async (fileName) => findInFileAsync(fileName, project, aliases)));
 
@@ -212,9 +95,9 @@ async function findInFileAsync(
 	project: Project,
 	aliases: ReadonlyArray<PathAlias>,
 ): Promise<Array<AliasedImportFinding>> {
-	const sourceFile = await project.program.getSourceFile(fileName);
+	const sourceFile = await getLintedSourceFileAsync(project, fileName);
 
-	if (sourceFile === undefined || sourceFile.isDeclarationFile) {
+	if (sourceFile === undefined) {
 		return [];
 	}
 
