@@ -439,7 +439,7 @@ function isStableHookValue(
 	init: ESTree.Expression | null,
 	node: ESTree.Node,
 	identifierName: string,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 ): boolean {
 	if (!isCallExpression(init)) return false;
 
@@ -494,7 +494,7 @@ function isStableVariableDefinition(
 	variable: VariableLike,
 	{ node, type }: VariableDefinitionLike,
 	identifierName: string,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 ): boolean {
 	if (STABLE_VALUE_TYPES.has(type)) return true;
 	if (type !== "Variable" || !isVariableDeclarator(node)) return false;
@@ -515,7 +515,7 @@ function isStableVariableDefinition(
 function isStableValue(
 	variable: undefined | VariableLike,
 	identifierName: string,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 ): boolean {
 	/* v8 ignore next -- @preserve callers resolve captured identifiers to scope variables before stability checks. */
 	if (!variable) return false;
@@ -907,7 +907,7 @@ function isCallbackFunctionNode(node?: ESTree.Node): node is CallbackFunction {
 
 function getRequiredCaptures(
 	captures: ReadonlyArray<CaptureInfo>,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 ): ReadonlyArray<CaptureInfo> {
 	return captures.filter(
 		(capture) => capture.forceDependency || !isStableValue(capture.variable, capture.name, stableHooks),
@@ -958,7 +958,7 @@ function getMatchingCapture(captures: ReadonlyArray<CaptureInfo>, dependency: De
 	return captures.find((capture) => arePathsRelated(capture.segments, dependency.segments));
 }
 
-function isStableDependency(capture: CaptureInfo, stableHooks: Map<string, StableResult>): boolean {
+function isStableDependency(capture: CaptureInfo, stableHooks: ReadonlyMap<string, StableResult>): boolean {
 	return !capture.forceDependency && isStableValue(capture.variable, capture.name, stableHooks);
 }
 
@@ -967,7 +967,7 @@ function reportUnnecessaryDependencies(
 	dependencies: ReadonlyArray<DependencyInfo>,
 	captures: ReadonlyArray<CaptureInfo>,
 	dependenciesArray: ESTree.ArrayExpression,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 	reportUnnecessary: boolean,
 	reportStableDependencies: boolean,
 ): void {
@@ -1013,7 +1013,7 @@ function coversCapture(
 function collectMissingCaptures(
 	captures: ReadonlyArray<CaptureInfo>,
 	dependencies: ReadonlyArray<DependencyInfo>,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 	resolveExpressionDependencies: boolean,
 ): ReadonlyArray<CaptureInfo> {
 	const missingCaptures = new Array<CaptureInfo>();
@@ -1098,7 +1098,7 @@ function reportUnstableDependencies(
 	context: RuleContext,
 	captures: ReadonlyArray<CaptureInfo>,
 	dependencies: ReadonlyArray<DependencyInfo>,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 ): void {
 	for (const capture of getRequiredCaptures(captures, stableHooks)) {
 		const captureName = getRootIdentifierName(capture.node);

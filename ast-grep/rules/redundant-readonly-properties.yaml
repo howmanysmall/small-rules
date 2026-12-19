@@ -1,0 +1,35 @@
+---
+id: redundant-readonly-properties
+language: ts
+message: Drop `readonly`; `Readonly<T>` already covers these properties.
+severity: warning
+
+rule:
+  all:
+    - any:
+        - kind: interface_declaration
+        - kind: type_alias_declaration
+    - has:
+        field: name
+        pattern: $NAME
+        regex: Properties$
+    - has:
+        kind: property_signature
+        regex: ^readonly\b
+        stopBy: end
+    - inside:
+        has:
+          all:
+            - kind: generic_type
+            - has:
+                field: name
+                regex: ^Readonly$
+            - has:
+                field: type_arguments
+                has:
+                  pattern: $NAME
+                  stopBy: end
+                stopBy: end
+          stopBy: end
+        kind: program
+        stopBy: end

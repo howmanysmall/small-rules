@@ -513,9 +513,9 @@
 							"lefthook.json",
 							".lefthook.json"
 						],
-						"https://raw.githubusercontent.com/jdx/jactionlint/main/schema/jactionlint-config.json": [
-							".github/jactionlint.yaml",
-							".github/jactionlint.yml"
+						"https://raw.githubusercontent.com/jdx/arbitre/main/schema/arbitre-config.json": [
+							".github/arbitre.yaml",
+							".github/arbitre.yml"
 						]
 					}
 				}

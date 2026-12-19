@@ -81,7 +81,7 @@ function isStableConstVariable(variable: ScopeVariable, declarator: ESTree.Varia
 
 function isUnvisitedVariable(
 	variable: ScopeVariable | undefined,
-	visited: Set<ScopeVariable>,
+	visited: ReadonlySet<ScopeVariable>,
 ): variable is ScopeVariable {
 	return variable !== undefined && !visited.has(variable);
 }

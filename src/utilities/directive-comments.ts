@@ -350,7 +350,7 @@ function disable(
 	collection: DisabledAreaCollection,
 	comment: Comment,
 	location: ColumnLine,
-	ruleIds: Array<string> | undefined,
+	ruleIds: ReadonlyArray<string> | undefined,
 	kind: "block" | "line",
 ): void {
 	if (ruleIds === undefined) {

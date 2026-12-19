@@ -1,4 +1,4 @@
-import { existsSync, globSync, readFileSync } from "node:fs";
+import { access, glob, readFile } from "node:fs/promises";
 import { describe, it } from "vitest";
 import {
 	isMaybeBoolean,
@@ -90,9 +90,11 @@ const isDocs = type({
 
 const DOCS_WORKFLOW_PATH = ".github/workflows/docs.yaml";
 
-const ciRaw = readFileSync(".github/workflows/ci.yaml", "utf8");
-const checksRaw = readFileSync(".github/workflows/checks.yaml", "utf8");
-const releaseRaw = readFileSync(".github/workflows/release.yaml", "utf8");
+const ciRaw = await readFile(".github/workflows/ci.yaml", "utf8");
+
+const checksRaw = await readFile(".github/workflows/checks.yaml", "utf8");
+
+const releaseRaw = await readFile(".github/workflows/release.yaml", "utf8");
 
 const ci = isCi.assert(parseYAML(ciRaw));
 const checks = isChecks.assert(parseYAML(checksRaw));
@@ -125,15 +127,19 @@ interface WriteViolation {
 	readonly workflow: string;
 }
 
-function loadDocs(): Docs {
-	if (!existsSync(DOCS_WORKFLOW_PATH)) {
-		throw new TypeError(`Docs workflow not found at ${DOCS_WORKFLOW_PATH}`);
+async function loadDocsAsync(): Promise<Docs> {
+	try {
+		await access(DOCS_WORKFLOW_PATH);
+	} catch (error) {
+		throw new TypeError(`Docs workflow not found at ${DOCS_WORKFLOW_PATH}`, { cause: error });
 	}
 
-	const docsRaw = readFileSync(DOCS_WORKFLOW_PATH, "utf8");
+	const docsRaw = await readFile(DOCS_WORKFLOW_PATH, "utf8");
 
 	return isDocs.assert(parseYAML(docsRaw));
 }
+
+const docsWorkflow = await loadDocsAsync();
 
 function normalizeLocalRef(ref: string): string {
 	return ref.replace(/^\$\//u, "").replace(/^\.\//u, "");
@@ -176,33 +182,61 @@ function isSelectedByCi(file: string): boolean {
 	return getCiPushPaths().some((pattern) => minimatch(file, pattern, { dot: true }));
 }
 
-function getSampleSourceFile(directory: string): string | undefined {
-	const [sourceFile] = globSync(`${directory}/**/*.{ts,tsx,astro}`, { exclude: isExcludedFromSample });
+async function collectMatchesAsync(pattern: string): Promise<ReadonlyArray<string>> {
+	const matches = new Array<string>();
+	const matchingPaths = glob(pattern, { exclude: isExcludedFromSample });
+
+	for await (const match of matchingPaths) {
+		matches.push(match);
+	}
+
+	return matches;
+}
+
+async function getSampleSourceFileAsync(directory: string): Promise<string | undefined> {
+	const [sourceFile] = await collectMatchesAsync(`${directory}/**/*.{ts,tsx,astro}`);
 
 	return sourceFile;
 }
 
-function getWorkspacesRunByCi(): ReadonlyArray<string> {
-	const { packages } = isWorkspace.assert(parseYAML(readFileSync("pnpm-workspace.yaml", "utf8")));
-	const directories = packages.flatMap((pattern) => globSync(pattern, { exclude: isExcludedFromSample }));
+async function getWorkspacesRunByCiAsync(): Promise<ReadonlyArray<string>> {
+	const { packages } = isWorkspace.assert(parseYAML(await readFile("pnpm-workspace.yaml", "utf8")));
 
-	return directories.filter((directory) => {
-		const manifestPath = `${directory}/package.json`;
+	const matchesByPattern = await Promise.all(packages.map(async (pattern) => collectMatchesAsync(pattern)));
 
-		if (!existsSync(manifestPath)) return false;
+	const directories = matchesByPattern.flat();
 
-		const { scripts = {} } = isManifestScripts.assert(JSON.parse(readFileSync(manifestPath, "utf8")));
+	const selected = await Promise.all(
+		directories.map(async (directory) => {
+			const manifestPath = `${directory}/package.json`;
 
-		return CI_TASKS.some((task) => task in scripts);
-	});
+			try {
+				await access(manifestPath);
+			} catch {
+				return undefined;
+			}
+
+			const { scripts = {} } = isManifestScripts.assert(JSON.parse(await readFile(manifestPath, "utf8")));
+
+			return CI_TASKS.some((task) => task in scripts) ? directory : undefined;
+		}),
+	);
+
+	return selected.filter((directory): directory is string => directory !== undefined);
 }
 
-function getUnselectedWorkspaces(): ReadonlyArray<string> {
-	return getWorkspacesRunByCi().filter((directory) => {
-		const sourceFile = getSampleSourceFile(directory);
+async function getUnselectedWorkspacesAsync(): Promise<ReadonlyArray<string>> {
+	const workspaces = await getWorkspacesRunByCiAsync();
 
-		return sourceFile === undefined || !isSelectedByCi(sourceFile);
-	});
+	const unselected = await Promise.all(
+		workspaces.map(async (directory) => {
+			const sourceFile = await getSampleSourceFileAsync(directory);
+
+			return sourceFile === undefined || !isSelectedByCi(sourceFile) ? directory : undefined;
+		}),
+	);
+
+	return unselected.filter((directory): directory is string => directory !== undefined);
 }
 
 function getDeployNeeds(): ReadonlyArray<string> {
@@ -226,15 +260,15 @@ function getCiJobsCallingDocs(): ReadonlyArray<string> {
 }
 
 function getDocsTriggers(): DocsTriggers {
-	const docs = loadDocs();
-
-	return { call: docs.on?.workflow_call, pullRequest: docs.on?.pull_request, push: docs.on?.push };
+	return {
+		call: docsWorkflow.on?.workflow_call,
+		pullRequest: docsWorkflow.on?.pull_request,
+		push: docsWorkflow.on?.push,
+	};
 }
 
 function getDeployEffectivePermissions(): Permissions {
-	const docs = loadDocs();
-
-	return getEffectivePermissions({ job: docs.jobs?.deploy?.permissions, top: docs.permissions });
+	return getEffectivePermissions({ job: docsWorkflow.jobs?.deploy?.permissions, top: docsWorkflow.permissions });
 }
 
 interface AuditCandidate extends CheckoutFinding {
@@ -273,11 +307,9 @@ function collectChecksJobs(collect: Collect): void {
 }
 
 function collectDocsJobs(collect: Collect): void {
-	const docs = loadDocs();
+	if (docsWorkflow.jobs === undefined) return;
 
-	if (docs.jobs === undefined) return;
-
-	for (const [job, definition] of Object.entries(docs.jobs)) {
+	for (const [job, definition] of Object.entries(docsWorkflow.jobs)) {
 		if (definition === undefined) continue;
 
 		collect("docs", job, definition.steps);
@@ -352,24 +384,27 @@ function writeViolations(): ReadonlyArray<WriteViolation> {
 		collect("checks", job, getEffectivePermissions({ job: definition.permissions, top: checks.permissions }));
 	}
 
-	const docs = loadDocs();
-	const docsJobs = Object.entries(docs.jobs ?? {});
+	const docsJobs = Object.entries(docsWorkflow.jobs ?? {});
 
 	for (const [job, definition] of docsJobs) {
 		if (definition === undefined) continue;
 
-		collect("docs", job, getEffectivePermissions({ job: definition.permissions, top: docs.permissions }));
+		collect("docs", job, getEffectivePermissions({ job: definition.permissions, top: docsWorkflow.permissions }));
 	}
 
 	return violations;
 }
 
 describe("validation workflow triggers", () => {
-	it("should run for every workspace package that CI tests or type-checks", ({ expect }) => {
+	it("should run for every workspace package that CI tests or type-checks", async ({ expect }) => {
 		expect.assertions(2);
 
-		expect(getWorkspacesRunByCi().length).toBeGreaterThan(0);
-		expect(getUnselectedWorkspaces()).toStrictEqual([]);
+		const workspaces = await getWorkspacesRunByCiAsync();
+
+		const unselectedWorkspaces = await getUnselectedWorkspacesAsync();
+
+		expect(workspaces.length).toBeGreaterThan(0);
+		expect(unselectedWorkspaces).toStrictEqual([]);
 	});
 });
 

@@ -147,6 +147,7 @@ export const enum DependenciesKind {
 export type IsStaticArrayExpression<TOptions extends object> = (
 	sourceCode: SourceCode,
 	arrayExpression: ESTree.ArrayExpression,
+
 	seen: Set<ESTree.Node>,
 	options: TOptions,
 ) => boolean;
@@ -154,6 +155,7 @@ export type IsStaticArrayExpression<TOptions extends object> = (
 export function classifyDependencies<TOptions extends object>(
 	sourceCode: SourceCode,
 	argument: ESTree.Argument | undefined,
+
 	seen: Set<ESTree.Node>,
 	options: TOptions,
 	isStaticArrayExpression: IsStaticArrayExpression<TOptions>,

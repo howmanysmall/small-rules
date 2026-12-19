@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { access, readdir, readFile } from "node:fs/promises";
 import nodePath from "node:path";
 import { describe, it } from "vitest";
 
@@ -37,47 +37,67 @@ function getExpectedRulePagePaths(): ReadonlyMap<string, string> {
 	return paths;
 }
 
-function getRulePageSources(): ReadonlyArray<RulePageSource> {
-	const relativePaths = readdirSync(rulePagesDirectory, { encoding: "utf8", recursive: true });
-	const pages = new Array<RulePageSource>();
+async function checkPathExistsAsync(path: string): Promise<boolean> {
+	try {
+		await access(path);
 
-	for (const relativePath of relativePaths) {
-		if (!relativePath.endsWith(".mdx") || nodePath.basename(relativePath) === "index.mdx") continue;
-
-		const path = nodePath.join(rulePagesDirectory, relativePath);
-		const source = readFileSync(path, "utf8");
-		const props = [...source.matchAll(RULE_PAGE_PROPS)];
-
-		pages.push({ name: props[0]?.groups?.name, path, propCount: props.length });
+		return true;
+	} catch {
+		return false;
 	}
+}
 
-	return pages;
+async function getMissingPathsAsync(paths: ReadonlyArray<string>): Promise<ReadonlyArray<string>> {
+	const existing = await Promise.all(paths.map(async (path) => checkPathExistsAsync(path)));
+
+	return paths.filter((_, index) => existing[index] !== true);
+}
+
+async function getRulePageSourcesAsync(): Promise<ReadonlyArray<RulePageSource>> {
+	const relativePaths = await readdir(rulePagesDirectory, { encoding: "utf8", recursive: true });
+
+	const pagePaths = relativePaths
+		.filter((relativePath) => relativePath.endsWith(".mdx") && nodePath.basename(relativePath) !== "index.mdx")
+		.map((relativePath) => nodePath.join(rulePagesDirectory, relativePath));
+
+	return Promise.all(
+		pagePaths.map(async (path) => {
+			const source = await readFile(path, "utf8");
+
+			const props = [...source.matchAll(RULE_PAGE_PROPS)];
+
+			return { name: props[0]?.groups?.name, path, propCount: props.length };
+		}),
+	);
 }
 
 describe("rule page routes", () => {
-	it("should keep one authored MDX page per manifest rule", ({ expect }) => {
+	it("should keep one authored MDX page per manifest rule", async ({ expect }) => {
 		expect.assertions(1);
 
-		expect([...getExpectedRulePagePaths().keys()].filter((path) => !existsSync(path))).toStrictEqual([]);
+		expect(await getMissingPathsAsync([...getExpectedRulePagePaths().keys()])).toStrictEqual([]);
 	});
 
-	it("should not contain orphan rule pages", ({ expect }) => {
+	it("should not contain orphan rule pages", async ({ expect }) => {
 		expect.assertions(1);
 
 		const expectedRulePagePaths = getExpectedRulePagePaths();
 
+		const rulePageSources = await getRulePageSourcesAsync();
+
 		expect(
-			getRulePageSources()
-				.map(({ path }) => path)
-				.filter((path) => !expectedRulePagePaths.has(path)),
+			rulePageSources.map(({ path }) => path).filter((path) => !expectedRulePagePaths.has(path)),
 		).toStrictEqual([]);
 	});
 
-	it("should bind exactly one RulePage wrapper per page to the route's rule", ({ expect }) => {
+	it("should bind exactly one RulePage wrapper per page to the route's rule", async ({ expect }) => {
 		expect.assertions(2);
 
 		const expectedRulePagePaths = getExpectedRulePagePaths();
-		const mismatches = getRulePageSources().filter((source) => isRulePageMismatch(source, expectedRulePagePaths));
+
+		const rulePageSources = await getRulePageSourcesAsync();
+
+		const mismatches = rulePageSources.filter((source) => isRulePageMismatch(source, expectedRulePagePaths));
 
 		expect(mismatches.filter(({ propCount }) => propCount !== 1).map(({ path }) => path)).toStrictEqual([]);
 
@@ -88,7 +108,7 @@ describe("rule page routes", () => {
 		).toStrictEqual([]);
 	});
 
-	it("should provide an all-rules page and one landing page per category", ({ expect }) => {
+	it("should provide an all-rules page and one landing page per category", async ({ expect }) => {
 		expect.assertions(1);
 
 		const indexPaths = [
@@ -96,6 +116,6 @@ describe("rule page routes", () => {
 			...ruleManifest.categories.map((category) => nodePath.join(rulePagesDirectory, category.key, "index.mdx")),
 		];
 
-		expect(indexPaths.filter((path) => !existsSync(path))).toStrictEqual([]);
+		expect(await getMissingPathsAsync(indexPaths)).toStrictEqual([]);
 	});
 });

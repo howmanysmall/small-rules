@@ -85,6 +85,7 @@ function hasFromAndToProperties(sourceCode: SourceCode, expression: ESTree.Expre
 function isStaticObjectLikeConfig(
 	sourceCode: SourceCode,
 	expression: ESTree.Expression,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: NormalizedOptions,
 ): boolean {

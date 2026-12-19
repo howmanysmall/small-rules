@@ -64,7 +64,7 @@ function reportSharedCleanupSetters(
 	context: RuleContext,
 	analysis: ReactEffectAnalysis,
 	bodySetters: ReadonlyArray<Reference>,
-	cleanupVariables: Set<Variable>,
+	cleanupVariables: ReadonlySet<Variable>,
 ): void {
 	for (const reference of bodySetters) {
 		const sharesCleanupVariable = analysis.scope.getUpstreamReferences(reference).some((upstreamReference) => {

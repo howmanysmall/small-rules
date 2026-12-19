@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import nodePath from "node:path";
 import { describe, it } from "vitest";
 import { type } from "arktype";
@@ -33,8 +33,9 @@ function findBuildCommand(workflowSource: string): string {
 	throw new Error("'Build documentation' step has no run command");
 }
 
-function getOwnedNames(): ReadonlySet<string> {
-	const manifestSource = readFileSync(nodePath.join(documentationDirectory, "package.json"), "utf8");
+async function getOwnedNamesAsync(): Promise<ReadonlySet<string>> {
+	const manifestSource = await readFile(nodePath.join(documentationDirectory, "package.json"), "utf8");
+
 	const manifest = PackageManifest.assert(JSON.parse(manifestSource));
 
 	return new Set([
@@ -45,13 +46,14 @@ function getOwnedNames(): ReadonlySet<string> {
 }
 
 describe("docs deploy build step", () => {
-	it("should build with a tool documentation/package.json owns, so a stray root-level binary cannot walk up the tree", ({
+	it("should build with a tool documentation/package.json owns, so a stray root-level binary cannot walk up the tree", async ({
 		expect,
 	}) => {
 		expect.assertions(1);
 
-		const command = findBuildCommand(readFileSync(workflowPath, "utf8"));
-		const owned = getOwnedNames();
+		const command = findBuildCommand(await readFile(workflowPath, "utf8"));
+
+		const owned = await getOwnedNamesAsync();
 
 		expect(command.split(/\s+/u).some((token) => owned.has(token))).toBe(true);
 	});

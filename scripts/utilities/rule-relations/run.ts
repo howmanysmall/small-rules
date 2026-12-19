@@ -8,7 +8,7 @@ import { maxReasonAttempts } from "./constants";
 import { createPairJudgmentQuestions, interpretJudgmentAnswers } from "./questions";
 import { validateReason } from "./reasons";
 import { isGeneratedEdge } from "./render";
-import { readRepositoryFile } from "./repository";
+import { readRepositoryFileAsync } from "./repository";
 import { applyRelationCap, resolvePairRelation } from "./resolve";
 import { getPairKey } from "./types";
 
@@ -183,46 +183,72 @@ interface JudgeOptions {
 	readonly transport: DecisionTransport;
 }
 
+interface UniquePair {
+	readonly cacheKey: string;
+	readonly candidate: RuleCard;
+	readonly judgmentKey: string;
+	readonly source: RuleName;
+}
+
+interface ResolvedPair {
+	readonly cached: PairJudgments | undefined;
+	readonly uniquePair: UniquePair;
+}
+
 export async function judgeRulePairsAsync(options: JudgeOptions): Promise<ReadonlyMap<string, PairJudgments>> {
 	const judgments = new Map<string, PairJudgments>();
 	const pendingBySource = new Map<RuleName, Array<RuleCard>>();
 	const seenPairs = new Set<string>();
+	const uniquePairs = new Array<UniquePair>();
 	let cachedCount = 0;
 	let completed = 0;
 
-	function registerPair(source: RuleName, candidateName: RuleName): void {
-		const judgmentKey = getPairKey(source, candidateName);
-		if (seenPairs.has(judgmentKey)) return;
+	for (const entry of options.pairs) {
+		const pair = orderPair(entry);
+		const judgmentKey = getPairKey(pair.left, pair.right);
+		if (seenPairs.has(judgmentKey)) continue;
 
 		seenPairs.add(judgmentKey);
 
-		const sourceCard = getRuleCard(options.cards, source);
-		const candidate = getRuleCard(options.cards, candidateName);
-		const cacheKey = getJudgmentCacheKey({
+		const sourceCard = getRuleCard(options.cards, pair.left);
+		const candidate = getRuleCard(options.cards, pair.right);
+		uniquePairs.push({
+			cacheKey: getJudgmentCacheKey({
+				candidate,
+				decisionModel: options.decisionModel,
+				promptVersion: options.promptVersion,
+				source: sourceCard,
+			}),
 			candidate,
-			decisionModel: options.decisionModel,
-			promptVersion: options.promptVersion,
-			source: sourceCard,
+			judgmentKey,
+			source: pair.left,
 		});
-		const cached = options.cache?.get(cacheKey);
-		if (cached !== undefined) {
-			judgments.set(judgmentKey, cached);
-			completed += 1;
-			cachedCount += 1;
-			return;
-		}
-
-		const pending = pendingBySource.get(source);
-		if (pending === undefined) {
-			pendingBySource.set(source, [candidate]);
-		} else {
-			pending.push(candidate);
-		}
 	}
 
-	for (const entry of options.pairs) {
-		const pair = orderPair(entry);
-		registerPair(pair.left, pair.right);
+	const resolvedPairs = await mapWithConcurrencyAsync<UniquePair, ResolvedPair>(
+		uniquePairs,
+		Math.max(options.concurrency, 1),
+		async (uniquePair): Promise<ResolvedPair> => ({
+			cached: await options.cache?.get(uniquePair.cacheKey),
+			uniquePair,
+		}),
+	);
+
+	for (const { cached, uniquePair } of resolvedPairs) {
+		if (cached !== undefined) {
+			judgments.set(uniquePair.judgmentKey, cached);
+			completed += 1;
+			cachedCount += 1;
+			continue;
+		}
+
+		const pending = pendingBySource.get(uniquePair.source);
+
+		if (pending === undefined) {
+			pendingBySource.set(uniquePair.source, [uniquePair.candidate]);
+		} else {
+			pending.push(uniquePair.candidate);
+		}
 	}
 
 	const total = seenPairs.size;
@@ -244,19 +270,21 @@ export async function judgeRulePairsAsync(options: JudgeOptions): Promise<Readon
 			});
 
 			const interpreted = interpretJudgmentAnswers(answers, candidatesChunk);
-			for (const [candidateName, pairJudgments] of interpreted) {
-				const candidate = getRuleCard(options.cards, candidateName);
-				judgments.set(getPairKey(sourceName, candidateName), pairJudgments);
-				options.cache?.set(
-					getJudgmentCacheKey({
-						candidate,
-						decisionModel: options.decisionModel,
-						promptVersion: options.promptVersion,
-						source,
-					}),
-					pairJudgments,
-				);
-			}
+			await Promise.all(
+				Array.from(interpreted, async ([candidateName, pairJudgments]): Promise<void> => {
+					const candidate = getRuleCard(options.cards, candidateName);
+					judgments.set(getPairKey(sourceName, candidateName), pairJudgments);
+					await options.cache?.set(
+						getJudgmentCacheKey({
+							candidate,
+							decisionModel: options.decisionModel,
+							promptVersion: options.promptVersion,
+							source,
+						}),
+						pairJudgments,
+					);
+				}),
+			);
 
 			completed += interpreted.size;
 			options.onProgress?.({ cached: cachedCount, completed, phase: "judgments", total });
@@ -358,7 +386,7 @@ async function writeRelationReasonAsync(options: WriteOptions): Promise<WrittenR
 
 	// A cached sentence that fails validation (cached before rejected
 	// sentences stopped being stored) is ignored and rewritten.
-	const cached = options.cache?.get(cacheKey);
+	const cached = await options.cache?.get(cacheKey);
 	if (cached !== undefined) {
 		const checked = checkReason(options, cached);
 		if (checked.problems.length === 0) {
@@ -368,7 +396,7 @@ async function writeRelationReasonAsync(options: WriteOptions): Promise<WrittenR
 
 	const attempt = await attemptReasonAsync(options);
 	if (attempt.problems.length === 0) {
-		options.cache?.set(cacheKey, attempt.reason);
+		await options.cache?.set(cacheKey, attempt.reason);
 	}
 
 	return { ...attempt, cached: false };
@@ -530,8 +558,8 @@ export async function regenerateRelationsAsync(options: RegenerateOptions): Prom
 	return { edges, judgments, resolutions: resolved.resolutions, reviews };
 }
 
-export function readGeneratedEdges(relativePath: string): ReadonlyArray<GeneratedEdge> {
-	const sourceText = readRepositoryFile(relativePath);
+export async function readGeneratedEdgesAsync(relativePath: string): Promise<ReadonlyArray<GeneratedEdge>> {
+	const sourceText = await readRepositoryFileAsync(relativePath);
 	if (sourceText.length === 0) {
 		throw new Error(`Missing relation document "${relativePath}".`);
 	}

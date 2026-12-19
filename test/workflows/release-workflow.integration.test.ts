@@ -1,8 +1,8 @@
-import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
-import { rm } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
-import { gunzipSync } from "node:zlib";
+import { promisify } from "node:util";
+import { gunzip } from "node:zlib";
 import { describe, it, onTestFinished } from "vitest";
 import { type } from "arktype";
 import { parseYAML } from "confbox";
@@ -10,8 +10,11 @@ import { $ } from "zx";
 
 const TAR_BLOCK_SIZE = 512;
 
-const RELEASE_YAML = readFileSync(".github/workflows/release.yaml", "utf8");
-const PACKAGE_JSON = readFileSync("package.json", "utf8");
+const RELEASE_YAML = await readFile(".github/workflows/release.yaml", "utf8");
+
+const PACKAGE_JSON = await readFile("package.json", "utf8");
+
+const gunzipAsync = promisify(gunzip);
 
 const isSteps = type({
 	"name?": "string | undefined",
@@ -58,8 +61,8 @@ const isPackageScripts = type({
 		.or("undefined"),
 }).readonly();
 
-function readPackageManifest(archivePath: string): string {
-	const archive = gunzipSync(readFileSync(archivePath));
+async function readPackageManifestAsync(archivePath: string): Promise<string> {
+	const archive = await gunzipAsync(await readFile(archivePath));
 
 	let offset = 0;
 
@@ -78,20 +81,22 @@ function readPackageManifest(archivePath: string): string {
 
 	const error = new Error("Packed archive does not contain package/package.json");
 
-	Error.captureStackTrace(error, readPackageManifest);
+	Error.captureStackTrace(error, readPackageManifestAsync);
 
 	throw error;
 }
 
 async function packManifestAsync(): Promise<string> {
-	const destination = mkdtempSync(nodePath.join(tmpdir(), "small-rules-pack-"));
+	const destination = await mkdtemp(nodePath.join(tmpdir(), "small-rules-pack-"));
 
 	// oxlint-disable-next-line flawless/prefer-vitest-local-context -- no lol
 	onTestFinished(async () => rm(destination, { force: true, recursive: true }));
 
 	await $`pnpm pack --pack-destination ${destination}`;
 
-	const archives = readdirSync(destination).filter((name) => name.endsWith(".tgz"));
+	const archiveNames = await readdir(destination);
+
+	const archives = archiveNames.filter((name) => name.endsWith(".tgz"));
 
 	if (archives.length !== 1) {
 		const error = new Error(`Expected one packed archive, found ${archives.length}`);
@@ -101,7 +106,7 @@ async function packManifestAsync(): Promise<string> {
 		throw error;
 	}
 
-	return readPackageManifest(nodePath.join(destination, archives[0]!));
+	return readPackageManifestAsync(nodePath.join(destination, archives[0]!));
 }
 
 function getRuntimeDependencyNames(manifest: string): ReadonlyArray<string> {

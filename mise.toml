@@ -11,11 +11,13 @@ FALLOW_TYPE_AWARE_BIN = "{{config_root}}/node_modules/.bin/fallow-type-aware"
 experimental = true
 auto_install = false
 lockfile = true
+minimum_release_age_excludes = ["bun"]
 provenance_api_failures_fatal = false
 cargo.binstall_native = true
 
 [tools]
 "github:howmanysmall/pullhook" = "latest"
+"github:jdx/arbitre" = "latest"
 "github:vale-cli/vale-ls" = "latest"
 "npm:sherif" = "latest"
 betterleaks = "latest"
@@ -23,8 +25,7 @@ bun = "latest"
 communique = "latest"
 direnv = "latest"
 git-cliff = "latest"
-hk = { version = "2.16.0", workflow = "release.yml" }
-jactionlint = "latest"
+hk = { version = "2.18.0", workflow = "release.yml" }
 lychee = "latest"
 ni = "latest"
 node = "26"

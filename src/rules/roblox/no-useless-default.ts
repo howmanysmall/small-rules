@@ -782,7 +782,10 @@ function getVoidOrAwaitArgument(expression: ESTree.Expression): ESTree.Expressio
 	return undefined;
 }
 
-function markReferencedInstancesUnfixable(node: ESTree.Node, trackedInstances: Map<string, TrackedInstance>): void {
+function markReferencedInstancesUnfixable(
+	node: ESTree.Node,
+	trackedInstances: ReadonlyMap<string, TrackedInstance>,
+): void {
 	for (const [identifierName, trackedInstance] of trackedInstances) {
 		if (containsIdentifierReference(node, identifierName)) {
 			trackedInstance.isFixable = false;
@@ -792,7 +795,7 @@ function markReferencedInstancesUnfixable(node: ESTree.Node, trackedInstances: M
 
 function recordPropertyAssignment(
 	{ left }: ESTree.AssignmentExpression,
-	trackedInstances: Map<string, TrackedInstance>,
+	trackedInstances: ReadonlyMap<string, TrackedInstance>,
 ): void {
 	if (!isMemberExpression(left) || !isIdentifier(left.object)) return;
 

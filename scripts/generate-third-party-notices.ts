@@ -1,4 +1,4 @@
-#!/usr/bin/env nub
+#!/usr/bin/env bun
 
 import { readFile } from "node:fs/promises";
 

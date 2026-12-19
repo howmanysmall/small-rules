@@ -831,6 +831,9 @@ importers:
       skills:
         specifier: catalog:tooling
         version: 1.11.0
+      tinyexec:
+        specifier: catalog:scripts
+        version: 1.5.1
       tsdown:
         specifier: catalog:build
         version: 0.23.10(@arethetypeswrong/core@0.18.5)(@typescript/typescript6@6.0.2)(@volar/typescript@2.4.28(@typescript/typescript6@6.0.2))(publint@0.3.25)(tsrs@7.1.0-rc.5)
@@ -1159,6 +1162,9 @@ importers:
       tinyexec:
         specifier: catalog:scripts
         version: 1.5.1
+      tsrs:
+        specifier: catalog:tooling
+        version: 7.1.0-rc.5
       type-fest:
         specifier: catalog:types
         version: 6.0.3

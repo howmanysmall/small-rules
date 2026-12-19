@@ -215,6 +215,7 @@ export function createModuleCallVisitor(
 	}
 
 	function bindPattern(declarator: ESTree.VariableDeclarator, binding: Binding): void {
+		// ast-grep-ignore: mutable-array
 		const worklist: Array<PatternBinding> = [{ binding, pattern: declarator.id }];
 		for (const { binding: current, pattern } of worklist) {
 			if (isIdentifier(pattern)) {

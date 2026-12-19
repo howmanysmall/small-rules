@@ -1,3 +1,4 @@
+// oxlint-disable node/no-sync -- Oxlint rules run synchronously; async fs APIs are not supported.
 import { readFileSync } from "node:fs";
 import nodePath from "node:path";
 import { ARRAY_EXPRESSION, BINARY_EXPRESSION, SWITCH_STATEMENT } from "@small-rules/oxlint-utilities";

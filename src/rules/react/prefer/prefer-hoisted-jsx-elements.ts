@@ -156,7 +156,7 @@ function isStaticAttributeValue(
 function hasStaticAttributes(
 	context: Context,
 	node: ESTree.JSXOpeningElement,
-	seen: Set<ESTree.Node>,
+	seen: ReadonlySet<ESTree.Node>,
 	staticOptions: StaticExpressionOptions,
 	environment: Environment,
 ): boolean {
@@ -175,7 +175,7 @@ function hasStaticAttributes(
 function isStaticJavaScriptXmlChild(
 	context: Context,
 	child: ESTree.JSXChild,
-	seen: Set<ESTree.Node>,
+	seen: ReadonlySet<ESTree.Node>,
 	additionalComponents: ReadonlySet<string>,
 	staticOptions: StaticExpressionOptions,
 	environment: Environment,
@@ -230,7 +230,7 @@ function isStaticJavaScriptXmlChild(
 function hasStaticChildren(
 	context: Context,
 	node: JavaScriptXmlNode,
-	seen: Set<ESTree.Node>,
+	seen: ReadonlySet<ESTree.Node>,
 	additionalComponents: ReadonlySet<string>,
 	staticOptions: StaticExpressionOptions,
 	environment: Environment,

@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
 import { describe, it } from "vitest";
@@ -126,32 +126,34 @@ describe(indexUtilities, () => {
 	});
 });
 
-function createDirectory(
+async function createDirectoryAsync(
 	files: Readonly<Record<string, string>>,
 	onTestFinished: TestContext["onTestFinished"],
-): string {
-	const directory = mkdtempSync(nodePath.join(tmpdir(), "local-rules-utilities-"));
+): Promise<string> {
+	const directory = await mkdtemp(nodePath.join(tmpdir(), "local-rules-utilities-"));
 
-	onTestFinished(() => {
-		rmSync(directory, { force: true, recursive: true });
+	onTestFinished(async () => {
+		await rm(directory, { force: true, recursive: true });
 	});
 
-	for (const [relativePath, contents] of Object.entries(files)) {
-		const filePath = nodePath.join(directory, relativePath);
+	await Promise.all(
+		Object.entries(files).map(async ([relativePath, contents]) => {
+			const filePath = nodePath.join(directory, relativePath);
 
-		mkdirSync(nodePath.dirname(filePath), { recursive: true });
+			await mkdir(nodePath.dirname(filePath), { recursive: true });
 
-		writeFileSync(filePath, contents);
-	}
+			await writeFile(filePath, contents);
+		}),
+	);
 
 	return directory;
 }
 
 describe(createUtilitiesIndexLoader, () => {
-	it("should read source files and names each module by its import specifier", ({ expect, onTestFinished }) => {
+	it("should read source files and names each module by its import specifier", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const directory = createDirectory(
+		const directory = await createDirectoryAsync(
 			{
 				"nested/mode.ts": 'export const MODE = "roblox-ts";',
 				"notes.md": 'export const NOTE = "roblox-ts";',
@@ -177,13 +179,17 @@ describe(createUtilitiesIndexLoader, () => {
 		]);
 	});
 
-	it("should reuse a recent index and rereads once it is older than the maximum age", ({
+	it("should reuse a recent index and rereads once it is older than the maximum age", async ({
 		expect,
 		onTestFinished,
 	}) => {
 		expect.assertions(3);
 
-		const directory = createDirectory({ "react.ts": 'export const ROBLOX_TS = "roblox-ts";' }, onTestFinished);
+		const directory = await createDirectoryAsync(
+			{ "react.ts": 'export const ROBLOX_TS = "roblox-ts";' },
+			onTestFinished,
+		);
+
 		let now = 0;
 
 		const loadIndex = createUtilitiesIndexLoader({
@@ -194,7 +200,7 @@ describe(createUtilitiesIndexLoader, () => {
 
 		expect(loadIndex().getConstants("roblox-ts")).toHaveLength(1);
 
-		writeFileSync(nodePath.join(directory, "react.ts"), "export {};");
+		await writeFile(nodePath.join(directory, "react.ts"), "export {};");
 
 		now = 500;
 

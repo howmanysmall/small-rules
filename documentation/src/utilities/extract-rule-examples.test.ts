@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdir, readFile } from "node:fs/promises";
 import nodePath from "node:path";
 import { describe, it } from "vitest";
 
@@ -16,9 +16,24 @@ const fixtureDirectory = nodePath.join(
 	"documentation-rule-extractor",
 );
 
+const fixtureNames = await readdir(fixtureDirectory);
+
+const fixtureSources = new Map(
+	await Promise.all(
+		fixtureNames.map(
+			async (fixtureName) =>
+				[fixtureName, await readFile(nodePath.join(fixtureDirectory, fixtureName), "utf8")] as const,
+		),
+	),
+);
+
 function extractFixture(fixtureName: string): ReturnType<typeof extractRuleExamples> {
 	const relativePath = `test/fixtures/documentation-rule-extractor/${fixtureName}`;
-	const sourceText = readFileSync(nodePath.join(fixtureDirectory, fixtureName), "utf8");
+	const sourceText = fixtureSources.get(fixtureName);
+
+	if (sourceText === undefined) {
+		throw new Error(`Fixture not found: ${nodePath.join(fixtureDirectory, fixtureName)}`);
+	}
 
 	return extractRuleExamples(sourceText, relativePath);
 }

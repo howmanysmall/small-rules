@@ -582,8 +582,8 @@ const requirePairedCalls = createRule("require-paired-calls", "general", {
 		}
 
 		function reportNewOpenersInBranches(
-			originalStack: Array<OpenerStackEntry>,
-			branches: Array<Array<OpenerStackEntry>>,
+			originalStack: ReadonlyArray<OpenerStackEntry>,
+			branches: ReadonlyArray<Array<OpenerStackEntry>>,
 		): void {
 			for (const branchStack of branches) {
 				for (const entry of branchStack) {
@@ -595,8 +595,8 @@ const requirePairedCalls = createRule("require-paired-calls", "general", {
 		}
 
 		function retainOpenersInAllBranches(
-			originalStack: Array<OpenerStackEntry>,
-			branches: Array<Array<OpenerStackEntry>>,
+			originalStack: ReadonlyArray<OpenerStackEntry>,
+			branches: ReadonlyArray<Array<OpenerStackEntry>>,
 		): void {
 			openerStack.length = 0;
 
@@ -607,16 +607,16 @@ const requirePairedCalls = createRule("require-paired-calls", "general", {
 		}
 
 		function retainCommonOpeners(
-			originalStack: Array<OpenerStackEntry>,
-			branches: Array<Array<OpenerStackEntry>>,
+			originalStack: ReadonlyArray<OpenerStackEntry>,
+			branches: ReadonlyArray<Array<OpenerStackEntry>>,
 		): void {
 			reportPartiallyClosedOpeners(originalStack, branches, NOT_ALL);
 			retainOpenersInAllBranches(originalStack, branches);
 		}
 
 		function mergeIfBranches(
-			originalStack: Array<OpenerStackEntry>,
-			branches: Array<Array<OpenerStackEntry>>,
+			originalStack: ReadonlyArray<OpenerStackEntry>,
+			branches: ReadonlyArray<Array<OpenerStackEntry>>,
 			node: ESTree.IfStatement,
 		): void {
 			reportNewOpenersInBranches(originalStack, branches);
@@ -631,8 +631,8 @@ const requirePairedCalls = createRule("require-paired-calls", "general", {
 		function settleBranches<TStatement extends ESTree.Node>(
 			node: TStatement,
 			merge: (
-				originalStack: Array<OpenerStackEntry>,
-				branches: Array<Array<OpenerStackEntry>>,
+				originalStack: ReadonlyArray<OpenerStackEntry>,
+				branches: ReadonlyArray<Array<OpenerStackEntry>>,
 				node: TStatement,
 			) => void,
 		): void {
@@ -742,8 +742,8 @@ const requirePairedCalls = createRule("require-paired-calls", "general", {
 		}
 
 		function mergeSwitchBranches(
-			originalStack: Array<OpenerStackEntry>,
-			branches: Array<Array<OpenerStackEntry>>,
+			originalStack: ReadonlyArray<OpenerStackEntry>,
+			branches: ReadonlyArray<Array<OpenerStackEntry>>,
 			node: ESTree.SwitchStatement,
 		): void {
 			const hasDefault = node.cases.some((caseNode) => caseNode.test === null);

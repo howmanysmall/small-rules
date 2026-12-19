@@ -1,3 +1,4 @@
+// oxlint-disable node/no-sync -- Async APIs are not supported by the synchronous Astro/React consumers.
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import nodePath from "node:path";

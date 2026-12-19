@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
 import { describe, it } from "vitest";
@@ -122,43 +122,53 @@ describe("stableStringify", () => {
 });
 
 describe("file caches", () => {
-	it("should round-trip judgment and reason values", ({ expect, onTestFinished }) => {
+	it("should round-trip judgment and reason values", async ({ expect, onTestFinished }) => {
 		expect.assertions(4);
 
-		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-cache-"));
+		const directory = await mkdtemp(nodePath.join(tmpdir(), "rule-relations-cache-"));
 
-		onTestFinished(() => {
-			rmSync(directory, { force: true, recursive: true });
+		onTestFinished(async () => {
+			await rm(directory, { force: true, recursive: true });
 		});
 
 		const judgmentCache = createJudgmentCache(nodePath.join(directory, "judgments"));
 		const reasonCache = createReasonCache(nodePath.join(directory, "reasons"));
 
-		judgmentCache.set("pair", judgmentsFixture);
+		await Promise.all([judgmentCache.set("pair", judgmentsFixture), reasonCache.set("pair", "One sentence.")]);
 
-		reasonCache.set("pair", "One sentence.");
+		const [judgment, missingJudgment, reason, missingReason] = await Promise.all([
+			judgmentCache.get("pair"),
+			judgmentCache.get("missing"),
+			reasonCache.get("pair"),
+			reasonCache.get("missing"),
+		]);
 
-		expect(judgmentCache.get("pair")).toStrictEqual(judgmentsFixture);
-		expect(judgmentCache.get("missing")).toBeUndefined();
-		expect(reasonCache.get("pair")).toBe("One sentence.");
-		expect(reasonCache.get("missing")).toBeUndefined();
+		expect(judgment).toStrictEqual(judgmentsFixture);
+		expect(missingJudgment).toBeUndefined();
+		expect(reason).toBe("One sentence.");
+		expect(missingReason).toBeUndefined();
 	});
 
-	it("should treat corrupt cache files as misses", ({ expect, onTestFinished }) => {
+	it("should treat corrupt cache files as misses", async ({ expect, onTestFinished }) => {
 		expect.assertions(2);
 
-		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-cache-"));
+		const directory = await mkdtemp(nodePath.join(tmpdir(), "rule-relations-cache-"));
 
-		onTestFinished(() => {
-			rmSync(directory, { force: true, recursive: true });
+		onTestFinished(async () => {
+			await rm(directory, { force: true, recursive: true });
 		});
 
-		writeFileSync(nodePath.join(directory, "broken.json"), "not json", "utf8");
+		await Promise.all([
+			writeFile(nodePath.join(directory, "broken.json"), "not json", "utf8"),
+			writeFile(nodePath.join(directory, "wrong.json"), '{"unexpected": true}', "utf8"),
+		]);
 
-		writeFileSync(nodePath.join(directory, "wrong.json"), '{"unexpected": true}', "utf8");
+		const cache = createJudgmentCache(directory);
 
-		expect(createJudgmentCache(directory).get("broken")).toBeUndefined();
-		expect(createJudgmentCache(directory).get("wrong")).toBeUndefined();
+		const [broken, wrong] = await Promise.all([cache.get("broken"), cache.get("wrong")]);
+
+		expect(broken).toBeUndefined();
+		expect(wrong).toBeUndefined();
 	});
 });
 

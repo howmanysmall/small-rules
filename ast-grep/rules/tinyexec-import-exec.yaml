@@ -1,0 +1,21 @@
+---
+id: tinyexec-import-exec
+language: ts
+message: Import `exec` from `tinyexec` instead of the unreadable `x`.
+severity: warning
+
+rule:
+  all:
+    - kind: import_specifier
+    - has:
+        field: name
+        regex: ^x$
+    - inside:
+        inside:
+          has:
+            field: source
+            regex: ^["']tinyexec["']$
+          kind: import_statement
+          stopBy: end
+        kind: named_imports
+        stopBy: end

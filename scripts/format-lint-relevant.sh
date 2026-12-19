@@ -9,7 +9,7 @@ ecmaFiles=()
 shellFiles=()
 tomlFiles=()
 markdownFiles=()
-jactionlintFiles=()
+arbitreFiles=()
 pinactFiles=()
 wasWorkspaceChanged=false
 
@@ -58,11 +58,11 @@ while IFS= read -r -d '' record; do
 			markdownFiles+=("$path")
 			;;
 		.github/workflows/*.yml | .github/workflows/*.yaml | .github/actions/*/action.yml | .github/actions/*/action.yaml)
-			jactionlintFiles+=("$path")
+			arbitreFiles+=("$path")
 			pinactFiles+=("$path")
 			;;
 		.github/dependabot.yml)
-			jactionlintFiles+=("$path")
+			arbitreFiles+=("$path")
 			;;
 		package.json | pnpm-workspace.yaml)
 			wasWorkspaceChanged=true
@@ -101,8 +101,8 @@ if [[ ${#markdownFiles[@]} -gt 0 ]]; then
 	rumdl fmt "${markdownFiles[@]}"
 fi
 
-if [[ ${#jactionlintFiles[@]} -gt 0 ]]; then
-	jactionlint --fix "${jactionlintFiles[@]}"
+if [[ ${#arbitreFiles[@]} -gt 0 ]]; then
+	arbitre --fix "${arbitreFiles[@]}"
 fi
 
 if [[ ${#pinactFiles[@]} -gt 0 ]]; then

@@ -10,7 +10,7 @@ on:
       - "**/*.mdx"
       - "**/turbo.json"
       - "*.config.ts"
-      # Every workflow and action, so jactionlint and pinact see each edit.
+      # Every workflow and action, so arbitre and pinact see each edit.
       - ".github/**"
       - ".ox*trc.json"
       - .vale.ini
@@ -129,7 +129,9 @@ jobs:
         id: changes
         name: Check if .github/ changed
         run: |
-          if git diff --name-only "$BASE_SHA" "$HEAD_SHA" 2>/dev/null | grep -q '^\.github/'; then
+          if grep -q '^\.github/' < <(
+            git diff --name-only "$BASE_SHA" "$HEAD_SHA" 2>/dev/null
+          ); then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -139,12 +141,12 @@ jobs:
         name: Setup toolchain
         uses: $/.github/actions/setup
         with:
-          tools: jactionlint pinact
+          tools: github:jdx/arbitre pinact
 
       - parallel:
           - if: steps.changes.outputs.changed == 'true'
-            name: jactionlint
-            run: jactionlint
+            name: arbitre
+            run: arbitre
 
           - if: steps.changes.outputs.changed == 'true'
             name: pinact
