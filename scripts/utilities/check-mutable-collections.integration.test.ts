@@ -171,7 +171,6 @@ describe("check-mutable-collections", () => {
 		expect(
 			findings.map(({ name, kind }) => `${name}:${kind}`).toSorted((a, b) => a.localeCompare(b)),
 		).toStrictEqual([
-			"labels:Set",
 			"values:Array",
 			"values:Array",
 			"values:Map",
@@ -186,14 +185,14 @@ describe("check-mutable-collections", () => {
 		expect(findings.map(({ message }) => message)).toContain("Prefer `ReadonlySet` over `Set`.");
 	});
 
-	it("should report an inferred local that is only read, at its declaration name", async ({
+	it("should report an annotated local that is only read, at its declaration name", async ({
 		expect,
 		onTestFinished,
 	}) => {
 		expect.assertions(1);
 
 		const findings = await checkAsync(
-			"export function total(): number {\n\tconst numbers = [1, 2, 3];\n\treturn numbers.length;\n}\n",
+			"export function total(): number {\n\tconst numbers: Array<number> = [1, 2, 3];\n\treturn numbers.length;\n}\n",
 			onTestFinished,
 		);
 

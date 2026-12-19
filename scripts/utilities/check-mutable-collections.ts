@@ -351,10 +351,10 @@ function isSkippedDeclaration(declaration: CandidateDeclarationNode, exportedNam
 		);
 	}
 
-	// An unannotated local whose type merely flows out of a call (`.filter()`,
-	// `readdir()`, ...) never had a mutable type chosen for it. Only report
-	// inferred locals initialized with a collection literal or `new`.
-	if (declaration.type === undefined && !isCollectionCreation(declaration.initializer)) return true;
+	// An unannotated local never had a mutable type chosen for it: its type
+	// flows from an initializer (`new Set(...)`, a literal, a call), and there
+	// is no readonly spelling to prefer at the creation site.
+	if (declaration.type === undefined) return true;
 
 	if (isIdentifier(declaration.name) && exportedNames.has(declaration.name.text)) return true;
 
@@ -391,16 +391,6 @@ function doesParameterHaveBody(declaration: ParameterDeclaration): boolean {
 	// A signature without a body (declare, overload, interface, type literal):
 	// the implementation lives elsewhere and may mutate its parameters.
 	return false;
-}
-
-function isCollectionCreation(initializer?: Node): boolean {
-	let node = initializer;
-
-	while (node !== undefined && isTransparentWrapper(node)) {
-		node = node.parent;
-	}
-
-	return node !== undefined && (isArrayLiteralExpression(node) || isNewExpression(node));
 }
 
 function toFinding(candidate: CandidateDeclaration, sourceFile: SourceFile): MutableCollectionFinding {
