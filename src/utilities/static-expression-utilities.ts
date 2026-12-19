@@ -197,6 +197,7 @@ function enterUnseenExpression(expression: ESTree.Expression, seen: Set<ESTree.N
 export function isExplicitUndefinedExpression(
 	sourceCode: SourceCode,
 	expression: ESTree.Expression,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 ): boolean {
 	const unwrapped = enterUnseenExpression(expression, seen);
@@ -215,6 +216,7 @@ export function isExplicitUndefinedExpression(
 function isStaticMemberProperty(
 	sourceCode: SourceCode,
 	property: ESTree.Expression | ESTree.IdentifierName | ESTree.PrivateIdentifier,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: StaticExpressionOptions,
 ): boolean {
@@ -235,6 +237,7 @@ function getStaticFactoryRootName(callee: ESTree.Expression): string | undefined
 function isStaticCallCallee(
 	sourceCode: SourceCode,
 	callee: ESTree.Expression,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: StaticExpressionOptions,
 ): boolean {
@@ -258,6 +261,7 @@ function checkStaticCallOrNewExpression(
 	sourceCode: SourceCode,
 	parameters: ReadonlyArray<ESTree.Argument>,
 	callee: ESTree.Expression,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: StaticExpressionOptions,
 ): boolean {
@@ -271,6 +275,7 @@ function checkStaticCallOrNewExpression(
 function isStaticConditionalExpression(
 	sourceCode: SourceCode,
 	node: ESTree.ConditionalExpression,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: StaticExpressionOptions,
 ): boolean {
@@ -284,6 +289,7 @@ function isStaticConditionalExpression(
 function isStaticMemberAccess(
 	sourceCode: SourceCode,
 	node: ESTree.MemberExpression,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: StaticExpressionOptions,
 ): boolean {
@@ -311,6 +317,7 @@ export function isStaticExpression(
 function classifyStaticExpression(
 	sourceCode: SourceCode,
 	unwrapped: ReturnType<typeof stripExpressionWrappers>,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: StaticExpressionOptions,
 ): boolean {
@@ -377,6 +384,7 @@ function classifyStaticExpression(
 function isStaticIdentifier(
 	sourceCode: SourceCode,
 	identifier: ESTree.IdentifierReference,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: StaticExpressionOptions,
 ): boolean {
@@ -401,6 +409,7 @@ const initializerVerdictsByOptions = new WeakMap<StaticExpressionOptions, WeakMa
 function isStaticInitializer(
 	sourceCode: SourceCode,
 	initializer: ESTree.Expression,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: StaticExpressionOptions,
 ): boolean {
@@ -421,6 +430,7 @@ function isStaticInitializer(
 export function isStaticObjectExpression(
 	sourceCode: SourceCode,
 	objectExpression: ESTree.ObjectExpression,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: StaticExpressionOptions,
 ): boolean {
@@ -443,6 +453,7 @@ export function isStaticObjectExpression(
 export function isStaticArrayExpression(
 	sourceCode: SourceCode,
 	{ elements }: ESTree.ArrayExpression,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: StaticExpressionOptions,
 ): boolean {

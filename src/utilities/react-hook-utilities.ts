@@ -39,6 +39,7 @@ export function getEffectCallback(callExpression: ESTree.CallExpression): Callba
 function walkWorklist(
 	node: ESTree.Node,
 	callback: (child: ESTree.Node) => void,
+	// ast-grep-ignore: mutable-array
 	pushChildren: (current: ESTree.Node, worklist: Array<ESTree.Node>) => void,
 ): void {
 	const worklist = [node];
@@ -56,12 +57,16 @@ export function walkAstSlop(node: ESTree.Node, callback: (child: ESTree.Node) =>
 	walkWorklist(node, callback, pushSlopChildren);
 }
 
+// oxlint-disable-next-line jsdoc-js/convert-to-jsdoc-comments -- this isn't a doc comment?
+// ast-grep-ignore: mutable-array
 function pushSlopChildren(node: ESTree.Node, worklist: Array<ESTree.Node>): void {
 	for (const child of Object.values(node)) {
 		pushSlopValue(child, node, worklist);
 	}
 }
 
+// oxlint-disable-next-line jsdoc-js/convert-to-jsdoc-comments -- this isn't a doc comment?
+// ast-grep-ignore: mutable-array
 function pushChildNodes(node: ESTree.Node, stack: Array<ESTree.Node>): void {
 	for (const [key, value] of Object.entries(node)) {
 		if (isKeyOfNode(key)) continue;
@@ -147,6 +152,7 @@ export const enum DependenciesKind {
 export type IsStaticArrayExpression<TOptions extends object> = (
 	sourceCode: SourceCode,
 	arrayExpression: ESTree.ArrayExpression,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: TOptions,
 ) => boolean;
@@ -154,6 +160,7 @@ export type IsStaticArrayExpression<TOptions extends object> = (
 export function classifyDependencies<TOptions extends object>(
 	sourceCode: SourceCode,
 	argument: ESTree.Argument | undefined,
+	// ast-grep-ignore: mutable-set
 	seen: Set<ESTree.Node>,
 	options: TOptions,
 	isStaticArrayExpression: IsStaticArrayExpression<TOptions>,

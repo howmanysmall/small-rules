@@ -38,6 +38,7 @@ function appendChildNodes(value: unknown, pending: Array<ESTree.Node>): void {
 export function appendVisitorChildren(
 	node: ESTree.Node,
 	visitorKeys: SourceCode["visitorKeys"],
+	// ast-grep-ignore: mutable-array
 	pending: Array<ESTree.Node>,
 ): void {
 	const keys = visitorKeys[node.type];
@@ -86,6 +87,7 @@ function collectConditionalInferTypeParameterNames(
 	node: ESTree.Node,
 	descendant: ESTree.Node,
 	visitorKeys: SourceCode["visitorKeys"],
+	// ast-grep-ignore: mutable-set
 	names: Set<string>,
 ): void {
 	if (isTsConditionalType(node) && descendant === node.trueType) {
