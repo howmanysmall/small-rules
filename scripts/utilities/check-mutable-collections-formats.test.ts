@@ -1,3 +1,4 @@
+import { stripVTControlCharacters } from "node:util";
 import { describe, it } from "vitest";
 
 import { formatFindings, isOutputFormat, OUTPUT_FORMATS } from "./check-mutable-collections-formats";
@@ -104,15 +105,17 @@ describe("check-mutable-collections-formats", () => {
 	it("should render the default format like oxlint with a source snippet and underline", ({ expect }) => {
 		expect.assertions(6);
 
-		const output = formatFindings(
-			FINDINGS.map((finding) => ({ ...finding, line: 1 })).slice(0, 1),
-			"default",
-			new Map([["/repo/src/rules/no-dead-store.ts", SOURCE]]),
-			{
-				cwd: "/repo",
-				durationSeconds: 0.42,
-				fileCount: 1,
-			},
+		const output = stripVTControlCharacters(
+			formatFindings(
+				FINDINGS.map((finding) => ({ ...finding, line: 1 })).slice(0, 1),
+				"default",
+				new Map([["/repo/src/rules/no-dead-store.ts", SOURCE]]),
+				{
+					cwd: "/repo",
+					durationSeconds: 0.42,
+					fileCount: 1,
+				},
+			),
 		);
 
 		expect(output).toContain("mutable-array: Prefer `ReadonlyArray` over `Array`.");
