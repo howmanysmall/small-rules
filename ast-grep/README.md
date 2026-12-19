@@ -26,7 +26,7 @@ bun run scripts/check-mutable-collections.ts src/rules  # one directory
 bun run scripts/check-mutable-collections.ts --project scripts/tsconfig.json scripts/utilities
 ```
 
-Each finding prints as `file:line:column Prefer \`ReadonlyArray\` over \`Array\`.(`Set`/`Map` wording), and the exit code is 1 when anything is reported. A solution-style `tsconfig.json` (one with only `references` and no files) is expanded to its referenced projects.
+The default output groups findings by file in Oxlint's diagnostic style, with the source line and the offending name underlined. Pass `--format` for `agent`, `checkstyle`, `default`, `github`, `gitlab`, `json`, `junit`, `sarif`, `stylish`, or `unix` output. The exit code is 1 when anything is reported. A solution-style `tsconfig.json` (one with only `references` and no files) is expanded to its referenced projects.
 
 ## Aliased imports (tsrs)
 

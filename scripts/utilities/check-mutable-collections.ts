@@ -61,13 +61,17 @@ import type { Project, Type as TsrsType } from "tsrs/async";
 
 export type CollectionKind = "Array" | "Map" | "Set";
 
+export type MutableCollectionRule = "mutable-array" | "mutable-map" | "mutable-set";
+
 export interface MutableCollectionFinding {
 	readonly name: string;
 	readonly column: number;
 	readonly file: string;
 	readonly kind: CollectionKind;
+	readonly length: number;
 	readonly line: number;
 	readonly message: string;
+	readonly rule: MutableCollectionRule;
 }
 
 export interface CheckMutableCollectionsOptions {
@@ -80,6 +84,12 @@ const COLLECTION_KINDS: ReadonlyMap<string, CollectionKind> = new Map([
 	["Map", "Map"],
 	["Set", "Set"],
 ]);
+
+const RULES: Readonly<Record<CollectionKind, MutableCollectionRule>> = {
+	Array: "mutable-array",
+	Map: "mutable-map",
+	Set: "mutable-set",
+};
 
 const MESSAGES: Readonly<Record<CollectionKind, string>> = {
 	Array: "Prefer `ReadonlyArray` over `Array`.",
@@ -404,8 +414,10 @@ function toFinding(candidate: CandidateDeclaration, sourceFile: SourceFile): Mut
 		column: position.character + 1,
 		file: sourceFile.fileName,
 		kind: candidate.kind,
+		length: candidate.nameNode.text.length,
 		line: position.line + 1,
 		message: MESSAGES[candidate.kind],
+		rule: RULES[candidate.kind],
 	};
 }
 
@@ -437,15 +449,12 @@ async function classifySingleTypeAsync(type: TsrsType, project: Project): Promis
 	if (!isObjectType(type) || (type.objectFlags & ObjectFlags.Tuple) !== 0) return undefined;
 
 	const symbol = await type.getSymbol();
-
 	if (symbol === undefined) return undefined;
 
 	const kind = COLLECTION_KINDS.get(symbol.name);
-
 	if (kind === undefined) return undefined;
 
 	const declaration = await symbol.declarations[0]?.resolve(project);
-
 	if (declaration === undefined) return undefined;
 
 	// Only the standard library's own Array/Set/Map count. A user type that
@@ -479,17 +488,11 @@ async function referenceUseEscapesAsync(reference: Node, kind: CollectionKind, p
 	}
 
 	if (isPropertyAccessExpression(parent)) return node === parent.expression && propertyAccessMutates(parent, kind);
-
 	if (isElementAccessExpression(parent)) return node === parent.expression && doesElementAccessMutate(parent);
-
 	if (isBinaryExpression(parent)) return ASSIGNMENT_OPERATORS.has(parent.operatorToken.kind) && parent.left !== node;
-
 	if (isCallExpression(parent) || isNewExpression(parent)) return callArgumentEscapesAsync(parent, node, project);
-
 	if (isReturnStatement(parent) || isYieldExpression(parent) || isTaggedTemplateExpression(parent)) return true;
-
 	if (isArrowFunction(parent)) return parent.body === node;
-
 	if (isVariableDeclaration(parent)) return parent.initializer === node && isIdentifier(parent.name);
 
 	if (
@@ -584,15 +587,12 @@ async function callArgumentEscapesAsync(
 	if (await checker.isUnknownSignature(signature)) return true;
 
 	const parameters = await signature.getParameters();
-
 	if (parameters.length === 0) return true;
 
 	const parameter = parameters[Math.min(argumentIndex, parameters.length - 1)];
-
 	if (parameter === undefined) return true;
 
 	const declaration = await parameter.declarations[0]?.resolve(project);
-
 	if (declaration === undefined) return true;
 
 	// A rest parameter collects its arguments into a fresh array; mutating that
@@ -600,7 +600,6 @@ async function callArgumentEscapesAsync(
 	if (isParameterDeclaration(declaration) && declaration.dotDotDotToken !== undefined) return false;
 
 	const parameterType = await checker.getTypeAtLocation(declaration);
-
 	if (parameterType.isErrorType() || (parameterType.flags & TypeFlags.Any) !== 0) return true;
 
 	return (await classifyTypeAsync(parameterType, project)) !== undefined;
@@ -610,7 +609,6 @@ function isSpecialCalleeEscaping(call: Node, argumentIndex: number): boolean {
 	if (argumentIndex !== 0 || !isCallExpression(call) || !isPropertyAccessExpression(call.expression)) return false;
 
 	const callee = call.expression;
-
 	if (callee.name.text === "call" || callee.name.text === "bind") return true;
 
 	return (
