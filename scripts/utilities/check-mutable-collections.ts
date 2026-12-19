@@ -344,8 +344,11 @@ function isSkippedDeclaration(declaration: CandidateDeclarationNode, exportedNam
 		// Setters and parameter properties are not ordinary parameters: a
 		// setter's parameter is the incoming value, a parameter property is also
 		// a field.
+		// Contextually typed parameters own no written type either; the
+		// annotation lives on the interface or signature they implement.
 		return (
 			declaration.parent.kind === SyntaxKind.SetAccessor ||
+			declaration.type === undefined ||
 			(declaration.getModifiers()?.length ?? 0) > 0 ||
 			!doesParameterHaveBody(declaration)
 		);
