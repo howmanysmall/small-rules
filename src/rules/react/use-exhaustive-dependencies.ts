@@ -515,7 +515,7 @@ function isStableVariableDefinition(
 function isStableValue(
 	variable: undefined | VariableLike,
 	identifierName: string,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 ): boolean {
 	/* v8 ignore next -- @preserve callers resolve captured identifiers to scope variables before stability checks. */
 	if (!variable) return false;
