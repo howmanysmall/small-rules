@@ -2,7 +2,7 @@ import { ruleExamples } from "$documentation/data/rule/rule-examples";
 import { formatRuleTitle, ruleManifest } from "$documentation/data/rule/rule-manifest";
 import smallRules from "$small-rules";
 
-import { readRepositoryFile } from "./repository";
+import { readRepositoryFileAsync } from "./repository";
 import { compareStrings } from "./types";
 
 import type { RuleCategoryKey, RuleName } from "$documentation/data/rule/rule-manifest";
@@ -92,14 +92,16 @@ function toCardExamples(name: RuleName): ReadonlyArray<RuleCardExample> {
 	);
 }
 
-function buildRuleCard(category: RuleCategoryKey, name: RuleName): RuleCard {
+async function buildRuleCardAsync(category: RuleCategoryKey, name: RuleName): Promise<RuleCard> {
 	const { meta } = smallRules.rules[name];
 	if (meta === undefined) {
 		throw new Error(`Rule "${name}" is missing metadata.`);
 	}
 
-	const rationaleSource = readRepositoryFile(`documentation/src/content/docs/rules/${category}/${name}.mdx`);
-	const ruleSource = readRepositoryFile(`src/rules/${category}/${name}.ts`);
+	const [rationaleSource, ruleSource] = await Promise.all([
+		readRepositoryFileAsync(`documentation/src/content/docs/rules/${category}/${name}.mdx`),
+		readRepositoryFileAsync(`src/rules/${category}/${name}.ts`),
+	]);
 
 	return {
 		name,
@@ -114,12 +116,17 @@ function buildRuleCard(category: RuleCategoryKey, name: RuleName): RuleCard {
 	};
 }
 
-export function buildRuleCards(): ReadonlyMap<RuleName, RuleCard> {
+export async function buildRuleCardsAsync(): Promise<ReadonlyMap<RuleName, RuleCard>> {
+	const entries = ruleManifest.categories.flatMap((category) =>
+		category.rules.map((entry) => ({ name: entry.name, category: category.key })),
+	);
+	const builtCards = await Promise.all(
+		entries.map(async ({ name, category }) => buildRuleCardAsync(category, name)),
+	);
+
 	const cards = new Map<RuleName, RuleCard>();
-	for (const category of ruleManifest.categories) {
-		for (const entry of category.rules) {
-			cards.set(entry.name, buildRuleCard(category.key, entry.name));
-		}
+	for (const card of builtCards) {
+		cards.set(card.name, card);
 	}
 
 	return cards;

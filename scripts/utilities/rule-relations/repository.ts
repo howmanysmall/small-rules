@@ -1,11 +1,11 @@
-import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import nodePath from "node:path";
 
 export const repositoryRoot = nodePath.resolve(import.meta.dirname, "../../..");
 
-export function readRepositoryFile(relativePath: string): string {
+export async function readRepositoryFileAsync(relativePath: string): Promise<string> {
 	try {
-		return readFileSync(nodePath.resolve(repositoryRoot, relativePath), "utf8");
+		return await readFile(nodePath.resolve(repositoryRoot, relativePath), "utf8");
 	} catch {
 		return "";
 	}

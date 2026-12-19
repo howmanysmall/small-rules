@@ -1,3 +1,4 @@
+// oxlint-disable node/no-sync -- Oxlint rules run synchronously; async fs APIs are not supported.
 import { readdirSync } from "node:fs";
 
 import type { ESTree } from "oxlint-plugin-utilities";

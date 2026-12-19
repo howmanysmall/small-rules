@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
 import { describe, it } from "vitest";
@@ -54,32 +54,37 @@ describe(countInlineNodeTypes, () => {
 	});
 });
 
-function createProject(files: Readonly<Record<string, string>>, onTestFinished: TestContext["onTestFinished"]): string {
-	const directory = mkdtempSync(nodePath.join(tmpdir(), "local-rules-usage-"));
+async function createProjectAsync(
+	files: Readonly<Record<string, string>>,
+	onTestFinished: TestContext["onTestFinished"],
+): Promise<string> {
+	const directory = await mkdtemp(nodePath.join(tmpdir(), "local-rules-usage-"));
 
-	onTestFinished(() => {
-		rmSync(directory, { force: true, recursive: true });
+	onTestFinished(async () => {
+		await rm(directory, { force: true, recursive: true });
 	});
 
-	for (const [relativePath, contents] of Object.entries(files)) {
-		const filePath = nodePath.join(directory, relativePath);
+	await Promise.all(
+		Object.entries(files).map(async ([relativePath, contents]) => {
+			const filePath = nodePath.join(directory, relativePath);
 
-		mkdirSync(nodePath.dirname(filePath), { recursive: true });
+			await mkdir(nodePath.dirname(filePath), { recursive: true });
 
-		writeFileSync(filePath, contents);
-	}
+			await writeFile(filePath, contents);
+		}),
+	);
 
 	return directory;
 }
 
 describe(createProjectUsageCounter, () => {
-	it("should total bundled source files, using live counts for the file being linted", ({
+	it("should total bundled source files, using live counts for the file being linted", async ({
 		expect,
 		onTestFinished,
 	}) => {
 		expect.assertions(3);
 
-		const root = createProject(
+		const root = await createProjectAsync(
 			{
 				"other/c.ts": 'if (node.type === "ContinueStatement") {}',
 				"src/a.test.ts": 'if (node.type === "ContinueStatement") {}',
@@ -106,10 +111,17 @@ describe(createProjectUsageCounter, () => {
 		).toBe(4);
 	});
 
-	it("should reuse a recent scan and rescans once it is older than the maximum age", ({ expect, onTestFinished }) => {
+	it("should reuse a recent scan and rescans once it is older than the maximum age", async ({
+		expect,
+		onTestFinished,
+	}) => {
 		expect.assertions(3);
 
-		const root = createProject({ "src/a.ts": 'if (node.type === "ContinueStatement") {}' }, onTestFinished);
+		const root = await createProjectAsync(
+			{ "src/a.ts": 'if (node.type === "ContinueStatement") {}' },
+			onTestFinished,
+		);
+
 		let now = 0;
 
 		const countUsage = createProjectUsageCounter({
@@ -120,7 +132,7 @@ describe(createProjectUsageCounter, () => {
 
 		expect(countUsage("ContinueStatement", "elsewhere.ts", new Map())).toBe(1);
 
-		writeFileSync(nodePath.join(root, "src/a.ts"), "export {};");
+		await writeFile(nodePath.join(root, "src/a.ts"), "export {};");
 
 		now = 500;
 

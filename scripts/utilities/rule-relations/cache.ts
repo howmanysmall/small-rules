@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import nodePath from "node:path";
 import { Predicate } from "effect";
 
@@ -29,8 +29,8 @@ export function createCacheKey(value: unknown): string {
 }
 
 interface ValidatedCache<TValue> {
-	readonly get: (key: string) => TValue | undefined;
-	readonly set: (key: string, value: TValue) => void;
+	readonly get: (key: string) => Promise<TValue | undefined>;
+	readonly set: (key: string, value: TValue) => Promise<void>;
 }
 
 export type JudgmentCache = ValidatedCache<PairJudgments>;
@@ -39,28 +39,28 @@ export type ReasonCache = ValidatedCache<string>;
 
 interface JsonFileStore {
 	// oxlint-disable-next-line small-rules/no-unknown-returns -- literally "unknown" in the sense it is not known
-	readonly get: (key: string) => unknown;
+	readonly get: (key: string) => Promise<unknown>;
 	// oxlint-disable-next-line small-rules/no-unknown-parameters -- literally "unknown" in the sense it is not known
-	readonly set: (key: string, value: unknown) => void;
+	readonly set: (key: string, value: unknown) => Promise<void>;
 }
 
 function createJsonFileStore(directory: string): JsonFileStore {
 	// oxlint-disable-next-line small-rules/no-unknown-returns -- literally "unknown" in the sense it is not known
-	function load(key: string): unknown {
+	async function loadAsync(key: string): Promise<unknown> {
 		try {
-			return JSON.parse(readFileSync(nodePath.join(directory, `${key}.json`), "utf8"));
+			return JSON.parse(await readFile(nodePath.join(directory, `${key}.json`), "utf8"));
 		} catch {
 			return undefined;
 		}
 	}
 
 	// oxlint-disable-next-line small-rules/no-unknown-parameters -- literally "unknown" in the sense it is not known
-	function save(key: string, value: unknown): void {
-		mkdirSync(directory, { recursive: true });
-		writeFileSync(nodePath.join(directory, `${key}.json`), `${JSON.stringify(value)}\n`, "utf8");
+	async function saveAsync(key: string, value: unknown): Promise<void> {
+		await mkdir(directory, { recursive: true });
+		await writeFile(nodePath.join(directory, `${key}.json`), `${JSON.stringify(value)}\n`, "utf8");
 	}
 
-	return { get: load, set: save };
+	return { get: loadAsync, set: saveAsync };
 }
 
 function createValidatedCache<TValue>(
@@ -69,12 +69,12 @@ function createValidatedCache<TValue>(
 ): ValidatedCache<TValue> {
 	const store = createJsonFileStore(directory);
 	return {
-		get: (key): TValue | undefined => {
-			const value = store.get(key);
+		get: async (key): Promise<TValue | undefined> => {
+			const value = await store.get(key);
 			return isValue(value) ? value : undefined;
 		},
-		set: (key, value): void => {
-			store.set(key, value);
+		set: async (key, value): Promise<void> => {
+			await store.set(key, value);
 		},
 	};
 }

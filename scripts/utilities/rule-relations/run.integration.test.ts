@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -16,7 +16,7 @@ import { compareRelationBaseline } from "$script-utilities/rule-relations/evalua
 import {
 	createAllRulePairs,
 	judgeRulePairsAsync,
-	readGeneratedEdges,
+	readGeneratedEdgesAsync,
 	regenerateRelationsAsync,
 } from "$script-utilities/rule-relations/run";
 import { getPairKey, judgmentDimensions } from "$script-utilities/rule-relations/types";
@@ -211,10 +211,11 @@ describe("judgeRulePairs", () => {
 		const calls = new Array<string>();
 		const progress = new Array<RelationProgress>();
 		const desired = new Map([[getPairKey("no-print", "no-warn"), createJudgments()]]);
-		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-run-"));
 
-		onTestFinished(() => {
-			rmSync(directory, { force: true, recursive: true });
+		const directory = await mkdtemp(nodePath.join(tmpdir(), "rule-relations-run-"));
+
+		onTestFinished(async () => {
+			await rm(directory, { force: true, recursive: true });
 		});
 
 		const cache = createJudgmentCache(directory);
@@ -287,8 +288,8 @@ describe("judgeRulePairs", () => {
 		const run = judgeRulePairsAsync({
 			batchSize: 1,
 			cache: {
-				get: () => undefined,
-				set: (_key, value) => {
+				get: async () => undefined,
+				set: async (_key, value) => {
 					saved.push(value);
 				},
 			},
@@ -515,8 +516,8 @@ describe("regenerateRelations", () => {
 			maxRelationsPerRule: 8,
 			pairs: everyPair,
 			reasonCache: {
-				get: () => undefined,
-				set: (_key, value) => {
+				get: async () => undefined,
+				set: async (_key, value) => {
 					saved.push(value);
 				},
 			},
@@ -626,8 +627,8 @@ describe("reason retries", () => {
 		const rejectedSaves = new Array<string>();
 
 		await regenerateOnePairAsync(createScriptedReasonWriter([tooLong]).writer, {
-			get: () => undefined,
-			set: (_key, value) => {
+			get: async () => undefined,
+			set: async (_key, value) => {
 				rejectedSaves.push(value);
 			},
 		});
@@ -635,8 +636,8 @@ describe("reason retries", () => {
 		const retriedSaves = new Array<string>();
 
 		await regenerateOnePairAsync(createScriptedReasonWriter([tooLong, valid]).writer, {
-			get: () => undefined,
-			set: (_key, value) => {
+			get: async () => undefined,
+			set: async (_key, value) => {
 				retriedSaves.push(value);
 			},
 		});
@@ -651,8 +652,8 @@ describe("reason retries", () => {
 		const scripted = createScriptedReasonWriter([valid]);
 
 		const result = await regenerateOnePairAsync(scripted.writer, {
-			get: () => tooLong,
-			set: () => undefined,
+			get: async () => tooLong,
+			set: async () => undefined,
 		});
 
 		expect(result.edges.map((edge) => edge.reason)).toStrictEqual([valid]);
@@ -672,43 +673,43 @@ describe(createAllRulePairs, () => {
 	});
 });
 
-describe(readGeneratedEdges, () => {
-	it("should read relation identities and reasons from a document", ({ expect, onTestFinished }) => {
+describe(readGeneratedEdgesAsync, () => {
+	it("should read relation identities and reasons from a document", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-edges-"));
+		const directory = await mkdtemp(nodePath.join(tmpdir(), "rule-relations-edges-"));
 
-		onTestFinished(() => {
-			rmSync(directory, { force: true, recursive: true });
+		onTestFinished(async () => {
+			await rm(directory, { force: true, recursive: true });
 		});
 
 		const filePath = nodePath.join(directory, "relations.json");
 
-		writeFileSync(
+		await writeFile(
 			filePath,
 			'{"edges":[{"from":"no-print","kind":"related","reason":"Structured logging.","to":"no-warn"}]}',
 			"utf8",
 		);
 
-		expect(readGeneratedEdges(filePath)).toStrictEqual([
+		expect(await readGeneratedEdgesAsync(filePath)).toStrictEqual([
 			{ from: "no-print", kind: "related", reason: "Structured logging.", to: "no-warn" },
 		]);
 	});
 
-	it("should reject documents with malformed edges", ({ expect, onTestFinished }) => {
+	it("should reject documents with malformed edges", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const directory = mkdtempSync(nodePath.join(tmpdir(), "rule-relations-edges-"));
+		const directory = await mkdtemp(nodePath.join(tmpdir(), "rule-relations-edges-"));
 
-		onTestFinished(() => {
-			rmSync(directory, { force: true, recursive: true });
+		onTestFinished(async () => {
+			await rm(directory, { force: true, recursive: true });
 		});
 
 		const filePath = nodePath.join(directory, "bad.json");
 
-		writeFileSync(filePath, '{"edges": [{"from": "no-print"}]}', "utf8");
+		await writeFile(filePath, '{"edges": [{"from": "no-print"}]}', "utf8");
 
-		expect(() => readGeneratedEdges(filePath)).toThrow("Invalid relation edge");
+		await expect(readGeneratedEdgesAsync(filePath)).rejects.toThrow("Invalid relation edge");
 	});
 });
 

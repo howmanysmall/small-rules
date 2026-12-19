@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
 import nodePath from "node:path";
 import { performance } from "node:perf_hooks";
 import { argv } from "node:process";
@@ -32,8 +32,12 @@ import {
 import { renderRelationDocument } from "$script-utilities/rule-relations/render";
 import { repositoryRoot } from "$script-utilities/rule-relations/repository";
 import { createRelationReviewReport } from "$script-utilities/rule-relations/review";
-import { buildRuleCards } from "$script-utilities/rule-relations/rule-cards";
-import { createAllRulePairs, readGeneratedEdges, regenerateRelationsAsync } from "$script-utilities/rule-relations/run";
+import { buildRuleCardsAsync } from "$script-utilities/rule-relations/rule-cards";
+import {
+	createAllRulePairs,
+	readGeneratedEdgesAsync,
+	regenerateRelationsAsync,
+} from "$script-utilities/rule-relations/run";
 import { compareStrings } from "$script-utilities/rule-relations/types";
 import { createRelationUsageTracker, formatRelationRunSummary } from "$script-utilities/rule-relations/usage";
 import { checkRelationsDocument } from "$script-utilities/rule-relations/validate";
@@ -84,10 +88,10 @@ const command = createBaseCommand(name, "1.0.0", 'Regenerates the documentation 
 
 		const openrouter = new OpenRouter(createOpenRouterClientOptions(openrouterApiKey));
 		const requestOptions = createOpenRouterRequestOptions();
-		const cards = buildRuleCards();
+		const cards = await buildRuleCardsAsync();
 		const ruleNames = [...cards.keys()].toSorted(compareStrings);
 		const pairs = createAllRulePairs(ruleNames);
-		const existingEdges = readGeneratedEdges(generatedRelationDocumentPath);
+		const existingEdges = await readGeneratedEdgesAsync(generatedRelationDocumentPath);
 		log.info(`judging ${pairs.length.toLocaleString()} rule pairs`);
 
 		try {
@@ -143,8 +147,8 @@ const command = createBaseCommand(name, "1.0.0", 'Regenerates the documentation 
 			});
 			const { changesSincePreviousRun, modelJudgments, qualityEvaluation } = report;
 			const outputDirectory = nodePath.dirname(nodePath.join(repositoryRoot, generatedRelationDocumentPath));
-			mkdirSync(outputDirectory, { recursive: true });
-			writeFileSync(
+			await mkdir(outputDirectory, { recursive: true });
+			await writeFile(
 				nodePath.join(repositoryRoot, generatedRelationDocumentPath),
 				renderRelationDocument({
 					edges: result.edges,
@@ -157,8 +161,8 @@ const command = createBaseCommand(name, "1.0.0", 'Regenerates the documentation 
 
 			if (review) {
 				const resolvedReviewReportPath = nodePath.resolve(repositoryRoot, reviewOutput);
-				mkdirSync(nodePath.dirname(resolvedReviewReportPath), { recursive: true });
-				writeFileSync(
+				await mkdir(nodePath.dirname(resolvedReviewReportPath), { recursive: true });
+				await writeFile(
 					resolvedReviewReportPath,
 					`${JSON.stringify({ ...report, judgmentPromptVersion, models: { decisions: decisionModel, reasons: reasonModel }, thresholds: judgmentThresholds }, undefined, "\t")}\n`,
 					"utf8",

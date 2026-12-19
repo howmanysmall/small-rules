@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdir, readFile } from "node:fs/promises";
 import nodePath from "node:path";
 import { cwd } from "node:process";
 
@@ -16,22 +16,33 @@ const repositoryRoot = nodePath.basename(workingDirectory) === "documentation" ?
 const RULES_DIRECTORY = "src/rules";
 const rulesDirectory = nodePath.resolve(workingDirectory, repositoryRoot, RULES_DIRECTORY);
 
-const testFileRelativePaths = readdirSync(rulesDirectory, { encoding: "utf8", recursive: true })
-	.filter((relativePath) => relativePath.endsWith(".test.ts"))
-	.toSorted();
-const examplesByRuleName = new Map<string, Array<RuleExample>>();
+type ExamplesByRuleName = ReadonlyMap<string, ReadonlyArray<RuleExample>>;
 
-for (const testFileRelativePath of testFileRelativePaths) {
-	const relativePath = `${RULES_DIRECTORY}/${testFileRelativePath}`;
-	const sourceText = readFileSync(nodePath.join(rulesDirectory, testFileRelativePath), "utf8");
-	for (const extraction of extractRuleExamples(sourceText, relativePath)) {
-		const examples = examplesByRuleName.get(extraction.ruleName) ?? new Array<RuleExample>();
-		examplesByRuleName.set(extraction.ruleName, examples);
+async function loadExamplesByRuleNameAsync(): Promise<ExamplesByRuleName> {
+	const allRelativePaths = await readdir(rulesDirectory, { encoding: "utf8", recursive: true });
+	const testFileRelativePaths = allRelativePaths
+		.filter((relativePath) => relativePath.endsWith(".test.ts"))
+		.toSorted();
+	const testFiles = await Promise.all(
+		testFileRelativePaths.map(async (testFileRelativePath) => ({
+			relativePath: `${RULES_DIRECTORY}/${testFileRelativePath}`,
+			sourceText: await readFile(nodePath.join(rulesDirectory, testFileRelativePath), "utf8"),
+		})),
+	);
+	const examplesByRuleName = new Map<string, Array<RuleExample>>();
 
-		for (const example of extraction.examples) {
-			examples.push(example);
+	for (const { relativePath, sourceText } of testFiles) {
+		for (const extraction of extractRuleExamples(sourceText, relativePath)) {
+			const examples = examplesByRuleName.get(extraction.ruleName) ?? new Array<RuleExample>();
+			examplesByRuleName.set(extraction.ruleName, examples);
+
+			for (const example of extraction.examples) {
+				examples.push(example);
+			}
 		}
 	}
+
+	return examplesByRuleName;
 }
 
 const collator = new Intl.Collator();
@@ -44,6 +55,7 @@ function orderExamples(examples: ReadonlyArray<RuleExample>): Array<RuleExample>
 
 async function formatRuleEntryAsync(
 	entry: RuleManifestEntry,
+	examplesByRuleName: ExamplesByRuleName,
 ): Promise<readonly [RuleName, ReadonlyArray<RuleExample>]> {
 	const rawExamples = orderExamples(examplesByRuleName.get(entry.name) ?? []);
 	const formattedExamples = await Promise.all(rawExamples.map(formatRuleExampleAsync));
@@ -51,11 +63,12 @@ async function formatRuleEntryAsync(
 }
 
 async function loadRuleExamplesAsync(): Promise<ReadonlyMap<RuleName, ReadonlyArray<RuleExample>>> {
+	const examplesByRuleName = await loadExamplesByRuleNameAsync();
 	const entryPromises = new Array<Promise<readonly [RuleName, ReadonlyArray<RuleExample>]>>();
 
 	for (const category of ruleManifest.categories) {
 		for (const entry of category.rules) {
-			entryPromises.push(formatRuleEntryAsync(entry));
+			entryPromises.push(formatRuleEntryAsync(entry, examplesByRuleName));
 		}
 	}
 

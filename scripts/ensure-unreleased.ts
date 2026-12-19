@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
 import { consola } from "consola";
 
 import { getScriptName } from "$script-functions/get-script-name";
@@ -9,7 +9,7 @@ const name = getScriptName(true);
 const log = consola.withTag(name);
 
 const path = "CHANGELOG.md";
-const content = readFileSync(path, "utf8");
+const content = await readFile(path, "utf8");
 const header = "All notable changes to `@pobammer-ts/small-rules` are documented here.";
 
 if (content.includes("## [Unreleased]") || content.includes("## Unreleased")) {
@@ -17,7 +17,7 @@ if (content.includes("## [Unreleased]") || content.includes("## Unreleased")) {
 } else {
 	const replaced = content.replace(header, () => `${header}\n\n## [Unreleased]`);
 	if (replaced !== content) {
-		writeFileSync(path, replaced);
+		await writeFile(path, replaced);
 		log.success("Inserted ## [Unreleased] into CHANGELOG.md");
 	}
 }

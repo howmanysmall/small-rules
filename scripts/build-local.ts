@@ -2,8 +2,8 @@
 
 import { readFile, stat } from "node:fs/promises";
 import { exit } from "node:process";
-import { stripVTControlCharacters as strip } from "node:util";
-import { gzipSync } from "node:zlib";
+import { promisify, stripVTControlCharacters as strip } from "node:util";
+import { gzip } from "node:zlib";
 import { bold, cyan, dim, green, red, yellow } from "ansis";
 import boxen from "boxen";
 import stringWidth from "fast-string-width";
@@ -43,6 +43,8 @@ const ARTIFACTS: ReadonlyArray<Artifact> = [
 
 const CHECK_NAMES: ReadonlyArray<string> = ["attw", "publint"];
 
+const gzipAsync = promisify(gzip);
+
 const BYTES = new Intl.NumberFormat("en-US");
 const PERCENT = new Intl.NumberFormat("en-US", {
 	maximumFractionDigits: 2,
@@ -62,7 +64,8 @@ async function getSizeAsync(path: string): Promise<number | undefined> {
 
 async function measureAsync(path: string): Promise<Measurement> {
 	const bytes = await readFile(path);
-	return { gzipped: gzipSync(bytes).byteLength, size: bytes.byteLength };
+	const compressed = await gzipAsync(bytes);
+	return { gzipped: compressed.byteLength, size: bytes.byteLength };
 }
 
 function formatDelta(current: number, previous?: number): string {

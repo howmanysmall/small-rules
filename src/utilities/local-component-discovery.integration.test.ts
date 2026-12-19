@@ -1,5 +1,4 @@
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { rm } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
 import nodeProcess from "node:process";
@@ -174,13 +173,13 @@ describe(addLocalComponentImportIdentifiers, () => {
 });
 
 describe(inspectRelativeLocalComponentImport, () => {
-	it("should ignore unresolved relative imports", ({ expect, onTestFinished }) => {
+	it("should ignore unresolved relative imports", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("unresolved-import");
+		const project = await createProjectFixtureAsync("unresolved-import");
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const filename = nodePath.join(project, "src", "screen.tsx");
@@ -201,16 +200,16 @@ describe(inspectRelativeLocalComponentImport, () => {
 		expect(inspection).toStrictEqual(NON_MATCHING_INSPECTION);
 	});
 
-	it("should ignore non-relative import sources", ({ expect, onTestFinished }) => {
+	it("should ignore non-relative import sources", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("non-relative-import", {
+		const project = await createProjectFixtureAsync("non-relative-import", {
 			"src/button.tsx": "export default function Button() { return null; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const bareImportNode = {
@@ -229,16 +228,16 @@ describe(inspectRelativeLocalComponentImport, () => {
 		expect(bareInspection).toStrictEqual(NON_MATCHING_INSPECTION);
 	});
 
-	it("should reject relative imports resolved to non-component extensions", ({ expect, onTestFinished }) => {
+	it("should reject relative imports resolved to non-component extensions", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("json-import", {
+		const project = await createProjectFixtureAsync("json-import", {
 			"src/button.json": '{ "Button": true }\n',
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const node = {
@@ -257,16 +256,16 @@ describe(inspectRelativeLocalComponentImport, () => {
 		expect(inspection).toStrictEqual(NON_MATCHING_INSPECTION);
 	});
 
-	it("should ignore component files inside ignored directories", ({ expect, onTestFinished }) => {
+	it("should ignore component files inside ignored directories", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("ignored-directory", {
+		const project = await createProjectFixtureAsync("ignored-directory", {
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 			"tests/button.tsx": "export default function Button() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const node = {
@@ -285,16 +284,16 @@ describe(inspectRelativeLocalComponentImport, () => {
 		expect(inspection).toStrictEqual(NON_MATCHING_INSPECTION);
 	});
 
-	it("should reject matching files that do not export the component", ({ expect, onTestFinished }) => {
+	it("should reject matching files that do not export the component", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("missing-export", {
+		const project = await createProjectFixtureAsync("missing-export", {
 			"src/button.tsx": "const Button = () => null;\nexport { somethingElse };\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const node = {
@@ -313,16 +312,16 @@ describe(inspectRelativeLocalComponentImport, () => {
 		expect(inspection).toStrictEqual(NON_MATCHING_INSPECTION);
 	});
 
-	it("should reject component files whose basename is not configured", ({ expect, onTestFinished }) => {
+	it("should reject component files whose basename is not configured", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("wrong-basename", {
+		const project = await createProjectFixtureAsync("wrong-basename", {
 			"src/card.tsx": "export default function Button() { return null; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const node = {
@@ -341,16 +340,16 @@ describe(inspectRelativeLocalComponentImport, () => {
 		expect(inspection).toStrictEqual(NON_MATCHING_INSPECTION);
 	});
 
-	it("should reject matching files that never mention the component name", ({ expect, onTestFinished }) => {
+	it("should reject matching files that never mention the component name", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("missing-component-name", {
+		const project = await createProjectFixtureAsync("missing-component-name", {
 			"src/button.tsx": "export default function Link() { return null; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const node = {
@@ -369,16 +368,16 @@ describe(inspectRelativeLocalComponentImport, () => {
 		expect(inspection).toStrictEqual(NON_MATCHING_INSPECTION);
 	});
 
-	it("should reject relative imports resolved to declaration files", ({ expect, onTestFinished }) => {
+	it("should reject relative imports resolved to declaration files", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("declaration-file", {
+		const project = await createProjectFixtureAsync("declaration-file", {
 			"src/button.d.ts": "export default function Button(): null;\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const node = {
@@ -397,16 +396,16 @@ describe(inspectRelativeLocalComponentImport, () => {
 		expect(inspection).toStrictEqual(NON_MATCHING_INSPECTION);
 	});
 
-	it("should report named import style for named component exports", ({ expect, onTestFinished }) => {
+	it("should report named import style for named component exports", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("named-export", {
+		const project = await createProjectFixtureAsync("named-export", {
 			"src/button.tsx": "export function Button() { return null; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const node = {
@@ -425,16 +424,19 @@ describe(inspectRelativeLocalComponentImport, () => {
 		expect(inspection).toStrictEqual({ importStyle: "named", matches: true });
 	});
 
-	it("should require configured markers before matching a local component file", ({ expect, onTestFinished }) => {
+	it("should require configured markers before matching a local component file", async ({
+		expect,
+		onTestFinished,
+	}) => {
 		expect.assertions(2);
 
-		const project = createProjectFixture("markers", {
+		const project = await createProjectFixtureAsync("markers", {
 			"src/button.tsx": "export default function Button() { return <frame />; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const node = {
@@ -471,16 +473,16 @@ describe(inspectRelativeLocalComponentImport, () => {
 		expect(nonMatchingInspection).toStrictEqual(NON_MATCHING_INSPECTION);
 	});
 
-	it("should keep matching after the regex cache evicts older entries", ({ expect, onTestFinished }) => {
+	it("should keep matching after the regex cache evicts older entries", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("regex-cache", {
+		const project = await createProjectFixtureAsync("regex-cache", {
 			"src/button.tsx": "export default function Button() { return null; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const node = {
@@ -512,10 +514,10 @@ describe(inspectRelativeLocalComponentImport, () => {
 });
 
 describe("discoverLocalComponent", () => {
-	it("should return not found when there is no project root", ({ expect, onTestFinished }) => {
+	it("should return not found when there is no project root", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const directory = mkdtempSync(nodePath.join(tmpdir(), "small-rules-local-component-no-root-"));
+		const directory = await mkdtemp(nodePath.join(tmpdir(), "small-rules-local-component-no-root-"));
 
 		const discovery = discoverLocalComponent(
 			nodePath.join(directory, "src", "screen.tsx"),
@@ -527,16 +529,16 @@ describe("discoverLocalComponent", () => {
 		expect(discovery).toStrictEqual({ found: false });
 	});
 
-	it("should return a sibling import source without the file extension", ({ expect, onTestFinished }) => {
+	it("should return a sibling import source without the file extension", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("sibling-component", {
+		const project = await createProjectFixtureAsync("sibling-component", {
 			"src/button.tsx": "export default function Button() { return null; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const discovery = discoverLocalComponent(
@@ -551,18 +553,18 @@ describe("discoverLocalComponent", () => {
 		});
 	});
 
-	it("should ignore indexed component candidates in ignored directories", ({ expect, onTestFinished }) => {
+	it("should ignore indexed component candidates in ignored directories", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("ignored-index-directories", {
+		const project = await createProjectFixtureAsync("ignored-index-directories", {
 			".cache/button.tsx": "export default function Button() { return null; }\n",
 			"src/button.tsx": "export default function Button() { return null; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 			"tests/button.tsx": "export default function Button() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const discovery = discoverLocalComponent(
@@ -576,16 +578,16 @@ describe("discoverLocalComponent", () => {
 		});
 	});
 
-	it("should reuse the cached project file index on repeated discovery", ({ expect, onTestFinished }) => {
+	it("should reuse the cached project file index on repeated discovery", async ({ expect, onTestFinished }) => {
 		expect.assertions(2);
 
-		const project = createProjectFixture("cached-index", {
+		const project = await createProjectFixtureAsync("cached-index", {
 			"src/button.tsx": "export default function Button() { return null; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const sourceFile = nodePath.join(project, "src", "screen.tsx");
@@ -597,16 +599,16 @@ describe("discoverLocalComponent", () => {
 		expect(secondDiscovery).toMatchObject({ found: true, importSource: "./button" });
 	});
 
-	it("should ignore declaration files while indexing project components", ({ expect, onTestFinished }) => {
+	it("should ignore declaration files while indexing project components", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("indexed-declaration-file", {
+		const project = await createProjectFixtureAsync("indexed-declaration-file", {
 			"src/button.d.ts": "export default function Button(): null;\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const discovery = discoverLocalComponent(
@@ -617,16 +619,19 @@ describe("discoverLocalComponent", () => {
 		expect(discovery).toStrictEqual({ found: false });
 	});
 
-	it("should remove a trailing index segment from the discovered import source", ({ expect, onTestFinished }) => {
+	it("should remove a trailing index segment from the discovered import source", async ({
+		expect,
+		onTestFinished,
+	}) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("index-component", {
+		const project = await createProjectFixtureAsync("index-component", {
 			"src/components/button/index.tsx": "export default function Button() { return null; }\n",
 			"src/screens/example.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const discovery = discoverLocalComponent(nodePath.join(project, "src", "screens", "example.tsx"), {
@@ -641,18 +646,18 @@ describe("discoverLocalComponent", () => {
 		});
 	});
 
-	it("should ignore component candidates in gitignored directories", ({ expect, onTestFinished }) => {
+	it("should ignore component candidates in gitignored directories", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("gitignored-directory", {
+		const project = await createProjectFixtureAsync("gitignored-directory", {
 			".gitignore": "generated/\n",
 			"generated/button.tsx": "export default function Button() { return null; }\n",
 			"src/button.tsx": "export default function Button() { return null; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const discovery = discoverLocalComponent(
@@ -663,18 +668,18 @@ describe("discoverLocalComponent", () => {
 		expect(discovery).toMatchObject({ found: true, importSource: "./button" });
 	});
 
-	it("should let a nested gitignore negation re-include a component", ({ expect, onTestFinished }) => {
+	it("should let a nested gitignore negation re-include a component", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("gitignore-negation", {
+		const project = await createProjectFixtureAsync("gitignore-negation", {
 			".gitignore": "button.tsx\n",
 			"src/.gitignore": "!button.tsx\n",
 			"src/button.tsx": "export default function Button() { return null; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const discovery = discoverLocalComponent(
@@ -685,19 +690,19 @@ describe("discoverLocalComponent", () => {
 		expect(discovery).toMatchObject({ found: true, importSource: "./button" });
 	});
 
-	it("should not index symbolic links to component files", ({ expect, onTestFinished }) => {
+	it("should not index symbolic links to component files", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("symlinked-component", {
+		const project = await createProjectFixtureAsync("symlinked-component", {
 			"src/button.tsx": "export default function Button() { return null; }\n",
 			"src/screen.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
-		symlinkSync(nodePath.join(project, "src", "button.tsx"), nodePath.join(project, "src", "alias.tsx"));
+		await symlink(nodePath.join(project, "src", "button.tsx"), nodePath.join(project, "src", "alias.tsx"));
 
 		const discovery = discoverLocalComponent(nodePath.join(project, "src", "screen.tsx"), {
 			componentName: COMPONENT_NAME,
@@ -709,10 +714,10 @@ describe("discoverLocalComponent", () => {
 
 	it.skipIf(CANNOT_REVOKE_DIRECTORY_ACCESS)(
 		"should skip directories it cannot read instead of failing the lint",
-		({ expect, onTestFinished }) => {
+		async ({ expect, onTestFinished }) => {
 			expect.assertions(1);
 
-			const project = createProjectFixture("unreadable-directory", {
+			const project = await createProjectFixtureAsync("unreadable-directory", {
 				"locked/placeholder.txt": "unreadable\n",
 				"src/button.tsx": "export default function Button() { return null; }\n",
 				"src/screen.tsx": "export function Screen() { return null; }\n",
@@ -720,12 +725,12 @@ describe("discoverLocalComponent", () => {
 
 			const lockedDirectory = nodePath.join(project, "locked");
 
-			chmodSync(lockedDirectory, 0o000);
+			await chmod(lockedDirectory, 0o000);
 
-			onTestFinished(() => {
-				chmodSync(lockedDirectory, 0o755);
+			onTestFinished(async () => {
+				await chmod(lockedDirectory, 0o755);
 
-				cleanupProjectFixture(project);
+				await cleanupProjectFixtureAsync(project);
 			});
 
 			const discovery = discoverLocalComponent(
@@ -737,17 +742,17 @@ describe("discoverLocalComponent", () => {
 		},
 	);
 
-	it("should return not found when multiple matching component files exist", ({ expect, onTestFinished }) => {
+	it("should return not found when multiple matching component files exist", async ({ expect, onTestFinished }) => {
 		expect.assertions(1);
 
-		const project = createProjectFixture("ambiguous-component", {
+		const project = await createProjectFixtureAsync("ambiguous-component", {
 			"src/components/button.tsx": "export default function Button() { return null; }\n",
 			"src/fallback/button.tsx": "export default function Button() { return null; }\n",
 			"src/screens/example.tsx": "export function Screen() { return null; }\n",
 		});
 
-		onTestFinished(() => {
-			cleanupProjectFixture(project);
+		onTestFinished(async () => {
+			await cleanupProjectFixtureAsync(project);
 		});
 
 		const discovery = discoverLocalComponent(
@@ -759,8 +764,8 @@ describe("discoverLocalComponent", () => {
 	});
 });
 
-function cleanupProjectFixture(project: string): void {
-	rmSync(project, { force: true, recursive: true });
+async function cleanupProjectFixtureAsync(project: string): Promise<void> {
+	await rm(project, { force: true, recursive: true });
 }
 
 function discoverLocalComponent(sourceFile: string, definition: LocalComponentDefinition): LocalComponentDiscovery {
@@ -774,20 +779,22 @@ function createComponentDefinition(): LocalComponentDefinition {
 	} as const;
 }
 
-function createProjectFixture(name: string, files?: Record<string, string>): string {
-	const project = mkdtempSync(nodePath.join(tmpdir(), `small-rules-local-component-${name}-`));
+async function createProjectFixtureAsync(name: string, files?: Record<string, string>): Promise<string> {
+	const project = await mkdtemp(nodePath.join(tmpdir(), `small-rules-local-component-${name}-`));
 
-	writeFileSync(nodePath.join(project, "package.json"), '{"name":"fixture","type":"module"}\n');
+	await writeFile(nodePath.join(project, "package.json"), '{"name":"fixture","type":"module"}\n');
 
 	const entries = Object.entries(files ?? { "src/screen.tsx": "export {};\n" });
 
-	for (const [relativePath, contents] of entries) {
-		const absolutePath = nodePath.join(project, relativePath);
+	await Promise.all(
+		entries.map(async ([relativePath, contents]) => {
+			const absolutePath = nodePath.join(project, relativePath);
 
-		mkdirSync(nodePath.dirname(absolutePath), { recursive: true });
+			await mkdir(nodePath.dirname(absolutePath), { recursive: true });
 
-		writeFileSync(absolutePath, contents);
-	}
+			await writeFile(absolutePath, contents);
+		}),
+	);
 
 	return project;
 }

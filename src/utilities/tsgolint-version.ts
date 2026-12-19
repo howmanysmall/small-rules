@@ -1,3 +1,4 @@
+// oxlint-disable node/no-sync -- Oxlint rules run synchronously; async fs APIs are not supported.
 import { existsSync, readFileSync } from "node:fs";
 import nodePath from "node:path";
 import { isMaybeReadonlyDictionaryOfStrings, isMaybeString, isUndefined } from "@small-rules/arktype-utilities";
