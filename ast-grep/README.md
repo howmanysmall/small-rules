@@ -13,7 +13,7 @@ Structural searches for TypeScript patterns that plain grep matches unreliably.
 
 The old `mutable-array`, `mutable-set`, and `mutable-map` ast-grep rules matched the _written_ type name and searched the enclosing scope for mutating calls by variable name. Ast-grep has no type information. Those rules missed `T[]` spellings, type aliases, and inferred declarations. They also matched user types that shadow `Set`, and shadowing or aliases could fool them.
 
-[`scripts/check-mutable-collections.ts`](../scripts/check-mutable-collections.ts) replaces them. It drives the `tsrs` checker (`tsrs/async`) and reports a parameter or local variable when:
+[`scripts/check-mutable-collections.ts`](../scripts/check-mutable-collections.ts) replaces them. It drives the `tsrs` checker (`tsrs/async`) and reports an annotated parameter or local variable when:
 
 - its _resolved_ type is the standard library's mutable `Array`, `Set`, or `Map` (tuples and user types named `Set` do not count) and
 - no checker-resolved reference to it mutates it (no `push`/`add`/`set`/`sort`, index writes, or `length` writes) and no reference escapes to code expecting a mutable collection. That includes mutable-typed arguments and return values, plus alias bindings and stored values.
