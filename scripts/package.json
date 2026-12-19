@@ -27,6 +27,7 @@
 		"pretty-ms": "catalog:scripts",
 		"spdx-expression-parse": "catalog:scripts",
 		"tinyexec": "catalog:scripts",
+		"tsrs": "catalog:tooling",
 		"type-fest": "catalog:types",
 		"typescript": "catalog:tooling",
 		"verb-corpus": "catalog:scripts",

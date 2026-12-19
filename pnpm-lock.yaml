@@ -215,6 +215,10 @@ catalogs:
     '@commitlint/types':
       specifier: 21.3.0
       version: 21.3.0
+  default:
+    tsrs:
+      specifier: 7.1.0-rc.5
+      version: 7.1.0-rc.5
   dev:
     confbox:
       specifier: 0.3.2
@@ -1159,6 +1163,9 @@ importers:
       tinyexec:
         specifier: catalog:scripts
         version: 1.5.1
+      tsrs:
+        specifier: 'catalog:'
+        version: 7.1.0-rc.5
       type-fest:
         specifier: catalog:types
         version: 6.0.3
