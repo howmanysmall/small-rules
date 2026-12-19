@@ -11,24 +11,22 @@ Structural searches for TypeScript patterns that plain grep matches unreliably.
 
 ## Mutable collections (tsrs)
 
-The old `mutable-array`, `mutable-set`, and `mutable-map` ast-grep rules matched the _written_ type name and searched the enclosing scope for mutating calls by variable name. Ast-grep has no type information, so those rules missed `T[]` spellings, type aliases, and inferred declarations, matched user types that shadow `Set`, and could be fooled by shadowing and aliases.
+The old `mutable-array`, `mutable-set`, and `mutable-map` ast-grep rules matched the _written_ type name and searched the enclosing scope for mutating calls by variable name. Ast-grep has no type information. Those rules missed `T[]` spellings, type aliases, and inferred declarations. They also matched user types that shadow `Set`, and shadowing or aliases could fool them.
 
-[`scripts/check-mutable-collections.ts`](../scripts/check-mutable-collections.ts) replaces them. It drives the `tsrs` checker (`tsrs/sync`) and reports a parameter or local variable when:
+[`scripts/check-mutable-collections.ts`](../scripts/check-mutable-collections.ts) replaces them. It drives the `tsrs` checker (`tsrs/async`) and reports a parameter or local variable when:
 
-- its _resolved_ type is the standard library's mutable `Array`, `Set`, or `Map` (tuples and user types named `Set` do not count), and
-- no checker-resolved reference to it mutates it — no `push`/`add`/`set`/`sort`/index or `length` writes — and no reference escapes to code expecting a mutable collection: an argument typed mutable, a return, an alias, or a stored value.
+- its _resolved_ type is the standard library's mutable `Array`, `Set`, or `Map` (tuples and user types named `Set` do not count) and
+- no checker-resolved reference to it mutates it (no `push`/`add`/`set`/`sort`, index writes, or `length` writes) and no reference escapes to code expecting a mutable collection. That includes mutable-typed arguments and return values, plus alias bindings and stored values.
 
 Readonly parameters, unsafe escapes, and declarations in body-less signatures (`declare` functions, overloads, interfaces) are not reported. Exported locals are skipped because their other references may live in files this check does not see. Class properties are not checked.
 
-Run it with Node (the `tsrs` sync API needs Node's spawn pipes; Bun's are shaped differently):
-
 ```sh
-node scripts/check-mutable-collections.ts            # whole project from the nearest tsconfig.json
-node scripts/check-mutable-collections.ts src/rules  # one directory
-node scripts/check-mutable-collections.ts --project scripts/tsconfig.json scripts/utilities
+bun run scripts/check-mutable-collections.ts            # whole project from the nearest tsconfig.json
+bun run scripts/check-mutable-collections.ts src/rules  # one directory
+bun run scripts/check-mutable-collections.ts --project scripts/tsconfig.json scripts/utilities
 ```
 
-Each finding prints as `file:line:column Prefer \`ReadonlyArray\` over \`Array\`.`(or the`Set`/`Map`wording), and the exit code is 1 when anything is reported. A solution-style`tsconfig.json`(one with only`references` and no files) is expanded to its referenced projects.
+Each finding prints as `file:line:column Prefer \`ReadonlyArray\` over \`Array\`.(`Set`/`Map` wording), and the exit code is 1 when anything is reported. A solution-style `tsconfig.json` (one with only `references` and no files) is expanded to its referenced projects.
 
 ## Running ast-grep
 
