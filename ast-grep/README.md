@@ -28,6 +28,25 @@ bun run scripts/check-mutable-collections.ts --project scripts/tsconfig.json scr
 
 Each finding prints as `file:line:column Prefer \`ReadonlyArray\` over \`Array\`.(`Set`/`Map` wording), and the exit code is 1 when anything is reported. A solution-style `tsconfig.json` (one with only `references` and no files) is expanded to its referenced projects.
 
+## Aliased imports (tsrs)
+
+[`scripts/check-aliased-imports.ts`](../scripts/check-aliased-imports.ts) reports module specifiers that bypass a tsconfig `paths` alias. It loads a project through `tsrs/async`. The project's wildcard aliases come from its parsed options: `$script-utilities/*` maps to `scripts/utilities/`. The check reports a specifier in two cases:
+
+- The specifier starts with `./` or `../`, the path it points to is inside an aliased directory, and the importing file is outside that directory.
+- The specifier uses an alias and ends in `.ts`, `.tsx`, or another source extension.
+
+Each finding prints the replacement: `Use "$script-utilities/check-mutable-collections" instead of "./utilities/check-mutable-collections.ts".`
+
+Imports inside the same aliased directory stay relative. `scripts/utilities/rule-relations/run.ts` importing `./types` passes, as does a bare package import. Resolution is lexical: the specifier path joined onto the importer's directory. It's not the checker's module resolution, so the finding for an extensionless specifier that points at an `index` file uses its written path.
+
+```sh
+bun run scripts/check-aliased-imports.ts
+bun run scripts/check-aliased-imports.ts scripts/check-licenses.ts
+bun run scripts/check-aliased-imports.ts --project scripts/tsconfig.json scripts/utilities
+```
+
+The exit code is 1 when the check finds anything. A solution-style `tsconfig.json` expands through its project references, as with the mutable-collections check.
+
 ## Running ast-grep
 
 ```sh
