@@ -967,7 +967,7 @@ function reportUnnecessaryDependencies(
 	dependencies: ReadonlyArray<DependencyInfo>,
 	captures: ReadonlyArray<CaptureInfo>,
 	dependenciesArray: ESTree.ArrayExpression,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 	reportUnnecessary: boolean,
 	reportStableDependencies: boolean,
 ): void {
@@ -1013,7 +1013,7 @@ function coversCapture(
 function collectMissingCaptures(
 	captures: ReadonlyArray<CaptureInfo>,
 	dependencies: ReadonlyArray<DependencyInfo>,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 	resolveExpressionDependencies: boolean,
 ): ReadonlyArray<CaptureInfo> {
 	const missingCaptures = new Array<CaptureInfo>();
@@ -1098,7 +1098,7 @@ function reportUnstableDependencies(
 	context: RuleContext,
 	captures: ReadonlyArray<CaptureInfo>,
 	dependencies: ReadonlyArray<DependencyInfo>,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 ): void {
 	for (const capture of getRequiredCaptures(captures, stableHooks)) {
 		const captureName = getRootIdentifierName(capture.node);
