@@ -45,7 +45,9 @@ async function checkAsync(source: string, onTestFinished: OnTestFinished): Promi
 
 	onTestFinished(async () => rm(fixture.directory, { force: true, recursive: true }));
 
-	return (await checkMutableCollectionsAsync({ files: [fixture.source], project: fixture.project })).findings;
+	const { findings } = await checkMutableCollectionsAsync({ files: [fixture.source], project: fixture.project });
+
+	return findings;
 }
 
 const FIXTURE = `export declare function takeMutable(target: Set<string>): void;

@@ -78,7 +78,7 @@ command
 		const format = options.format ?? "default";
 		const files = paths.length === 0 ? undefined : await collectTargetFilesAsync(paths);
 		const result = await checkMutableCollectionsAsync({ files, project: options.project });
-		const findings = result.findings;
+		const { findings } = result;
 		const sourceFiles = [...new Set(findings.map((finding) => finding.file))];
 		const sourceEntries = await Promise.all(
 			sourceFiles.map(async (file) => [file, await readFile(file, "utf8").catch(() => "")] as const),
