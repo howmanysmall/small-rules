@@ -39,7 +39,6 @@ export function getEffectCallback(callExpression: ESTree.CallExpression): Callba
 function walkWorklist(
 	node: ESTree.Node,
 	callback: (child: ESTree.Node) => void,
-
 	pushChildren: (current: ESTree.Node, worklist: Array<ESTree.Node>) => void,
 ): void {
 	const worklist = [node];
