@@ -559,8 +559,8 @@ function isCaptured(variable: Variable): boolean {
 	return variable.defs.some((definition) => getExecutionRoot(definition.name) !== root);
 }
 
-function getVariableUsages(variable: Variable): Array<VariableUsage> {
-	const usages: Array<VariableUsage> = variable.references.map((reference) => ({
+function getVariableUsages(variable: Variable): ReadonlyArray<VariableUsage> {
+	const usages: ReadonlyArray<VariableUsage> = variable.references.map((reference) => ({
 		init: reference.init,
 		isRead: reference.isRead(),
 		isWrite: reference.isWrite(),

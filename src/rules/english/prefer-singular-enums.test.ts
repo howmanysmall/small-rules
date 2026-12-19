@@ -9,12 +9,12 @@ function errorWithName(name: string): RuleTestError {
 	return { message: `Enum name "${name}" should be singular.` };
 }
 
-const regularPluralCases: Array<InvalidRuleCase> = [
+const regularPluralCases: ReadonlyArray<InvalidRuleCase> = [
 	{ code: "enum Commands {Up, Down}", errors: [errorWithName("Commands")] },
 	{ code: "enum Pages {Products, Orders}", errors: [errorWithName("Pages")] },
 ];
 
-const programmingPluralCases: Array<InvalidRuleCase> = [
+const programmingPluralCases: ReadonlyArray<InvalidRuleCase> = [
 	{ code: "enum UserStatuses {}", errors: [errorWithName("UserStatuses")] },
 	{ code: "enum Properties {}", errors: [errorWithName("Properties")] },
 	{ code: "enum Categories {}", errors: [errorWithName("Categories")] },
@@ -26,14 +26,14 @@ const programmingPluralCases: Array<InvalidRuleCase> = [
 	{ code: "enum Keys {}", errors: [errorWithName("Keys")] },
 ];
 
-const acronymPluralCases: Array<InvalidRuleCase> = [
+const acronymPluralCases: ReadonlyArray<InvalidRuleCase> = [
 	{ code: "enum IDs {}", errors: [errorWithName("IDs")] },
 	{ code: "enum URLs {}", errors: [errorWithName("URLs")] },
 	{ code: "enum APIs {}", errors: [errorWithName("APIs")] },
 	{ code: "enum DTOs {}", errors: [errorWithName("DTOs")] },
 ];
 
-const irregularPluralCases: Array<InvalidRuleCase> = [
+const irregularPluralCases: ReadonlyArray<InvalidRuleCase> = [
 	{ code: "enum Feet {Left, Right}", errors: [errorWithName("Feet")] },
 	{ code: "enum People {}", errors: [errorWithName("People")] },
 	{ code: "enum Children {}", errors: [errorWithName("Children")] },
@@ -43,22 +43,22 @@ const irregularPluralCases: Array<InvalidRuleCase> = [
 	{ code: "enum Axes {}", errors: [errorWithName("Axes")] },
 ];
 
-const snakeCasePluralCases: Array<InvalidRuleCase> = [
+const snakeCasePluralCases: ReadonlyArray<InvalidRuleCase> = [
 	{ code: "enum USER_STATUSES {}", errors: [errorWithName("USER_STATUSES")] },
 ];
 
-const allCapsAndLowercaseSPluralCases: Array<InvalidRuleCase> = [
+const allCapsAndLowercaseSPluralCases: ReadonlyArray<InvalidRuleCase> = [
 	{ code: "enum USERS {}", errors: [errorWithName("USERS")] },
 	{ code: "enum UserIDs {}", errors: [errorWithName("UserIDs")] },
 ];
 
-const shortAcronymPluralCases: Array<InvalidRuleCase> = [
+const shortAcronymPluralCases: ReadonlyArray<InvalidRuleCase> = [
 	{ code: "enum USER_IDS {}", errors: [errorWithName("USER_IDS")] },
 	{ code: "enum UserIDS {}", errors: [errorWithName("UserIDS")] },
 	{ code: "enum IDS {}", errors: [errorWithName("IDS")] },
 ];
 
-const singularNameCases: Array<ValidRuleCase> = [
+const singularNameCases: ReadonlyArray<ValidRuleCase> = [
 	{ code: "enum _ {Value}" },
 	{ code: "enum SortOrder {MostRecent, LeastRecent, Newest, Oldest}" },
 	{ code: "enum Command {Up, Down}" },
@@ -74,7 +74,7 @@ const singularNameCases: Array<ValidRuleCase> = [
 	{ code: "enum Species {}" },
 ];
 
-const acronymEndingInSCases: Array<ValidRuleCase> = [
+const acronymEndingInSCases: ReadonlyArray<ValidRuleCase> = [
 	{ code: "enum OS {}" },
 	{ code: "enum TargetOS {}" },
 	{ code: "enum GPS {}" },
