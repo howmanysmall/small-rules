@@ -51,7 +51,7 @@ import { API, getSymbol, isObjectType, ObjectFlags, TypeFlags } from "tsrs/async
 import type {
 	CallExpression,
 	Identifier,
-	type LineAndCharacter,
+	LineAndCharacter,
 	NewExpression,
 	Node,
 	ParameterDeclaration,
