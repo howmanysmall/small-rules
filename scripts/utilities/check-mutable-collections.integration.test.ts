@@ -132,6 +132,12 @@ export function mixedUnion(values: Set<string> | Map<string, number>): boolean {
 	return values instanceof Set;
 }
 
+export function callInferredLocal(): number {
+	const values = ["a", "b"].filter((value) => value.length > 0).toSorted();
+
+	return values.length;
+}
+
 export function inferredLocals(): number {
 	const numbers = [1, 2, 3];
 	const labels = new Set(["a"]);

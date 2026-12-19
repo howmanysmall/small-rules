@@ -351,6 +351,11 @@ function isSkippedDeclaration(declaration: CandidateDeclarationNode, exportedNam
 		);
 	}
 
+	// An unannotated local whose type merely flows out of a call (`.filter()`,
+	// `readdir()`, ...) never had a mutable type chosen for it. Only report
+	// inferred locals initialized with a collection literal or `new`.
+	if (declaration.type === undefined && !isCollectionCreation(declaration.initializer)) return true;
+
 	if (isIdentifier(declaration.name) && exportedNames.has(declaration.name.text)) return true;
 
 	// `export const xs = ...` — the binding is part of the module surface, and
@@ -388,7 +393,7 @@ function doesParameterHaveBody(declaration: ParameterDeclaration): boolean {
 	return false;
 }
 
-function isCollectionCreation(initializer: Node | undefined): boolean {
+function isCollectionCreation(initializer?: Node): boolean {
 	let node = initializer;
 
 	while (node !== undefined && isTransparentWrapper(node)) {
