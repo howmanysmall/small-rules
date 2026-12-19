@@ -439,7 +439,7 @@ function isStableHookValue(
 	init: ESTree.Expression | null,
 	node: ESTree.Node,
 	identifierName: string,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 ): boolean {
 	if (!isCallExpression(init)) return false;
 
@@ -494,7 +494,7 @@ function isStableVariableDefinition(
 	variable: VariableLike,
 	{ node, type }: VariableDefinitionLike,
 	identifierName: string,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 ): boolean {
 	if (STABLE_VALUE_TYPES.has(type)) return true;
 	if (type !== "Variable" || !isVariableDeclarator(node)) return false;
