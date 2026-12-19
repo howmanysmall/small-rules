@@ -907,7 +907,7 @@ function isCallbackFunctionNode(node?: ESTree.Node): node is CallbackFunction {
 
 function getRequiredCaptures(
 	captures: ReadonlyArray<CaptureInfo>,
-	stableHooks: Map<string, StableResult>,
+	stableHooks: ReadonlyMap<string, StableResult>,
 ): ReadonlyArray<CaptureInfo> {
 	return captures.filter(
 		(capture) => capture.forceDependency || !isStableValue(capture.variable, capture.name, stableHooks),
@@ -958,7 +958,7 @@ function getMatchingCapture(captures: ReadonlyArray<CaptureInfo>, dependency: De
 	return captures.find((capture) => arePathsRelated(capture.segments, dependency.segments));
 }
 
-function isStableDependency(capture: CaptureInfo, stableHooks: Map<string, StableResult>): boolean {
+function isStableDependency(capture: CaptureInfo, stableHooks: ReadonlyMap<string, StableResult>): boolean {
 	return !capture.forceDependency && isStableValue(capture.variable, capture.name, stableHooks);
 }
 

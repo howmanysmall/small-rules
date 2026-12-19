@@ -186,7 +186,7 @@ function traverseNode(node: HarnessNode, entries: VisitorEntries): void {
 	}
 }
 
-function getVisitors(map: Map<string, Array<VisitorEntry>>, nodeType: string): ReadonlyArray<VisitorEntry> {
+function getVisitors(map: ReadonlyMap<string, Array<VisitorEntry>>, nodeType: string): ReadonlyArray<VisitorEntry> {
 	return [...(map.get(nodeType) ?? []), ...(map.get("*") ?? [])];
 }
 
