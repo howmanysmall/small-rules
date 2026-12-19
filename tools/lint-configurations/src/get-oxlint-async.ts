@@ -265,7 +265,7 @@ export async function getOxlintAsync({
 				"no-underscore-dangle": "off",
 				"node-js/prefer-global/buffer": "off",
 				"node/callback-return": "off",
-				"node/no-sync": "off",
+				"node/no-sync": ["error", {}],
 				"node/no-top-level-await": "off",
 				"object-shorthand": ["error"],
 				"one-var": "off",
