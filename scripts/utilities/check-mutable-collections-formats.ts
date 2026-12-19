@@ -1,5 +1,5 @@
 import nodePath from "node:path";
-import { blue, cyan, magenta, red, underline } from "ansis";
+import { blue, bold, cyan, magenta, red } from "ansis";
 
 import type { MutableCollectionFinding, MutableCollectionRule } from "./check-mutable-collections";
 
@@ -285,8 +285,8 @@ function formatDiagnostic(
 	source: string | undefined,
 	options: FormatOptions,
 ): string {
-	const title = `  ${red("×")} ${underline.red(finding.rule)}: ${red(finding.message)}`;
-	const location = `[${blue(toDisplayPath(finding.file, options))}:${finding.line}:${finding.column}]`;
+	const title = `  ${red.bold("×")} ${red.bold.underline(finding.rule)}: ${red.bold(finding.message)}`;
+	const location = `[${blue.bold(toDisplayPath(finding.file, options))}:${finding.line}:${finding.column}]`;
 
 	if (source === undefined) return `${title}\n    ┌─${location}`;
 
@@ -308,7 +308,7 @@ function formatDiagnostic(
 	const pad = " ".repeat(width);
 	const expandedCurrent = expandTabs(current);
 	const prefixWidth = expandTabs(current.slice(0, finding.column - 1)).length;
-	const underlineText = magenta("─".repeat(Math.max(1, finding.length)));
+	const underlineText = magenta.bold("─".repeat(Math.max(1, finding.length)));
 	const snippet = [`${pad} ┌─${location}`];
 
 	if (previous !== undefined) {
@@ -339,7 +339,7 @@ function formatDefault(
 			.map((finding) => formatDiagnostic(finding, sources.get(finding.file), options))
 			.join("\n\n");
 
-		return `check-mutable-collections  ${cyan.underline(toDisplayPath(group.file, options))}\n\n${diagnostics}`;
+		return `${bold("check-mutable-collections")}  ${cyan.bold.underline(toDisplayPath(group.file, options))}\n\n${diagnostics}`;
 	});
 	const plural = findings.length === 1 ? "" : "s";
 	const footerLines = [`Found ${findings.length} warning${plural} and 0 errors.`];

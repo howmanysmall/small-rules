@@ -182,12 +182,16 @@ describe("check-mutable-collections", () => {
 		]);
 
 		expect(
-			findings.some(({ message }) => message.startsWith("Prefer `ReadonlyArray` over `Array` for `values`")),
+			findings.some(({ message }) =>
+				message.startsWith("Prefer `ReadonlyArray` over the outermost `Array` in the type of `values`"),
+			),
 		).toBe(true);
 
-		expect(findings.some(({ message }) => message.startsWith("Prefer `ReadonlySet` over `Set` for `values`"))).toBe(
-			true,
-		);
+		expect(
+			findings.some(({ message }) =>
+				message.startsWith("Prefer `ReadonlySet` over the outermost `Set` in the type of `values`"),
+			),
+		).toBe(true);
 	});
 
 	it("should report an annotated local that is only read, at its declaration name", async ({
@@ -204,10 +208,12 @@ describe("check-mutable-collections", () => {
 		expect(findings).toStrictEqual([
 			expect.objectContaining({
 				name: "numbers",
-				column: 8,
+				column: 17,
 				kind: "Array",
+				length: 5,
 				line: 2,
-				message: "Prefer `ReadonlyArray` over `Array` for `numbers` (`number[]`).",
+				message:
+					"Prefer `ReadonlyArray` over the outermost `Array` in the type of `numbers` (`Array<number>`).",
 			}),
 		]);
 	});

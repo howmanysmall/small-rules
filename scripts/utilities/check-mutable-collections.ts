@@ -51,6 +51,7 @@ import { API, getSymbol, isObjectType, ObjectFlags, TypeFlags } from "tsrs/async
 import type {
 	CallExpression,
 	Identifier,
+	type LineAndCharacter,
 	NewExpression,
 	Node,
 	ParameterDeclaration,
@@ -350,7 +351,9 @@ async function toCandidateAsync(
 
 	if (kind === undefined) return undefined;
 
-	const typeText = await project.checker.typeToString(type);
+	const annotationText = declaration.type?.getText(declaration.getSourceFile());
+	const resolvedText = await project.checker.typeToString(type);
+	const typeText = annotationText?.includes(kind) === true ? annotationText : resolvedText;
 
 	return { declaration, kind, nameNode: declaration.name, typeText };
 }
@@ -412,17 +415,46 @@ function doesParameterHaveBody(declaration: ParameterDeclaration): boolean {
 	return false;
 }
 
+interface FindingSpan {
+	readonly column: number;
+	readonly length: number;
+}
+
+function typeSpanOnNameLine(
+	candidate: CandidateDeclaration,
+	sourceFile: SourceFile,
+	namePosition: LineAndCharacter,
+): FindingSpan | undefined {
+	const typeNode = candidate.declaration.type;
+
+	if (typeNode === undefined) return undefined;
+
+	const typePosition = sourceFile.getLineAndCharacterOfPosition(typeNode.getStart(sourceFile));
+
+	if (typePosition.line !== namePosition.line) return undefined;
+
+	const text = typeNode.getText(sourceFile);
+	const newlineIndex = text.indexOf("\n");
+	const firstLineLength = newlineIndex === -1 ? text.length : newlineIndex;
+
+	return {
+		column: typePosition.character + 1,
+		length: text.startsWith(candidate.kind) ? candidate.kind.length : firstLineLength,
+	};
+}
+
 function toFinding(candidate: CandidateDeclaration, sourceFile: SourceFile): MutableCollectionFinding {
 	const position = sourceFile.getLineAndCharacterOfPosition(candidate.nameNode.getStart(sourceFile));
+	const span = typeSpanOnNameLine(candidate, sourceFile, position);
 
 	return {
 		name: candidate.nameNode.text,
-		column: position.character + 1,
+		column: span?.column ?? position.character + 1,
 		file: sourceFile.fileName,
 		kind: candidate.kind,
-		length: candidate.nameNode.text.length,
+		length: span?.length ?? candidate.nameNode.text.length,
 		line: position.line + 1,
-		message: `Prefer \`${READONLY_NAMES[candidate.kind]}\` over \`${candidate.kind}\` for \`${candidate.nameNode.text}\` (\`${candidate.typeText}\`).`,
+		message: `Prefer \`${READONLY_NAMES[candidate.kind]}\` over the outermost \`${candidate.kind}\` in the type of \`${candidate.nameNode.text}\` (\`${candidate.typeText}\`).`,
 		rule: RULES[candidate.kind],
 	};
 }
