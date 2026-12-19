@@ -169,6 +169,7 @@
 		"react-doctor": "catalog:lint",
 		"sfw": "catalog:tooling",
 		"skills": "catalog:tooling",
+		"tinyexec": "catalog:scripts",
 		"tsdown": "catalog:build",
 		"tsrs": "catalog:tooling",
 		"turbo": "catalog:tooling",
