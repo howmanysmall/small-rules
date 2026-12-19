@@ -296,7 +296,7 @@ interface MergeablePair {
 	readonly rightIndex: number;
 }
 
-function findFirstMergeablePair(coveredPaths: Array<ReadonlyArray<BranchStep>>): MergeablePair | undefined {
+function findFirstMergeablePair(coveredPaths: ReadonlyArray<ReadonlyArray<BranchStep>>): MergeablePair | undefined {
 	for (const [leftIndex, left] of coveredPaths.entries()) {
 		for (const [rightIndex, right] of coveredPaths.entries()) {
 			if (rightIndex <= leftIndex) continue;

@@ -582,7 +582,7 @@ const requirePairedCalls = createRule("require-paired-calls", "general", {
 		}
 
 		function reportNewOpenersInBranches(
-			originalStack: Array<OpenerStackEntry>,
+			originalStack: ReadonlyArray<OpenerStackEntry>,
 			branches: Array<Array<OpenerStackEntry>>,
 		): void {
 			for (const branchStack of branches) {
