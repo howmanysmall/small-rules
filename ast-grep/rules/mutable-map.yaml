@@ -1,0 +1,124 @@
+---
+id: mutable-map
+language: ts
+message: Prefer `ReadonlyMap` over `Map`.
+severity: warning
+
+rule:
+  any:
+    - all:
+        - has:
+            field: pattern
+            pattern: $PARAM
+            stopBy: end
+        - has:
+            field: type
+            has:
+              has:
+                field: name
+                regex: ^Map$
+              kind: generic_type
+              stopBy: end
+            kind: type_annotation
+            stopBy: end
+        - not:
+            inside:
+              any:
+                - kind: function_declaration
+                - kind: method_definition
+                - kind: arrow_function
+                - kind: function_expression
+              has:
+                any:
+                  - pattern: $PARAM.set($$$)
+                  - pattern: $PARAM?.set($$$)
+                  - pattern: $PARAM.delete($$$)
+                  - pattern: $PARAM?.delete($$$)
+                  - pattern: $PARAM.clear($$$)
+                  - pattern: $PARAM?.clear($$$)
+                  - pattern: "$PARAM[$INDEX] = $VALUE"
+                  - pattern: $PARAM.length = $VALUE
+                stopBy: end
+              stopBy:
+                any:
+                  - kind: function_declaration
+                  - kind: method_definition
+                  - kind: arrow_function
+                  - kind: function_expression
+      kind: required_parameter
+    - all:
+        - has:
+            field: pattern
+            pattern: $PARAM
+            stopBy: end
+        - has:
+            field: type
+            has:
+              has:
+                field: name
+                regex: ^Map$
+              kind: generic_type
+              stopBy: end
+            kind: type_annotation
+            stopBy: end
+        - not:
+            inside:
+              any:
+                - kind: function_declaration
+                - kind: method_definition
+                - kind: arrow_function
+                - kind: function_expression
+              has:
+                any:
+                  - pattern: $PARAM.set($$$)
+                  - pattern: $PARAM?.set($$$)
+                  - pattern: $PARAM.delete($$$)
+                  - pattern: $PARAM?.delete($$$)
+                  - pattern: $PARAM.clear($$$)
+                  - pattern: $PARAM?.clear($$$)
+                  - pattern: "$PARAM[$INDEX] = $VALUE"
+                  - pattern: $PARAM.length = $VALUE
+                stopBy: end
+              stopBy:
+                any:
+                  - kind: function_declaration
+                  - kind: method_definition
+                  - kind: arrow_function
+                  - kind: function_expression
+      kind: optional_parameter
+    - all:
+        - has:
+            field: name
+            pattern: $LOCAL
+            stopBy: end
+        - has:
+            field: type
+            has:
+              has:
+                field: name
+                regex: ^Map$
+              kind: generic_type
+              stopBy: end
+            kind: type_annotation
+            stopBy: end
+        - not:
+            inside:
+              any:
+                - kind: statement_block
+                - kind: program
+              has:
+                any:
+                  - pattern: $LOCAL.set($$$)
+                  - pattern: $LOCAL?.set($$$)
+                  - pattern: $LOCAL.delete($$$)
+                  - pattern: $LOCAL?.delete($$$)
+                  - pattern: $LOCAL.clear($$$)
+                  - pattern: $LOCAL?.clear($$$)
+                  - pattern: "$LOCAL[$INDEX] = $VALUE"
+                  - pattern: $LOCAL.length = $VALUE
+                stopBy: end
+              stopBy:
+                any:
+                  - kind: statement_block
+                  - kind: program
+      kind: variable_declarator
