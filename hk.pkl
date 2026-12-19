@@ -1,9 +1,9 @@
 // hk configuration - https://hk.jdx.dev/
-amends "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Config.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Builtins.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
 
-min_hk_version = "2.16.0"
+min_hk_version = "2.18.0"
 jobs = 2
 fail_fast = true
 
@@ -38,7 +38,7 @@ local ASTRO_FILES = List("**/*.astro")
 local MARKDOWN_FILES = List("**/*.{md,markdown,mdx}")
 local WORKFLOW_FILES = List(".github/workflows/**/*.{yml,yaml}")
 local ACTION_FILES = WORKFLOW_FILES + List(".github/actions/**/action.{yml,yaml}")
-local JACTIONLINT_SARIF = List("jactionlint", "--online", "--format", "sarif", "{{files}}")
+local ARBITRE_SARIF = List("arbitre", "--online", "--format", "sarif", "{{files}}")
 local GENERATED_DATA =
   List(
     "**/*-lock.{json,yaml}",
@@ -195,23 +195,23 @@ local fileChecks = new Mapping<String, Step> {
       }
     }
   }
-  ["jactionlint"] = (Builtins.jactionlint) {
+  ["arbitre"] = (Builtins.arbitre) {
     glob = ACTION_FILES + List(".github/dependabot.yml")
     batch = false
     diagnostic_format = "sarif"
-    check = (Builtins.jactionlint.check) {
+    check = (Builtins.arbitre.check) {
       command = new Command {
-        argv = JACTIONLINT_SARIF
+        argv = ARBITRE_SARIF
       }
     }
-    check_diff = (Builtins.jactionlint.check) {
+    check_diff = (Builtins.arbitre.check) {
       command = new Command {
-        argv = List("hk", "util", "sarif-diff", "--") + JACTIONLINT_SARIF
+        argv = List("hk", "util", "sarif-diff", "--") + ARBITRE_SARIF
       }
     }
     fix = new CommandSpec {
       command = new Command {
-        argv = List("jactionlint", "--online", "--fix", "{{files}}")
+        argv = List("arbitre", "--online", "--fix", "{{files}}")
       }
       effect = "write"
     }

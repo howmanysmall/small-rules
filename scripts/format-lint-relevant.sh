@@ -2,77 +2,77 @@
 
 set -euo pipefail
 
-repositoryRoot="$(git rev-parse --show-toplevel 2> /dev/null || pwd)"
+repositoryRoot="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 cd "$repositoryRoot"
 
 ecmaFiles=()
 shellFiles=()
 tomlFiles=()
 markdownFiles=()
-jactionlintFiles=()
+arbitreFiles=()
 pinactFiles=()
 wasWorkspaceChanged=false
 
 isShellFile() {
 	case "$1" in
-		*.sh | *.bash | *.ksh | *.dash | *.zsh)
-			return 0
-			;;
+	*.sh | *.bash | *.ksh | *.dash | *.zsh)
+		return 0
+		;;
 	esac
 
-	IFS= read -r firstLine < "$1" || true
+	IFS= read -r firstLine <"$1" || true
 	case "$firstLine" in
-		'#!'*'/bash'* | '#!'*'/sh'* | '#!'*'/zsh'* | '#!'*'/ksh'* | '#!'*'/dash'*)
-			return 0
-			;;
-		*)
-			return 1
-			;;
+	'#!'*'/bash'* | '#!'*'/sh'* | '#!'*'/zsh'* | '#!'*'/ksh'* | '#!'*'/dash'*)
+		return 0
+		;;
+	*)
+		return 1
+		;;
 	esac
 }
 
 statusFile="$(mktemp)"
 trap 'rm -f "$statusFile"' EXIT
-git status --porcelain=v1 -z --untracked-files=all > "$statusFile"
+git status --porcelain=v1 -z --untracked-files=all >"$statusFile"
 
 while IFS= read -r -d '' record; do
 	status="${record:0:2}"
 	path="${record:3}"
 
 	case "$status" in
-		*R* | *C*)
-			IFS= read -r -d ''
-			;;
+	*R* | *C*)
+		IFS= read -r -d ''
+		;;
 	esac
 
 	[[ -z "$path" || ! -f "$path" ]] && continue
 
 	case "$path" in
-		*.js | *.jsx | *.ts | *.tsx | *.mjs | *.cjs | *.mts | *.cts | *.astro)
-			ecmaFiles+=("$path")
-			;;
-		*.toml)
-			tomlFiles+=("$path")
-			;;
-		*.md | *.markdown | *.mdx)
-			markdownFiles+=("$path")
-			;;
-		.github/workflows/*.yml | .github/workflows/*.yaml | .github/actions/*/action.yml | .github/actions/*/action.yaml)
-			jactionlintFiles+=("$path")
-			pinactFiles+=("$path")
-			;;
-		.github/dependabot.yml)
-			jactionlintFiles+=("$path")
-			;;
-		package.json | pnpm-workspace.yaml)
-			wasWorkspaceChanged=true
-			;;
+	*.js | *.jsx | *.ts | *.tsx | *.mjs | *.cjs | *.mts | *.cts | *.astro)
+		ecmaFiles+=("$path")
+		;;
+	*.toml)
+		tomlFiles+=("$path")
+		;;
+	*.md | *.markdown | *.mdx)
+		markdownFiles+=("$path")
+		;;
+	.github/workflows/*.yml | .github/workflows/*.yaml | .github/actions/*/action.yml | .github/actions/*/action.yaml)
+		arbitreFiles+=("$path")
+		pinactFiles+=("$path")
+		;;
+	.github/dependabot.yml)
+		arbitreFiles+=("$path")
+		;;
+	package.json | pnpm-workspace.yaml)
+		wasWorkspaceChanged=true
+		;;
 	esac
 
 	if isShellFile "$path"; then
 		shellFiles+=("$path")
 	fi
-done < "$statusFile"
+done <"$statusFile"
 
 if [[ ${#ecmaFiles[@]} -gt 0 ]]; then
 	node --run format -- "${ecmaFiles[@]}"
@@ -101,8 +101,8 @@ if [[ ${#markdownFiles[@]} -gt 0 ]]; then
 	rumdl fmt "${markdownFiles[@]}"
 fi
 
-if [[ ${#jactionlintFiles[@]} -gt 0 ]]; then
-	jactionlint --fix "${jactionlintFiles[@]}"
+if [[ ${#arbitreFiles[@]} -gt 0 ]]; then
+	arbitre --fix "${arbitreFiles[@]}"
 fi
 
 if [[ ${#pinactFiles[@]} -gt 0 ]]; then
