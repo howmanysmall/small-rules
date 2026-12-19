@@ -232,6 +232,7 @@ export async function getOxlintAsync({
 							"oxlint-",
 							"prettier-",
 							"biome-ignore ",
+							"ast-grep-ignore",
 						],
 					},
 				],

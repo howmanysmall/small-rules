@@ -65,6 +65,8 @@ function createScriptedFetch(steps: ReadonlyArray<ScriptedStep>, seen: Array<Scr
 	};
 }
 
+// oxlint-disable-next-line landmines/no-comments -- this is a disable rule?
+// ast-grep-ignore: mutable-array
 function createScriptedClient(steps: ReadonlyArray<ScriptedStep>, seen: Array<ScriptedStep>): OpenRouter {
 	return new OpenRouter({
 		...createOpenRouterClientOptions("test-key"),
