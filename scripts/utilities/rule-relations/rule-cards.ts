@@ -120,9 +120,7 @@ export async function buildRuleCardsAsync(): Promise<ReadonlyMap<RuleName, RuleC
 	const entries = ruleManifest.categories.flatMap((category) =>
 		category.rules.map((entry) => ({ name: entry.name, category: category.key })),
 	);
-	const builtCards = await Promise.all(
-		entries.map(async ({ name, category }) => buildRuleCardAsync(category, name)),
-	);
+	const builtCards = await Promise.all(entries.map(async ({ name, category }) => buildRuleCardAsync(category, name)));
 
 	const cards = new Map<RuleName, RuleCard>();
 	for (const card of builtCards) {

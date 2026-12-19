@@ -558,9 +558,7 @@ export async function regenerateRelationsAsync(options: RegenerateOptions): Prom
 	return { edges, judgments, resolutions: resolved.resolutions, reviews };
 }
 
-export async function readGeneratedEdgesAsync(
-	relativePath: string,
-): Promise<ReadonlyArray<GeneratedEdge>> {
+export async function readGeneratedEdgesAsync(relativePath: string): Promise<ReadonlyArray<GeneratedEdge>> {
 	const sourceText = await readRepositoryFileAsync(relativePath);
 	if (sourceText.length === 0) {
 		throw new Error(`Missing relation document "${relativePath}".`);
