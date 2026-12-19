@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 
-import { readdirSync, statSync } from "node:fs";
+import { readdir, stat } from "node:fs/promises";
 import nodePath from "node:path";
 import { cwd, exit } from "node:process";
 
@@ -16,26 +16,30 @@ const { command, log } = createScriptCommand(
 
 const SOURCE_EXTENSIONS: ReadonlySet<string> = new Set([".cts", ".mts", ".ts", ".tsx"]);
 
-function collectTargetFiles(paths: ReadonlyArray<string>): Array<string> {
-	const files = new Array<string>();
+async function collectTargetFilesAsync(paths: ReadonlyArray<string>): Promise<Array<string>> {
+	const perPath = await Promise.all(
+		paths.map(async (path) => {
+			const absolute = nodePath.resolve(path);
+			const stats = await stat(absolute);
 
-	for (const path of paths) {
-		const absolute = nodePath.resolve(path);
-		const stat = statSync(absolute);
+			if (stats.isFile()) {
+				return [absolute];
+			}
 
-		if (stat.isFile()) {
-			files.push(absolute);
-			continue;
-		}
+			const files = new Array<string>();
 
-		collectDirectoryFiles(absolute, files);
-	}
+			await collectDirectoryFilesAsync(absolute, files);
 
-	return files;
+			return files;
+		}),
+	);
+
+	return perPath.flat();
 }
 
-function collectDirectoryFiles(directory: string, files: Array<string>): void {
-	const entries = readdirSync(directory, { withFileTypes: true });
+async function collectDirectoryFilesAsync(directory: string, files: Array<string>): Promise<void> {
+	const entries = await readdir(directory, { withFileTypes: true });
+	const directories = new Array<string>();
 
 	for (const entry of entries) {
 		if (entry.name === "node_modules" || entry.name === ".git") continue;
@@ -43,7 +47,7 @@ function collectDirectoryFiles(directory: string, files: Array<string>): void {
 		const entryPath = nodePath.join(directory, entry.name);
 
 		if (entry.isDirectory()) {
-			collectDirectoryFiles(entryPath, files);
+			directories.push(entryPath);
 		} else if (
 			entry.isFile() &&
 			SOURCE_EXTENSIONS.has(nodePath.extname(entry.name)) &&
@@ -52,6 +56,8 @@ function collectDirectoryFiles(directory: string, files: Array<string>): void {
 			files.push(entryPath);
 		}
 	}
+
+	await Promise.all(directories.map(async (subdir) => collectDirectoryFilesAsync(subdir, files)));
 }
 
 function printFindings(findings: ReadonlyArray<MutableCollectionFinding>): void {
@@ -68,7 +74,7 @@ command
 	.example("Check specific files", "bun run scripts/check-mutable-collections.ts scripts/utilities")
 	.example("Check a whole project", "bun run scripts/check-mutable-collections.ts --project scripts/tsconfig.json")
 	.action(async (options, ...paths): Promise<void> => {
-		const files = paths.length === 0 ? undefined : collectTargetFiles(paths);
+		const files = paths.length === 0 ? undefined : await collectTargetFilesAsync(paths);
 		const findings = await checkMutableCollectionsAsync({ files, project: options.project });
 
 		printFindings(findings);

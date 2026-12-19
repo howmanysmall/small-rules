@@ -1,4 +1,4 @@
-import { existsSync, realpathSync } from "node:fs";
+import { access, realpath } from "node:fs/promises";
 import nodePath from "node:path";
 import process from "node:process";
 import { SyntaxKind } from "tsrs/ast";
@@ -127,8 +127,8 @@ interface CandidateDeclaration {
 export async function checkMutableCollectionsAsync(
 	options: CheckMutableCollectionsOptions,
 ): Promise<Array<MutableCollectionFinding>> {
-	const projectPath = resolveProjectPath(options);
-	const targetFiles = resolveTargetFiles(options.files);
+	const projectPath = await resolveProjectPathAsync(options);
+	const targetFiles = await resolveTargetFilesAsync(options.files);
 	const api = new API();
 
 	try {
@@ -158,43 +158,59 @@ function compareFindings(a: MutableCollectionFinding, b: MutableCollectionFindin
 	return a.column - b.column;
 }
 
-function resolveTargetFiles(files?: ReadonlyArray<string>): ReadonlySet<string> | undefined {
+async function resolveTargetFilesAsync(files?: ReadonlyArray<string>): Promise<ReadonlySet<string> | undefined> {
 	if (files === undefined || files.length === 0) return undefined;
 
-	return new Set(files.map((file) => toCanonicalPath(file)));
+	return new Set(await Promise.all(files.map(async (file) => toCanonicalPathAsync(file))));
 }
 
-function toCanonicalPath(file: string): string {
+async function toCanonicalPathAsync(file: string): Promise<string> {
 	const absolute = nodePath.resolve(file);
 
-	return existsSync(absolute) ? realpathSync(absolute) : absolute;
+	return realpath(absolute).catch(() => absolute);
 }
 
-function resolveProjectPath(options: CheckMutableCollectionsOptions): string {
-	if (options.project !== undefined) return toCanonicalPath(options.project);
+async function resolveProjectPathAsync(options: CheckMutableCollectionsOptions): Promise<string> {
+	if (options.project !== undefined) return toCanonicalPathAsync(options.project);
 
 	const firstFile = options.files?.[0];
 	const startDirectory = firstFile === undefined ? process.cwd() : nodePath.dirname(nodePath.resolve(firstFile));
 
-	return findTsconfig(startDirectory);
+	return findTsconfigAsync(startDirectory);
 }
 
-function findTsconfig(startDirectory: string): string {
+async function doesFileExistAsync(filePath: string): Promise<boolean> {
+	try {
+		await access(filePath);
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+function collectCandidateAncestors(startDirectory: string): Array<string> {
+	const candidates = new Array<string>();
 	let directory = startDirectory;
 
 	while (true) {
-		const candidate = nodePath.join(directory, "tsconfig.json");
-
-		if (existsSync(candidate)) return candidate;
+		candidates.push(nodePath.join(directory, "tsconfig.json"));
 
 		const parent = nodePath.dirname(directory);
 
-		if (parent === directory) {
-			throw new Error(`No tsconfig.json found at or above ${startDirectory}. Pass --project to choose one.`);
-		}
+		if (parent === directory) return candidates;
 
 		directory = parent;
 	}
+}
+
+async function findTsconfigAsync(startDirectory: string): Promise<string> {
+	const candidates = collectCandidateAncestors(startDirectory);
+	const exists = await Promise.all(candidates.map(async (candidate) => doesFileExistAsync(candidate)));
+	const found = candidates[exists.indexOf(true)];
+
+	if (found !== undefined) return found;
+
+	throw new Error(`No tsconfig.json found at or above ${startDirectory}. Pass --project to choose one.`);
 }
 
 async function loadProjectsAsync(api: API, projectPath: string): Promise<Array<Project>> {
@@ -229,11 +245,12 @@ async function findInProjectAsync(
 	seenFiles: Set<string>,
 ): Promise<Array<MutableCollectionFinding>> {
 	const fileNames = await project.program.getSourceFileNames();
+	const canonicalNames = await Promise.all(
+		fileNames.map(async (fileName) => ({ canonical: await toCanonicalPathAsync(fileName), fileName })),
+	);
 	const targetNames = new Array<string>();
 
-	for (const fileName of fileNames) {
-		const canonical = toCanonicalPath(fileName);
-
+	for (const { canonical, fileName } of canonicalNames) {
 		if (targetFiles !== undefined && !targetFiles.has(canonical)) continue;
 
 		if (seenFiles.has(canonical) || isExcludedFile(canonical)) continue;
@@ -503,26 +520,28 @@ function isTransparentWrapper(node: Node): boolean {
 	);
 }
 
-function isWriteThrough(access: Node): boolean {
-	const grandparent = access.parent;
+function isWriteThrough(propertyAccess: Node): boolean {
+	const grandparent = propertyAccess.parent;
 
 	return (
 		isBinaryExpression(grandparent) &&
 		ASSIGNMENT_OPERATORS.has(grandparent.operatorToken.kind) &&
-		grandparent.left === access
+		grandparent.left === propertyAccess
 	);
 }
 
-function propertyAccessMutates(access: Node, kind: CollectionKind): boolean {
+function propertyAccessMutates(propertyAccess: Node, kind: CollectionKind): boolean {
 	return (
-		!isPropertyAccessExpression(access) || isWriteThrough(access) || MUTATING_METHODS[kind].has(access.name.text)
+		!isPropertyAccessExpression(propertyAccess) ||
+		isWriteThrough(propertyAccess) ||
+		MUTATING_METHODS[kind].has(propertyAccess.name.text)
 	);
 }
 
-function doesElementAccessMutate(access: Node): boolean {
-	if (!isElementAccessExpression(access) || isWriteThrough(access)) return true;
+function doesElementAccessMutate(propertyAccess: Node): boolean {
+	if (!isElementAccessExpression(propertyAccess) || isWriteThrough(propertyAccess)) return true;
 
-	const grandparent = access.parent;
+	const grandparent = propertyAccess.parent;
 
 	if (isDeleteExpression(grandparent)) return true;
 
