@@ -388,6 +388,16 @@ function doesParameterHaveBody(declaration: ParameterDeclaration): boolean {
 	return false;
 }
 
+function isCollectionCreation(initializer: Node | undefined): boolean {
+	let node = initializer;
+
+	while (node !== undefined && isTransparentWrapper(node)) {
+		node = node.parent;
+	}
+
+	return node !== undefined && (isArrayLiteralExpression(node) || isNewExpression(node));
+}
+
 function toFinding(candidate: CandidateDeclaration, sourceFile: SourceFile): MutableCollectionFinding {
 	const position = sourceFile.getLineAndCharacterOfPosition(candidate.nameNode.getStart(sourceFile));
 
