@@ -150,9 +150,14 @@ interface CandidateDeclaration {
 	readonly typeText: string;
 }
 
+export interface CheckMutableCollectionsResult {
+	readonly filesChecked: number;
+	readonly findings: Array<MutableCollectionFinding>;
+}
+
 export async function checkMutableCollectionsAsync(
 	options: CheckMutableCollectionsOptions,
-): Promise<Array<MutableCollectionFinding>> {
+): Promise<CheckMutableCollectionsResult> {
 	const projectPath = await resolveProjectPathAsync(options);
 	const targetFiles = await resolveTargetFilesAsync(options.files);
 	const api = new API();
@@ -166,11 +171,17 @@ export async function checkMutableCollectionsAsync(
 			projects.map(async (project) => findInProjectAsync(project, targetFiles, seenFiles)),
 		);
 
-		for (const finding of perProject.flat()) {
-			findings.push(finding);
+		let filesChecked = 0;
+
+		for (const result of perProject) {
+			filesChecked += result.filesChecked;
+
+			for (const finding of result.findings) {
+				findings.push(finding);
+			}
 		}
 
-		return findings.toSorted(compareFindings);
+		return { filesChecked, findings: findings.toSorted(compareFindings) };
 	} finally {
 		await api.close();
 	}
@@ -269,7 +280,7 @@ async function findInProjectAsync(
 	project: Project,
 	targetFiles: ReadonlySet<string> | undefined,
 	seenFiles: Set<string>,
-): Promise<Array<MutableCollectionFinding>> {
+): Promise<CheckMutableCollectionsResult> {
 	const fileNames = await project.program.getSourceFileNames();
 	const canonicalNames = await Promise.all(
 		fileNames.map(async (fileName) => ({ canonical: await toCanonicalPathAsync(fileName), fileName })),
@@ -287,7 +298,7 @@ async function findInProjectAsync(
 
 	const perFile = await Promise.all(targetNames.map(async (fileName) => findInFileAsync(fileName, project)));
 
-	return perFile.flat();
+	return { filesChecked: targetNames.length, findings: perFile.flat() };
 }
 
 async function findInFileAsync(fileName: string, project: Project): Promise<Array<MutableCollectionFinding>> {

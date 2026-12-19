@@ -115,7 +115,7 @@ function formatAgent(findings: ReadonlyArray<MutableCollectionFinding>, options:
 
 	const lines = findings.map(
 		(finding) =>
-			`${toDisplayPath(finding.file, options)}:${finding.line}:${finding.column}: warning ${finding.rule}: ${finding.message}`,
+			`${toDisplayPath(finding.file, options)}:${finding.line}:${finding.column}: ${finding.rule}: ${finding.message}`,
 	);
 
 	return `${lines.join("\n")}\n`;
@@ -264,16 +264,14 @@ function formatStylish(findings: ReadonlyArray<MutableCollectionFinding>, option
 			positionWidth = Math.max(positionWidth, row.position.length);
 		}
 
-		const lines = rows.map(
-			(row) => `  ${row.position.padEnd(positionWidth)}  warning  ${row.message}  ${row.rule}`,
-		);
+		const lines = rows.map((row) => `  ${row.position.padEnd(positionWidth)}  ${row.message}  ${row.rule}`);
 
 		return `${toDisplayPath(group.file, options)}\n${lines.join("\n")}`;
 	});
 
 	const plural = findings.length === 1 ? "" : "s";
 
-	return `${sections.join("\n\n")}\n\n✖ ${findings.length} problem${plural} (0 errors, ${findings.length} warning${plural})\n`;
+	return `${sections.join("\n\n")}\n\n✖ ${findings.length} finding${plural}.\n`;
 }
 
 function expandTabs(line: string): string {
@@ -341,8 +339,9 @@ function formatDefault(
 
 		return `${bold("check-mutable-collections")}  ${cyan.bold.underline(toDisplayPath(group.file, options))}\n\n${diagnostics}`;
 	});
-	const plural = findings.length === 1 ? "" : "s";
-	const footerLines = [`Found ${findings.length} warning${plural} and 0 errors.`];
+
+	const findingPlural = findings.length === 1 ? "" : "s";
+	const footerLines = [`Found ${findings.length} finding${findingPlural}.`];
 
 	if (options.durationSeconds !== undefined) {
 		const filePlural = options.fileCount === 1 ? "" : "s";

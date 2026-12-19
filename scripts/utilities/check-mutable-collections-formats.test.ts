@@ -60,8 +60,8 @@ describe("check-mutable-collections-formats", () => {
 		);
 
 		expect(formatFindings(FINDINGS, "agent", new Map())).toBe(
-			"/repo/src/rules/no-dead-store.ts:299:33: warning mutable-array: Prefer `ReadonlyArray` over `Array`.\n" +
-				"/repo/src/rules/no-dead-store.ts:563:8: warning mutable-set: Prefer `ReadonlySet` over `Set`.\n",
+			"/repo/src/rules/no-dead-store.ts:299:33: mutable-array: Prefer `ReadonlyArray` over `Array`.\n" +
+				"/repo/src/rules/no-dead-store.ts:563:8: mutable-set: Prefer `ReadonlySet` over `Set`.\n",
 		);
 	});
 
@@ -102,7 +102,7 @@ describe("check-mutable-collections-formats", () => {
 	});
 
 	it("should render the default format like oxlint with a source snippet and underline", ({ expect }) => {
-		expect.assertions(4);
+		expect.assertions(6);
 
 		const output = formatFindings(
 			FINDINGS.map((finding) => ({ ...finding, line: 1 })).slice(0, 1),
@@ -118,15 +118,17 @@ describe("check-mutable-collections-formats", () => {
 		expect(output).toContain("mutable-array: Prefer `ReadonlyArray` over `Array`.");
 		expect(output).toContain("[src/rules/no-dead-store.ts:1:33]");
 		expect(output).toContain("coveredPaths: Array<ReadonlyArray<BranchStep>>");
-		expect(output).toContain("Found 1 warning and 0 errors.");
+		expect(output).toContain("────────────");
+		expect(output).toContain("Found 1 finding.");
+		expect(output).toContain("Finished in 0.4s on 1 file.");
 	});
 
-	it("should render the stylish format with a problems summary", ({ expect }) => {
+	it("should render the stylish format with a findings summary", ({ expect }) => {
 		expect.assertions(2);
 
 		const output = formatFindings(FINDINGS, "stylish", new Map());
 
 		expect(output).toContain("299:33");
-		expect(output).toContain("2 problems (0 errors, 2 warnings)");
+		expect(output).toContain("2 findings.");
 	});
 });

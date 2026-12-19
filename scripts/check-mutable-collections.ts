@@ -77,7 +77,8 @@ command
 		const startedAt = performance.now();
 		const format = options.format ?? "default";
 		const files = paths.length === 0 ? undefined : await collectTargetFilesAsync(paths);
-		const findings = await checkMutableCollectionsAsync({ files, project: options.project });
+		const result = await checkMutableCollectionsAsync({ files, project: options.project });
+		const findings = result.findings;
 		const sourceFiles = [...new Set(findings.map((finding) => finding.file))];
 		const sourceEntries = await Promise.all(
 			sourceFiles.map(async (file) => [file, await readFile(file, "utf8").catch(() => "")] as const),
@@ -88,7 +89,7 @@ command
 			formatFindings(findings, format, sources, {
 				cwd: cwd(),
 				durationSeconds: (performance.now() - startedAt) / 1000,
-				fileCount: files?.length ?? sources.size,
+				fileCount: result.filesChecked,
 			}),
 		);
 
