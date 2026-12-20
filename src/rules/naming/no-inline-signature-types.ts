@@ -89,9 +89,10 @@ function enqueueNestedTypes(current: TypeNode, position: LiteralPosition, pendin
 	if (position === "bare") return;
 
 	if (isTsTypeReference(current)) {
-		if (current.typeArguments === null) return;
+		const typeArguments = current.typeArguments?.params;
+		if (typeArguments === undefined) return;
 
-		for (const argument of current.typeArguments.params) {
+		for (const argument of typeArguments) {
 			pending.push(argument);
 		}
 
