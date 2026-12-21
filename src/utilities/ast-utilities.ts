@@ -406,8 +406,10 @@ function isExternalNamedType(
 	if (isExternalPackageImport(definition)) return true;
 
 	if (definition === undefined) {
-		if (typeArguments === null) return false;
-		return typeArguments.params.some((parameter) => isExternalTypeNode(parameter, sourceCode, visitedDeclarations));
+		return (
+			typeArguments?.params.some((parameter) => isExternalTypeNode(parameter, sourceCode, visitedDeclarations)) ??
+			false
+		);
 	}
 
 	const declaration = definition.node;

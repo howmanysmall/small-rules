@@ -109,6 +109,10 @@ describe("starts-with-verb", () => {
 				errors: notVerbErrors,
 			},
 			{
+				code: 'const handlers: Record<NodeJS.Platform, () => string> = { linux: () => "x" };',
+				errors: [{ data: { name: "linux", prefix: "linux" }, messageId: "notVerb" }],
+			},
+			{
 				code: "function _userProfile(): number { return 1; }",
 				errors: [{ data: { name: "_userProfile", prefix: "user" }, messageId: "notVerb" }],
 			},
