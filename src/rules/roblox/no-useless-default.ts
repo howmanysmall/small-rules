@@ -22,7 +22,7 @@ import {
 	isVariableDeclaration,
 } from "@small-rules/oxlint-utilities";
 import { type } from "arktype";
-import { Predicate } from "effect";
+import { isNumber } from "effect/Predicate";
 
 import defaultProperties from "$oxc-generated/default-properties.json";
 import { forEachNode, STOP_NODE_TRAVERSAL } from "$oxc-utilities/ast-utilities";
@@ -135,7 +135,7 @@ const canonicalValueTypes = [
 function decodeCanonicalValue(encodedValue: ReadonlyArray<unknown>): CanonicalValue | undefined {
 	const [valueTypeIndex] = encodedValue;
 	/* v8 ignore next -- @preserve generated compact values always start with a numeric type index. */
-	if (!Predicate.isNumber(valueTypeIndex)) return undefined;
+	if (!isNumber(valueTypeIndex)) return undefined;
 
 	const valueType = canonicalValueTypes[valueTypeIndex];
 	/* v8 ignore next -- @preserve the generator only emits indexes from canonicalValueTypes. */

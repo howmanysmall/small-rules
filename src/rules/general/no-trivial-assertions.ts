@@ -17,7 +17,7 @@ import {
 	NEW_EXPRESSION,
 	OBJECT_EXPRESSION,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isBigInt, isBoolean, isNumber, isString } from "effect/Predicate";
 
 import { getVariableByName } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -82,11 +82,11 @@ function constantFromLiteral(node: ESTree.Node): ResolvedConstant | undefined {
 		return { value: null };
 	}
 
-	if (Predicate.isString(node.value) || Predicate.isNumber(node.value) || Predicate.isBoolean(node.value)) {
+	if (isString(node.value) || isNumber(node.value) || isBoolean(node.value)) {
 		return { value: node.value };
 	}
 
-	if (Predicate.isBigInt(node.value)) {
+	if (isBigInt(node.value)) {
 		return { value: node.value };
 	}
 
@@ -124,7 +124,7 @@ function resolveUnaryConstant(
 		return { value: isFalsyConstant(argument.value) };
 	}
 
-	if (!Predicate.isNumber(argument.value)) return undefined;
+	if (!isNumber(argument.value)) return undefined;
 
 	if (expression.operator === "+") {
 		return { value: argument.value };

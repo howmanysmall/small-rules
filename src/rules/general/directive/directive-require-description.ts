@@ -1,5 +1,5 @@
 import { regex } from "arktype";
-import { Predicate } from "effect";
+import { isString } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 import {
@@ -68,7 +68,7 @@ const directiveRequireDescription = createRule("directive-require-description", 
 			// (eslint-disable, oxlint-disable, etc.) because ESLint requires block
 			// comments for those. But oxlint supports // oxlint-disable and
 			// // oxlint-enable in line comments, so check those directly.
-			if (comment.type !== "Line" || !Predicate.isString(comment.value)) return;
+			if (comment.type !== "Line" || !isString(comment.value)) return;
 
 			const text = comment.value.trim();
 			const kind = getOxlintLineKind(text);

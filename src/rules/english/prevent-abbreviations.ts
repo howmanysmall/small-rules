@@ -9,7 +9,7 @@ import {
 	isTsQualifiedName,
 	isVariableDeclarator,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isNumber } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 import {
@@ -207,7 +207,7 @@ function checkVariable(
 
 	const baseSamples = safeSamples.length > 0 ? safeSamples : variableReplacements.samples;
 	const hasCompleteSamples =
-		Predicate.isNumber(variableReplacements.samples.length) &&
+		isNumber(variableReplacements.samples.length) &&
 		variableReplacements.samples.length === variableReplacements.total;
 	const effectiveTotal = hasCompleteSamples
 		? Math.max(0, variableReplacements.total - droppedDiscouraged)

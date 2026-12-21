@@ -5,7 +5,7 @@ import {
 	isIdentifier,
 	isVariableDeclarator,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { getVariableByName } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -52,11 +52,11 @@ type RuleOptions = InferContextFromRule<typeof noNewInstanceInUseMemo>["options"
 
 function normalizeOptions(raw: RuleOptions): NormalizedOptions {
 	const constructors =
-		Predicate.isObject(raw) && isStringArray(raw.constructors) ? new Set(raw.constructors) : DEFAULT_CONSTRUCTORS;
+		isObject(raw) && isStringArray(raw.constructors) ? new Set(raw.constructors) : DEFAULT_CONSTRUCTORS;
 
-	const environment = Predicate.isObject(raw) && raw.environment === STANDARD ? STANDARD : ROBLOX_TS;
+	const environment = isObject(raw) && raw.environment === STANDARD ? STANDARD : ROBLOX_TS;
 
-	const candidateDepth = Predicate.isObject(raw) ? raw.maxHelperTraceDepth : undefined;
+	const candidateDepth = isObject(raw) ? raw.maxHelperTraceDepth : undefined;
 	const maxHelperTraceDepth =
 		isNumber(candidateDepth) && Number.isInteger(candidateDepth) && candidateDepth >= 0
 			? candidateDepth

@@ -17,7 +17,7 @@ import {
 	isTryStatement,
 	isVariableDeclarator,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { isReactComponentHigherOrderCall } from "$oxc-utilities/component-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -57,7 +57,7 @@ function isReactHookName(name: string): boolean {
 }
 
 function getOptions(value: RuleOptions): UseHookAtTopLevelOptions {
-	return Predicate.isObject(value) ? value : {};
+	return isObject(value) ? value : {};
 }
 
 function isComponentOrHook(node: CallbackFunction): boolean {

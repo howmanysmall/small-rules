@@ -15,7 +15,7 @@ import {
 	isReturnStatement,
 	isVariableDeclarator,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isString } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 import { stripExpressionWrappers } from "$oxc-utilities/oxc-utilities";
@@ -72,7 +72,7 @@ function getImportSourceFromVariable(variable: Variable): string | undefined {
 		/* v8 ignore stop -- @preserve */
 		const { parent } = definition.node;
 		/* v8 ignore start -- @preserve import binding definitions have ImportDeclaration parents. */
-		if (isImportDeclaration(parent) && Predicate.isString(parent.source.value)) return parent.source.value;
+		if (isImportDeclaration(parent) && isString(parent.source.value)) return parent.source.value;
 		/* v8 ignore stop -- @preserve */
 	}
 

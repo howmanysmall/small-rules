@@ -1,5 +1,5 @@
 import { isIdentifier } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { getVariableByName } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -18,7 +18,7 @@ interface NormalizedOptions {
 }
 
 function normalizeOptions(raw: RuleOptions): NormalizedOptions {
-	if (!Predicate.isObject(raw)) {
+	if (!isObject(raw)) {
 		return { allowedHooks: new Set() };
 	}
 

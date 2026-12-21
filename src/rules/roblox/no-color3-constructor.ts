@@ -1,5 +1,5 @@
 import { isNamedGlobalCall, isNumericLiteral } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isBoolean, isObject } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 
@@ -20,8 +20,8 @@ type NumericComponentCollection = readonly [allZero: boolean, components: Readon
 function normalizeOptions(value: RuleOptions): Required<NoColor3ConstructorOptions> {
 	return {
 		reportUnknownComponents:
-			Predicate.isObject(value) && "reportUnknownComponents" in value
-				? Predicate.isBoolean(value.reportUnknownComponents) && value.reportUnknownComponents
+			isObject(value) && "reportUnknownComponents" in value
+				? isBoolean(value.reportUnknownComponents) && value.reportUnknownComponents
 				: true,
 	};
 }

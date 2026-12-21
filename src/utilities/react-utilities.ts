@@ -4,7 +4,7 @@ import {
 	isImportNamespaceSpecifier,
 	isMemberExpression,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { getVariableByName } from "$oxc-utilities/ast-utilities";
 import {
@@ -76,7 +76,7 @@ export function forEachReactNamedImport(
 }
 
 export function getEnvironment(value?: ReactOptions): Environment {
-	if (!Predicate.isObject(value) || value.environment !== STANDARD) return ROBLOX_TS;
+	if (!isObject(value) || value.environment !== STANDARD) return ROBLOX_TS;
 	return STANDARD;
 }
 

@@ -1,4 +1,4 @@
-import { Predicate } from "effect";
+import { isString } from "effect/Predicate";
 
 import type { Detector } from "./detector";
 
@@ -44,9 +44,7 @@ type CompiledPattern = RegExpPattern | StringPattern;
  */
 export function createContainsDetector(probability: number, patterns: ReadonlyArray<RegExp | string>): Detector {
 	const compiledPatterns: ReadonlyArray<CompiledPattern> = patterns.map((pattern) =>
-		Predicate.isString(pattern)
-			? { pattern, type: "string" }
-			: { pattern: new RegExp(pattern.source, "gu"), type: "regexp" },
+		isString(pattern) ? { pattern, type: "string" } : { pattern: new RegExp(pattern.source, "gu"), type: "regexp" },
 	);
 
 	return {

@@ -22,7 +22,7 @@ import {
 	TS_SATISFIES_EXPRESSION,
 	TS_TYPE_ASSERTION,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { getVariableByName } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -47,7 +47,7 @@ import type { StaticExpressionOptions } from "$oxc-utilities/static-expression-u
 type JavaScriptXmlNode = ESTree.JSXElement | ESTree.JSXFragment;
 
 function normalizeAdditionalHoistableComponents(rawOptions: Context["options"][0]): ReadonlySet<string> {
-	if (!Predicate.isObject(rawOptions) || !("additionalHoistableComponents" in rawOptions)) return new Set();
+	if (!isObject(rawOptions) || !("additionalHoistableComponents" in rawOptions)) return new Set();
 
 	const { additionalHoistableComponents } = rawOptions;
 	/* v8 ignore start -- @preserve rule schema rejects non-array additionalHoistableComponents values. */
@@ -58,7 +58,7 @@ function normalizeAdditionalHoistableComponents(rawOptions: Context["options"][0
 }
 
 function normalizeAdditionalStaticFactories(rawOptions: Context["options"][0]): ReadonlySet<string> {
-	if (!Predicate.isObject(rawOptions) || !("additionalStaticFactories" in rawOptions)) return new Set();
+	if (!isObject(rawOptions) || !("additionalStaticFactories" in rawOptions)) return new Set();
 
 	const { additionalStaticFactories } = rawOptions;
 	/* v8 ignore start -- @preserve rule schema rejects non-array additionalStaticFactories values. */

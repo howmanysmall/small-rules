@@ -49,7 +49,7 @@ import {
 	WITH_STATEMENT,
 	YIELD_EXPRESSION,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isNumber, isObject } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 import { getMemberPropertyName, stripExpressionWrappers } from "$oxc-utilities/oxc-utilities";
@@ -338,9 +338,9 @@ function getUnaryConstantValue(expression: ESTree.UnaryExpression): ConstantValu
 
 	// oxlint-disable-next-line typescript/strict-boolean-expressions -- really dumb
 	if (expression.operator === "!") return toConstantValue(!argument.value);
-	if (expression.operator === "+" && Predicate.isNumber(argument.value)) return toConstantValue(argument.value);
-	if (expression.operator === "-" && Predicate.isNumber(argument.value)) return toConstantValue(-argument.value);
-	if (expression.operator === "~" && Predicate.isNumber(argument.value)) return toConstantValue(~argument.value);
+	if (expression.operator === "+" && isNumber(argument.value)) return toConstantValue(argument.value);
+	if (expression.operator === "-" && isNumber(argument.value)) return toConstantValue(-argument.value);
+	if (expression.operator === "~" && isNumber(argument.value)) return toConstantValue(~argument.value);
 	return NON_CONSTANT_VALUE;
 }
 
@@ -600,7 +600,7 @@ const noConstantConditionWithBreak = createRule("no-constant-condition-with-brea
 	create(context): Visitor {
 		// oxlint-disable-next-line typescript/no-unnecessary-condition -- WHAT ARE YOU TALKING ABOUT
 		const rawOptions = context.options?.[0];
-		const loopExitCalls = normalizeLoopExitCalls(Predicate.isObject(rawOptions) ? rawOptions : undefined);
+		const loopExitCalls = normalizeLoopExitCalls(isObject(rawOptions) ? rawOptions : undefined);
 
 		function reportConstantCondition(testExpression: ESTree.Expression): void {
 			const testResult = getConstantBoolean(testExpression);

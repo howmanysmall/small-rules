@@ -43,7 +43,7 @@ import {
 	TS_TYPE_ALIAS_DECLARATION,
 	WHILE_STATEMENT,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isString } from "effect/Predicate";
 
 import { isBlockLikeStatement } from "$oxc-utilities/anti-slop/padding-line-between-statements";
 
@@ -231,7 +231,7 @@ function getStatementTest(kind: StatementKind): StatementTest {
  * @returns A test that matches a statement of any of the kinds.
  */
 export function toStatementTest(kinds: StatementKinds): StatementTest {
-	if (Predicate.isString(kinds)) return getStatementTest(kinds);
+	if (isString(kinds)) return getStatementTest(kinds);
 
 	const tests = kinds.map(getStatementTest);
 	return (node, sourceCode) => {

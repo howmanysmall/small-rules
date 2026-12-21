@@ -1,5 +1,5 @@
 import { isBlockStatement, isReturnStatement } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject, isString } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 import { classifyDependencies, DependenciesKind, getEffectCallback } from "$oxc-utilities/react-hook-utilities";
@@ -33,7 +33,7 @@ interface NormalizedOptions {
 type RuleOptions = InferContextFromRule<typeof noUselessUseMemo>["options"][0];
 
 function getDependencyMode(value: RuleOptions): DependencyMode {
-	if (!Predicate.isObject(value) || !Predicate.isString(value.dependencyMode)) return DependencyMode.NonUpdating;
+	if (!isObject(value) || !isString(value.dependencyMode)) return DependencyMode.NonUpdating;
 
 	if (value.dependencyMode === DependencyMode.EmptyOrOmitted || value.dependencyMode === DependencyMode.Aggressive) {
 		return value.dependencyMode;
@@ -44,7 +44,7 @@ function getDependencyMode(value: RuleOptions): DependencyMode {
 
 function normalizeOptions(raw: RuleOptions): NormalizedOptions {
 	const factories =
-		Predicate.isObject(raw) && isStringArray(raw.staticGlobalFactories)
+		isObject(raw) && isStringArray(raw.staticGlobalFactories)
 			? raw.staticGlobalFactories
 			: DEFAULT_STATIC_GLOBAL_FACTORIES;
 

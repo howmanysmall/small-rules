@@ -8,7 +8,7 @@ import {
 	isIdentifier,
 	isVariableDeclarator,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isBoolean, isObject, isString } from "effect/Predicate";
 
 import { getDeclarationRemovalRange, getVariableByName, hasAttachedComments } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -42,14 +42,14 @@ type RuleOptions = InferContextFromRule<typeof requireNamedEffectFunctions>["opt
 
 function isHookConfiguration(value: unknown): value is HookConfig {
 	/* v8 ignore next -- @preserve rule schema validates every hook entry before create() runs. */
-	return Predicate.isObject(value) && Predicate.isString(value.name) && Predicate.isBoolean(value.allowAsync);
+	return isObject(value) && isString(value.name) && isBoolean(value.allowAsync);
 }
 
 function parseOptions(rawOptions: RuleOptions): EffectFunctionOptions {
-	const sloptor = Predicate.isObject(rawOptions) && rawOptions.sloptor;
-	const inlineFunctionDeclarations = Predicate.isObject(rawOptions) && rawOptions.inlineFunctionDeclarations;
+	const sloptor = isObject(rawOptions) && rawOptions.sloptor;
+	const inlineFunctionDeclarations = isObject(rawOptions) && rawOptions.inlineFunctionDeclarations;
 
-	if (!Predicate.isObject(rawOptions)) {
+	if (!isObject(rawOptions)) {
 		return { environment: ROBLOX_TS, hooks: DEFAULT_HOOKS, inlineFunctionDeclarations, sloptor };
 	}
 

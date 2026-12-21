@@ -37,7 +37,7 @@ import {
 	VARIABLE_DECLARATOR,
 } from "@small-rules/oxlint-utilities";
 import { compareWithLocale } from "@small-rules/string-utilities/compare-with-locale";
-import { Predicate } from "effect";
+import { isNumber, isObject, isString } from "effect/Predicate";
 
 import { forEachNodeValue } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -709,7 +709,7 @@ function visitChildNodes(current: ESTree.Node, sourceCode: SourceCode, visit: (n
 	const keys = sourceCode.visitorKeys[current.type] ?? [];
 	for (const key of keys) {
 		/* v8 ignore next -- @preserve traversal only visits parser node records. */
-		if (!Predicate.isObject(current)) break;
+		if (!isObject(current)) break;
 		forEachNodeValue(current[key], visit);
 	}
 }
@@ -835,18 +835,18 @@ function isSelfReferenceCapture(capture: CaptureInfo, { parent }: ESTree.CallExp
 }
 
 function isNumericArray(array: ReadonlyArray<unknown>): array is Array<number> {
-	return array.length > 0 && Predicate.isNumber(array[0]);
+	return array.length > 0 && isNumber(array[0]);
 }
 
 function isStringArray(array: ReadonlyArray<unknown>): array is Array<string> {
-	return array.length > 0 && Predicate.isString(array[0]);
+	return array.length > 0 && isString(array[0]);
 }
 
 function convertStableResult(
 	stableResult: boolean | number | ReadonlyArray<number> | ReadonlyArray<string>,
 ): StableResult {
 	if (stableResult === true || stableResult === false) return stableResult;
-	if (Predicate.isNumber(stableResult)) return new Set([stableResult]);
+	if (isNumber(stableResult)) return new Set([stableResult]);
 
 	/* v8 ignore next -- @preserve stableResult option schema only permits boolean, number, or arrays. */
 	if (Array.isArray(stableResult)) {

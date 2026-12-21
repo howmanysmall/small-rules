@@ -54,7 +54,7 @@ import {
 	WHILE_STATEMENT,
 	WITH_STATEMENT,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 import { getNamespacedCallNames } from "$oxc-utilities/oxc-utilities";
@@ -994,7 +994,7 @@ function hasOnlySetterCallsWithArgument(
 
 function isConstantValue(node: ESTree.Node): boolean {
 	return (
-		(isAnyLiteral(node) && node.value !== null && !Predicate.isObject(node.value)) ||
+		(isAnyLiteral(node) && node.value !== null && !isObject(node.value)) ||
 		isEmptyArrayExpression(node) ||
 		isEmptyObjectExpression(node)
 	);
