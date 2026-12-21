@@ -22,7 +22,7 @@ import {
 	isYieldExpression,
 } from "@small-rules/oxlint-utilities";
 import { type } from "arktype";
-import { Predicate } from "effect";
+import { isString as checkIsString } from "effect/Predicate";
 import { Minimatch } from "minimatch";
 
 import { forEachNode } from "$oxc-utilities/ast-utilities";
@@ -187,7 +187,7 @@ function getValidClosers(config: PairConfiguration): Array<string> {
 	} else {
 		/* v8 ignore start -- @preserve validated pair configs only allow string closers after the array branch fails. */
 		// oxlint-disable-next-line eslint/no-lonely-if -- V8 ignore must wrap only this defensive validated-shape branch.
-		if (Predicate.isString(config.closer)) {
+		if (checkIsString(config.closer)) {
 			result[size++] = config.closer;
 		}
 		/* v8 ignore stop -- @preserve */

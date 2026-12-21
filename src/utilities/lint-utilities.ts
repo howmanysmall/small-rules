@@ -4,7 +4,7 @@ import {
 	isIdentifier,
 	isVariableDeclarator,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isString } from "effect/Predicate";
 
 import { isUppercaseName } from "$oxc-utilities/string-utilities";
 
@@ -14,7 +14,7 @@ export function isHookCall(node: ESTree.Node | null, hookName: ReadonlySet<strin
 	return (
 		isCallExpression(node) &&
 		isIdentifier(node.callee) &&
-		(Predicate.isString(hookName) ? node.callee.name === hookName : hookName.has(node.callee.name))
+		(isString(hookName) ? node.callee.name === hookName : hookName.has(node.callee.name))
 	);
 }
 

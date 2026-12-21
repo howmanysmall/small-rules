@@ -6,7 +6,7 @@ import {
 	isNumericLiteral,
 	isSpreadElement,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject, isString } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 import {
@@ -34,11 +34,11 @@ interface RuleOptions {
 
 function parseStringArray(value?: ReadonlyArray<unknown>): ReadonlyArray<string> {
 	/* v8 ignore next -- @preserve rule schema restricts these options to a string array type before create() runs. */
-	return Array.isArray(value) ? value.filter(Predicate.isString) : [];
+	return Array.isArray(value) ? value.filter(isString) : [];
 }
 
 function parseOptions(rawOptions: RawRuleOptions): RuleOptions {
-	if (!Predicate.isObject(rawOptions)) {
+	if (!isObject(rawOptions)) {
 		return {
 			additionalAssertionFunctions: [],
 			additionalExpectCallNames: [],

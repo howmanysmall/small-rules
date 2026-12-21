@@ -13,7 +13,7 @@ import {
 	LOGICAL_EXPRESSION,
 	WHILE_STATEMENT,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isNotNullish, isObject, isString } from "effect/Predicate";
 
 import {
 	forEachNode,
@@ -122,7 +122,7 @@ type NodeWithParent = InspectableNode & {
 };
 
 function isNodeWithParent(value: InspectableNode): value is NodeWithParent {
-	return Predicate.isObject(value) && "parent" in value;
+	return isObject(value) && "parent" in value;
 }
 
 function getNodeType(value: InspectableNode): string | undefined {
@@ -132,7 +132,7 @@ function getNodeType(value: InspectableNode): string | undefined {
 
 function getOperator(value: InspectableNode): string | undefined {
 	/* v8 ignore next -- @preserve logical-expression parents expose parser-provided string operators. */
-	return Predicate.isObject(value) && Predicate.isString(value.operator) ? value.operator : undefined;
+	return isObject(value) && isString(value.operator) ? value.operator : undefined;
 }
 
 function isLogicalAndExpression(value: InspectableNode): boolean {
@@ -140,7 +140,7 @@ function isLogicalAndExpression(value: InspectableNode): boolean {
 }
 
 function isIdentifierReference(value: InspectableNode): value is ESTree.IdentifierReference {
-	return isNode(value) && isIdentifier(value) && Predicate.isString(value.name);
+	return isNode(value) && isIdentifier(value) && isString(value.name);
 }
 
 function isIdentifierDirectlyInAndExpression(identifier: ESTree.IdentifierReference): boolean {
@@ -304,9 +304,7 @@ function processGetCalls(calls: ReadonlyArray<WorldQueryCall>, context: Context)
 	const fixedCode = `const ${destructuring} = ${worldText}.get(${entityText}, ${componentArguments});`;
 
 	// The merged declaration has no place for the declarators' annotations.
-	const dropsAnnotation = calls.some(({ variableDeclarator }) =>
-		Predicate.isNotNullish(variableDeclarator.id.typeAnnotation),
-	);
+	const dropsAnnotation = calls.some(({ variableDeclarator }) => isNotNullish(variableDeclarator.id.typeAnnotation));
 	const createFix =
 		dropsAnnotation || isMergeUnsafe(calls)
 			? undefined

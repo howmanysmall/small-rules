@@ -4,7 +4,7 @@ import {
 	isProperty,
 	isPropertyDefinitionRaw,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { forEachScopeVariable } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -116,7 +116,7 @@ function buildReplacementRegExp(replacements: ReadonlyMap<string, string>): RegE
 
 function parseReplacements(raw: RawOptions["replacements"] | undefined, extendDefault: boolean): Map<string, string> {
 	const merged = new Map(extendDefault ? DEFAULT_REPLACEMENTS_MAP : undefined);
-	if (!Predicate.isObject(raw)) return merged;
+	if (!isObject(raw)) return merged;
 
 	for (const [key, value] of Object.entries(raw)) {
 		if (value === false) {
@@ -131,11 +131,11 @@ function parseReplacements(raw: RawOptions["replacements"] | undefined, extendDe
 }
 
 function parseOptions(rawOptions?: RawOptions): RuleOptions {
-	const options = Predicate.isObject(rawOptions) ? rawOptions : {};
+	const options = isObject(rawOptions) ? rawOptions : {};
 	const extendDefaultReplacements = options.extendDefaultReplacements !== false;
 	const replacements = parseReplacements(options.replacements, extendDefaultReplacements);
 	const allowList = new Set<string>();
-	if (Predicate.isObject(options.allowList)) {
+	if (isObject(options.allowList)) {
 		for (const key of Object.keys(options.allowList)) {
 			allowList.add(key);
 		}

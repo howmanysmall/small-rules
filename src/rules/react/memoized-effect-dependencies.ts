@@ -18,7 +18,7 @@ import {
 	NEW_EXPRESSION,
 	OBJECT_EXPRESSION,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isNumber, isObject, isString } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 import { getRootIdentifier, stripExpressionWrappers } from "$oxc-utilities/oxc-utilities";
@@ -153,10 +153,10 @@ function registerConfiguredEffectHooks(
 
 	for (const hook of rawOptions.hooks) {
 		/* v8 ignore next -- @preserve rule schema rejects hook entries without string names. */
-		if (!Predicate.isObject(hook) || !("name" in hook) || !Predicate.isString(hook.name)) continue;
+		if (!isObject(hook) || !("name" in hook) || !isString(hook.name)) continue;
 
 		const dependenciesIndex =
-			"dependenciesIndex" in hook && Predicate.isNumber(hook.dependenciesIndex) ? hook.dependenciesIndex : 1;
+			"dependenciesIndex" in hook && isNumber(hook.dependenciesIndex) ? hook.dependenciesIndex : 1;
 
 		effectHooks.set(hook.name, dependenciesIndex);
 		// A configured hook is matched by name wherever it is imported from.
@@ -166,7 +166,7 @@ function registerConfiguredEffectHooks(
 
 const memoizedEffectDependencies = createRule("memoized-effect-dependencies", "react", {
 	create(context): Visitor {
-		const options = Predicate.isObject(context.options[0]) ? context.options[0] : {};
+		const options = isObject(context.options[0]) ? context.options[0] : {};
 		const mode = "mode" in options && isMode(options.mode) ? options.mode : "definite";
 		const environment =
 			"environment" in options && isEnvironment(options.environment) ? options.environment : ROBLOX_TS;

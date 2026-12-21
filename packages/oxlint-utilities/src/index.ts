@@ -1,4 +1,4 @@
-import { Predicate } from "effect";
+import { isBoolean, isNumber, isObject, isString } from "effect/Predicate";
 
 import type { ESTree, FixFunction } from "oxlint-plugin-utilities";
 
@@ -129,7 +129,7 @@ const COMPONENT_NAME_PATTERN = /^[A-Z]/v;
 const KEY_OF_NODE = new Set(["end", "loc", "parent", "range", "start", "type"]);
 
 export function isNode(value: unknown): value is ESTree.Node {
-	return Predicate.isObject(value) && Predicate.isString(value.type);
+	return isObject(value) && isString(value.type);
 }
 
 export type KeyOfNode = "end" | "loc" | "parent" | "range" | "start" | "type";
@@ -179,7 +179,7 @@ export function isTsTypeAnnotation(value?: ESTree.Node | null): value is ESTree.
 }
 
 export function isTsTypeAnnotationUnknown(value: unknown): value is ESTree.TSTypeAnnotation {
-	return Predicate.isObject(value) && value.type === TS_TYPE_ANNOTATION;
+	return isObject(value) && value.type === TS_TYPE_ANNOTATION;
 }
 
 export function isTsTypeQuery(node?: ESTree.Node | null): node is ESTree.TSTypeQuery {
@@ -209,7 +209,7 @@ export function isIdentifierNamed(node: ESTree.Node | null | undefined, name: st
 export function hasName(
 	node: ESTree.Node,
 ): node is ESTree.BindingIdentifier | ESTree.IdentifierName | ESTree.IdentifierReference {
-	return node.type === IDENTIFIER && Predicate.isString(node.name);
+	return node.type === IDENTIFIER && isString(node.name);
 }
 
 export function isIdentifier(node?: ESTree.Node | null): node is ESTree.IdentifierName {
@@ -277,15 +277,15 @@ export function isAnyLiteral(node?: ESTree.Node | null): node is Literal {
 }
 
 export function isBooleanLiteral(node?: ESTree.Node | null): node is ESTree.BooleanLiteral {
-	return isAnyLiteral(node) && Predicate.isBoolean(node.value);
+	return isAnyLiteral(node) && isBoolean(node.value);
 }
 
 export function isNumericLiteral(node: ESTree.Node): node is ESTree.NumericLiteral {
-	return isAnyLiteral(node) && Predicate.isNumber(node.value);
+	return isAnyLiteral(node) && isNumber(node.value);
 }
 
 export function isStringLiteral(node?: ESTree.Node | null): node is ESTree.StringLiteral {
-	return isAnyLiteral(node) && Predicate.isString(node.value);
+	return isAnyLiteral(node) && isString(node.value);
 }
 
 export function isCallExpression(node?: ESTree.Node | null): node is ESTree.CallExpression {

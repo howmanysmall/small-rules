@@ -1,5 +1,5 @@
 import { isFunctionDeclaration, isNode } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isString } from "effect/Predicate";
 
 import { getComponentAssignment } from "$oxc-utilities/component-assignment-function";
 import { isComponentDeclaration } from "$oxc-utilities/component-utilities";
@@ -28,7 +28,7 @@ function getComponentDeclarationDetails(node: ESTree.Node): ComponentDetails | u
 		node.body === null ||
 		!isNode(node.id) ||
 		!("name" in node.id) ||
-		!Predicate.isString(node.id.name)
+		!isString(node.id.name)
 	) {
 		return undefined;
 	}

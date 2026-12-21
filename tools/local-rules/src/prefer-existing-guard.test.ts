@@ -253,7 +253,7 @@ describe("prefer-existing-guard with the repository utilities", () => {
 	ts.run("prefer-existing-guard", preferExistingGuard, {
 		invalid: [
 			{
-				code: "if (!isAnyLiteral(node) || !Predicate.isString(node.value)) throw new Error();",
+				code: "if (!isAnyLiteral(node) || !isString(node.value)) throw new Error();",
 				output: [
 					'import { isStringLiteral } from "@small-rules/oxlint-utilities";',
 					"if (!isStringLiteral(node)) throw new Error();",

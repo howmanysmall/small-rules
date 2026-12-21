@@ -1,5 +1,5 @@
 import { isIdentifier, isMemberExpression, isTsQualifiedName } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 import { isStringArray, isStringRecord } from "$oxc-utilities/type-utilities";
@@ -20,7 +20,7 @@ type RuleOptions = InferContextFromRule<typeof banTypes>["options"][0];
 function normalizeBannedTypes(rawOptions: RuleOptions): ReadonlyMap<string, BannedTypeEntry> {
 	const bannedTypes = new Map(DEFAULT_BANNED_TYPES);
 
-	if (!Predicate.isObject(rawOptions) || !("bannedTypes" in rawOptions)) return bannedTypes;
+	if (!isObject(rawOptions) || !("bannedTypes" in rawOptions)) return bannedTypes;
 
 	const { bannedTypes: configuredBannedTypes } = rawOptions;
 

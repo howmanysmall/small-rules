@@ -12,7 +12,7 @@ import {
 	isTypeAssertionExpression,
 	isVariableDeclarator,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isNumber } from "effect/Predicate";
 
 import { getVariableByName, hasShadowedBinding } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -40,7 +40,7 @@ function isExpressionOperand(node: ESTree.Expression | ESTree.PrivateIdentifier)
 
 function isKnownNonNumberLiteral(expression: ESTree.Expression): boolean {
 	const unwrapped = stripExpressionWrappers(expression);
-	return isAnyLiteral(unwrapped) && !Predicate.isNumber(unwrapped.value);
+	return isAnyLiteral(unwrapped) && !isNumber(unwrapped.value);
 }
 
 function isKnownNonNumberDefinition(definition: Definition): boolean {

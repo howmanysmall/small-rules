@@ -25,7 +25,7 @@ import {
 	isTsUnionType,
 	isVariableDeclarator,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isString } from "effect/Predicate";
 
 import { classHasYieldingMember } from "$oxc-generated/roblox-yielding-members";
 import {
@@ -141,7 +141,7 @@ function collectImportBindings(
 ): ReadonlyMap<ScopeVariable, ImportBinding> {
 	const bindings = new Map<ScopeVariable, ImportBinding>();
 	for (const statement of program.body) {
-		if (!isImportDeclaration(statement) || !Predicate.isString(statement.source.value)) continue;
+		if (!isImportDeclaration(statement) || !isString(statement.source.value)) continue;
 
 		const variables = sourceCode.getDeclaredVariables(statement);
 		for (const specifier of statement.specifiers) {

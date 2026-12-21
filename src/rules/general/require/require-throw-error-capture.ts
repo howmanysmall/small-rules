@@ -19,7 +19,7 @@ import {
 	isSuper,
 	isVariableDeclarator,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isString } from "effect/Predicate";
 
 import { forEachNode, pushChildScopes, STOP_NODE_TRAVERSAL } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -289,7 +289,7 @@ function isDeclaredLocally(sourceCode: SourceCode, node: ESTree.IdentifierRefere
 }
 
 function nameMatches(specifier: ErrorSpecifier, calleeName: string): boolean {
-	if (Predicate.isString(specifier)) return calleeName === specifier;
+	if (isString(specifier)) return calleeName === specifier;
 
 	const names = Array.isArray(specifier.name) ? specifier.name : [specifier.name];
 	return names.includes(calleeName);
@@ -302,7 +302,7 @@ function matchesSpecifier(
 	specifier: ErrorSpecifier,
 ): boolean {
 	if (!nameMatches(specifier, node.name)) return false;
-	if (Predicate.isString(specifier)) return true;
+	if (isString(specifier)) return true;
 
 	/* v8 ignore next -- @preserve rule schema restricts object specifiers to handled source kinds. */
 	switch (specifier.from) {

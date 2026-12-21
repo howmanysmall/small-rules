@@ -12,7 +12,7 @@ import {
 	isStringLiteral,
 	isTsTypePredicate,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 
@@ -42,7 +42,7 @@ const noRuntimeTypeof = createRule("no-runtime-typeof", "anti-slop", {
 		return {
 			UnaryExpression(node): void {
 				const [option] = context.options;
-				const allowInTypeGuards = Predicate.isObject(option) && option.allowInTypeGuards;
+				const allowInTypeGuards = isObject(option) && option.allowInTypeGuards;
 				if (
 					node.operator === "typeof" &&
 					!isExistenceProbe(node) &&

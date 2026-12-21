@@ -25,7 +25,7 @@ import {
 	isTsTypeReference,
 	isVariableDeclarator,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isBoolean } from "effect/Predicate";
 
 import { getReferencedVariable, hasShadowedBinding, hasUninitializedWrite } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -126,7 +126,7 @@ function getArrayEvidence(sourceCode: SourceCode, expression: ESTree.Expression)
 function isKnownArrayExpression(sourceCode: SourceCode, expression: ESTree.Expression): boolean {
 	visitedVariables.clear();
 	let evidence = getArrayEvidence(sourceCode, expression);
-	while (!Predicate.isBoolean(evidence)) {
+	while (!isBoolean(evidence)) {
 		evidence = getArrayEvidence(sourceCode, evidence);
 	}
 

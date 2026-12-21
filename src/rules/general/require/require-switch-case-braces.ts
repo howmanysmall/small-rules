@@ -1,5 +1,5 @@
 import { isBlockStatement } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 
@@ -10,7 +10,7 @@ type SwitchCaseBraceMetric = "lines" | "statements";
 type RuleOptions = InferContextFromRule<typeof requireSwitchCaseBraces>["options"][0];
 
 function normalizeMetric(rawOptions: RuleOptions): SwitchCaseBraceMetric {
-	if (!Predicate.isObject(rawOptions)) return "lines";
+	if (!isObject(rawOptions)) return "lines";
 	/* v8 ignore next -- schema rejects non-statement metric values before rule execution. @preserve */
 	if (rawOptions.metric === "statements") return "statements";
 	/* v8 ignore next -- schema rejects non-statement metric values before rule execution. @preserve */

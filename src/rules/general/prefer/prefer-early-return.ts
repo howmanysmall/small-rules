@@ -1,5 +1,5 @@
 import { isBlockStatement, isExpressionStatement, isIfStatement } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isNumber, isObject } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 
@@ -10,7 +10,7 @@ const DEFAULT_MAXIMUM_STATEMENTS = 1;
 type RuleOptions = InferContextFromRule<typeof preferEarlyReturn>["options"][0];
 
 function getMaximumStatements(value: RuleOptions): number {
-	if (!Predicate.isObject(value) || !Predicate.isNumber(value.maximumStatements)) return DEFAULT_MAXIMUM_STATEMENTS;
+	if (!isObject(value) || !isNumber(value.maximumStatements)) return DEFAULT_MAXIMUM_STATEMENTS;
 	return value.maximumStatements;
 }
 

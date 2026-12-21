@@ -1,4 +1,4 @@
-import { Predicate } from "effect";
+import { isObject, isString } from "effect/Predicate";
 
 import type { Comment, Location, SourceCode } from "oxlint-plugin-utilities";
 import type { UnknownRecord, Writable } from "type-fest";
@@ -103,7 +103,7 @@ export function getOptionalStringArrayProperty(
 	value: null | undefined | UnknownRecord,
 	propertyName: string,
 ): ReadonlyArray<string> | undefined {
-	if (!Predicate.isObject(value)) return undefined;
+	if (!isObject(value)) return undefined;
 
 	const property = value[propertyName];
 	if (property === undefined || !Array.isArray(property)) return undefined;
@@ -111,7 +111,7 @@ export function getOptionalStringArrayProperty(
 	const strings = new Array<string>();
 	let size = 0;
 	for (const item of property) {
-		if (!Predicate.isString(item)) return undefined;
+		if (!isString(item)) return undefined;
 		strings[size++] = item;
 	}
 
@@ -119,7 +119,7 @@ export function getOptionalStringArrayProperty(
 }
 
 export function parseDirectiveComment(comment: Comment): DirectiveComment | undefined {
-	if (!Predicate.isString(comment.value)) return undefined;
+	if (!isString(comment.value)) return undefined;
 
 	const parsed = parseDirectiveText(comment.value);
 	if (parsed === undefined) return undefined;
@@ -234,7 +234,7 @@ const LINES_REGEXP = /\r\n|[\r\n\u2028\u2029]/u;
 
 export function toRuleIdLocation(comment: Comment, ruleId?: string): Location {
 	if (ruleId === undefined) return toForceLocation(comment.loc);
-	if (!Predicate.isString(comment.value)) return comment.loc;
+	if (!isString(comment.value)) return comment.loc;
 
 	const lines = comment.value.split(LINES_REGEXP);
 	const [firstLine] = lines;

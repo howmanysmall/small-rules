@@ -7,7 +7,7 @@ import {
 	isNewExpression,
 	isStringLiteral,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject, isString } from "effect/Predicate";
 
 import { getVariableByName } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -75,16 +75,16 @@ function normalizePropertyBans(
 	const bannedClasses = new Map<string, ReadonlyMap<string, BannedPropertyEntry>>();
 
 	/* v8 ignore next -- @preserve rule schema rejects non-record bannedProperties. @preserve */
-	if (rawBans === undefined || !Predicate.isObject(rawBans)) return bannedClasses;
+	if (rawBans === undefined || !isObject(rawBans)) return bannedClasses;
 
 	for (const [className, propertyConfig] of Object.entries(rawBans)) {
 		/* v8 ignore next -- @preserve rule schema rejects non-record bannedProperties entries. */
-		if (!Predicate.isObject(propertyConfig)) continue;
+		if (!isObject(propertyConfig)) continue;
 
 		const bannedPropertiesForClass = new Map<string, BannedPropertyEntry>();
 		for (const [propertyName, message] of Object.entries(propertyConfig)) {
 			/* v8 ignore next -- @preserve rule schema rejects non-string banned property messages. */
-			if (!Predicate.isString(message)) continue;
+			if (!isString(message)) continue;
 			bannedPropertiesForClass.set(propertyName.toLowerCase(), { message, propertyName });
 		}
 
@@ -97,7 +97,7 @@ function normalizePropertyBans(
 }
 
 function normalizeOptions(rawOptions?: RuleOptions): NormalizedOptions {
-	if (!Predicate.isObject(rawOptions)) return EMPTY_OPTIONS;
+	if (!isObject(rawOptions)) return EMPTY_OPTIONS;
 
 	const { bannedInstances, bannedProperties } = rawOptions;
 

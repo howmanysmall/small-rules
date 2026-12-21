@@ -12,7 +12,7 @@ import {
 	JSX_FRAGMENT,
 	LITERAL,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 import {
@@ -56,7 +56,7 @@ type StructuralValue = ESTree.Expression | JsonValue | undefined;
 type StructuralRecord = JsonObject;
 
 function isStructuralRecord(value: StructuralValue): value is StructuralRecord {
-	return Predicate.isObject(value);
+	return isObject(value);
 }
 
 function areStructurallyEqual(left: StructuralValue, right: StructuralValue): boolean {

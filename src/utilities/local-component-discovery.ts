@@ -2,7 +2,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import nodePath from "node:path";
 import { isIdentifier, isImportDefaultSpecifier, isImportSpecifier } from "@small-rules/oxlint-utilities";
-import { String as EffectString, Predicate } from "effect";
+import { isString } from "effect/Predicate";
+import { toLowerCase } from "effect/String";
 import ignore from "ignore";
 
 import { resolveRelativeImport } from "./resolve-import";
@@ -317,7 +318,7 @@ export function inspectLocalComponentFile(
 	}
 
 	const baseName = nodePath.basename(filePath, extension).toLowerCase();
-	const fileNames = definition.fileNames.map(EffectString.toLowerCase);
+	const fileNames = definition.fileNames.map(toLowerCase);
 	if (!fileNames.includes(baseName)) {
 		return { importStyle: undefined, matches: false };
 	}
@@ -345,7 +346,7 @@ export function inspectRelativeLocalComponentImport(
 	definition: LocalComponentDefinition,
 ): LocalComponentInspection {
 	const importSource = node.source.value;
-	if (!Predicate.isString(importSource) || !importSource.startsWith(".")) {
+	if (!isString(importSource) || !importSource.startsWith(".")) {
 		return { importStyle: undefined, matches: false };
 	}
 

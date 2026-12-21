@@ -12,7 +12,7 @@ import {
 	isUnaryExpression,
 	LABELED_STATEMENT,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isNumber, isString } from "effect/Predicate";
 import { parse } from "yuku";
 
 import { createRule } from "$oxc-utilities/create-rule";
@@ -132,7 +132,7 @@ function isUnaryPlusMinus(expression: ESTree.Expression): boolean {
 }
 
 function isExcludedLiteral(expression: ESTree.Node): boolean {
-	return isAnyLiteral(expression) && (Predicate.isString(expression.value) || Predicate.isNumber(expression.value));
+	return isAnyLiteral(expression) && (isString(expression.value) || isNumber(expression.value));
 }
 
 function isParsedStatement(value: unknown): value is ESTree.Statement {

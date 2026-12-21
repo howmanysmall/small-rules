@@ -13,7 +13,7 @@ import {
 	isSpreadElement,
 	isUnaryExpression,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isNumber } from "effect/Predicate";
 
 import { getResolvedVariable } from "$oxc-utilities/ast-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -65,7 +65,7 @@ function getNumericLiteralValue(node: ESTree.Node): number | undefined {
 	if (!isUnaryExpression(node) || (node.operator !== "+" && node.operator !== "-")) return undefined;
 
 	const value = isAnyLiteral(node.argument) ? node.argument.value : undefined;
-	if (!Predicate.isNumber(value)) return undefined;
+	if (!isNumber(value)) return undefined;
 
 	return node.operator === "-" ? -value : value;
 }

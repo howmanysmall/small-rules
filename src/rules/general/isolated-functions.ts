@@ -19,7 +19,8 @@ import {
 	isTsTypeReference,
 	PROPERTY,
 } from "@small-rules/oxlint-utilities";
-import { String as EffectString, Predicate } from "effect";
+import { isObject } from "effect/Predicate";
+import { toLowerCase } from "effect/String";
 
 import { appendVisitorChildren } from "$oxc-utilities/anti-slop/lexical-type-parameters";
 import { pushChildScopes } from "$oxc-utilities/ast-utilities";
@@ -70,9 +71,9 @@ function parseGlobalMode(value: GlobalModeOption): GlobalMode {
 }
 
 function parseOptions(rawOptions: RawOptions): RuleOptions {
-	if (!Predicate.isObject(rawOptions)) {
+	if (!isObject(rawOptions)) {
 		return {
-			comments: DEFAULT_COMMENTS.map(EffectString.toLowerCase),
+			comments: DEFAULT_COMMENTS.map(toLowerCase),
 			functions: new Set(DEFAULT_FUNCTIONS),
 			overrideGlobals: new Map(),
 			selectors: [],
@@ -80,12 +81,12 @@ function parseOptions(rawOptions: RawOptions): RuleOptions {
 	}
 
 	const comments = isStringArray(rawOptions.comments)
-		? rawOptions.comments.map(EffectString.toLowerCase)
-		: DEFAULT_COMMENTS.map(EffectString.toLowerCase);
+		? rawOptions.comments.map(toLowerCase)
+		: DEFAULT_COMMENTS.map(toLowerCase);
 	const functions = isStringArray(rawOptions.functions) ? new Set(rawOptions.functions) : new Set(DEFAULT_FUNCTIONS);
 	const selectors = isStringArray(rawOptions.selectors) ? rawOptions.selectors : [];
 	const overrideGlobals = new Map<string, GlobalMode>();
-	if (Predicate.isObject(rawOptions.overrideGlobals)) {
+	if (isObject(rawOptions.overrideGlobals)) {
 		for (const [name, value] of Object.entries(rawOptions.overrideGlobals)) {
 			overrideGlobals.set(name, parseGlobalMode(value));
 		}

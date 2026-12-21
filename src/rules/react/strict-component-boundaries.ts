@@ -1,5 +1,5 @@
 import nodePath from "node:path";
-import { Predicate } from "effect";
+import { isObject } from "effect/Predicate";
 
 import { toPascalCase } from "$oxc-utilities/casing-utilities";
 import { createRule } from "$oxc-utilities/create-rule";
@@ -50,7 +50,7 @@ const strictComponentBoundaries = createRule("strict-component-boundaries", "rea
 	create(context): Visitor {
 		// oxlint-disable-next-line typescript/no-unnecessary-condition -- false flag.
 		const rawOptions = context.options?.[0];
-		const { allow = [], maxDepth = 1 } = Predicate.isObject(rawOptions) ? rawOptions : { allow: [], maxDepth: 1 };
+		const { allow = [], maxDepth = 1 } = isObject(rawOptions) ? rawOptions : { allow: [], maxDepth: 1 };
 
 		const allowPatterns = allow.map((pattern) => new RegExp(pattern, "u"));
 

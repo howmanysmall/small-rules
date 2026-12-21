@@ -1,5 +1,5 @@
 import { compareWithLocale } from "@small-rules/string-utilities/compare-with-locale";
-import { Predicate } from "effect";
+import { isBoolean, isObject, isString } from "effect/Predicate";
 
 import { chooseWithEvilTernary } from "$oxc-utilities/evil-ternary-utilities";
 import { isStringArray, isStringRecord } from "$oxc-utilities/type-utilities";
@@ -73,7 +73,7 @@ function remember<TValue>(memo: Map<string, TValue>, name: string, value: TValue
 }
 
 function isRawOptions(value?: RawOptions): value is RawOptions {
-	return Predicate.isObject(value);
+	return isObject(value);
 }
 
 function isUpperCase(value: string): boolean {
@@ -286,16 +286,16 @@ function isWordIgnored(word: string, configuration: ShorthandConfig): boolean {
 }
 
 function normalizeImportCheckOption(value: RawOptionValue): ImportCheckOption {
-	if (value === "internal" || Predicate.isBoolean(value)) return value;
+	if (value === "internal" || isBoolean(value)) return value;
 	return "internal";
 }
 
 function normalizeBooleanRecord(value: RawOptions["allowList"]): Record<string, boolean> | undefined {
-	if (!Predicate.isObject(value)) return undefined;
+	if (!isObject(value)) return undefined;
 
 	const normalizedValue: Record<string, boolean> = {};
 	for (const [key, entry] of Object.entries(value)) {
-		if (Predicate.isBoolean(entry)) {
+		if (isBoolean(entry)) {
 			normalizedValue[key] = entry;
 		}
 	}
@@ -304,7 +304,7 @@ function normalizeBooleanRecord(value: RawOptions["allowList"]): Record<string, 
 }
 
 function normalizeBooleanOption(value: RawOptionValue, defaultValue: boolean): boolean {
-	return Predicate.isBoolean(value) ? value : defaultValue;
+	return isBoolean(value) ? value : defaultValue;
 }
 
 function normalizeAllowList(options?: RawOptions): Map<string, boolean> {
@@ -323,7 +323,7 @@ function normalizeAllowList(options?: RawOptions): Map<string, boolean> {
 function normalizeReplacementOverrides(
 	value: RawOptions["replacements"],
 ): Map<string, false | Record<string, boolean>> {
-	if (!Predicate.isObject(value)) return new Map();
+	if (!isObject(value)) return new Map();
 
 	const overrides = new Map<string, false | Record<string, boolean>>();
 	for (const [name, override] of Object.entries(value)) {
@@ -332,11 +332,11 @@ function normalizeReplacementOverrides(
 			continue;
 		}
 
-		if (!Predicate.isObject(override)) continue;
+		if (!isObject(override)) continue;
 
 		const normalizedOverride: Record<string, boolean> = {};
 		for (const [replacementName, enabled] of Object.entries(override)) {
-			if (Predicate.isBoolean(enabled)) {
+			if (isBoolean(enabled)) {
 				normalizedOverride[replacementName] = enabled;
 			}
 		}
@@ -383,7 +383,7 @@ function normalizeIgnorePatterns(options?: RawOptions): ReadonlyArray<RegExp> {
 
 	if (Array.isArray(normalizedOptions?.ignore)) {
 		for (const pattern of normalizedOptions.ignore) {
-			if (Predicate.isString(pattern) || pattern instanceof RegExp) {
+			if (isString(pattern) || pattern instanceof RegExp) {
 				ignorePatterns.push(pattern);
 			}
 		}

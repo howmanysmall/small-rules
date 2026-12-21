@@ -24,7 +24,7 @@ import {
 	isVariableDeclaration,
 	isVariableDeclarator,
 } from "@small-rules/oxlint-utilities";
-import { Predicate } from "effect";
+import { isNumber, isObject } from "effect/Predicate";
 
 import { isGlobalArrayConstructor } from "$oxc-utilities/api-provenance";
 import {
@@ -164,7 +164,7 @@ function isReadonlyArrayAnnotation(typeAnnotation?: ESTree.TSTypeAnnotation): bo
 
 function isDefinitelyNonNumericExpression(expression: ESTree.Expression): boolean {
 	const unwrapped = stripExpressionWrappers(expression);
-	if (isLiteral(unwrapped) && "value" in unwrapped) return !Predicate.isNumber(unwrapped.value);
+	if (isLiteral(unwrapped) && "value" in unwrapped) return !isNumber(unwrapped.value);
 
 	if (
 		isArrayExpression(unwrapped) ||
@@ -624,7 +624,7 @@ function appendPushArguments(
 const noArrayConstructorElements = createRule("no-array-constructor-elements", "roblox", {
 	create(context): Visitor {
 		const [rawOptions] = context.options;
-		const options = Predicate.isObject(rawOptions) ? { ...DEFAULT_OPTIONS, ...rawOptions } : { ...DEFAULT_OPTIONS };
+		const options = isObject(rawOptions) ? { ...DEFAULT_OPTIONS, ...rawOptions } : { ...DEFAULT_OPTIONS };
 		const { sourceCode } = context;
 
 		function inspectPushCollapse(statements: ReadonlyArray<ProgramStatement>): void {

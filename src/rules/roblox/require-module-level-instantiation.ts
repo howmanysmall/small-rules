@@ -6,7 +6,7 @@ import {
 	isMemberExpression,
 } from "@small-rules/oxlint-utilities";
 import { type } from "arktype";
-import { Predicate } from "effect";
+import { isString } from "effect/Predicate";
 
 import { createRule } from "$oxc-utilities/create-rule";
 
@@ -28,7 +28,7 @@ function normalizeOptions(options: Options): ReadonlyMap<string, string> {
 	const result = new Map<string, string>();
 	for (const [key, value] of Object.entries(options.classes)) {
 		/* v8 ignore start -- @preserve rule schema restricts configured class import sources to strings. */
-		if (!Predicate.isString(value)) continue;
+		if (!isString(value)) continue;
 		/* v8 ignore stop -- @preserve */
 		result.set(key, value);
 	}
@@ -46,7 +46,7 @@ function getImportedClassName(specifier: ESTree.ImportDeclarationSpecifier): str
 	if (!isImportSpecifier(specifier)) return undefined;
 	if (isIdentifier(specifier.imported)) return specifier.imported.name;
 	/* v8 ignore start -- @preserve TypeScript import specifiers provide identifier imported names here. */
-	if (Predicate.isString(specifier.imported.value)) return specifier.imported.value;
+	if (isString(specifier.imported.value)) return specifier.imported.value;
 	return undefined;
 	/* v8 ignore stop -- @preserve */
 }
@@ -85,7 +85,7 @@ function collectTrackedBindings(
 	localBindings: Map<string, string>,
 ): void {
 	/* v8 ignore start -- @preserve import declaration source values are string literals. */
-	if (!Predicate.isString(node.source.value)) return;
+	if (!isString(node.source.value)) return;
 	/* v8 ignore stop -- @preserve */
 
 	const importSource = node.source.value;
