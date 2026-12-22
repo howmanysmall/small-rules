@@ -46,6 +46,11 @@ All notable changes to `@pobammer-ts/small-rules` are documented here.
 - Add oxlint configuration file
 - **oxlint:** Enable array constructor lint rules
 
+## [3.14.0] - 2026-12-22
+
+## Changed
+- **no-array-constructor-elements**: Annotated empty arrays such as `const short: Array<string> = [];` now report and autofix to `new Array<T>()`. Set `requireNewArrayForAnnotatedEmptyArray: false` to keep them. ([#139](https://github.com/howmanysmall/small-rules/pull/139))
+
 ## [3.13.2] - 2026-11-27
 
 ## Fixed
